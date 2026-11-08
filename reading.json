@@ -1,1 +1,1082 @@
-{"week":"2026-W45","title":"The great board game comeback","level":"B1–B2","minutes":6,"intro":"A magazine-style article about why so many people are going back to playing games around a table. Ola is a made-up café owner, not a real person; the article was written for Psotek English","paras":["Ten years ago, many people thought board games were finished. Why would anyone roll dice and move little pieces around a piece of cardboard when they could play exciting games on a phone? Yet today, board games are enjoying a surprising comeback. Specialist shops are opening in many cities, and in some cafés you have to book a table days in advance.","Ola, who runs a small board game café in Wrocław, says her customers are mostly young adults. \"Many of them spend all day in front of screens at work,\" she explains. \"In the evening, they want something they can touch.\" Her café has more than four hundred games on its shelves, from quick card games that take ten minutes to huge adventures that can last a whole afternoon.","One reason for the comeback is that modern games are very different from the ones our grandparents played. Instead of simply throwing dice and hoping for luck, players often have to plan, trade and make difficult decisions. Some games are cooperative: everyone plays together against the game itself, so nobody goes home as the loser. This makes them popular with families and with people who do not enjoy competition. Some even tell a story that changes every time you play, so no two evenings are the same.","Another reason is social. When you play online, your opponent may be on the other side of the world. Around a table, you see people's faces, hear their jokes and notice when someone is bluffing. Many players say that this kind of face-to-face contact makes them feel closer to their friends, especially at a time when so much of life happens through a screen.","Of course, board games are not always peaceful. Arguments about the rules are common, and some families have a famous game that nobody is allowed to suggest any more because it always ends in tears. But for many players, that is part of the fun. As Ola puts it, \"A screen can show you a game. A table gives you an evening.\""],"gloss":[{"w":"dice","m":"small cubes with spots from one to six, used in games"},{"w":"cardboard","m":"thick, stiff paper"},{"w":"cooperative","m":"done by people working together"},{"w":"opponent","m":"the person you play against"},{"w":"bluff","m":"to pretend you are in a better (or worse) position than you really are"}],"tfng":[{"s":"Some board game cafés are so busy that you must book days before.","a":"T","why":"\"in some cafés you have to book a table days in advance\""},{"s":"Most of Ola's customers are retired people.","a":"F","why":"Her customers are mostly young adults."},{"s":"Ola's café has over four hundred games.","a":"T","why":"\"more than four hundred games on its shelves\""},{"s":"In cooperative games, players compete against each other.","a":"F","why":"Everyone plays together against the game itself."},{"s":"Ola opened her café with money from her family.","a":"NG","why":"The article does not say how she started the café."},{"s":"Board games are more popular in Poland than in any other country.","a":"NG","why":"The article does not compare countries."}],"mc":[{"q":"Why do many of Ola's customers want board games in the evening?","a":"They spend the day looking at screens.","o":["They spend the day looking at screens.","Their friends live abroad.","They want to win money.","They cannot afford phones."],"why":"\"Many of them spend all day in front of screens at work\""},{"q":"How are modern games different from older ones?","a":"They need more planning and decisions.","o":["They are only for children.","They need more planning and decisions.","They are always shorter.","They only use dice."],"why":"Players \"have to plan, trade and make difficult decisions\"."},{"q":"Why are cooperative games popular with families?","a":"Nobody has to lose.","o":["They are cheaper.","Nobody has to lose.","They take only ten minutes.","They have no rules."],"why":"\"nobody goes home as the loser\""},{"q":"What does the last paragraph say about arguments?","a":"They happen, but many players see them as part of the fun.","o":["They happen, but many players see them as part of the fun.","They never happen with modern games.","They are the reason Ola's café is quiet.","They only happen online."],"why":"\"Arguments about the rules are common … that is part of the fun.\""}],"words":[{"q":"In paragraph 1, \"comeback\" means…","a":"a return to popularity","o":["a return to popularity","a type of dice","a journey home","a quick ending"]},{"q":"In paragraph 2, \"runs\" means…","a":"manages","o":["moves quickly","cleans","leaves","manages"]},{"q":"In paragraph 4, \"bluffing\" means…","a":"pretending to have a better position than they really have","o":["laughing loudly","leaving the table","pretending to have a better position than they really have","counting points"]},{"q":"In paragraph 5, \"ends in tears\" means…","a":"finishes with people upset","o":["finishes very late","finishes with people upset","finishes too quickly","makes people laugh"]}],"respond":{"prompt":"Write 60–100 words: Do you prefer games on a screen or around a table? Describe a game you enjoy and say why.","min":60,"max":100},"levels":[{"title":"Tomek and his red bike","level":"A1","minutes":3,"tfOnly":true,"intro":"A short, easy text about a boy and his bike. Tomek and his family are made-up people; the text was written for Psotek English","paras":["This is Tomek. He is eleven years old, and he lives in Gdańsk with his mum, his dad and his little sister, Zosia. Tomek has a red bike. He loves it very much.","Every morning, Tomek rides his bike to school. The school is two kilometres from his house. He always wears a helmet, and he stops at every red light. The ride takes fifteen minutes.","On Saturdays, Tomek and his dad ride to the beach. They take sandwiches and water. Zosia is only five, so she sits in a small seat on Dad's bike. She sings songs all the way!","Last week, Tomek's bike had a flat tyre. His dad showed him how to fix it. Now Tomek can fix his bike on his own, and he is very proud."],"gloss":[{"w":"helmet","m":"a hard hat that keeps your head safe"},{"w":"kilometre","m":"1,000 metres"},{"w":"tyre","m":"the round rubber part of a wheel"},{"w":"fix","m":"to make something work again"},{"w":"proud","m":"happy because you did something well"}],"tfng":[{"s":"Tomek lives in Gdańsk.","a":"T","why":"\"he lives in Gdańsk\""},{"s":"Tomek's bike is blue.","a":"F","why":"Tomek has a red bike."},{"s":"The ride to school takes fifteen minutes.","a":"T","why":"\"The ride takes fifteen minutes.\""},{"s":"Zosia rides her own bike to the beach.","a":"F","why":"She sits in a small seat on Dad's bike."},{"s":"Tomek can fix a flat tyre now.","a":"T","why":"\"Now Tomek can fix his bike on his own\""}],"mc":[{"q":"How old is Tomek?","a":"Eleven","o":["Eleven","Fifteen","Five"],"why":"\"He is eleven years old\""},{"q":"What does Tomek do at a red light?","a":"He stops.","o":["He stops.","He rides fast.","He sings."],"why":"\"he stops at every red light\""},{"q":"What do Tomek and his dad take to the beach?","a":"Sandwiches and water","o":["Pizza and juice","Books and games","Sandwiches and water"],"why":"\"They take sandwiches and water.\""}],"words":[{"q":"In paragraph 1, \"He loves it very much\" means…","a":"He likes it a lot.","o":["He wants a new one.","He likes it a lot.","He does not like it."]},{"q":"In paragraph 2, \"wears a helmet\" means…","a":"has a hard hat on his head","o":["has a hard hat on his head","carries a bag","has new shoes"]},{"q":"In paragraph 4, \"a flat tyre\" means…","a":"a wheel with no air in it","o":["a new red bike","a wheel with no air in it","a long road"]}],"respond":{"prompt":"Write 20–50 words: How do you go to school or work? Do you like it? Why?","min":20,"max":50}},{"title":"The night the lights went out","level":"A2","minutes":4,"tfOnly":true,"intro":"A short story about a family evening without electricity. Marta and her family are made-up people; the text was written for Psotek English","paras":["My name is Marta. Last winter, on a cold Tuesday evening, all the lights in our flat suddenly went out. The fridge stopped humming, the TV went black and my brother's computer game disappeared in the middle of a battle. We looked out of the window. The whole street was dark.","At first, everybody was annoyed. My dad wanted to watch the football, and I had homework to finish. Then my mum found some candles in a kitchen drawer and lit them on the table. Our living room looked warm and golden, like a picture in an old book.","We couldn't cook dinner because our cooker is electric, so we ate bread, cheese and apples. After that, my dad taught us a card game from his childhood. He won the first three games, but then my little brother won five games in a row and laughed so much that he fell off his chair.","Later, my grandmother phoned us. Her lights were off too, so she told us stories about her village when she was young. In her village, there was no electricity in the evenings, and people sang songs together after dinner.","The lights came back at half past ten. Everyone was a little sad. Now, once a month, we have a 'dark evening': no screens, just candles, cards and stories."],"gloss":[{"w":"electricity","m":"the power that makes lights, TVs and fridges work"},{"w":"annoyed","m":"a little angry"},{"w":"candle","m":"a stick of wax that you burn to give light"},{"w":"drawer","m":"a box in a piece of furniture that slides in and out"},{"w":"cooker","m":"a machine in the kitchen for cooking food"}],"tfng":[{"s":"The lights went out on a Tuesday evening.","a":"T","why":"\"on a cold Tuesday evening, all the lights in our flat suddenly went out\""},{"s":"Only Marta's flat had no electricity.","a":"F","why":"\"The whole street was dark.\""},{"s":"The family cooked a hot dinner.","a":"F","why":"They couldn't cook, so they ate bread, cheese and apples."},{"s":"Dad won the first three card games.","a":"T","why":"\"He won the first three games\""},{"s":"Grandmother's lights were working.","a":"F","why":"\"Her lights were off too\""},{"s":"The family now has a 'dark evening' every month.","a":"T","why":"\"Now, once a month, we have a 'dark evening'\""}],"mc":[{"q":"Why couldn't they cook dinner?","a":"Their cooker needs electricity.","o":["Mum was not at home.","They were not hungry.","Their cooker needs electricity.","They had no food."],"why":"\"our cooker is electric\""},{"q":"What did Mum find in a drawer?","a":"Candles","o":["Cards","Candles","A torch","Batteries"],"why":"\"my mum found some candles in a kitchen drawer\""},{"q":"Why did the little brother fall off his chair?","a":"He laughed a lot.","o":["The chair was broken.","He was very tired.","He laughed a lot.","It was too dark."],"why":"He \"laughed so much that he fell off his chair\"."},{"q":"When did the lights come back?","a":"At half past ten","o":["At half past ten","At ten o'clock","At midnight","The next morning"],"why":"\"The lights came back at half past ten.\""}],"words":[{"q":"In paragraph 1, \"went out\" means…","a":"stopped working","o":["stopped working","left the flat","became brighter"]},{"q":"In paragraph 2, \"annoyed\" means…","a":"a little angry","o":["very happy","afraid","a little angry"]},{"q":"In paragraph 3, \"in a row\" means…","a":"one after another","o":["in a line of chairs","one after another","at the same time"]}],"respond":{"prompt":"Write 40–70 words: Imagine there is no electricity for one evening. What do you do with your family or friends?","min":40,"max":70}},{"title":"The great board game comeback","level":"B1","minutes":6,"intro":"A magazine-style article about why so many people are going back to playing games around a table. Ola is a made-up café owner, not a real person; the article was written for Psotek English","paras":["Ten years ago, many people thought board games were finished. Why would anyone roll dice and move little pieces around a piece of cardboard when they could play exciting games on a phone? Yet today, board games are enjoying a surprising comeback. Specialist shops are opening in many cities, and in some cafés you have to book a table days in advance.","Ola, who runs a small board game café in Wrocław, says her customers are mostly young adults. \"Many of them spend all day in front of screens at work,\" she explains. \"In the evening, they want something they can touch.\" Her café has more than four hundred games on its shelves, from quick card games that take ten minutes to huge adventures that can last a whole afternoon.","One reason for the comeback is that modern games are very different from the ones our grandparents played. Instead of simply throwing dice and hoping for luck, players often have to plan, trade and make difficult decisions. Some games are cooperative: everyone plays together against the game itself, so nobody goes home as the loser. This makes them popular with families and with people who do not enjoy competition. Some even tell a story that changes every time you play, so no two evenings are the same.","Another reason is social. When you play online, your opponent may be on the other side of the world. Around a table, you see people's faces, hear their jokes and notice when someone is bluffing. Many players say that this kind of face-to-face contact makes them feel closer to their friends, especially at a time when so much of life happens through a screen.","Of course, board games are not always peaceful. Arguments about the rules are common, and some families have a famous game that nobody is allowed to suggest any more because it always ends in tears. But for many players, that is part of the fun. As Ola puts it, \"A screen can show you a game. A table gives you an evening.\""],"gloss":[{"w":"dice","m":"small cubes with spots from one to six, used in games"},{"w":"cardboard","m":"thick, stiff paper"},{"w":"cooperative","m":"done by people working together"},{"w":"opponent","m":"the person you play against"},{"w":"bluff","m":"to pretend you are in a better (or worse) position than you really are"}],"tfng":[{"s":"Some board game cafés are so busy that you must book days before.","a":"T","why":"\"in some cafés you have to book a table days in advance\""},{"s":"Most of Ola's customers are retired people.","a":"F","why":"Her customers are mostly young adults."},{"s":"Ola's café has over four hundred games.","a":"T","why":"\"more than four hundred games on its shelves\""},{"s":"In cooperative games, players compete against each other.","a":"F","why":"Everyone plays together against the game itself."},{"s":"Ola opened her café with money from her family.","a":"NG","why":"The article does not say how she started the café."},{"s":"Board games are more popular in Poland than in any other country.","a":"NG","why":"The article does not compare countries."}],"mc":[{"q":"Why do many of Ola's customers want board games in the evening?","a":"They spend the day looking at screens.","o":["They spend the day looking at screens.","Their friends live abroad.","They want to win money.","They cannot afford phones."],"why":"\"Many of them spend all day in front of screens at work\""},{"q":"How are modern games different from older ones?","a":"They need more planning and decisions.","o":["They are only for children.","They need more planning and decisions.","They are always shorter.","They only use dice."],"why":"Players \"have to plan, trade and make difficult decisions\"."},{"q":"Why are cooperative games popular with families?","a":"Nobody has to lose.","o":["They are cheaper.","Nobody has to lose.","They take only ten minutes.","They have no rules."],"why":"\"nobody goes home as the loser\""},{"q":"What does the last paragraph say about arguments?","a":"They happen, but many players see them as part of the fun.","o":["They happen, but many players see them as part of the fun.","They never happen with modern games.","They are the reason Ola's café is quiet.","They only happen online."],"why":"\"Arguments about the rules are common … that is part of the fun.\""}],"words":[{"q":"In paragraph 1, \"comeback\" means…","a":"a return to popularity","o":["a return to popularity","a type of dice","a journey home","a quick ending"]},{"q":"In paragraph 2, \"runs\" means…","a":"manages","o":["moves quickly","cleans","leaves","manages"]},{"q":"In paragraph 4, \"bluffing\" means…","a":"pretending to have a better position than they really have","o":["laughing loudly","leaving the table","pretending to have a better position than they really have","counting points"]},{"q":"In paragraph 5, \"ends in tears\" means…","a":"finishes with people upset","o":["finishes very late","finishes with people upset","finishes too quickly","makes people laugh"]}],"respond":{"prompt":"Write 60–100 words: Do you prefer games on a screen or around a table? Describe a game you enjoy and say why.","min":60,"max":100}},{"title":"Why we forget names (and how to stop)","level":"B2","minutes":7,"intro":"An article about one of the most common memory problems and a few simple tricks that help. It was written for Psotek English","paras":["You are introduced to someone at a party. You shake hands, smile, hear their name clearly, and ten seconds later it has vanished without a trace. If this sounds familiar, you are in good company. Forgetting names is one of the most common memory complaints, and it happens to people who can remember phone numbers, song lyrics and the plots of entire TV series without breaking a sweat.","Part of the problem is that names are surprisingly arbitrary. If someone tells you they are a baker, the word connects to a whole network of things you already know: bread, early mornings, the smell of a warm kitchen. A surname like Baker, on the other hand, tells you nothing about the person standing in front of you. Your brain files the job under dozens of familiar labels, while the name gets filed under nothing at all. With nothing to hook onto, it simply slips away.","Attention plays a role too. When we meet someone new, our minds are usually busy elsewhere. We are thinking about how we look, what we are going to say next, or whether there is spinach in our teeth. The name is spoken, but it never really gets through the door, so strictly speaking we have not forgotten it at all. We never learned it in the first place. Nerves make this worse, which is why names are so often lost at job interviews and on first dates, exactly the moments when we most want to get them right.","Fortunately, a few simple tricks can make names stick. The first is to use the name straight away: \"Nice to meet you, Agata.\" Saying it aloud gives your brain a second chance to store it. The second is to link the name to something vivid, such as picturing a Mr Fox with a bushy orange tail. The sillier the picture, the better it tends to work. Finally, try writing names down after an event, especially if you are likely to meet the same people again.","None of these methods is magic, and everyone has the occasional blank moment. If it happens, honesty is usually the best policy. Most people are far less offended than we imagine, especially if you admit it with a smile. After all, there is a good chance they have forgotten yours too."],"gloss":[{"w":"vanish","m":"to disappear suddenly and completely"},{"w":"arbitrary","m":"not based on any reason, system or connection"},{"w":"hook onto","m":"to attach to something so it does not fall away"},{"w":"vivid","m":"very clear, bright and easy to imagine"},{"w":"offended","m":"upset because you feel someone has been rude to you"}],"tfng":[{"s":"People who forget names usually have poor memories in general.","a":"F","why":"They can remember phone numbers, lyrics and TV plots easily."},{"s":"The job 'baker' is easier to remember than the surname Baker.","a":"T","why":"The job connects to things we know; the name tells us nothing."},{"s":"According to the article, we sometimes never learn a name in the first place.","a":"T","why":"\"We never learned it in the first place.\""},{"s":"Women remember names better than men.","a":"NG","why":"The article does not compare men and women."},{"s":"The writer advises against silly pictures because they confuse the brain.","a":"F","why":"\"The sillier the picture, the better it tends to work.\""},{"s":"Using a person's name immediately can help you remember it.","a":"T","why":"Saying it aloud gives your brain a second chance to store it."}],"mc":[{"q":"According to paragraph 2, why are names hard to remember?","a":"They do not connect to things we already know.","o":["They change too often.","They are usually very long.","They do not connect to things we already know.","They are spoken too quietly."],"why":"\"With nothing to hook onto, it simply slips away.\""},{"q":"What are we often doing when we hear a new name?","a":"Thinking about ourselves and what to say next","o":["Repeating it aloud","Thinking about ourselves and what to say next","Studying the person's face carefully","Writing it down"],"why":"\"We are thinking about how we look, what we are going to say next…\""},{"q":"What does the writer suggest doing after an event?","a":"Writing down the names of people you met","o":["Calling everyone you met","Writing down the names of people you met","Asking for business cards","Forgetting the names on purpose"],"why":"\"try writing names down after an event\""},{"q":"What is the writer's advice if you forget someone's name?","a":"Admit it honestly, ideally with a smile.","o":["Leave the conversation quickly.","Admit it honestly, ideally with a smile.","Guess a name and hope.","Pretend you remember it."],"why":"\"honesty is usually the best policy … admit it with a smile\""}],"words":[{"q":"In paragraph 1, \"without breaking a sweat\" means…","a":"very easily","o":["very easily","after hard training","without enjoying it","while feeling hot"]},{"q":"In paragraph 2, \"arbitrary\" means…","a":"not based on any reason or connection","o":["very old","not based on any reason or connection","chosen by the person","hard to pronounce"]},{"q":"In paragraph 4, \"stick\" means…","a":"stay in your memory","o":["stay in your memory","get lost","be used too much","become glued to paper"]},{"q":"In paragraph 5, \"blank moment\" means…","a":"a moment when you cannot remember something","o":["a moment of complete happiness","a moment of anger","a moment when you cannot remember something","a moment of silence before a speech"]}],"respond":{"prompt":"Write 80–120 words: Are you good at remembering names, faces or something else? Describe a time your memory let you down or surprised you.","min":80,"max":120}},{"title":"In praise of the handwritten note","level":"C1","minutes":8,"intro":"An opinion piece on why writing by hand may still be worth the effort in a world of keyboards. It was written for Psotek English","paras":["It would be easy to dismiss handwriting as a charming relic, something to be filed alongside fax machines and printed maps. Most of us type far more than we write; many of us struggle to read our own shopping lists. And yet there are reasons to think that abandoning the pen entirely might cost us more than we realise.","The first concerns learning. A number of studies have suggested that students who take notes by hand tend to remember the material better than those who type, perhaps because writing is too slow to allow word-for-word transcription. Forced to choose what matters, the hand-writer has to process ideas rather than merely record them. The evidence is not conclusive, and the effect may well depend on the task, but it is at least plausible that a little friction is good for the mind. Writing also seems to engage the hands and eyes in a way that tapping keys does not, although researchers continue to argue about how much this matters.","The second reason is more personal. A typed message, however warm, arrives in the same font as a gas bill. A handwritten note carries traces of the person who wrote it: the slant of the letters, a crossed-out word, the pressure of the pen when they were in a hurry. It is, in a modest way, a physical piece of someone's time. It is hardly surprising, then, that people keep birthday cards for decades while deleting thousands of emails without a second thought. Letters from grandparents, recipes in a parent's hand, a note slipped into a lunchbox: these are objects that people carry from one home to the next for a lifetime.","None of this is to suggest that we should turn back the clock. Keyboards are faster, more legible and far more accessible for people with certain disabilities; insisting on handwriting in every context would be both impractical and unfair. Speed and clarity matter, and they are not to be dismissed lightly. Nor is there anything inherently virtuous about a fountain pen. A thoughtless message does not become profound simply because it is written in ink.","What I would argue for is a deliberate, occasional return. A thank-you note after a dinner, a few lines on a postcard, the outline of a talk scribbled on paper rather than a screen: small acts like these cost little and may give back a surprising amount. Handwriting need not compete with technology. It simply offers something that technology, for all its convenience, has never quite managed to replicate. Even a single handwritten paragraph a week might be enough to keep the habit, and the hand, from disappearing altogether."],"gloss":[{"w":"relic","m":"an object or custom that survives from an earlier time"},{"w":"transcription","m":"writing down exactly what is said, word for word"},{"w":"friction","m":"resistance that slows something down"},{"w":"legible","m":"clear enough to be read easily"},{"w":"inherently","m":"as a basic, permanent quality of something"}],"tfng":[{"s":"The writer believes most people now type more than they write by hand.","a":"T","why":"\"Most of us type far more than we write\""},{"s":"According to the writer, research has proved beyond doubt that handwriting improves memory.","a":"F","why":"\"The evidence is not conclusive\""},{"s":"The writer compares typed messages to gas bills because they look the same.","a":"T","why":"A typed message \"arrives in the same font as a gas bill\"."},{"s":"Handwriting is taught less in schools than it was twenty years ago.","a":"NG","why":"The text does not discuss how handwriting is taught in schools."},{"s":"The writer thinks everyone should stop using keyboards.","a":"F","why":"\"None of this is to suggest that we should turn back the clock.\""},{"s":"The writer has kept every birthday card they have ever received.","a":"NG","why":"The writer talks about people in general, not their own cards."}],"mc":[{"q":"According to paragraph 2, why might handwritten notes help students?","a":"Writing slowly forces them to select and process ideas.","o":["Writing slowly forces them to select and process ideas.","Paper is easier to read than a screen.","Typing makes students tired.","Teachers prefer handwritten work."],"why":"Hand-writers cannot copy everything, so they must decide what matters."},{"q":"What does the writer mean by \"a little friction is good for the mind\"?","a":"Some difficulty can make us think more deeply.","o":["Writing by hand is painful.","Arguments help us learn.","Some difficulty can make us think more deeply.","Pens are better than pencils."],"why":"The slowness of writing makes us process ideas instead of recording them."},{"q":"Which advantage of keyboards does the writer accept?","a":"They are more accessible for some people with disabilities.","o":["They make messages more personal.","They are better for memory.","They are cheaper than pens.","They are more accessible for some people with disabilities."],"why":"\"far more accessible for people with certain disabilities\""},{"q":"What is the writer's main recommendation?","a":"To write by hand occasionally and on purpose","o":["To write by hand occasionally and on purpose","To teach calligraphy in all schools","To give up email completely","To use only fountain pens"],"why":"\"What I would argue for is a deliberate, occasional return.\""}],"words":[{"q":"In paragraph 1, \"relic\" means…","a":"something old that survives from the past","o":["a valuable present","a new invention","an official document","something old that survives from the past"]},{"q":"In paragraph 2, \"conclusive\" means…","a":"proving something without doubt","o":["published in a book","very recent","based on interviews","proving something without doubt"]},{"q":"In paragraph 4, \"turn back the clock\" means…","a":"return to how things were in the past","o":["change the time on our phones","work later in the evening","save time by writing faster","return to how things were in the past"]},{"q":"In paragraph 5, \"replicate\" means…","a":"copy exactly","o":["improve","sell","copy exactly","explain"]}],"respond":{"prompt":"Write 120–170 words: When did you last write something by hand that was not for school or work? Does handwriting still matter, in your opinion? Explain your view.","min":120,"max":170}},{"title":"On getting lost","level":"C2","minutes":9,"intro":"A reflective essay on the forgotten pleasures of losing your way in a city. It was written for Psotek English","paras":["There is a particular species of pleasure available only to those who have mislaid their bearings. It arrives, typically, a few minutes after the initial panic: the map app has lost its signal, the street names have stopped making sense, and you are forced, against every modern instinct, simply to look. The city, which a moment ago was a sequence of instructions, becomes a place again. Shop signs, the angle of the light, the sound of a tram two streets away: all of it suddenly matters.","We have grown remarkably efficient at not getting lost. The blue dot on the screen tells us where we are with uncanny precision, and the route it proposes is almost always the shortest. The app knows the fastest way to the museum; it has no opinion on whether the museum is the best thing we will see that day. Yet efficiency has a way of flattening experience. When we follow the line, we arrive; we rarely wander. The side street with the bakery that smells of cardamom, the courtyard glimpsed through a half-open gate, the square where old men argue over chess: these are, by definition, not on the way to anywhere.","Writers have long celebrated the art of aimless walking. The nineteenth-century flâneur drifted through Paris with no purpose beyond observation, and countless essayists since have insisted that a city reveals itself only to those who are in no hurry. Strolling becomes a form of reading, and the pavement a text whose margins are as interesting as its headlines. One need not romanticise this too much, since getting lost in the rain with a dying phone and a train to catch is rarely poetic, but the underlying insight holds water. Attention, not distance, is what turns a journey into an experience.","There is also, I suspect, a subtler benefit. Being lost is a small, safe rehearsal for uncertainty. It asks us to tolerate not knowing, to read clues, to ask a stranger for help and to accept that the answer may come in a language we only half understand. In a culture that prizes control and treats every delay as a failure, an hour of disorientation can be oddly restorative, a reminder that the world is larger and less predictable than our itineraries suggest. Small mistakes are survivable, and survivable mistakes are where confidence is quietly built.","None of this requires abandoning technology wholesale. It requires only the occasional decision to leave the phone in a pocket and take the turning that looks interesting rather than the one that looks correct. The worst that can happen, in most places, is that we arrive a little late. The best is that we stumble upon something no algorithm would have thought to recommend, and perhaps rediscover the half-forgotten art of finding our own way."],"gloss":[{"w":"bearings","m":"your sense of where you are and which direction to go"},{"w":"uncanny","m":"strange in a way that is surprising or slightly unsettling"},{"w":"flâneur","m":"(French) a person who strolls around a city simply to observe it"},{"w":"restorative","m":"making you feel refreshed and healthy again"},{"w":"itinerary","m":"a detailed plan of a journey"}],"tfng":[{"s":"The writer says the pleasure of being lost usually comes after a moment of panic.","a":"T","why":"\"It arrives, typically, a few minutes after the initial panic\""},{"s":"According to the writer, map apps usually suggest the shortest route.","a":"T","why":"\"the route it proposes is almost always the shortest\""},{"s":"The flâneur walked through Paris in order to reach particular destinations.","a":"F","why":"He drifted \"with no purpose beyond observation\"."},{"s":"The writer believes getting lost in the rain is always a poetic experience.","a":"F","why":"It \"is rarely poetic\"."},{"s":"The writer once got lost in Paris.","a":"NG","why":"Paris is mentioned only in connection with the flâneur."},{"s":"Most people who get lost ask a stranger for directions.","a":"NG","why":"The essay says being lost asks us to ask strangers, but gives no information about what most people do."}],"mc":[{"q":"What does the writer mean by \"efficiency has a way of flattening experience\"?","a":"Taking the quickest route makes our journeys less rich.","o":["Maps make streets look smaller.","Fast walking is bad for the body.","Taking the quickest route makes our journeys less rich.","Modern cities are physically flatter."],"why":"When we follow the line, we arrive but rarely wander or notice things."},{"q":"Why does the writer mention the bakery, the courtyard and the square?","a":"As examples of what we miss when we only follow the route","o":["As places to visit in Paris","As the writer's favourite shops","As problems for map apps","As examples of what we miss when we only follow the route"],"why":"They are \"not on the way to anywhere\"."},{"q":"What \"subtler benefit\" of being lost does paragraph 4 describe?","a":"It lets us practise dealing with uncertainty.","o":["It saves money on transport.","It makes us walk more and get fitter.","It teaches us foreign languages quickly.","It lets us practise dealing with uncertainty."],"why":"\"Being lost is a small, safe rehearsal for uncertainty.\""},{"q":"What does the writer recommend in the final paragraph?","a":"Sometimes choosing the interesting turning instead of the correct one","o":["Always arriving late on purpose","Walking only in foreign cities","Sometimes choosing the interesting turning instead of the correct one","Deleting all map apps"],"why":"It requires only the occasional decision to take the turning that looks interesting."}],"words":[{"q":"In paragraph 1, \"mislaid their bearings\" means…","a":"lost their sense of direction","o":["forgotten their luggage","become very tired","lost their sense of direction","lost their keys"]},{"q":"In paragraph 2, \"uncanny\" means…","a":"strange and surprising","o":["strange and surprising","slightly delayed","completely wrong","boring and predictable"]},{"q":"In paragraph 3, \"holds water\" means…","a":"is convincing","o":["is too wet","is out of date","is about rivers","is convincing"]},{"q":"In paragraph 5, \"stumble upon\" means…","a":"find by chance","o":["search carefully for","walk past","find by chance","fall over"]}],"respond":{"prompt":"Write 150–220 words: Describe a time you got lost, or a place you discovered by accident. What did the experience teach you?","min":150,"max":220}}]}
+{
+ "week": "2026-W46",
+ "title": "Tiny forests in big cities",
+ "level": "B1–B2",
+ "minutes": 6,
+ "intro": "A magazine-style article about small, fast-growing forests that people plant in towns and cities; the text was written for Psotek English",
+ "paras": [
+  "Imagine a forest the size of a tennis court, growing between a car park and a block of flats. It sounds strange, but in many cities around the world, people are planting exactly this: tiny forests. Some of them cover only a few hundred square metres, yet they are full of trees, birds and insects.",
+  "The idea comes from Akira Miyawaki, a Japanese plant scientist. He believed that a city forest should use only native plants – the trees and bushes that grew naturally in that area before people built houses and roads. In a Miyawaki forest, volunteers plant many different native species very close together, often three or four young trees in every square metre. During his long career, Miyawaki helped to plant millions of trees in Japan and in other countries.",
+  "Because the trees are so close, they compete for light, and they grow upwards quickly. After the first two or three years, the forest usually needs no more watering or weeding. Supporters say that these small forests grow much faster than a normal planted forest, and that they soon become home to many kinds of wildlife. Before planting, volunteers usually prepare the soil carefully, adding natural materials such as straw and compost to help the young roots.",
+  "Tiny forests are not only good for nature. On hot summer days, the trees give shade and help to cool the streets around them. Their leaves catch some of the dust from traffic, and their roots help the ground to hold rainwater. Many schools use their tiny forests as outdoor classrooms, where children can learn the names of trees and watch how the seasons change. Some city councils also hope that the forests will make people more interested in the nature around them.",
+  "Of course, a tiny forest cannot replace a real one, and some scientists say we need more long-term research. But for many neighbours, the best part is simple: they plant the forest together. On planting day, families, students and older people dig, laugh and get their hands dirty side by side. Years later, they can walk past and say, 'I planted that tree.'"
+ ],
+ "gloss": [
+  {
+   "w": "native",
+   "m": "growing naturally in a place, not brought from another country"
+  },
+  {
+   "w": "species",
+   "m": "a type of plant or animal"
+  },
+  {
+   "w": "weeding",
+   "m": "removing unwanted plants from the ground"
+  },
+  {
+   "w": "shade",
+   "m": "a cooler, darker area where the sun does not reach"
+  },
+  {
+   "w": "long-term",
+   "m": "lasting or continuing for many years"
+  }
+ ],
+ "tfng": [
+  {
+   "s": "Some tiny forests are about the size of a tennis court.",
+   "a": "T",
+   "why": "\"Imagine a forest the size of a tennis court\" – and some cover only a few hundred square metres."
+  },
+  {
+   "s": "Akira Miyawaki was a scientist from China.",
+   "a": "F",
+   "why": "He was a Japanese plant scientist."
+  },
+  {
+   "s": "In a Miyawaki forest, the trees are planted far apart.",
+   "a": "F",
+   "why": "They are planted \"very close together\"."
+  },
+  {
+   "s": "After two or three years, the forest usually needs no more watering.",
+   "a": "T",
+   "why": "\"the forest usually needs no more watering or weeding\""
+  },
+  {
+   "s": "Tiny forests can help streets stay cooler in summer.",
+   "a": "T",
+   "why": "The trees \"help to cool the streets around them\"."
+  },
+  {
+   "s": "The first tiny forest in Europe was planted at a school.",
+   "a": "NG",
+   "why": "The text mentions schools using tiny forests, but not where the first one in Europe was planted."
+  }
+ ],
+ "mc": [
+  {
+   "q": "Which plants are used in a Miyawaki forest?",
+   "a": "Trees and bushes that grew naturally in the area",
+   "o": [
+    "Trees and bushes that grew naturally in the area",
+    "Fast-growing trees from other countries",
+    "Only fruit trees",
+    "Flowers that need a lot of water"
+   ],
+   "why": "He believed a city forest should use only native plants."
+  },
+  {
+   "q": "Why do the trees grow upwards quickly?",
+   "a": "Because they compete for light",
+   "o": [
+    "Because they compete for light",
+    "Because volunteers water them every day",
+    "Because they are very old",
+    "Because they grow in tennis courts"
+   ],
+   "why": "\"Because the trees are so close, they compete for light\""
+  },
+  {
+   "q": "How do the roots help the area?",
+   "a": "They help the ground hold rainwater.",
+   "o": [
+    "They help the ground hold rainwater.",
+    "They catch dust from traffic.",
+    "They give shade to the streets.",
+    "They make the soil warmer."
+   ],
+   "why": "\"their roots help the ground to hold rainwater\""
+  },
+  {
+   "q": "According to the last paragraph, what do many neighbours like most?",
+   "a": "Planting the forest together",
+   "o": [
+    "Planting the forest together",
+    "Doing scientific research",
+    "Selling the wood",
+    "Having a quiet place to sit alone"
+   ],
+   "why": "\"the best part is simple: they plant the forest together\""
+  }
+ ],
+ "words": [
+  {
+   "q": "In paragraph 1, \"It sounds strange\" means…",
+   "a": "It seems unusual.",
+   "o": [
+    "It seems unusual.",
+    "It is very noisy.",
+    "It is completely impossible.",
+    "It sounds beautiful."
+   ]
+  },
+  {
+   "q": "In paragraph 3, \"compete for light\" means…",
+   "a": "try to get more sunlight than the others",
+   "o": [
+    "try to get more sunlight than the others",
+    "share the light equally",
+    "give light to other plants",
+    "need no light at all"
+   ]
+  },
+  {
+   "q": "In paragraph 4, \"give shade\" means…",
+   "a": "protect people and places from the sun",
+   "o": [
+    "protect people and places from the sun",
+    "make the streets darker at night",
+    "change colour in autumn",
+    "produce fresh fruit"
+   ]
+  },
+  {
+   "q": "In paragraph 5, \"side by side\" means…",
+   "a": "next to each other",
+   "o": [
+    "next to each other",
+    "one after another",
+    "in different places",
+    "without talking"
+   ]
+  }
+ ],
+ "respond": {
+  "prompt": "Write 60–100 words: Would you like to help plant a tiny forest where you live? Where would you plant it, and why?",
+  "min": 60,
+  "max": 100
+ },
+ "levels": [
+  {
+   "title": "Kasia and Grandma's garden",
+   "level": "A1",
+   "minutes": 3,
+   "tfOnly": true,
+   "intro": "An easy text about a girl and her grandma's garden. Kasia and her family are made-up people; the text was written for Psotek English",
+   "paras": [
+    "Kasia is nine years old. She lives in a flat in Kraków with her mum and dad. The flat is nice, but it is small, and it has no garden.",
+    "Kasia's grandma lives in a small village. She has a big garden with apple trees, tomatoes and carrots. Every Saturday, Kasia and her mum take the bus to the village. The trip takes one hour.",
+    "In the garden, Kasia helps her grandma. She gives water to the plants, and she picks the red tomatoes. Grandma's dog, Burek, runs and plays under the apple trees.",
+    "In the afternoon, Grandma makes an apple cake. Kasia and Grandma eat the cake in the garden. In the evening, Kasia takes a box of vegetables home. She is happy, and she is a little tired!"
+   ],
+   "gloss": [
+    {
+     "w": "flat",
+     "m": "a home in a big building"
+    },
+    {
+     "w": "village",
+     "m": "a very small town in the country"
+    },
+    {
+     "w": "plants",
+     "m": "things that grow in the ground, like flowers and vegetables"
+    },
+    {
+     "w": "pick",
+     "m": "to take fruit or vegetables from a plant"
+    },
+    {
+     "w": "vegetables",
+     "m": "food from plants, like carrots and tomatoes"
+    }
+   ],
+   "tfng": [
+    {
+     "s": "Kasia lives in a flat.",
+     "a": "T",
+     "why": "\"She lives in a flat in Kraków\""
+    },
+    {
+     "s": "The flat has a big garden.",
+     "a": "F",
+     "why": "\"it has no garden\""
+    },
+    {
+     "s": "Kasia and her mum go to the village by bus.",
+     "a": "T",
+     "why": "\"Kasia and her mum take the bus to the village\""
+    },
+    {
+     "s": "Burek is Grandma's cat.",
+     "a": "F",
+     "why": "Burek is Grandma's dog."
+    },
+    {
+     "s": "Grandma makes an apple cake.",
+     "a": "T",
+     "why": "\"Grandma makes an apple cake\""
+    }
+   ],
+   "mc": [
+    {
+     "q": "How old is Kasia?",
+     "a": "Nine",
+     "o": [
+      "Seven",
+      "Nine",
+      "Eleven"
+     ],
+     "why": "\"Kasia is nine years old.\""
+    },
+    {
+     "q": "When do Kasia and her mum go to the village?",
+     "a": "Every Saturday",
+     "o": [
+      "Every Saturday",
+      "Every Monday",
+      "Every evening"
+     ],
+     "why": "\"Every Saturday, Kasia and her mum take the bus\""
+    },
+    {
+     "q": "What does Kasia take home?",
+     "a": "A box of vegetables",
+     "o": [
+      "A dog",
+      "A box of vegetables",
+      "An apple tree"
+     ],
+     "why": "\"Kasia takes a box of vegetables home\""
+    }
+   ],
+   "words": [
+    {
+     "q": "In paragraph 2, \"The trip takes one hour\" means…",
+     "a": "They travel for sixty minutes.",
+     "o": [
+      "They travel for sixty minutes.",
+      "They stay there for one hour.",
+      "The bus comes every hour."
+     ]
+    },
+    {
+     "q": "In paragraph 3, \"gives water to the plants\" means…",
+     "a": "helps the plants drink",
+     "o": [
+      "eats the plants",
+      "helps the plants drink",
+      "cuts the plants"
+     ]
+    },
+    {
+     "q": "In paragraph 4, \"a little tired\" means…",
+     "a": "she wants to rest a bit",
+     "o": [
+      "she wants to rest a bit",
+      "she is very angry",
+      "she is not tired at all"
+     ]
+    }
+   ],
+   "respond": {
+    "prompt": "Write 20–50 words: Do you like gardens? What fruit or vegetables do you like to eat?",
+    "min": 20,
+    "max": 50
+   }
+  },
+  {
+   "title": "The first dinner I cooked",
+   "level": "A2",
+   "minutes": 4,
+   "tfOnly": true,
+   "intro": "Andrei tells the story of the first dinner he cooked for his family. Andrei is a made-up person; the text was written for Psotek English",
+   "paras": [
+    "My name is Andrei. I am a student, and I live with my family in Cluj, in Romania. Last month my mum had a very busy week at work, so on Monday I told her, \"On Friday, I will cook dinner for everyone.\" There are five people in my family, and before that day I only knew how to make eggs.",
+    "I chose an easy dish: chicken soup with vegetables, like my grandma makes. On Thursday I called her, and she explained the recipe to me slowly. I wrote everything in a notebook. Then I went to the market and bought chicken, carrots, potatoes, onions and some fresh dill.",
+    "On Friday I started cooking at four o'clock. First, I cut the vegetables. It took a long time, and the onions made me cry! Then I put the chicken in a big pot of water. I tasted the soup every ten minutes. At six o'clock I added the vegetables and some salt.",
+    "Of course, there was a problem. I forgot about the bread in the oven, and it burned. The kitchen smelled terrible, and my little brother laughed at me. I opened all the windows and ran to the shop for new bread.",
+    "At seven o'clock my family sat down at the table. Everybody was quiet for a minute, and I was nervous. Then my dad said, \"This is really good!\" My mum smiled and asked for a second bowl. Now I cook dinner every Friday, and I always remember the bread."
+   ],
+   "gloss": [
+    {
+     "w": "dish",
+     "m": "food cooked in a special way, for example soup or pizza"
+    },
+    {
+     "w": "recipe",
+     "m": "instructions that tell you how to cook something"
+    },
+    {
+     "w": "market",
+     "m": "a place outside where people sell food and other things"
+    },
+    {
+     "w": "pot",
+     "m": "a deep, round thing for cooking soup"
+    },
+    {
+     "w": "burn (burned)",
+     "m": "to become black and hot because you cook it for too long"
+    }
+   ],
+   "tfng": [
+    {
+     "s": "Andrei lives in Cluj.",
+     "a": "T",
+     "why": "\"I live with my family in Cluj\""
+    },
+    {
+     "s": "There are four people in Andrei's family.",
+     "a": "F",
+     "why": "\"There are five people in my family\""
+    },
+    {
+     "s": "Andrei's grandma explained the recipe on the phone.",
+     "a": "T",
+     "why": "\"I called her, and she explained the recipe\""
+    },
+    {
+     "s": "Andrei started cooking at six o'clock.",
+     "a": "F",
+     "why": "He started at four o'clock."
+    },
+    {
+     "s": "The bread burned in the oven.",
+     "a": "T",
+     "why": "\"I forgot about the bread in the oven, and it burned.\""
+    },
+    {
+     "s": "Andrei's mum did not like the soup.",
+     "a": "F",
+     "why": "She smiled and asked for a second bowl."
+    }
+   ],
+   "mc": [
+    {
+     "q": "Why did Andrei cook dinner?",
+     "a": "His mum was very busy at work.",
+     "o": [
+      "His mum was very busy at work.",
+      "It was his birthday.",
+      "His grandma was ill.",
+      "He wanted to be a chef."
+     ],
+     "why": "\"my mum had a very busy week at work\""
+    },
+    {
+     "q": "What did Andrei cook?",
+     "a": "Chicken soup with vegetables",
+     "o": [
+      "Eggs and bread",
+      "Chicken soup with vegetables",
+      "Pizza",
+      "Fish and potatoes"
+     ],
+     "why": "\"chicken soup with vegetables, like my grandma makes\""
+    },
+    {
+     "q": "Why did Andrei cry?",
+     "a": "Because of the onions",
+     "o": [
+      "Because the soup was bad",
+      "Because his brother laughed",
+      "Because of the onions",
+      "Because he was tired"
+     ],
+     "why": "\"the onions made me cry\""
+    },
+    {
+     "q": "What does Andrei do now?",
+     "a": "He cooks dinner every Friday.",
+     "o": [
+      "He cooks dinner every Friday.",
+      "He never cooks.",
+      "He only makes bread.",
+      "He cooks with his grandma every day."
+     ],
+     "why": "\"Now I cook dinner every Friday\""
+    }
+   ],
+   "words": [
+    {
+     "q": "In paragraph 2, \"explained the recipe\" means…",
+     "a": "told him how to make the dish",
+     "o": [
+      "told him how to make the dish",
+      "cooked the soup for him",
+      "bought the food for him",
+      "wrote a letter to him"
+     ]
+    },
+    {
+     "q": "In paragraph 4, \"smelled terrible\" means…",
+     "a": "had a very bad smell",
+     "o": [
+      "had a very bad smell",
+      "was very hot",
+      "was very clean",
+      "had a nice smell"
+     ]
+    },
+    {
+     "q": "In paragraph 5, \"asked for a second bowl\" means…",
+     "a": "wanted more soup",
+     "o": [
+      "wanted more soup",
+      "wanted a new plate",
+      "wanted to wash the bowl",
+      "did not want any soup"
+     ]
+    }
+   ],
+   "respond": {
+    "prompt": "Write 40–70 words: Can you cook? Describe a meal you made, or a meal you want to learn to make.",
+    "min": 40,
+    "max": 70
+   }
+  },
+  {
+   "title": "Tiny forests in big cities",
+   "level": "B1",
+   "minutes": 6,
+   "intro": "A magazine-style article about small, fast-growing forests that people plant in towns and cities; the text was written for Psotek English",
+   "paras": [
+    "Imagine a forest the size of a tennis court, growing between a car park and a block of flats. It sounds strange, but in many cities around the world, people are planting exactly this: tiny forests. Some of them cover only a few hundred square metres, yet they are full of trees, birds and insects.",
+    "The idea comes from Akira Miyawaki, a Japanese plant scientist. He believed that a city forest should use only native plants – the trees and bushes that grew naturally in that area before people built houses and roads. In a Miyawaki forest, volunteers plant many different native species very close together, often three or four young trees in every square metre. During his long career, Miyawaki helped to plant millions of trees in Japan and in other countries.",
+    "Because the trees are so close, they compete for light, and they grow upwards quickly. After the first two or three years, the forest usually needs no more watering or weeding. Supporters say that these small forests grow much faster than a normal planted forest, and that they soon become home to many kinds of wildlife. Before planting, volunteers usually prepare the soil carefully, adding natural materials such as straw and compost to help the young roots.",
+    "Tiny forests are not only good for nature. On hot summer days, the trees give shade and help to cool the streets around them. Their leaves catch some of the dust from traffic, and their roots help the ground to hold rainwater. Many schools use their tiny forests as outdoor classrooms, where children can learn the names of trees and watch how the seasons change. Some city councils also hope that the forests will make people more interested in the nature around them.",
+    "Of course, a tiny forest cannot replace a real one, and some scientists say we need more long-term research. But for many neighbours, the best part is simple: they plant the forest together. On planting day, families, students and older people dig, laugh and get their hands dirty side by side. Years later, they can walk past and say, 'I planted that tree.'"
+   ],
+   "gloss": [
+    {
+     "w": "native",
+     "m": "growing naturally in a place, not brought from another country"
+    },
+    {
+     "w": "species",
+     "m": "a type of plant or animal"
+    },
+    {
+     "w": "weeding",
+     "m": "removing unwanted plants from the ground"
+    },
+    {
+     "w": "shade",
+     "m": "a cooler, darker area where the sun does not reach"
+    },
+    {
+     "w": "long-term",
+     "m": "lasting or continuing for many years"
+    }
+   ],
+   "tfng": [
+    {
+     "s": "Some tiny forests are about the size of a tennis court.",
+     "a": "T",
+     "why": "\"Imagine a forest the size of a tennis court\" – and some cover only a few hundred square metres."
+    },
+    {
+     "s": "Akira Miyawaki was a scientist from China.",
+     "a": "F",
+     "why": "He was a Japanese plant scientist."
+    },
+    {
+     "s": "In a Miyawaki forest, the trees are planted far apart.",
+     "a": "F",
+     "why": "They are planted \"very close together\"."
+    },
+    {
+     "s": "After two or three years, the forest usually needs no more watering.",
+     "a": "T",
+     "why": "\"the forest usually needs no more watering or weeding\""
+    },
+    {
+     "s": "Tiny forests can help streets stay cooler in summer.",
+     "a": "T",
+     "why": "The trees \"help to cool the streets around them\"."
+    },
+    {
+     "s": "The first tiny forest in Europe was planted at a school.",
+     "a": "NG",
+     "why": "The text mentions schools using tiny forests, but not where the first one in Europe was planted."
+    }
+   ],
+   "mc": [
+    {
+     "q": "Which plants are used in a Miyawaki forest?",
+     "a": "Trees and bushes that grew naturally in the area",
+     "o": [
+      "Trees and bushes that grew naturally in the area",
+      "Fast-growing trees from other countries",
+      "Only fruit trees",
+      "Flowers that need a lot of water"
+     ],
+     "why": "He believed a city forest should use only native plants."
+    },
+    {
+     "q": "Why do the trees grow upwards quickly?",
+     "a": "Because they compete for light",
+     "o": [
+      "Because they compete for light",
+      "Because volunteers water them every day",
+      "Because they are very old",
+      "Because they grow in tennis courts"
+     ],
+     "why": "\"Because the trees are so close, they compete for light\""
+    },
+    {
+     "q": "How do the roots help the area?",
+     "a": "They help the ground hold rainwater.",
+     "o": [
+      "They help the ground hold rainwater.",
+      "They catch dust from traffic.",
+      "They give shade to the streets.",
+      "They make the soil warmer."
+     ],
+     "why": "\"their roots help the ground to hold rainwater\""
+    },
+    {
+     "q": "According to the last paragraph, what do many neighbours like most?",
+     "a": "Planting the forest together",
+     "o": [
+      "Planting the forest together",
+      "Doing scientific research",
+      "Selling the wood",
+      "Having a quiet place to sit alone"
+     ],
+     "why": "\"the best part is simple: they plant the forest together\""
+    }
+   ],
+   "words": [
+    {
+     "q": "In paragraph 1, \"It sounds strange\" means…",
+     "a": "It seems unusual.",
+     "o": [
+      "It seems unusual.",
+      "It is very noisy.",
+      "It is completely impossible.",
+      "It sounds beautiful."
+     ]
+    },
+    {
+     "q": "In paragraph 3, \"compete for light\" means…",
+     "a": "try to get more sunlight than the others",
+     "o": [
+      "try to get more sunlight than the others",
+      "share the light equally",
+      "give light to other plants",
+      "need no light at all"
+     ]
+    },
+    {
+     "q": "In paragraph 4, \"give shade\" means…",
+     "a": "protect people and places from the sun",
+     "o": [
+      "protect people and places from the sun",
+      "make the streets darker at night",
+      "change colour in autumn",
+      "produce fresh fruit"
+     ]
+    },
+    {
+     "q": "In paragraph 5, \"side by side\" means…",
+     "a": "next to each other",
+     "o": [
+      "next to each other",
+      "one after another",
+      "in different places",
+      "without talking"
+     ]
+    }
+   ],
+   "respond": {
+    "prompt": "Write 60–100 words: Would you like to help plant a tiny forest where you live? Where would you plant it, and why?",
+    "min": 60,
+    "max": 100
+   }
+  },
+  {
+   "title": "In defence of being bored",
+   "level": "B2",
+   "minutes": 7,
+   "intro": "An article about why boredom might be more useful than we think; the text was written for Psotek English",
+   "paras": [
+    "When was the last time you were truly bored? Not scrolling, not half-listening to a podcast, just sitting with nothing to do? For many of us, it is hard to remember. The moment boredom threatens, we reach for our phones, and the feeling disappears before it has had a chance to take hold. Waiting rooms, train journeys and even the few seconds at a red light have become opportunities to check something, anything, rather than simply be.",
+    "That might seem like a good thing. Boredom has a bad reputation: it is the feeling of a long Sunday afternoon, a slow queue or a meeting that drags on. Yet a growing number of psychologists argue that boredom is not simply an empty feeling to be avoided. Instead, they see it as a signal, a little alarm telling us that what we are doing is not meaningful or interesting enough, and that it may be time to change course.",
+    "Some researchers also believe that boredom can give our imagination a boost. When the outside world offers nothing to hold our attention, the mind starts to wander. It replays conversations, makes plans and links ideas that have nothing obvious in common. Many people say their best ideas come to them in the shower or on a long walk, precisely because there is nothing else to do. Seen this way, a dull afternoon is not wasted time at all, but a kind of quiet workshop where the mind can tinker freely.",
+    "The problem is that we now carry a cure for boredom in our pockets, and we use it at the first sign of trouble. Every quiet moment is filled with messages, videos and headlines. This constant stream of small rewards may feel pleasant, but it leaves the mind little room to drift. In a sense, we are never bored, but we are rarely rested either. It is a little like snacking all day: you never feel properly hungry, but you never sit down to a proper meal.",
+    "None of this means we should throw our phones into the sea. But it may be worth letting boredom in now and then. Next time you are waiting for a bus, try leaving your phone in your bag and simply looking around. It might feel uncomfortable at first. Give it a few minutes, though, and you may be surprised where your thoughts take you."
+   ],
+   "gloss": [
+    {
+     "w": "reputation",
+     "m": "the opinion that people generally have about someone or something"
+    },
+    {
+     "w": "drag on",
+     "m": "to continue for longer than necessary, in a boring way"
+    },
+    {
+     "w": "wander",
+     "m": "(of the mind) to move from one thought to another without a plan"
+    },
+    {
+     "w": "drift",
+     "m": "to move slowly without direction"
+    },
+    {
+     "w": "take hold",
+     "m": "to start to have a real effect"
+    }
+   ],
+   "tfng": [
+    {
+     "s": "The writer suggests that many people find it hard to remember being bored.",
+     "a": "T",
+     "why": "\"For many of us, it is hard to remember.\""
+    },
+    {
+     "s": "According to the article, psychologists agree that boredom is always harmful.",
+     "a": "F",
+     "why": "A growing number argue it is \"not simply an empty feeling to be avoided\"."
+    },
+    {
+     "s": "Some psychologists see boredom as a sign that we should change what we are doing.",
+     "a": "T",
+     "why": "They see it as \"a signal\" that \"it may be time to change course\"."
+    },
+    {
+     "s": "People who are often bored earn less money.",
+     "a": "NG",
+     "why": "The article does not mention money or income."
+    },
+    {
+     "s": "The writer believes we should get rid of our phones completely.",
+     "a": "F",
+     "why": "\"None of this means we should throw our phones into the sea.\""
+    },
+    {
+     "s": "The writer recommends waiting for a bus without looking at your phone.",
+     "a": "T",
+     "why": "\"try leaving your phone in your bag and simply looking around\""
+    }
+   ],
+   "mc": [
+    {
+     "q": "According to the writer, what usually happens when we start to feel bored?",
+     "a": "We pick up our phones.",
+     "o": [
+      "We pick up our phones.",
+      "We go for a walk.",
+      "We start a conversation.",
+      "We fall asleep."
+     ],
+     "why": "\"The moment boredom threatens, we reach for our phones\""
+    },
+    {
+     "q": "What does the mind do when nothing holds our attention?",
+     "a": "It wanders and connects different ideas.",
+     "o": [
+      "It wanders and connects different ideas.",
+      "It stops working completely.",
+      "It focuses on one problem.",
+      "It remembers only bad things."
+     ],
+     "why": "Paragraph 3: the mind replays conversations, makes plans and links ideas."
+    },
+    {
+     "q": "Why does the writer mention the shower and long walks?",
+     "a": "They are places where people often get good ideas.",
+     "o": [
+      "They are places where people often get good ideas.",
+      "They are the most boring activities.",
+      "They help people sleep better.",
+      "They are good places to use a phone."
+     ],
+     "why": "\"Many people say their best ideas come to them in the shower or on a long walk\""
+    },
+    {
+     "q": "What is the main message of the article?",
+     "a": "Boredom can be useful, so we should allow it sometimes.",
+     "o": [
+      "Boredom can be useful, so we should allow it sometimes.",
+      "Phones are dangerous and should be banned.",
+      "Boredom is a serious illness.",
+      "Busy people are happier than bored people."
+     ],
+     "why": "The writer suggests \"letting boredom in now and then\"."
+    }
+   ],
+   "words": [
+    {
+     "q": "In paragraph 2, \"drags on\" means…",
+     "a": "continues for too long",
+     "o": [
+      "continues for too long",
+      "ends suddenly",
+      "starts late",
+      "is very exciting"
+     ]
+    },
+    {
+     "q": "In paragraph 2, \"change course\" means…",
+     "a": "do something different",
+     "o": [
+      "do something different",
+      "take a new class",
+      "travel by boat",
+      "stay calm"
+     ]
+    },
+    {
+     "q": "In paragraph 4, \"at the first sign of trouble\" means…",
+     "a": "as soon as a problem starts",
+     "o": [
+      "as soon as a problem starts",
+      "when things become very serious",
+      "after a long time",
+      "only in an emergency"
+     ]
+    },
+    {
+     "q": "In paragraph 5, \"now and then\" means…",
+     "a": "sometimes",
+     "o": [
+      "sometimes",
+      "immediately",
+      "never again",
+      "all the time"
+     ]
+    }
+   ],
+   "respond": {
+    "prompt": "Write 80–120 words: When do you feel bored, and what do you usually do about it? Would you try the writer's no-phone experiment? Why or why not?",
+    "min": 80,
+    "max": 120
+   }
+  },
+  {
+   "title": "Why we should learn to fix things",
+   "level": "C1",
+   "minutes": 8,
+   "intro": "An opinion piece on why repairing our things might matter more than we think; the text was written for Psotek English",
+   "paras": [
+    "Somewhere in most homes there is a drawer of broken things: a lamp that flickers, headphones that only work in one ear, a phone charger with a split cable. We keep them because throwing them away feels wasteful, yet we rarely repair them, partly because we do not know how and partly because buying a replacement is often quicker and, absurdly, sometimes cheaper. I would like to suggest that this habit deserves a second look. Repair, after all, is not merely a technical question; it says something about how we value the objects, and perhaps the people, around us.",
+    "The environmental case is perhaps the most obvious. Every object we discard has already consumed raw materials, energy and transport, and much of it ends up in landfill or is shipped abroad for 'recycling' of uncertain quality. Extending the life of a kettle by a few years will not, on its own, save the planet. Multiplied across millions of households, however, small repairs could arguably add up to a meaningful reduction in waste. There is an economic dimension too: local repair shops create skilled jobs that cannot easily be moved overseas, and money spent on mending tends to stay in the community.",
+    "There is also a quieter, more personal argument. Repairing something, even clumsily, forces us to understand how it works. We open the case, trace the wires, and discover that the mysterious machine is in fact a collection of fairly simple parts. That experience tends to change our relationship with the things we own. Objects stop being disposable black boxes and become something closer to companions that can be looked after. Many people who have fixed even one small appliance describe a surprising sense of pride, as if they had reclaimed a little control over a world that increasingly expects them simply to consume.",
+    "It would be naive, of course, to pretend that everyone can or should become an amateur engineer. Many modern devices are deliberately difficult to open, spare parts can be hard to find, and some repairs, particularly those involving electricity or gas, are dangerous without proper training. This is why the growing 'right to repair' movement focuses less on individuals and more on manufacturers, calling for products that are designed to be mended and for repair manuals to be made publicly available. Some governments have begun to listen, although critics argue that the rules introduced so far remain modest and easy to sidestep.",
+    "Still, there is a great deal that ordinary people can do. Community repair cafés, where volunteers help visitors fix clothes, bikes and small appliances, have sprung up in many towns, and they appear to be as much about conversation as about screwdrivers. Even learning to sew on a button or replace a bicycle chain is a modest act of independence. Repair will not solve every problem, but it may remind us that the things around us, like many of our habits, can be mended rather than replaced."
+   ],
+   "gloss": [
+    {
+     "w": "discard",
+     "m": "to throw away something you no longer want"
+    },
+    {
+     "w": "landfill",
+     "m": "a large area where rubbish is buried"
+    },
+    {
+     "w": "disposable",
+     "m": "designed to be thrown away after use"
+    },
+    {
+     "w": "manufacturer",
+     "m": "a company that makes products in large numbers"
+    },
+    {
+     "w": "spring up (sprung up)",
+     "m": "to appear or develop suddenly and in large numbers"
+    }
+   ],
+   "tfng": [
+    {
+     "s": "The writer claims that repairing one kettle will save the planet.",
+     "a": "F",
+     "why": "It \"will not, on its own, save the planet\"."
+    },
+    {
+     "s": "According to the writer, buying a new item is sometimes cheaper than repairing an old one.",
+     "a": "T",
+     "why": "Buying a replacement is \"absurdly, sometimes cheaper\"."
+    },
+    {
+     "s": "The writer says that repairing things helps us understand how they work.",
+     "a": "T",
+     "why": "Repairing \"forces us to understand how it works\"."
+    },
+    {
+     "s": "The 'right to repair' movement mainly targets manufacturers.",
+     "a": "T",
+     "why": "It \"focuses less on individuals and more on manufacturers\"."
+    },
+    {
+     "s": "The writer regularly volunteers at a repair café.",
+     "a": "NG",
+     "why": "Repair cafés are described, but the writer never says whether they volunteer."
+    },
+    {
+     "s": "The writer thinks everyone should learn to repair gas appliances.",
+     "a": "F",
+     "why": "Repairs involving gas \"are dangerous without proper training\"."
+    }
+   ],
+   "mc": [
+    {
+     "q": "Why, according to paragraph 1, do people keep broken things?",
+     "a": "Throwing them away feels wasteful.",
+     "o": [
+      "Throwing them away feels wasteful.",
+      "They plan to sell them.",
+      "They are too heavy to carry out.",
+      "They have sentimental value."
+     ],
+     "why": "\"We keep them because throwing them away feels wasteful\""
+    },
+    {
+     "q": "What does the writer mean by \"disposable black boxes\" in paragraph 3?",
+     "a": "Objects we use without understanding and throw away easily",
+     "o": [
+      "Objects we use without understanding and throw away easily",
+      "Electronic devices painted black",
+      "Boxes we use to store broken things",
+      "Objects that are dangerous to open"
+     ],
+     "why": "Before repair, objects seem mysterious and easy to replace."
+    },
+    {
+     "q": "Which difficulty with repair is NOT mentioned in paragraph 4?",
+     "a": "Repair tools are too expensive.",
+     "o": [
+      "Repair tools are too expensive.",
+      "Devices are hard to open.",
+      "Spare parts are hard to find.",
+      "Some repairs are dangerous."
+     ],
+     "why": "Paragraph 4 mentions the other three, but not the price of tools."
+    },
+    {
+     "q": "What is the writer's overall attitude to repair?",
+     "a": "Cautiously in favour",
+     "o": [
+      "Cautiously in favour",
+      "Completely against",
+      "Strongly in favour, with no doubts",
+      "Neutral and uninterested"
+     ],
+     "why": "The writer supports repair but admits its limits (\"Repair will not solve every problem\")."
+    }
+   ],
+   "words": [
+    {
+     "q": "In paragraph 1, \"deserves a second look\" means…",
+     "a": "should be reconsidered",
+     "o": [
+      "should be reconsidered",
+      "should be ignored",
+      "should be photographed",
+      "is easy to see"
+     ]
+    },
+    {
+     "q": "In paragraph 2, \"add up to\" means…",
+     "a": "together produce",
+     "o": [
+      "together produce",
+      "make more complicated",
+      "be counted separately",
+      "reduce"
+     ]
+    },
+    {
+     "q": "In paragraph 4, \"It would be naive\" means…",
+     "a": "It would be unrealistic.",
+     "o": [
+      "It would be unrealistic.",
+      "It would be dangerous.",
+      "It would be very clever.",
+      "It would be expensive."
+     ]
+    },
+    {
+     "q": "In paragraph 5, \"have sprung up\" means…",
+     "a": "have appeared quickly",
+     "o": [
+      "have appeared quickly",
+      "have closed down",
+      "have jumped higher",
+      "have become expensive"
+     ]
+    }
+   ],
+   "respond": {
+    "prompt": "Write 120–170 words: Think of something you own that is broken or worn out. Would you repair it, replace it or throw it away? Explain your reasons, and say whether this article changes your view.",
+    "min": 120,
+    "max": 170
+   }
+  },
+  {
+   "title": "On waiting",
+   "level": "C2",
+   "minutes": 9,
+   "intro": "A reflective essay on why waiting might be worth defending in an impatient age; the text was written for Psotek English",
+   "paras": [
+    "We are, it seems, a civilisation at war with waiting. We have invented next-day delivery, instant messaging, films that start streaming before the kettle has boiled and apps that tell us to the second when the bus will arrive. Each innovation shaves a few minutes off our day, and each is greeted as a small victory. And yet, curiously, the more waiting we abolish, the less patience we seem to have for whatever waiting remains.",
+    "It was not always so. For most of human history, waiting was simply the texture of life. Farmers waited for harvests, sailors for favourable winds, lovers for letters that took weeks to cross a continent. Waiting was not a failure of the system; it was the system. One suspects that our ancestors, had they been offered a button that made the wheat grow overnight, would have pressed it without a moment's hesitation. But in its absence they cultivated a skill that we are in danger of losing: the capacity to live in the meantime. It was, one might say, a muscle that daily life exercised whether we liked it or not.",
+    "For the meantime is where a surprising amount of life actually happens. The weeks before a wedding, the long evening before an exam result, the slow approach of a long-awaited journey: these are not empty corridors leading to the real event, but rooms in which we rehearse, imagine, worry and hope. Anticipation, as anyone who has looked forward to a holiday will confirm, is often half the pleasure. Remove the wait and you remove that half, leaving only the event itself, stripped of its build-up and not infrequently a little disappointing.",
+    "None of this is an argument for queues at the post office or interminable hospital waiting lists, which are a different beast altogether. Waiting imposed by inefficiency or injustice deserves no romantic defence. The waiting worth rescuing is the voluntary kind: the decision to let a letter arrive in its own time, to let bread rise, to let a friendship or an idea mature at its natural pace rather than forcing it to ripen on demand. There is a crucial difference between a delay we endure and a delay we embrace, and it is only the latter that this essay seeks to defend.",
+    "Perhaps, then, the real skill is not to eliminate waiting but to inhabit it well. That might mean resisting the urge to refresh a page for the tenth time, or allowing a pause in a conversation to stretch a moment longer than is comfortable. It might mean treating the bus stop not as a gap in the day but as a small, unscheduled gift. Patience, after all, is not the absence of desire. It is desire that has learned to keep its composure, and it may yet prove to be one of the quieter arts of a hurried age."
+   ],
+   "gloss": [
+    {
+     "w": "abolish",
+     "m": "to officially end or get rid of something"
+    },
+    {
+     "w": "texture",
+     "m": "(figurative) the typical feel or character of an experience"
+    },
+    {
+     "w": "in the meantime",
+     "m": "in the period of time between two events"
+    },
+    {
+     "w": "anticipation",
+     "m": "the excited feeling of waiting for something pleasant"
+    },
+    {
+     "w": "composure",
+     "m": "a calm, controlled state of mind"
+    }
+   ],
+   "tfng": [
+    {
+     "s": "The writer believes that modern technology has made people more patient.",
+     "a": "F",
+     "why": "\"the more waiting we abolish, the less patience we seem to have\""
+    },
+    {
+     "s": "According to the writer, waiting used to be a normal part of everyday life.",
+     "a": "T",
+     "why": "\"waiting was simply the texture of life\""
+    },
+    {
+     "s": "The writer claims that anticipation can be a large part of our enjoyment.",
+     "a": "T",
+     "why": "Anticipation \"is often half the pleasure\"."
+    },
+    {
+     "s": "The writer defends long hospital waiting lists.",
+     "a": "F",
+     "why": "Waiting imposed by inefficiency \"deserves no romantic defence\"."
+    },
+    {
+     "s": "The writer suggests that waiting we choose freely can be valuable.",
+     "a": "T",
+     "why": "\"The waiting worth rescuing is the voluntary kind\""
+    },
+    {
+     "s": "The writer once missed an important event because a train was late.",
+     "a": "NG",
+     "why": "The essay mentions no personal experience of a late train."
+    }
+   ],
+   "mc": [
+    {
+     "q": "What is the \"curious\" point made in paragraph 1?",
+     "a": "Although we remove waiting, we have less patience for it.",
+     "o": [
+      "Although we remove waiting, we have less patience for it.",
+      "Technology has made waiting longer.",
+      "People enjoy waiting for buses.",
+      "Innovation has stopped completely."
+     ],
+     "why": "\"the more waiting we abolish, the less patience we seem to have\""
+    },
+    {
+     "q": "What does \"the capacity to live in the meantime\" refer to?",
+     "a": "The ability to live fully during a period of waiting",
+     "o": [
+      "The ability to live fully during a period of waiting",
+      "The habit of planning everything in advance",
+      "The skill of growing wheat quickly",
+      "The ability to travel long distances"
+     ],
+     "why": "Paragraph 3 explains that much of life happens while we wait."
+    },
+    {
+     "q": "According to paragraph 3, what happens if we remove the wait before an event?",
+     "a": "The event loses part of its pleasure.",
+     "o": [
+      "The event loses part of its pleasure.",
+      "The event becomes more exciting.",
+      "We worry more about the event.",
+      "Nothing changes."
+     ],
+     "why": "\"Remove the wait and you remove that half\" of the pleasure."
+    },
+    {
+     "q": "Which kind of waiting does the writer want to \"rescue\"?",
+     "a": "Waiting that we choose freely",
+     "o": [
+      "Waiting that we choose freely",
+      "Waiting caused by bad organisation",
+      "Waiting in queues at the post office",
+      "All kinds of waiting equally"
+     ],
+     "why": "\"The waiting worth rescuing is the voluntary kind\""
+    }
+   ],
+   "words": [
+    {
+     "q": "In paragraph 1, \"shaves a few minutes off\" means…",
+     "a": "slightly reduces the time",
+     "o": [
+      "slightly reduces the time",
+      "wastes a lot of time",
+      "adds a few minutes",
+      "measures the time exactly"
+     ]
+    },
+    {
+     "q": "In paragraph 2, \"without a moment's hesitation\" means…",
+     "a": "immediately, without thinking twice",
+     "o": [
+      "immediately, without thinking twice",
+      "after a long discussion",
+      "with great fear",
+      "very slowly and carefully"
+     ]
+    },
+    {
+     "q": "In paragraph 4, \"a different beast altogether\" means…",
+     "a": "a completely different matter",
+     "o": [
+      "a completely different matter",
+      "a dangerous animal",
+      "a very similar problem",
+      "a small detail"
+     ]
+    },
+    {
+     "q": "In paragraph 5, \"keep its composure\" means…",
+     "a": "stay calm and controlled",
+     "o": [
+      "stay calm and controlled",
+      "lose its temper",
+      "become stronger",
+      "stay hidden"
+     ]
+    }
+   ],
+   "respond": {
+    "prompt": "Write 150–220 words: Describe something you had to wait for, by choice or not. Did the waiting add to the experience or spoil it? Reflect on what it taught you.",
+    "min": 150,
+    "max": 220
+   }
+  }
+ ]
+}
