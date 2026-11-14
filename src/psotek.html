@@ -6024,7 +6024,7 @@ function viewVideoWatch(){
     <p class="lede">${esc(V.intro)}</p></header>
   ${VIDEOS?`<div class="levels"><span class="lvlabel">Your video</span>
     <div class="lvbtns" role="radiogroup" aria-label="Video level">${LV.map((l,i)=>`<button class="lvb" type="button" role="radio" data-vlv="${i}" aria-checked="${i===curVidLv()}">${l}</button>`).join("")}</div>
-    <small class="lvnote">Each level has its own video, tasks and reading this week.</small></div>`:""}
+    <small class="lvnote">Each level has its own video and tasks, and a reading on the same topic as the video.</small></div>`:""}
   ${!V.file && SITE_MODE && V.yt ? `<figure class="vplayer"><iframe class="ytframe" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(V.yt)}?rel=0" title="${esc(V.title)}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
     <figcaption><span>${meta}</span><a href="${esc(url)}" target="_blank" rel="noopener">Open on YouTube</a></figcaption></figure>${credit}` : ""}
   ${!V.file && SITE_MODE && V.yt ? "" : V.file?`<figure class="vplayer"><video controls playsinline preload="metadata" ${V.poster?`poster="${esc(V.poster)}"`:""} src="${esc(V.file)}"></video>
@@ -6532,7 +6532,7 @@ let READING = {"week": "2026-W42", "title": "Ten minutes a day", "level": "B1–
 /* reading.json may hold one reading for everyone, or "levels": six readings, one per level (A1…C2), chosen with the same level switch as the video */
 let READINGS=null, READING_ALL=READING;
 function rdPick(){ if(READINGS){ const L=curVidLv(); READING=Object.assign({week:READING_ALL.week}, READINGS[L]||READINGS.find(Boolean)); } else READING=READING_ALL; }
-const rdKey = () => READING.week + (READINGS ? ":"+curVidLv() : "");
+const rdKey = () => READING.week + (READINGS ? ":"+curVidLv() : "") + (READINGS && READING.title ? "|"+READING.title : "");
 (async()=>{ try{ const r=await fetch("reading.json",{cache:"no-cache"}); if(!r.ok) return; const j=await r.json();
   if(j && j.week && Array.isArray(j.levels) && j.levels.length===6 && j.levels.every(x=>x && x.paras && x.tfng)){ READING_ALL=j; READINGS=j.levels; rdPick(); if(route==="video" && vidTab==="read") render(); if(route==="today") render(); }
   else if(j && j.paras && j.week){ const ch=j.week!==READING.week; READING=READING_ALL=j; READINGS=null; if(ch && route==="video" && vidTab==="read") render(); } }catch(e){} })();
@@ -6557,7 +6557,8 @@ function viewReading(){
   <header class="pagehead"><p class="eyebrow">Reading of the week · ${esc(R.level)} · about ${R.minutes} min</p><h1>${esc(R.title)}</h1><p class="lede">${esc(R.intro)}</p></header>
   ${READINGS?`<div class="levels"><span class="lvlabel">Your reading</span>
     <div class="lvbtns" role="radiogroup" aria-label="Reading level">${LV.map((l,i)=>`<button class="lvb" type="button" role="radio" data-vlv="${i}" aria-checked="${i===curVidLv()}">${l}</button>`).join("")}</div>
-    <small class="lvnote">Each level has its own text this week. The switch also changes your video.</small></div>`:""}
+    <small class="lvnote">Each level has its own text, on the same topic as that level's video. The switch also changes your video.</small></div>`:""}
+  ${VIDEOS&&VIDEOS[curVidLv()]?`<p class="rdvid" style="margin:-6px 0 16px;color:var(--muted)">Goes with your video: <button class="linkbtn" type="button" data-vt="watch">${esc(VIDEOS[curVidLv()].title)}</button></p>`:""}
   <div class="chips-row" style="margin:0 0 16px"><span class="pill"><b>${right}/${tot}</b> answers right</span>${canSpeak?`<button class="btn ghost" type="button" id="rdHear">${ico("sound")} Listen to the text</button>`:""}</div>
   <article class="panel readtext">${R.paras.map((p,i)=>`<p><span class="pnum">${i+1}</span>${esc(p)}</p>`).join("")}</article>
   <details class="panel" style="margin-top:12px"><summary><b>Key words</b></summary><dl class="vvocab">${R.gloss.map(g=>`<div><dt>${esc(g.w)}</dt><dd>${esc(g.m)}</dd></div>`).join("")}</dl></details>
