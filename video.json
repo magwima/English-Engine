@@ -1421,7 +1421,7 @@
       "They kept working full-time.",
       "They spent more time alone."
      ],
-     "why": "He says they actively replaced workmates with new playmates."
+     "why": "He says they actively replaced work colleagues with new friends."
     }
    ],
    "listen": [
@@ -1931,6 +1931,12 @@
   }
  ],
  "past": [
+  {
+   "week": "2026-W47",
+   "title": "What would happen if you didn't sleep?",
+   "yt": "dqONk48l5vY",
+   "doc": "https://claude.ai/code/artifact/729f0aca-3046-4842-ba8b-3efb2ba91ce1"
+  },
   {
    "week": "2026-W46",
    "title": "How to practice effectively...for just about anything",
