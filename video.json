@@ -1,272 +1,260 @@
 {
- "week": "2026-W46",
- "title": "How to practice effectively...for just about anything",
+ "week": "2026-W47",
+ "title": "What would happen if you didn't sleep?",
  "channel": "TED-Ed",
- "speaker": "Annie Bosler and Don Greene",
- "yt": "f2O6mQkFiiw",
- "source": "https://www.ted.com/talks/annie_bosler_and_don_greene_how_to_practice_effectively_for_just_about_anything",
- "length": "4:49",
+ "speaker": "Claudia Aguirre",
+ "yt": "dqONk48l5vY",
+ "source": "https://ed.ted.com/lessons/what-would-happen-if-you-didn-t-sleep-claudia-aguirre",
+ "length": "4:19",
  "level": "B2",
- "intro": "An animated lesson about what practice does inside your brain, and how to practise smarter rather than longer. Listen for myelin, the study numbers and the practical tips.",
- "summary": "The lesson defines practice as repeating an action with the goal of improvement, which helps us perform with more ease, speed and confidence. The brain has grey matter, which processes information and directs signals, and white matter, made of fatty tissue and nerve fibres. Signals travel from the brain down the spinal cord along axons to the muscles, and the axons are wrapped in a fatty substance called myelin, which works like insulation on an electric cable. Studies in mice suggest that repeating a movement adds layers of myelin, so signals travel faster; this, rather than memory in the muscles, probably explains so-called muscle memory. The lesson says there is no fixed number of hours needed for mastery: practice must be consistent, intensely focused and aimed at your weaknesses. Its tips are to remove distractions (in one study of 260 students, the average student stayed on task for only six minutes), to start slowly and gradually speed up correct repetitions, to repeat often with planned breaks, and to practise in your imagination. In a study of 144 basketball players, intermediate and experienced players who practised free throws only in their minds improved almost as much as those who practised physically.",
+ "intro": "Many of us do not sleep enough. This animated lesson explains what happens to the body and brain when we stay awake, and why sleep is not wasted time.",
+ "summary": "The lesson begins with the estimate that about 30 percent of adults and 66 percent of adolescents in the United States are regularly sleep-deprived. In 1965, a 17-year-old student called Randy Gardner stayed awake for 264 hours, or eleven days. By the second day his eyes stopped focusing, by the third he was moody and clumsy, and by the end he had trouble concentrating and remembering, became paranoid and started hallucinating, although he later recovered without lasting damage. Sleep loss affects learning, memory, mood and reaction time, and chronic sleep loss is linked to inflammation, high blood pressure, diabetes and obesity; regularly sleeping under six hours a night raises the risk of stroke about four and a half times compared with seven to eight hours. While we are awake, a byproduct called adenosine builds up and makes us sleepy, and caffeine works by blocking its receptors. During sleep, the glymphatic system uses cerebrospinal fluid to flush waste from the brain. The lesson concludes that sleep is essential for both physical and mental health.",
  "vocab": [
   {
-   "w": "repetition",
-   "m": "doing the same action again and again"
+   "w": "sleep-deprived",
+   "m": "not getting enough sleep over a period of time"
   },
   {
-   "w": "grey matter",
-   "m": "brain tissue that processes information and directs signals"
+   "w": "adolescent",
+   "m": "a young person who is developing from a child into an adult; a teenager"
   },
   {
-   "w": "axon",
-   "m": "a long nerve fibre that carries signals from one cell to another"
+   "w": "hallucinate",
+   "m": "to see or hear things that are not really there"
   },
   {
-   "w": "myelin",
-   "m": "a fatty layer around axons that helps signals travel quickly"
+   "w": "chronic",
+   "m": "lasting for a long time or happening again and again"
   },
   {
-   "w": "insulation",
-   "m": "material around a cable that stops energy from escaping"
+   "w": "byproduct",
+   "m": "something produced as a side effect of another process"
   },
   {
-   "w": "distraction",
-   "m": "something that takes your attention away from what you are doing"
+   "w": "flush",
+   "m": "to clean something out with a flow of liquid"
   }
  ],
  "questions": [
   {
-   "q": "How does the lesson define practice?",
-   "a": "Repeating an action with the goal of improving",
+   "q": "According to the lesson, what share of American adolescents are regularly sleep-deprived?",
+   "a": "About 66 percent",
    "o": [
-    "Repeating an action with the goal of improving",
-    "Doing something for at least an hour a day",
-    "Watching experts and copying them",
-    "Learning the theory before you start"
+    "About 30 percent",
+    "About 50 percent",
+    "About 66 percent",
+    "About 90 percent"
    ],
-   "why": "Practice is the repetition of an action with the goal of improvement."
+   "why": "The lesson says around 66 percent of adolescents and 30 percent of adults."
   },
   {
-   "q": "What does grey matter do?",
-   "a": "It processes information and directs signals.",
+   "q": "How long did Randy Gardner stay awake in 1965?",
+   "a": "264 hours (eleven days)",
    "o": [
-    "It processes information and directs signals.",
-    "It stores fat for energy.",
-    "It moves the muscles directly.",
-    "It protects the spinal cord."
+    "48 hours (two days)",
+    "100 hours (four days)",
+    "264 hours (eleven days)",
+    "One month"
    ],
-   "why": "Grey matter processes information; white matter carries the signals."
+   "why": "He stayed awake for 264 hours, about eleven days."
   },
   {
-   "q": "What is myelin compared to?",
-   "a": "Insulation on electrical cables",
+   "q": "What happened to Gardner by the second day?",
+   "a": "His eyes stopped focusing.",
    "o": [
-    "A muscle that gets stronger",
-    "Insulation on electrical cables",
-    "A road map",
-    "A computer's hard drive"
+    "His eyes stopped focusing.",
+    "He fell asleep standing up.",
+    "He lost his hearing.",
+    "He felt more energetic."
    ],
-   "why": "Like insulation, myelin stops signals from losing energy."
+   "why": "On day two his eyes stopped focusing."
   },
   {
-   "q": "What did studies in mice suggest?",
-   "a": "Repeating a movement adds layers of myelin.",
+   "q": "How did the experiment end for Gardner's health?",
+   "a": "He recovered without lasting damage.",
    "o": [
-    "Repeating a movement adds layers of myelin.",
-    "Mice can learn to play music.",
-    "Muscles have their own memory.",
-    "Practice makes axons shorter."
+    "He recovered without lasting damage.",
+    "He had memory problems for life.",
+    "He had to stay in hospital for a year.",
+    "He never slept well again."
    ],
-   "why": "Repetition seems to build more myelin around axons."
+   "why": "He recovered with no long-term psychological or physical damage."
   },
   {
-   "q": "What does the lesson say about muscle memory?",
-   "a": "Muscles do not really remember; faster brain pathways explain it.",
+   "q": "What builds up while we are awake and makes us want to sleep?",
+   "a": "Adenosine",
    "o": [
-    "Muscles do not really remember; faster brain pathways explain it.",
-    "Muscle memory only exists in athletes.",
-    "Muscles store memories in their fat.",
-    "Muscle memory disappears after a week."
+    "Adenosine",
+    "Caffeine",
+    "Sugar",
+    "Oxygen"
    ],
-   "why": "The improvement probably comes from myelinated pathways, not from the muscles."
+   "why": "Adenosine, a byproduct of cell activity, builds up during the day."
   },
   {
-   "q": "In the study of 260 students, how long did the average student stay on task?",
-   "a": "About six minutes",
+   "q": "How does caffeine keep us awake?",
+   "a": "It blocks the receptors for adenosine.",
    "o": [
-    "About six minutes",
-    "About twenty minutes",
-    "About an hour",
-    "About two minutes"
+    "It blocks the receptors for adenosine.",
+    "It removes waste from the brain.",
+    "It gives the brain extra sleep.",
+    "It raises our body temperature."
    ],
-   "why": "Phones, laptops and social media pulled them away after about six minutes."
+   "why": "Caffeine works by blocking adenosine's receptors."
   },
   {
-   "q": "Why should you start slowly?",
-   "a": "To build correct movements before adding speed",
+   "q": "What does the glymphatic system do?",
+   "a": "It flushes waste out of the brain, mostly during sleep.",
    "o": [
-    "To build correct movements before adding speed",
-    "Because fast practice is dangerous",
-    "To save energy for later",
-    "Because teachers prefer it"
+    "It flushes waste out of the brain, mostly during sleep.",
+    "It wakes us up in the morning.",
+    "It produces caffeine.",
+    "It controls our dreams."
    ],
-   "why": "Coordination grows through correct repetitions, which you can then speed up gradually."
+   "why": "It uses cerebrospinal fluid to clear waste and is much more active in sleep."
   },
   {
-   "q": "What happened in the basketball study?",
-   "a": "Players who practised only in their minds improved almost as much.",
+   "q": "Regularly sleeping fewer than six hours a night greatly increases the risk of…",
+   "a": "a stroke",
    "o": [
-    "Players who practised only in their minds improved almost as much.",
-    "Only the physical group improved.",
-    "Nobody improved after two weeks.",
-    "Beginners improved the most by imagining."
+    "a stroke",
+    "a broken bone",
+    "hair loss",
+    "a cold"
    ],
-   "why": "Intermediate and experienced players in both groups improved by nearly the same amount."
+   "why": "The risk of stroke is about four and a half times higher than with seven to eight hours."
   }
  ],
  "listen": [
   {
-   "q": "Explain what myelin is and what practice seems to do to it.",
-   "hint": "Where is it? What happens when you repeat a movement?",
+   "q": "Describe what happened to Randy Gardner.",
+   "hint": "How long? What happened by the end?",
    "keys": [
     [
-     "myelin"
+     "264",
+     "11 days",
+     "eleven days"
     ],
     [
-     "layer",
-     "thick",
-     "insulat"
-    ],
-    [
-     "fast",
-     "quick",
-     "efficient"
+     "hallucinat",
+     "paranoid",
+     "memory",
+     "concentrat"
     ]
    ],
    "min": 12,
-   "model": "Myelin is a fatty layer around axons, and repeating a movement seems to add more layers, so signals travel faster and more efficiently."
+   "model": "In 1965 Randy Gardner stayed awake for 264 hours. By the end he could not concentrate, he became paranoid and he started hallucinating."
   },
   {
-   "q": "Name two tips for effective practice from the video.",
-   "hint": "Your phone … speed … breaks",
+   "q": "Explain why we feel sleepy and how caffeine works.",
+   "hint": "a chemical that builds up … blocks …",
    "keys": [
     [
-     "focus",
-     "concentrat",
-     "distraction"
+     "adenosine"
     ],
     [
-     "slow",
-     "break",
-     "repetition"
+     "block"
     ]
    ],
    "min": 12,
-   "model": "You should focus and remove distractions like your phone, and you should start slowly and take breaks between repetitions."
+   "model": "While we are awake, adenosine builds up in the brain and makes us sleepy. Caffeine blocks its receptors, so we feel awake."
   },
   {
-   "q": "Describe the basketball study and its result.",
-   "hint": "Two groups … free throws … imagination",
+   "q": "Which health problems are linked to long-term sleep loss?",
+   "hint": "Name at least two.",
    "keys": [
     [
-     "basketball",
-     "free throw"
+     "blood pressure",
+     "diabetes",
+     "obesity",
+     "inflammation"
     ],
     [
-     "mind",
-     "mental",
-     "imagin"
-    ],
-    [
-     "same",
-     "similar",
-     "nearly",
-     "almost"
+     "stroke"
     ]
    ],
    "min": 12,
-   "model": "In a study of basketball players, one group practised free throws only in their minds, and the experienced players improved almost as much as the group that practised physically."
+   "model": "Long-term sleep loss is linked to high blood pressure, diabetes and obesity, and sleeping under six hours raises the risk of stroke."
   }
  ],
  "tasks": {
   "syn": {
    "title": "Summarise with synonyms",
-   "prompt": "Write your own summary of the video in 70–120 words. Replace every underlined word with a synonym.",
-   "text": "Practice [changes] the brain. When we [repeat] a movement, signals [travel] [faster], so we can [perform] with more [confidence].",
+   "prompt": "Write your own summary of the lesson in 70–120 words. Replace every underlined word with a synonym.",
+   "text": "Aguirre [explains] that losing sleep [damages] our [memory] and [mood]. While we sleep, the brain [cleans] away [waste].",
    "words": [
     {
-     "w": "changes",
+     "w": "explains",
      "syn": [
-      "alters",
-      "transforms",
-      "modifies",
-      "reshapes"
+      "describes",
+      "shows",
+      "points out",
+      "clarifies",
+      "outlines"
      ]
     },
     {
-     "w": "repeat",
+     "w": "damages",
      "syn": [
-      "rehearse",
-      "redo",
-      "do again",
-      "practise again"
+      "harms",
+      "hurts",
+      "weakens",
+      "impairs"
      ]
     },
     {
-     "w": "travel",
+     "w": "memory",
      "syn": [
-      "move",
-      "flow",
-      "pass",
-      "run"
+      "recall",
+      "ability to remember",
+      "remembering"
      ]
     },
     {
-     "w": "faster",
+     "w": "mood",
      "syn": [
-      "more quickly",
-      "more rapidly",
-      "quicker",
-      "more speedily"
+      "emotions",
+      "feelings",
+      "temper",
+      "state of mind"
      ]
     },
     {
-     "w": "perform",
+     "w": "cleans",
      "syn": [
-      "act",
-      "play",
-      "carry out",
-      "do"
+      "flushes",
+      "clears",
+      "washes",
+      "removes"
      ]
     },
     {
-     "w": "confidence",
+     "w": "waste",
      "syn": [
-      "self-belief",
-      "self-assurance",
-      "assurance",
-      "certainty"
+      "toxins",
+      "rubbish",
+      "byproducts",
+      "garbage"
      ]
     }
    ],
    "min": 70,
-   "model": "This TED-Ed lesson argues that practice physically alters the brain. Grey matter processes information, while white matter carries signals to the muscles along axons wrapped in a fatty layer called myelin. Each time we rehearse a movement, more myelin seems to build up, so signals flow more quickly, and we can act with greater ease and self-belief. However, the hours alone do not matter as much as the quality. The best practice is focused and free from phones, starts slowly, includes regular breaks and targets weaknesses. Even imagining a skill can help, as a study of basketball players showed."
+   "model": "In this TED-Ed lesson, Claudia Aguirre describes what happens to the body and brain without enough sleep. In 1965, a teenager called Randy Gardner stayed awake for 264 hours. Over those eleven days he became clumsy and paranoid, and he even began to hallucinate. Aguirre points out that sleep loss harms our ability to learn, our recall and our emotions. While we are asleep, the brain flushes away toxins with a special fluid. Over time, too little sleep is linked to high blood pressure, diabetes and a much higher risk of stroke."
   },
   "adv": {
    "title": "Use three adverbs",
-   "prompt": "Write about a skill you are learning or want to learn, and how you will practise it using ideas from the video (60–90 words). Use all three adverbs below.",
+   "prompt": "Describe your own sleep habits and one change you could make (60–90 words). Use all three adverbs below.",
    "adverbs": [
-    "deliberately",
     "gradually",
-    "consistently"
+    "consistently",
+    "surprisingly"
    ],
    "min": 60,
-   "model": "I have been learning to play the guitar for six months, but my progress has been slow. After watching this video, I am going to practise more deliberately. Instead of playing songs I already know, I will focus on the chords I find difficult. I will start slowly and gradually increase the speed. I will also switch off my phone and practise consistently, for twenty minutes every day, with short breaks. I hope that my fingers, or rather my brain, will soon get faster."
+   "model": "During the exam season I consistently go to bed after midnight, because I study late and then scroll through my phone. Surprisingly, I often feel more tired after a long night of revision than after a normal day. I would like to change this habit gradually. First, I will leave my phone in the kitchen at eleven o'clock. Then I will try to wake up at the same time every morning, even at the weekend."
   },
   "rep": {
-   "title": "Report the advice in reported speech",
-   "prompt": "A classmate missed the video. Report its main ideas to them in reported speech (80–120 words). Use at least two different reporting verbs and no contractions.",
+   "title": "Report the lesson",
+   "prompt": "Tell a classmate what the lesson said, in reported speech (80–120 words). Use at least two different reporting verbs and no contractions.",
    "verbs": [
     "explained",
     "stated",
@@ -292,693 +280,704 @@
    ],
    "min": 80,
    "starters": [
-    "The narrator explained that …",
-    "He pointed out that …"
+    "Claudia Aguirre explained that …",
+    "She pointed out that …"
    ],
-   "model": "The narrator explained that practice was the repetition of an action with the goal of improvement. He pointed out that signals travelled from the brain to the muscles along axons, which were covered in a fatty substance called myelin. He said that studies on mice had suggested that repeating a movement added layers of myelin. He argued that muscles did not really have a memory. He recommended that we should focus, switch off our phones and start slowly. Finally, he noted that basketball players who had practised only in their minds had improved almost as much as those who had trained on the court."
+   "model": "Claudia Aguirre explained that about 30 percent of American adults were regularly sleep-deprived. She described how a seventeen-year-old student had stayed awake for 264 hours in 1965 and had started to hallucinate by the end. She pointed out that a chemical called adenosine built up while we were awake and that caffeine blocked its effect. She added that the brain could remove waste far more effectively while we were asleep. Finally, she noted that people who regularly slept less than six hours had a much higher risk of stroke."
   }
  },
  "levels": [
   {
-   "title": "Let's Learn English Lesson 4: What Is It?",
+   "title": "Let's Learn English Lesson 5: Where Are You?",
    "channel": "VOA Learning English",
-   "speaker": "Anna, Pete and Marsha",
-   "yt": "Z5PF-vJdUdc",
-   "source": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-4/3168920.html",
+   "speaker": "Anna and Marsha",
+   "yt": "5WLS7sBaiqE",
+   "source": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-5-where-are-you/3168971.html",
    "length": "5:00",
    "level": "A1",
-   "intro": "Anna meets her friends Pete and Marsha to get coffee. Marsha needs a pen, and Anna looks in her very big bag. Listen for the things that come out of the bag.",
-   "summary": "Anna meets her friends Pete and Marsha. Anna says Washington, D.C. is big and she is still new there, but she likes her new apartment. The friends want to get coffee. Marsha asks Anna for a pen, and Anna says it is in her bag. But Anna takes out many other things: first a big book, then a pillow, then a map of the world and then a lamp. Marsha and Pete name each thing, and Pete asks why she has a map of the world. Anna keeps saying that she has a pen, but no pen comes out of the bag, and at the end she says again that they should get coffee.",
+   "intro": "Marsha is at her friend's house, and Anna comes to see it. Listen for the rooms in the house and what people do in each room.",
+   "summary": "Marsha is staying at a friend's house, and Anna wants to see it. First they are in the kitchen. Anna says it is lovely, and Marsha says they cook there; Anna adds that they eat there too. Next is the living room, where they relax. Then Anna wants to go upstairs. Marsha cannot see Anna and asks where she is. Anna is in the bathroom, where she washes. Marsha is in the bedroom, where people sleep, and Anna says she sleeps in the bedroom too. The lesson teaches the question 'Where are you?', the answer 'I am in the …', and the word 'upstairs', which has no 'in' before it.",
    "vocab": [
     {
-     "w": "bag",
-     "m": "you carry things in it"
+     "w": "kitchen",
+     "m": "the room where you cook food"
     },
     {
-     "w": "pen",
-     "m": "you write with it"
+     "w": "living room",
+     "m": "the room where a family sits and relaxes"
     },
     {
-     "w": "book",
-     "m": "you read it; it has many pages"
+     "w": "bathroom",
+     "m": "the room where you wash"
     },
     {
-     "w": "pillow",
-     "m": "a soft thing for your head in bed"
+     "w": "bedroom",
+     "m": "the room where you sleep"
     },
     {
-     "w": "map",
-     "m": "a picture of a city, a country or the world"
+     "w": "upstairs",
+     "m": "on the higher floor of a house"
     },
     {
-     "w": "lamp",
-     "m": "it gives light in a room"
+     "w": "relax",
+     "m": "to rest and feel calm"
     }
    ],
    "questions": [
     {
-     "q": "What do the friends want to get?",
-     "a": "Coffee",
+     "q": "Whose house is it?",
+     "a": "Marsha's friend's house",
      "o": [
-      "Coffee",
-      "Lunch",
-      "A taxi"
+      "Anna's house",
+      "Marsha's friend's house",
+      "Pete's house"
      ],
-     "why": "Anna says, let's get coffee."
+     "why": "Marsha is staying at her friend's house."
     },
     {
-     "q": "What does Marsha ask for?",
-     "a": "A pen",
+     "q": "What do they do in the kitchen?",
+     "a": "They cook and eat.",
      "o": [
-      "A book",
-      "A pen",
-      "A lamp"
+      "They cook and eat.",
+      "They sleep.",
+      "They wash."
      ],
-     "why": "Marsha asks Anna for a pen."
+     "why": "Marsha says they cook there, and Anna says they eat there too."
     },
     {
-     "q": "Where is Anna's pen, she says?",
-     "a": "In her bag",
+     "q": "What do they do in the living room?",
+     "a": "They relax.",
      "o": [
-      "In her bag",
-      "In her apartment",
-      "At work"
+      "They cook.",
+      "They relax.",
+      "They wash."
      ],
-     "why": "Anna says the pen is in her bag."
+     "why": "The living room is for relaxing."
     },
     {
-     "q": "What is the first thing Anna takes out?",
-     "a": "A big book",
+     "q": "Where are the bathroom and the bedroom?",
+     "a": "Upstairs",
      "o": [
-      "A pillow",
-      "A map",
-      "A big book"
+      "Upstairs",
+      "Outside",
+      "In the kitchen"
      ],
-     "why": "First a big book comes out of the bag."
+     "why": "Anna says, let's go upstairs."
     },
     {
-     "q": "What is the map a map of?",
-     "a": "The world",
+     "q": "Where does Anna wash?",
+     "a": "In the bathroom",
      "o": [
-      "The world",
-      "Washington, D.C.",
-      "Anna's street"
+      "In the bathroom",
+      "In the bedroom",
+      "In the living room"
      ],
-     "why": "Pete asks why Anna has a map of the world."
+     "why": "Anna is in the bathroom. She washes there."
     },
     {
-     "q": "Does Anna find a pen?",
-     "a": "No, she does not.",
+     "q": "What do people do in the bedroom?",
+     "a": "They sleep.",
      "o": [
-      "Yes, she does.",
-      "No, she does not.",
-      "Pete finds it."
+      "They eat.",
+      "They sleep.",
+      "They cook."
      ],
-     "why": "Many things come out of the bag, but no pen."
+     "why": "Marsha says people sleep in the bedroom."
     }
    ],
    "listen": [
     {
-     "q": "Write what Marsha asks for and where Anna says it is.",
-     "hint": "What thing? Where is it?",
+     "q": "Write what people do in the kitchen.",
+     "hint": "Two verbs: c… and e…",
      "keys": [
       [
-       "pen"
+       "cook"
       ],
       [
-       "bag"
+       "eat"
       ]
      ],
      "min": 6,
-     "model": "Marsha asks for a pen. Anna says it is in her bag."
+     "model": "In the kitchen they cook and they eat."
     },
     {
-     "q": "Write two or more things that come out of Anna's bag.",
-     "hint": "Name things from the bag.",
+     "q": "Write where Anna washes and where people sleep.",
+     "hint": "Two rooms upstairs.",
      "keys": [
       [
-       "book",
-       "pillow"
+       "bathroom"
       ],
       [
-       "map",
-       "lamp"
+       "bedroom"
       ]
      ],
      "min": 6,
-     "model": "A big book and a pillow come out. Then a map and a lamp come out."
+     "model": "Anna washes in the bathroom. People sleep in the bedroom."
     },
     {
-     "q": "Write what the three friends want to do.",
-     "hint": "What drink?",
+     "q": "Write the question Marsha asks when she cannot see Anna.",
+     "hint": "W… are …?",
      "keys": [
       [
-       "coffee"
+       "where"
       ],
       [
-       "get",
-       "go",
-       "have",
-       "drink"
+       "are you"
       ]
      ],
      "min": 6,
-     "model": "The three friends want to get coffee together."
+     "model": "Marsha asks Anna, where are you?"
     }
    ],
    "tasks": {
-    "mybag": {
+    "myhome": {
      "type": "sent",
-     "title": "What is in my bag?",
-     "prompt": "Write 3 or 4 short sentences about your bag. What is in it? What is not in it? Use at least 2 of these words.",
+     "title": "My home",
+     "prompt": "Write 3 or 4 short sentences about the rooms in your home. What do you do in each room? Use at least 2 of these words.",
      "use": [
-      "bag",
-      "pen",
-      "book",
-      "phone",
-      "map",
-      "I have",
-      "It is"
+      "kitchen",
+      "living room",
+      "bathroom",
+      "bedroom",
+      "upstairs",
+      "cook",
+      "relax",
+      "sleep"
      ],
      "need": 2,
      "sentences": 3,
      "min": 15,
      "starters": [
-      "In my bag I have …",
-      "It is a …",
-      "I do not have a …"
+      "My home has …",
+      "We cook in the …",
+      "My bedroom is …"
      ],
-     "model": "In my bag I have a pen and a book. I have a phone too. It is a small black phone. I do not have a lamp in my bag!"
+     "model": "My home has a small kitchen. We cook and eat in the kitchen. I relax in the living room. My bedroom is upstairs."
     },
-    "myroom": {
+    "whereareyou": {
      "type": "sent",
-     "title": "Things in my room",
-     "prompt": "Write 3 or 4 short sentences about things in your room. Say what they are and if they are big or small. Use at least 2 of these words.",
+     "title": "Where are you?",
+     "prompt": "Write a short message to a friend. Ask 'Where are you?' and say where you are and what you do there. Use at least 2 of these words.",
      "use": [
-      "lamp",
-      "pillow",
-      "book",
-      "toy",
-      "map",
-      "big",
-      "small"
+      "Where are you?",
+      "I am in",
+      "kitchen",
+      "bedroom",
+      "bathroom",
+      "living room",
+      "sleep",
+      "cook"
      ],
      "need": 2,
      "sentences": 3,
      "min": 15,
      "starters": [
-      "In my room there is a …",
-      "My … is big.",
-      "I have a …"
+      "Hi …! Where are you?",
+      "I am in the …",
+      "My brother is in the …"
      ],
-     "model": "In my room there is a big bed with a white pillow. I have a small lamp next to my bed. There is a map of the world on the wall. I love my room."
+     "model": "Hi Kasia! Where are you? I am in the kitchen. I cook dinner for my family. My brother is in the bedroom. He sleeps!"
     }
    }
   },
   {
-   "title": "Let's Learn English Level 2 Lesson 4: Run Away With the Circus!",
+   "title": "Let's Learn English Level 2 Lesson 5: Greatest Vacation of All Time",
    "channel": "VOA Learning English",
-   "speaker": "Anna and Pete, with Kate and Piper",
-   "yt": "OR0d7fb_Ls0",
-   "source": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-4-run-away-with-the-circus/4034187.html",
-   "length": "5:13",
+   "speaker": "Anna, Dan and Professor Bot",
+   "yt": "yJ5fpEFx6j8",
+   "source": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-5-greatest-vacation/4035571.html",
+   "length": "4:50",
    "level": "A2",
-   "intro": "On their show He Said - She Said, Anna and Pete disagree about the circus: are the performers artists or athletes? Listen for the ways they agree and disagree.",
-   "summary": "Anna and Pete present their show, where they look at two sides of a story. Today the topic is circus arts. Pete says circus is not an art form: the performers are athletes with interesting skills and costumes, not artists like the painters Michelangelo and Rembrandt. Anna disagrees. She visited a circus festival in a big tent and says that trapeze performers are even called trapeze artists, and that jugglers are skilled in the art of juggling and tell a story. They agree that the young performers are athletic and amazing. A performer called Kate says circus is about performing and having fun, not about competition like most sports. Another performer, Piper, says performers learn to play characters and to move gracefully in the air. In the end Pete agrees that Anna is right and that circus is beautiful.",
+   "intro": "Anna wants a real vacation, so she goes to Dan's travel agency. Dan tries to sell her the most expensive trip. Listen for the trips, the prices and how Anna likes to travel.",
+   "summary": "Anna dreams about a beach and decides she needs a real vacation, so she visits Dan's World's Best Vacation Travel Agency. Dan wants to sell her his most expensive vacation. First he offers a seven-day Mountain Getaway, which is pricey, but Anna is afraid of high places. Next is a Deep Sea Adventure, which is pricier; Anna worries about sharks, but Dan says there are none. The priciest is the Safari Campout, with elephants, giraffes and lions by day and sleeping under the stars at night. Anna wants to leave, so Dan shows her the latest technology, the Travel Max 2000. Anna says she likes trips that are cozy, romantic and exciting: trains are her favourite, planes are a little scary, helicopters are scarier, ships may be the scariest, she will ride a camel but not a horse, and bike tours are the slowest and least romantic. Then the Travel Max 2000 catches fire, and Anna tells Dan that he needs a vacation. Professor Bot explains comparative and superlative adjectives such as good, better and best.",
    "vocab": [
     {
-     "w": "circus",
-     "m": "a show with acrobats, jugglers and other performers, often in a big tent"
+     "w": "vacation",
+     "m": "time away from work or school when you rest or travel (British English: holiday)"
     },
     {
-     "w": "athlete",
-     "m": "a person who is very good at sport and trains a lot"
+     "w": "travel agency",
+     "m": "a shop or company that sells trips and holidays"
     },
     {
-     "w": "art form",
-     "m": "a kind of art, for example painting, music or dance"
+     "w": "getaway",
+     "m": "a short holiday"
     },
     {
-     "w": "trapeze",
-     "m": "a bar high in the air that performers swing on"
+     "w": "pricey",
+     "m": "expensive"
     },
     {
-     "w": "competitive",
-     "m": "when people try to win against other people"
+     "w": "cozy",
+     "m": "small, warm and comfortable"
     },
     {
-     "w": "gracefully",
-     "m": "in a smooth and beautiful way"
+     "w": "latest",
+     "m": "the newest"
     }
    ],
    "questions": [
     {
-     "q": "What is the topic of today's show?",
-     "a": "Circus arts",
+     "q": "Where does Anna go to find a vacation?",
+     "a": "A travel agency",
      "o": [
-      "Circus arts",
-      "Football",
-      "Cooking",
-      "Painting lessons"
+      "A travel agency",
+      "A train station",
+      "An airport",
+      "A beach"
      ],
-     "why": "Anna and Pete talk about whether circus is an art form."
+     "why": "She visits Dan's World's Best Vacation Travel Agency."
     },
     {
-     "q": "At the start, what does Pete think circus performers are?",
-     "a": "Athletes",
+     "q": "Why doesn't Anna want the Mountain Getaway?",
+     "a": "She is afraid of high places.",
      "o": [
-      "Artists",
-      "Athletes",
-      "Teachers",
-      "Actors"
+      "She is afraid of high places.",
+      "It is too cold.",
+      "It is too short.",
+      "She has no time."
      ],
-     "why": "Pete says they are athletes with interesting skills, not artists."
+     "why": "Anna says she is afraid of high places."
     },
     {
-     "q": "Which famous painters does Pete talk about?",
-     "a": "Michelangelo and Rembrandt",
+     "q": "What is Anna worried about on the Deep Sea Adventure?",
+     "a": "Sharks",
      "o": [
-      "Picasso and Monet",
-      "Michelangelo and Rembrandt",
-      "Van Gogh and Dalí",
-      "Matejko and Kossak"
+      "Sharks",
+      "The price",
+      "The weather",
+      "Boats"
      ],
-     "why": "He compares circus performers with Michelangelo and Rembrandt."
+     "why": "Anna worries about sharks, but Dan says there are none."
     },
     {
-     "q": "What does Anna say trapeze performers are called?",
-     "a": "Trapeze artists",
+     "q": "Which trip is the most expensive?",
+     "a": "The Safari Campout",
      "o": [
-      "Trapeze artists",
-      "Rope athletes",
-      "Sky players",
-      "Bar dancers"
+      "The Mountain Getaway",
+      "The Deep Sea Adventure",
+      "The Safari Campout",
+      "The bike tour"
      ],
-     "why": "Anna points out that people call them trapeze artists."
+     "why": "Dan calls the Safari Campout the priciest."
     },
     {
-     "q": "What does Anna say about the jugglers?",
-     "a": "They are skilled in the art of juggling.",
+     "q": "Where do people sleep on the Safari Campout?",
+     "a": "Under the stars",
      "o": [
-      "They are skilled in the art of juggling.",
-      "They are not very good.",
-      "They only juggle balls.",
-      "They are too young to perform."
+      "Under the stars",
+      "In a hotel",
+      "On a ship",
+      "On a train"
      ],
-     "why": "Anna says they have skill in the art of juggling and tell a story."
+     "why": "At night you sleep under the stars."
     },
     {
-     "q": "What do Anna and Pete agree on?",
-     "a": "The performers are athletic and amazing.",
+     "q": "What is Anna's favourite way to travel?",
+     "a": "By train",
      "o": [
-      "Circus is boring.",
-      "The performers are athletic and amazing.",
-      "The tent is too small.",
-      "Juggling is easy."
+      "By plane",
+      "By train",
+      "By helicopter",
+      "By bike"
      ],
-     "why": "They both agree that the young performers are athletic and amazing."
+     "why": "Anna says trains are her favourite."
     },
     {
-     "q": "How is circus different from most sports, according to Kate?",
-     "a": "It is not competitive.",
+     "q": "What does Anna say about bike tours?",
+     "a": "They are the slowest and least romantic.",
      "o": [
-      "It is more dangerous.",
-      "It is not competitive.",
-      "It is cheaper.",
-      "It is only for children."
+      "They are the slowest and least romantic.",
+      "They are the most exciting.",
+      "They are cheaper than trains.",
+      "They are her favourite."
      ],
-     "why": "Kate says circus is about performing and fun, not competition."
+     "why": "She calls bike tours the slowest and least romantic."
     },
     {
-     "q": "How does the show end?",
-     "a": "Pete agrees with Anna.",
+     "q": "What happens to the Travel Max 2000?",
+     "a": "It catches fire.",
      "o": [
-      "Pete agrees with Anna.",
-      "Anna agrees with Pete.",
-      "They stop talking to each other.",
-      "Kate joins the show."
+      "It catches fire.",
+      "Anna buys it.",
+      "It flies away.",
+      "Dan sells it."
      ],
-     "why": "Pete says Anna is right and that circus is beautiful."
+     "why": "Anna sees that the machine is on fire."
     }
    ],
    "listen": [
     {
-     "q": "Write what Pete thinks at the start of the show.",
-     "hint": "Athletes or artists? Which painters?",
+     "q": "Write about the three trips Dan offers Anna.",
+     "hint": "mountain … sea … safari",
      "keys": [
       [
-       "athlete",
-       "athletic"
+       "mountain"
       ],
       [
-       "not art",
-       "michelangelo",
-       "rembrandt",
-       "painter"
+       "sea",
+       "shark"
+      ],
+      [
+       "safari",
+       "camp"
       ]
      ],
      "min": 10,
-     "model": "At the start Pete thinks circus performers are athletes, not artists like the painters Michelangelo and Rembrandt."
+     "model": "Dan offers a mountain getaway, a deep sea adventure and a safari campout, which is the priciest."
     },
     {
-     "q": "Write what Kate says about circus and sport.",
-     "hint": "Is circus competitive?",
+     "q": "How does Anna like to travel? Write what she likes and what she does not like.",
+     "hint": "trains … planes … helicopters …",
      "keys": [
       [
-       "compet"
+       "train"
       ],
       [
-       "fun",
-       "perform",
-       "art"
+       "plane",
+       "helicopter",
+       "ship",
+       "horse",
+       "bike"
       ]
      ],
      "min": 10,
-     "model": "Kate says circus is not competitive like most sports. It is about performing and having fun."
+     "model": "Anna likes trains best. She thinks planes are a little scary, and helicopters are even scarier."
     },
     {
-     "q": "Write what Piper says and how the show ends.",
-     "hint": "Characters, moving … who is right?",
+     "q": "What happens at the end with the Travel Max 2000?",
+     "hint": "fire … Dan needs …",
      "keys": [
       [
-       "character"
+       "fire",
+       "burn"
       ],
       [
-       "graceful",
-       "beautiful"
-      ],
-      [
-       "agree",
-       "right"
+       "vacation",
+       "holiday"
       ]
      ],
      "min": 10,
-     "model": "Piper says performers learn to play characters and move gracefully. In the end Pete agrees that Anna is right."
+     "model": "The Travel Max 2000 catches fire, and Anna tells Dan that he needs a vacation."
     }
    ],
    "tasks": {
-    "agree": {
+    "myholiday": {
      "type": "sent",
-     "title": "Agree or disagree",
-     "prompt": "Write a short dialogue (4 or 5 lines) between two friends who disagree about a hobby, like Anna and Pete. Is it an art or a sport? Use at least 3 of these words or phrases.",
+     "title": "My best holiday",
+     "prompt": "Write 4 or 5 sentences about the best holiday or trip you remember. Where did you go? How did you travel? Use the past simple and at least 3 of these words.",
      "use": [
-      "I agree",
-      "I disagree",
-      "good point",
-      "you are right",
-      "art",
-      "athlete",
-      "skill"
+      "holiday",
+      "vacation",
+      "beach",
+      "mountains",
+      "train",
+      "plane",
+      "cozy",
+      "better",
+      "best"
      ],
      "need": 3,
      "sentences": 4,
-     "min": 35,
+     "min": 30,
      "starters": [
-      "A: I think dancing is a sport.",
-      "B: I disagree. …",
-      "A: That is a good point, but …"
+      "My best holiday was …",
+      "We went there by …",
+      "Our hotel was …"
      ],
-     "model": "A: I think dancing is a sport, because dancers are athletes. B: I disagree. Dancing is an art, because dancers tell a story. A: That is a good point, but they train every day like football players. B: OK, I agree that it takes a lot of skill. A: So maybe it is an art and a sport!"
+     "model": "My best holiday was in the mountains two years ago. We went there by train with my family. Our hotel was small and cozy. The views were better than in the photos. It was the best week of the year!"
     },
-    "show": {
+    "agency": {
      "type": "sent",
-     "title": "A show I saw",
-     "prompt": "Write 4 or 5 sentences about a show, concert or performance you saw. Where was it? What did the performers do? Did you like it? Use the past simple and at least 3 of these words.",
+     "title": "At the travel agency",
+     "prompt": "Write a short dialogue (4 or 5 lines) between you and a travel agent. Compare two or three trips and choose one. Use at least 3 of these words.",
      "use": [
-      "performer",
-      "amazing",
-      "skill",
-      "costume",
-      "audience",
-      "watched",
-      "tent"
+      "cheap",
+      "cheaper",
+      "more expensive",
+      "the best",
+      "pricey",
+      "scary",
+      "trip"
      ],
      "need": 3,
      "sentences": 4,
-     "min": 35,
+     "min": 30,
      "starters": [
-      "Last year I watched …",
-      "The performers …",
-      "I thought it was …"
+      "Agent: This trip is …",
+      "Me: Which trip is the best?",
+      "Agent: The … trip is cheaper, but …"
      ],
-     "model": "Last summer I watched a circus show in a big tent in my town. The performers wore colourful costumes. One man juggled with five balls, and a woman flew on the trapeze. The audience clapped and shouted for a long time. I thought it was amazing."
+     "model": "Agent: This beach trip is cheap, but the city trip is cheaper. Me: Which trip is the best? Agent: The mountain trip is the best, but it is more expensive. Me: Hmm, it is a little pricey. I want the cheaper trip, please!"
     }
    }
   },
   {
-   "title": "How to use a paper towel",
+   "title": "Keep your goals to yourself",
    "channel": "TED",
-   "speaker": "Joe Smith",
-   "yt": "SciUx65Q94U",
-   "source": "https://www.ted.com/talks/joe_smith_how_to_use_a_paper_towel",
-   "length": "4:28",
+   "speaker": "Derek Sivers",
+   "yt": "NHopJHSlVo4",
+   "source": "https://www.ted.com/talks/derek_sivers_keep_your_goals_to_yourself",
+   "length": "3:46",
    "level": "B1",
-   "intro": "A short, funny talk with a very practical message: how to dry your hands with just one paper towel. Listen for his two key words and his live demonstration.",
-   "summary": "Joe Smith says that people in the United States throw away a huge amount of paper towels every year, and that a lot of paper could be saved if every person used one towel less each day. He looks at different kinds of dispensers: with tri-fold towels people usually take two or three, there are tear-off rolls and self-cutting machines, and recycled towels absorb less water, so people take even more. His method has two key words, shake and fold. First you shake your wet hands twelve times, and the audience counts with him. Then you fold the towel in half, because a folded towel can take the water from the small gaps in your hands. He shows that one towel is enough with every kind of dispenser. At the end the audience repeats the two key words with him, and he jokes that his next talk will be about toilet paper.",
+   "intro": "Is it a good idea to tell your friends about a new goal? Derek Sivers says it may stop you reaching it. Listen for the research he describes and his advice.",
+   "summary": "Derek Sivers asks the audience to imagine telling someone about their biggest goal and hearing their congratulations. That good feeling makes the goal feel like part of who you are, but he says it also makes you less likely to do the work, because your mind partly takes the talking for the doing. Psychologists call this a 'social reality'. The idea has been studied since 1926, when Kurt Lewin called it substitution. In tests published in 2009, 163 people in four experiments wrote down a personal goal; half announced it to the room and half kept it private. Everyone then had 45 minutes to work towards the goal and could stop at any time. The people who kept quiet worked the full 45 minutes on average and felt they still had a long way to go, while those who had announced their goal stopped after about 33 minutes and felt much closer to it. Sivers advises resisting the temptation to announce goals, or, if you do talk about one, saying it in a way that gives no satisfaction, for example by describing the hard work you plan and asking the other person to push you.",
    "vocab": [
     {
-     "w": "dispenser",
-     "m": "a machine or box on the wall that gives you paper towels, soap and so on"
+     "w": "goal",
+     "m": "something you want to achieve in the future"
     },
     {
-     "w": "absorb",
-     "m": "to take in water, like a sponge"
+     "w": "announce",
+     "m": "to tell people something officially or publicly"
     },
     {
-     "w": "shake",
-     "m": "to move something quickly up and down or from side to side"
+     "w": "identity",
+     "m": "who you are; the way you see yourself"
     },
     {
-     "w": "fold",
-     "m": "to bend paper so that one part is on top of the other"
+     "w": "satisfaction",
+     "m": "the good feeling you get when you achieve something"
     },
     {
-     "w": "recycled",
-     "m": "made again from old, used material"
+     "w": "resist",
+     "m": "to stop yourself from doing something you want to do"
     },
     {
-     "w": "waste",
-     "m": "to use more of something than you need"
+     "w": "delay",
+     "m": "to make something happen later"
     }
    ],
    "questions": [
     {
-     "q": "What is the talk mainly about?",
-     "a": "Using fewer paper towels",
+     "q": "What does Sivers ask the audience to imagine at the start?",
+     "a": "Telling someone about their biggest goal",
      "o": [
-      "Using fewer paper towels",
-      "Washing your hands for longer",
-      "Buying better dispensers",
-      "Recycling old newspapers"
+      "Telling someone about their biggest goal",
+      "Reaching their goal in one day",
+      "Writing a book about goals",
+      "Forgetting their goal"
      ],
-     "why": "His whole talk shows how to dry your hands with one towel."
+     "why": "He asks people to think of a big goal and imagine announcing it to someone."
     },
     {
-     "q": "What are his two key words?",
-     "a": "Shake and fold",
+     "q": "How do people feel when others praise their goal?",
+     "a": "Good, as if part of the work is already done",
      "o": [
-      "Wash and dry",
-      "Shake and fold",
-      "Pull and tear",
-      "Save and share"
+      "Good, as if part of the work is already done",
+      "Nervous and afraid",
+      "Angry with their friends",
+      "Bored"
      ],
-     "why": "He asks the audience to remember shake and fold."
+     "why": "The praise feels good, and the mind treats the goal as partly achieved."
     },
     {
-     "q": "How many times does he shake his hands?",
-     "a": "Twelve",
+     "q": "What do psychologists call this effect, according to the talk?",
+     "a": "A social reality",
      "o": [
-      "Three",
-      "Five",
-      "Ten",
-      "Twelve"
+      "A social reality",
+      "Self-control",
+      "Group pressure",
+      "Positive thinking"
      ],
-     "why": "He and the audience count to twelve while they shake."
+     "why": "He says psychologists call it a social reality."
     },
     {
-     "q": "Why does he fold the towel?",
-     "a": "It helps the towel take water from the gaps in your hands.",
+     "q": "How many people took part in the tests published in 2009?",
+     "a": "163",
      "o": [
-      "It helps the towel take water from the gaps in your hands.",
-      "It makes the towel look nicer.",
-      "It is easier to throw away.",
-      "It stops the towel from breaking."
+      "63",
+      "163",
+      "1,630",
+      "45"
      ],
-     "why": "A folded towel can reach into the small spaces in your hands."
+     "why": "There were 163 people in four separate tests."
     },
     {
-     "q": "How many towels do people usually take from a tri-fold dispenser?",
-     "a": "Two or three",
+     "q": "How long could the people work towards their goal?",
+     "a": "Up to 45 minutes",
      "o": [
-      "One",
-      "Two or three",
-      "Five or six",
-      "Ten"
+      "Up to 15 minutes",
+      "Up to 33 minutes",
+      "Up to 45 minutes",
+      "Up to two hours"
      ],
-     "why": "He says people usually pull out two or three tri-fold towels."
+     "why": "Everyone had 45 minutes and could stop at any time."
     },
     {
-     "q": "What does he say about recycled towels?",
-     "a": "They absorb less, so people take more.",
+     "q": "What did the people who announced their goal do?",
+     "a": "They stopped after about 33 minutes.",
      "o": [
-      "They absorb less, so people take more.",
-      "They are the best towels.",
-      "They are too expensive.",
-      "Nobody uses them."
+      "They stopped after about 33 minutes.",
+      "They worked for the full 45 minutes.",
+      "They did not start at all.",
+      "They worked for an hour."
      ],
-     "why": "Recycled towels are less absorbent, so people often take more of them."
+     "why": "On average, they quit after about 33 minutes."
     },
     {
-     "q": "What does he want each person to do?",
-     "a": "Use one towel less every day",
+     "q": "How did the people who kept quiet feel at the end?",
+     "a": "They still had a long way to go.",
      "o": [
-      "Use one towel less every day",
-      "Stop drying their hands",
-      "Buy a hand dryer",
-      "Carry a cloth towel"
+      "They still had a long way to go.",
+      "They had finished their goal.",
+      "They wanted to tell everyone.",
+      "They felt very tired."
      ],
-     "why": "He says that one towel less per person per day would save a lot of paper."
+     "why": "They worked the full time and felt they had a lot more to do."
     },
     {
-     "q": "What does he say his next talk will be about?",
-     "a": "Toilet paper",
+     "q": "What is Sivers's main advice?",
+     "a": "Keep your goals quiet, or talk about them without getting a reward.",
      "o": [
-      "Plastic bags",
-      "Toilet paper",
-      "Water bottles",
-      "Hand soap"
+      "Keep your goals quiet, or talk about them without getting a reward.",
+      "Tell as many people as possible.",
+      "Write your goals on social media.",
+      "Only choose small goals."
      ],
-     "why": "He ends with a joke that next time the topic is toilet paper."
+     "why": "He says resist announcing goals, or say them in a way that gives no satisfaction."
     }
    ],
    "listen": [
     {
-     "q": "Explain his two-step method.",
-     "hint": "First … then …",
+     "q": "Explain why telling people your goal can be a problem.",
+     "hint": "How do you feel? What happens to the work?",
      "keys": [
       [
-       "shake",
-       "shaking"
+       "feel",
+       "satisf",
+       "good"
       ],
       [
-       "fold"
+       "less likely",
+       "not do",
+       "stop",
+       "work"
       ]
      ],
      "min": 12,
-     "model": "First you shake your wet hands twelve times, and then you fold the paper towel in half."
+     "model": "When people praise your goal, you feel good, so you are less likely to do the hard work."
     },
     {
-     "q": "Why does folding the towel help?",
-     "hint": "Where does the water stay on your hands?",
+     "q": "Describe the experiment published in 2009.",
+     "hint": "How many people? How many minutes?",
      "keys": [
       [
-       "fold"
+       "163",
+       "half"
       ],
       [
-       "gap",
-       "crack",
-       "between",
-       "space"
+       "45",
+       "forty-five"
+      ],
+      [
+       "33",
+       "thirty-three",
+       "stopped"
       ]
      ],
      "min": 12,
-     "model": "When the towel is folded, it can take the water from the small gaps between your fingers and in your hands."
+     "model": "In 2009, 163 people wrote down a goal and half of them told the room. Everyone could work for 45 minutes, but the people who told others stopped after about 33 minutes."
     },
     {
-     "q": "What does he show with the different dispensers?",
-     "hint": "How many towels does he need?",
+     "q": "What does he suggest if you really want to talk about your goal?",
+     "hint": "Talk about the work … ask the person to …",
      "keys": [
       [
-       "dispenser",
-       "machine",
-       "roll"
+       "work",
+       "train",
+       "plan"
       ],
       [
-       "one",
-       "single"
+       "push",
+       "hold",
+       "kick",
+       "check"
       ]
      ],
      "min": 12,
-     "model": "He tries several kinds of dispensers and shows that one towel is enough every time if you shake and fold."
+     "model": "Say it in a way that gives you no satisfaction: describe the hard work you plan to do and ask the person to push you if you stop."
     }
    ],
    "tasks": {
     "syn": {
      "title": "Summarise with synonyms",
      "prompt": "Write your own summary of the talk in 60–100 words. Replace every underlined word with a synonym.",
-     "text": "Joe Smith [explains] a [simple] way to dry [wet] hands. If we [use] fewer paper towels, we can [save] a [huge] amount of paper.",
+     "text": "Derek Sivers [believes] that we should not [tell] people about our [goals]. When others [praise] a plan, we feel [satisfied] and [stop] working.",
      "words": [
       {
-       "w": "explains",
+       "w": "believes",
        "syn": [
-        "demonstrates",
-        "shows",
-        "describes",
-        "teaches"
+        "thinks",
+        "argues",
+        "claims",
+        "says",
+        "is sure"
        ]
       },
       {
-       "w": "simple",
+       "w": "tell",
        "syn": [
-        "easy",
-        "basic",
-        "quick",
-        "straightforward"
+        "announce",
+        "share",
+        "reveal",
+        "mention"
        ]
       },
       {
-       "w": "wet",
+       "w": "goals",
        "syn": [
-        "damp",
-        "washed",
-        "moist"
+        "aims",
+        "plans",
+        "ambitions",
+        "targets"
        ]
       },
       {
-       "w": "use",
+       "w": "praise",
        "syn": [
-        "take",
-        "took",
-        "need",
-        "pull out"
+        "congratulate",
+        "admire",
+        "compliment",
+        "celebrate"
        ]
       },
       {
-       "w": "save",
+       "w": "satisfied",
        "syn": [
-        "conserve",
-        "protect",
-        "spare",
-        "keep"
+        "pleased",
+        "happy",
+        "content",
+        "proud"
        ]
       },
       {
-       "w": "huge",
+       "w": "stop",
        "syn": [
-        "enormous",
-        "massive",
-        "gigantic",
-        "vast"
+        "quit",
+        "give up",
+        "finish",
+        "end"
        ]
       }
      ],
      "min": 60,
-     "model": "In this funny talk, Joe Smith demonstrates an easy way to dry damp hands with just one paper towel. He says that people in the United States throw away an enormous amount of paper towels every year. His method has two steps. First, shake your hands twelve times. Then fold the towel in half, so it can soak up water from the gaps between your fingers. He tries it with many kinds of dispensers. If everyone took one towel less each day, we could conserve a lot of paper."
+     "model": "In this short talk, Derek Sivers argues that it is often better to keep our plans secret. He explains that when we announce an ambition, other people congratulate us, and we feel pleased, as if the work is already done. He describes a study from 2009 in which 163 people wrote down a personal aim. Half of them shared it with the room. Those people quit after about 33 minutes, while the quiet group worked for the whole 45 minutes. His advice is simple: say less and do more."
     },
     "adv": {
      "title": "Use three adverbs",
-     "prompt": "Write about a small everyday habit you could change to waste less paper, water, food or plastic (50–80 words). Use all three adverbs below.",
+     "prompt": "Write about a goal you have and how you will work on it without telling everyone (50–80 words). Use all three adverbs below.",
      "adverbs": [
       "usually",
-      "quickly",
-      "carefully"
+      "immediately",
+      "quietly"
      ],
      "min": 50,
-     "model": "I usually buy a bottle of water when I am out, and I throw it away quickly after I drink it. This is a lot of plastic every month. I want to change this habit. I am going to carry my own metal bottle and fill it at home. I will also think carefully before I buy drinks in plastic. It is a small change, but it can make a difference."
+     "model": "I usually tell my friends about my plans immediately, but this year I want to try something different. My goal is to read ten books in English before the summer. I am going to read quietly for twenty minutes every evening before bed. I will not post about it online. When I finish the tenth book, I will celebrate with my family."
     },
     "rep": {
      "title": "Tell a friend in reported speech",
-     "prompt": "Tell a friend what Joe Smith said in his talk, in reported speech (70–110 words). Use at least two different reporting verbs and no contractions.",
+     "prompt": "Tell a friend what Derek Sivers said in his talk, in reported speech (70–110 words). Use at least two different reporting verbs and no contractions.",
      "verbs": [
       "explained",
       "stated",
@@ -1004,281 +1003,269 @@
      ],
      "min": 70,
      "starters": [
-      "Joe Smith explained that …",
+      "Derek Sivers explained that …",
       "He pointed out that …"
      ],
-     "model": "Joe Smith explained that people in the United States used a huge amount of paper towels every year. He pointed out that most people took two or three towels when one was enough. He said that recycled towels did not absorb much water, so people took even more of them. He suggested that we should shake our hands twelve times and then fold the towel. He added that a folded towel could dry the gaps between our fingers. Finally, he told the audience that his next topic would be toilet paper."
+     "model": "Derek Sivers explained that telling other people about a goal could make it less likely to happen. He pointed out that the praise felt so good that the mind took it as a sign that the work was already done. He described a study from 2009 in which 163 people had written down their goals. He said that the people who had announced their goals stopped working after about 33 minutes, while the others worked for the full 45 minutes. He suggested that we should keep our goals to ourselves."
     }
    }
   },
   {
-   "title": "How to practice effectively...for just about anything",
+   "title": "What would happen if you didn't sleep?",
    "channel": "TED-Ed",
-   "speaker": "Annie Bosler and Don Greene",
-   "yt": "f2O6mQkFiiw",
-   "source": "https://www.ted.com/talks/annie_bosler_and_don_greene_how_to_practice_effectively_for_just_about_anything",
-   "length": "4:49",
+   "speaker": "Claudia Aguirre",
+   "yt": "dqONk48l5vY",
+   "source": "https://ed.ted.com/lessons/what-would-happen-if-you-didn-t-sleep-claudia-aguirre",
+   "length": "4:19",
    "level": "B2",
-   "intro": "An animated lesson about what practice does inside your brain, and how to practise smarter rather than longer. Listen for myelin, the study numbers and the practical tips.",
-   "summary": "The lesson defines practice as repeating an action with the goal of improvement, which helps us perform with more ease, speed and confidence. The brain has grey matter, which processes information and directs signals, and white matter, made of fatty tissue and nerve fibres. Signals travel from the brain down the spinal cord along axons to the muscles, and the axons are wrapped in a fatty substance called myelin, which works like insulation on an electric cable. Studies in mice suggest that repeating a movement adds layers of myelin, so signals travel faster; this, rather than memory in the muscles, probably explains so-called muscle memory. The lesson says there is no fixed number of hours needed for mastery: practice must be consistent, intensely focused and aimed at your weaknesses. Its tips are to remove distractions (in one study of 260 students, the average student stayed on task for only six minutes), to start slowly and gradually speed up correct repetitions, to repeat often with planned breaks, and to practise in your imagination. In a study of 144 basketball players, intermediate and experienced players who practised free throws only in their minds improved almost as much as those who practised physically.",
+   "intro": "Many of us do not sleep enough. This animated lesson explains what happens to the body and brain when we stay awake, and why sleep is not wasted time.",
+   "summary": "The lesson begins with the estimate that about 30 percent of adults and 66 percent of adolescents in the United States are regularly sleep-deprived. In 1965, a 17-year-old student called Randy Gardner stayed awake for 264 hours, or eleven days. By the second day his eyes stopped focusing, by the third he was moody and clumsy, and by the end he had trouble concentrating and remembering, became paranoid and started hallucinating, although he later recovered without lasting damage. Sleep loss affects learning, memory, mood and reaction time, and chronic sleep loss is linked to inflammation, high blood pressure, diabetes and obesity; regularly sleeping under six hours a night raises the risk of stroke about four and a half times compared with seven to eight hours. While we are awake, a byproduct called adenosine builds up and makes us sleepy, and caffeine works by blocking its receptors. During sleep, the glymphatic system uses cerebrospinal fluid to flush waste from the brain. The lesson concludes that sleep is essential for both physical and mental health.",
    "vocab": [
     {
-     "w": "repetition",
-     "m": "doing the same action again and again"
+     "w": "sleep-deprived",
+     "m": "not getting enough sleep over a period of time"
     },
     {
-     "w": "grey matter",
-     "m": "brain tissue that processes information and directs signals"
+     "w": "adolescent",
+     "m": "a young person who is developing from a child into an adult; a teenager"
     },
     {
-     "w": "axon",
-     "m": "a long nerve fibre that carries signals from one cell to another"
+     "w": "hallucinate",
+     "m": "to see or hear things that are not really there"
     },
     {
-     "w": "myelin",
-     "m": "a fatty layer around axons that helps signals travel quickly"
+     "w": "chronic",
+     "m": "lasting for a long time or happening again and again"
     },
     {
-     "w": "insulation",
-     "m": "material around a cable that stops energy from escaping"
+     "w": "byproduct",
+     "m": "something produced as a side effect of another process"
     },
     {
-     "w": "distraction",
-     "m": "something that takes your attention away from what you are doing"
+     "w": "flush",
+     "m": "to clean something out with a flow of liquid"
     }
    ],
    "questions": [
     {
-     "q": "How does the lesson define practice?",
-     "a": "Repeating an action with the goal of improving",
+     "q": "According to the lesson, what share of American adolescents are regularly sleep-deprived?",
+     "a": "About 66 percent",
      "o": [
-      "Repeating an action with the goal of improving",
-      "Doing something for at least an hour a day",
-      "Watching experts and copying them",
-      "Learning the theory before you start"
+      "About 30 percent",
+      "About 50 percent",
+      "About 66 percent",
+      "About 90 percent"
      ],
-     "why": "Practice is the repetition of an action with the goal of improvement."
+     "why": "The lesson says around 66 percent of adolescents and 30 percent of adults."
     },
     {
-     "q": "What does grey matter do?",
-     "a": "It processes information and directs signals.",
+     "q": "How long did Randy Gardner stay awake in 1965?",
+     "a": "264 hours (eleven days)",
      "o": [
-      "It processes information and directs signals.",
-      "It stores fat for energy.",
-      "It moves the muscles directly.",
-      "It protects the spinal cord."
+      "48 hours (two days)",
+      "100 hours (four days)",
+      "264 hours (eleven days)",
+      "One month"
      ],
-     "why": "Grey matter processes information; white matter carries the signals."
+     "why": "He stayed awake for 264 hours, about eleven days."
     },
     {
-     "q": "What is myelin compared to?",
-     "a": "Insulation on electrical cables",
+     "q": "What happened to Gardner by the second day?",
+     "a": "His eyes stopped focusing.",
      "o": [
-      "A muscle that gets stronger",
-      "Insulation on electrical cables",
-      "A road map",
-      "A computer's hard drive"
+      "His eyes stopped focusing.",
+      "He fell asleep standing up.",
+      "He lost his hearing.",
+      "He felt more energetic."
      ],
-     "why": "Like insulation, myelin stops signals from losing energy."
+     "why": "On day two his eyes stopped focusing."
     },
     {
-     "q": "What did studies in mice suggest?",
-     "a": "Repeating a movement adds layers of myelin.",
+     "q": "How did the experiment end for Gardner's health?",
+     "a": "He recovered without lasting damage.",
      "o": [
-      "Repeating a movement adds layers of myelin.",
-      "Mice can learn to play music.",
-      "Muscles have their own memory.",
-      "Practice makes axons shorter."
+      "He recovered without lasting damage.",
+      "He had memory problems for life.",
+      "He had to stay in hospital for a year.",
+      "He never slept well again."
      ],
-     "why": "Repetition seems to build more myelin around axons."
+     "why": "He recovered with no long-term psychological or physical damage."
     },
     {
-     "q": "What does the lesson say about muscle memory?",
-     "a": "Muscles do not really remember; faster brain pathways explain it.",
+     "q": "What builds up while we are awake and makes us want to sleep?",
+     "a": "Adenosine",
      "o": [
-      "Muscles do not really remember; faster brain pathways explain it.",
-      "Muscle memory only exists in athletes.",
-      "Muscles store memories in their fat.",
-      "Muscle memory disappears after a week."
+      "Adenosine",
+      "Caffeine",
+      "Sugar",
+      "Oxygen"
      ],
-     "why": "The improvement probably comes from myelinated pathways, not from the muscles."
+     "why": "Adenosine, a byproduct of cell activity, builds up during the day."
     },
     {
-     "q": "In the study of 260 students, how long did the average student stay on task?",
-     "a": "About six minutes",
+     "q": "How does caffeine keep us awake?",
+     "a": "It blocks the receptors for adenosine.",
      "o": [
-      "About six minutes",
-      "About twenty minutes",
-      "About an hour",
-      "About two minutes"
+      "It blocks the receptors for adenosine.",
+      "It removes waste from the brain.",
+      "It gives the brain extra sleep.",
+      "It raises our body temperature."
      ],
-     "why": "Phones, laptops and social media pulled them away after about six minutes."
+     "why": "Caffeine works by blocking adenosine's receptors."
     },
     {
-     "q": "Why should you start slowly?",
-     "a": "To build correct movements before adding speed",
+     "q": "What does the glymphatic system do?",
+     "a": "It flushes waste out of the brain, mostly during sleep.",
      "o": [
-      "To build correct movements before adding speed",
-      "Because fast practice is dangerous",
-      "To save energy for later",
-      "Because teachers prefer it"
+      "It flushes waste out of the brain, mostly during sleep.",
+      "It wakes us up in the morning.",
+      "It produces caffeine.",
+      "It controls our dreams."
      ],
-     "why": "Coordination grows through correct repetitions, which you can then speed up gradually."
+     "why": "It uses cerebrospinal fluid to clear waste and is much more active in sleep."
     },
     {
-     "q": "What happened in the basketball study?",
-     "a": "Players who practised only in their minds improved almost as much.",
+     "q": "Regularly sleeping fewer than six hours a night greatly increases the risk of…",
+     "a": "a stroke",
      "o": [
-      "Players who practised only in their minds improved almost as much.",
-      "Only the physical group improved.",
-      "Nobody improved after two weeks.",
-      "Beginners improved the most by imagining."
+      "a stroke",
+      "a broken bone",
+      "hair loss",
+      "a cold"
      ],
-     "why": "Intermediate and experienced players in both groups improved by nearly the same amount."
+     "why": "The risk of stroke is about four and a half times higher than with seven to eight hours."
     }
    ],
    "listen": [
     {
-     "q": "Explain what myelin is and what practice seems to do to it.",
-     "hint": "Where is it? What happens when you repeat a movement?",
+     "q": "Describe what happened to Randy Gardner.",
+     "hint": "How long? What happened by the end?",
      "keys": [
       [
-       "myelin"
+       "264",
+       "11 days",
+       "eleven days"
       ],
       [
-       "layer",
-       "thick",
-       "insulat"
-      ],
-      [
-       "fast",
-       "quick",
-       "efficient"
+       "hallucinat",
+       "paranoid",
+       "memory",
+       "concentrat"
       ]
      ],
      "min": 12,
-     "model": "Myelin is a fatty layer around axons, and repeating a movement seems to add more layers, so signals travel faster and more efficiently."
+     "model": "In 1965 Randy Gardner stayed awake for 264 hours. By the end he could not concentrate, he became paranoid and he started hallucinating."
     },
     {
-     "q": "Name two tips for effective practice from the video.",
-     "hint": "Your phone … speed … breaks",
+     "q": "Explain why we feel sleepy and how caffeine works.",
+     "hint": "a chemical that builds up … blocks …",
      "keys": [
       [
-       "focus",
-       "concentrat",
-       "distraction"
+       "adenosine"
       ],
       [
-       "slow",
-       "break",
-       "repetition"
+       "block"
       ]
      ],
      "min": 12,
-     "model": "You should focus and remove distractions like your phone, and you should start slowly and take breaks between repetitions."
+     "model": "While we are awake, adenosine builds up in the brain and makes us sleepy. Caffeine blocks its receptors, so we feel awake."
     },
     {
-     "q": "Describe the basketball study and its result.",
-     "hint": "Two groups … free throws … imagination",
+     "q": "Which health problems are linked to long-term sleep loss?",
+     "hint": "Name at least two.",
      "keys": [
       [
-       "basketball",
-       "free throw"
+       "blood pressure",
+       "diabetes",
+       "obesity",
+       "inflammation"
       ],
       [
-       "mind",
-       "mental",
-       "imagin"
-      ],
-      [
-       "same",
-       "similar",
-       "nearly",
-       "almost"
+       "stroke"
       ]
      ],
      "min": 12,
-     "model": "In a study of basketball players, one group practised free throws only in their minds, and the experienced players improved almost as much as the group that practised physically."
+     "model": "Long-term sleep loss is linked to high blood pressure, diabetes and obesity, and sleeping under six hours raises the risk of stroke."
     }
    ],
    "tasks": {
     "syn": {
      "title": "Summarise with synonyms",
-     "prompt": "Write your own summary of the video in 70–120 words. Replace every underlined word with a synonym.",
-     "text": "Practice [changes] the brain. When we [repeat] a movement, signals [travel] [faster], so we can [perform] with more [confidence].",
+     "prompt": "Write your own summary of the lesson in 70–120 words. Replace every underlined word with a synonym.",
+     "text": "Aguirre [explains] that losing sleep [damages] our [memory] and [mood]. While we sleep, the brain [cleans] away [waste].",
      "words": [
       {
-       "w": "changes",
+       "w": "explains",
        "syn": [
-        "alters",
-        "transforms",
-        "modifies",
-        "reshapes"
+        "describes",
+        "shows",
+        "points out",
+        "clarifies",
+        "outlines"
        ]
       },
       {
-       "w": "repeat",
+       "w": "damages",
        "syn": [
-        "rehearse",
-        "redo",
-        "do again",
-        "practise again"
+        "harms",
+        "hurts",
+        "weakens",
+        "impairs"
        ]
       },
       {
-       "w": "travel",
+       "w": "memory",
        "syn": [
-        "move",
-        "flow",
-        "pass",
-        "run"
+        "recall",
+        "ability to remember",
+        "remembering"
        ]
       },
       {
-       "w": "faster",
+       "w": "mood",
        "syn": [
-        "more quickly",
-        "more rapidly",
-        "quicker",
-        "more speedily"
+        "emotions",
+        "feelings",
+        "temper",
+        "state of mind"
        ]
       },
       {
-       "w": "perform",
+       "w": "cleans",
        "syn": [
-        "act",
-        "play",
-        "carry out",
-        "do"
+        "flushes",
+        "clears",
+        "washes",
+        "removes"
        ]
       },
       {
-       "w": "confidence",
+       "w": "waste",
        "syn": [
-        "self-belief",
-        "self-assurance",
-        "assurance",
-        "certainty"
+        "toxins",
+        "rubbish",
+        "byproducts",
+        "garbage"
        ]
       }
      ],
      "min": 70,
-     "model": "This TED-Ed lesson argues that practice physically alters the brain. Grey matter processes information, while white matter carries signals to the muscles along axons wrapped in a fatty layer called myelin. Each time we rehearse a movement, more myelin seems to build up, so signals flow more quickly, and we can act with greater ease and self-belief. However, the hours alone do not matter as much as the quality. The best practice is focused and free from phones, starts slowly, includes regular breaks and targets weaknesses. Even imagining a skill can help, as a study of basketball players showed."
+     "model": "In this TED-Ed lesson, Claudia Aguirre describes what happens to the body and brain without enough sleep. In 1965, a teenager called Randy Gardner stayed awake for 264 hours. Over those eleven days he became clumsy and paranoid, and he even began to hallucinate. Aguirre points out that sleep loss harms our ability to learn, our recall and our emotions. While we are asleep, the brain flushes away toxins with a special fluid. Over time, too little sleep is linked to high blood pressure, diabetes and a much higher risk of stroke."
     },
     "adv": {
      "title": "Use three adverbs",
-     "prompt": "Write about a skill you are learning or want to learn, and how you will practise it using ideas from the video (60–90 words). Use all three adverbs below.",
+     "prompt": "Describe your own sleep habits and one change you could make (60–90 words). Use all three adverbs below.",
      "adverbs": [
-      "deliberately",
       "gradually",
-      "consistently"
+      "consistently",
+      "surprisingly"
      ],
      "min": 60,
-     "model": "I have been learning to play the guitar for six months, but my progress has been slow. After watching this video, I am going to practise more deliberately. Instead of playing songs I already know, I will focus on the chords I find difficult. I will start slowly and gradually increase the speed. I will also switch off my phone and practise consistently, for twenty minutes every day, with short breaks. I hope that my fingers, or rather my brain, will soon get faster."
+     "model": "During the exam season I consistently go to bed after midnight, because I study late and then scroll through my phone. Surprisingly, I often feel more tired after a long night of revision than after a normal day. I would like to change this habit gradually. First, I will leave my phone in the kitchen at eleven o'clock. Then I will try to wake up at the same time every morning, even at the weekend."
     },
     "rep": {
-     "title": "Report the advice in reported speech",
-     "prompt": "A classmate missed the video. Report its main ideas to them in reported speech (80–120 words). Use at least two different reporting verbs and no contractions.",
+     "title": "Report the lesson",
+     "prompt": "Tell a classmate what the lesson said, in reported speech (80–120 words). Use at least two different reporting verbs and no contractions.",
      "verbs": [
       "explained",
       "stated",
@@ -1304,274 +1291,272 @@
      ],
      "min": 80,
      "starters": [
-      "The narrator explained that …",
-      "He pointed out that …"
+      "Claudia Aguirre explained that …",
+      "She pointed out that …"
      ],
-     "model": "The narrator explained that practice was the repetition of an action with the goal of improvement. He pointed out that signals travelled from the brain to the muscles along axons, which were covered in a fatty substance called myelin. He said that studies on mice had suggested that repeating a movement added layers of myelin. He argued that muscles did not really have a memory. He recommended that we should focus, switch off our phones and start slowly. Finally, he noted that basketball players who had practised only in their minds had improved almost as much as those who had trained on the court."
+     "model": "Claudia Aguirre explained that about 30 percent of American adults were regularly sleep-deprived. She described how a seventeen-year-old student had stayed awake for 264 hours in 1965 and had started to hallucinate by the end. She pointed out that a chemical called adenosine built up while we were awake and that caffeine blocked its effect. She added that the brain could remove waste far more effectively while we were asleep. Finally, she noted that people who regularly slept less than six hours had a much higher risk of stroke."
     }
    }
   },
   {
-   "title": "How to make stress your friend",
+   "title": "What makes a good life? Lessons from the longest study on happiness",
    "channel": "TED",
-   "speaker": "Kelly McGonigal",
-   "yt": "RcGyVTAoXEU",
-   "source": "https://www.ted.com/talks/kelly_mcgonigal_how_to_make_stress_your_friend",
-   "length": "14:29",
+   "speaker": "Robert Waldinger",
+   "yt": "8KkKuTCFvzI",
+   "source": "https://www.ted.com/talks/robert_waldinger_what_makes_a_good_life_lessons_from_the_longest_study_on_happiness",
+   "length": "12:47",
    "level": "C1",
-   "intro": "A health psychologist admits she has been telling people the wrong thing about stress for years, and explains the research that changed her mind. Listen for the numbers in the studies and for the role of a hormone called oxytocin.",
-   "summary": "Kelly McGonigal, a health psychologist, confesses that for about ten years she told people that stress makes them ill, and she now fears this message has done more harm than good. She describes a study that followed about 30,000 American adults for eight years: high stress raised the risk of dying by 43 per cent, but only for people who also believed that stress was harmful; high-stress people who did not believe this had the lowest risk in the study. The researchers estimated that the belief itself may have been linked to over 20,000 deaths a year. She then walks the audience through the social stress test, an unprepared five-minute speech about your weaknesses to unfriendly evaluators followed by counting backwards in sevens. In a Harvard study, people taught to see their pounding heart and fast breathing as energy for the challenge felt less anxious and more confident, and their blood vessels stayed relaxed, a pattern similar to moments of joy and courage. She explains that oxytocin, released as part of the stress response, makes us want to seek support and help others, and also protects the heart. In a study of about 1,000 adults, every major stressful event raised the risk of dying by 30 per cent, except among people who spent time caring for others. Caring, she says, creates resilience. In a short Q&A she advises choosing what gives life meaning and trusting yourself to handle the stress that follows.",
+   "intro": "What keeps us happy and healthy as we get older? The director of a study that has followed hundreds of men for 75 years shares its clearest lessons.",
+   "summary": "Waldinger notes that in a recent survey over 80 percent of young adults named getting rich as a major life goal and about half named becoming famous. He directs the Harvard Study of Adult Development, which has followed the lives of 724 men for 75 years, since 1938; about 60 of them were still alive, most in their 90s. One group were Harvard sophomores, the other were boys from some of Boston's poorest neighbourhoods, many from tenements without hot and cold running water. Researchers interviewed them at home, examined their medical records, took blood samples, scanned their brains and talked to their children and wives. The clearest message is that good relationships keep us happier and healthier. First, social connections are good for us and loneliness is toxic: isolated people are less happy, their health declines earlier in midlife and they die sooner. Second, it is the quality of close relationships, not their number, that matters, and high-conflict marriages without much affection are very bad for health. Third, good relationships protect our brains: people who feel they can count on their partner keep sharper memories for longer. Cholesterol levels at 50 did not predict how the men aged, but satisfaction with their relationships at 50 did. The happiest retirees replaced work colleagues with new friends. He suggests replacing screen time with people time and reconciling with family members, and quotes Mark Twain on life being too short for quarrels.",
    "vocab": [
     {
-     "w": "premature",
-     "m": "happening earlier than it normally should, e.g. a premature death"
+     "w": "tenement",
+     "m": "a large, often poor-quality building divided into flats, especially in a city"
     },
     {
-     "w": "impromptu",
-     "m": "done without preparation"
+     "w": "isolation",
+     "m": "the state of being alone or cut off from other people"
     },
     {
-     "w": "constrict",
-     "m": "to become narrower or tighter"
+     "w": "toxic",
+     "m": "harmful or poisonous, physically or emotionally"
     },
     {
-     "w": "oxytocin",
-     "m": "a hormone linked to social bonding, released by the brain"
+     "w": "high-conflict",
+     "m": "marked by frequent, serious arguments and tension"
     },
     {
-     "w": "empathy",
-     "m": "the ability to understand and share someone else's feelings"
+     "w": "estranged",
+     "m": "no longer in contact with a family member or friend, usually after a disagreement"
     },
     {
-     "w": "resilience",
-     "m": "the ability to recover quickly from difficulties"
+     "w": "grudge",
+     "m": "a lasting feeling of resentment towards someone who has hurt you"
     }
    ],
    "questions": [
     {
-     "q": "What does McGonigal confess at the start?",
-     "a": "She used to tell people that stress makes them ill.",
+     "q": "In the survey Waldinger mentions, what did over 80 percent of young adults name as a major life goal?",
+     "a": "Getting rich",
      "o": [
-      "She used to tell people that stress makes them ill.",
-      "She has never felt stressed herself.",
-      "She once failed a stress test.",
-      "She used to work as a cardiologist."
+      "Getting rich",
+      "Having children",
+      "Travelling the world",
+      "Helping others"
      ],
-     "why": "For years she presented stress as the enemy, and she now thinks this did harm."
+     "why": "Over 80 percent said getting rich; about half said becoming famous."
     },
     {
-     "q": "In the eight-year study, who had a 43% higher risk of dying?",
-     "a": "People with high stress who believed stress was harmful",
+     "q": "How long had the study been running when he gave the talk?",
+     "a": "75 years",
      "o": [
-      "People with high stress who believed stress was harmful",
-      "Everyone with high stress",
-      "People with low stress",
-      "People who exercised under stress"
+      "25 years",
+      "50 years",
+      "75 years",
+      "100 years"
      ],
-     "why": "The higher risk appeared only when high stress was combined with that belief."
+     "why": "The study had followed the men for 75 years, since 1938."
     },
     {
-     "q": "Who had the lowest risk of dying in that study?",
-     "a": "High-stress people who did not see stress as harmful",
+     "q": "Who were the two original groups of men?",
+     "a": "Harvard students and boys from poor Boston neighbourhoods",
      "o": [
-      "High-stress people who did not see stress as harmful",
-      "People with almost no stress",
-      "Young people",
-      "People who avoided work"
+      "Harvard students and boys from poor Boston neighbourhoods",
+      "Doctors and lawyers",
+      "Soldiers and factory workers",
+      "Twins and their brothers"
      ],
-     "why": "Their risk was even lower than that of people with little stress."
+     "why": "One group were Harvard sophomores; the other came from Boston's poorest neighbourhoods."
     },
     {
-     "q": "What happens in the social stress test?",
-     "a": "You give an unprepared speech about your weaknesses to unfriendly judges.",
+     "q": "What is the study's clearest message?",
+     "a": "Good relationships keep us happier and healthier.",
      "o": [
-      "You give an unprepared speech about your weaknesses to unfriendly judges.",
-      "You run on a treadmill until you are tired.",
-      "You answer questions about your childhood.",
-      "You watch a frightening film."
+      "Good relationships keep us happier and healthier.",
+      "Money is the key to a long life.",
+      "Hard work protects our health.",
+      "Fame makes people happier."
      ],
-     "why": "A five-minute impromptu speech is followed by a stressful maths task."
+     "why": "He says the clearest message is about good relationships."
     },
     {
-     "q": "What happened to participants who saw their stress response as helpful?",
-     "a": "Their blood vessels stayed relaxed.",
+     "q": "What does he say about loneliness?",
+     "a": "It is toxic: lonely people are less happy and their health declines earlier.",
      "o": [
-      "Their blood vessels stayed relaxed.",
-      "Their heart stopped pounding.",
-      "They stopped feeling anything.",
-      "They gave up the test."
+      "It is toxic: lonely people are less happy and their health declines earlier.",
+      "It mainly affects young people.",
+      "It has no effect on physical health.",
+      "It is a sign of independence."
      ],
-     "why": "Their hearts still pounded, but their blood vessels stayed relaxed, like in moments of joy and courage."
+     "why": "He calls loneliness toxic and links it to earlier health decline and shorter lives."
     },
     {
-     "q": "What role does oxytocin play under stress, according to the talk?",
-     "a": "It pushes us to seek support and connect with others.",
+     "q": "According to the talk, what matters more than the number of friends we have?",
+     "a": "The quality of our close relationships",
      "o": [
-      "It pushes us to seek support and connect with others.",
-      "It makes us want to be alone.",
-      "It raises our blood pressure.",
-      "It helps us sleep more deeply."
+      "The quality of our close relationships",
+      "Whether we are married",
+      "How often we use social media",
+      "How popular we were at school"
      ],
-     "why": "Oxytocin is part of the stress response and nudges us towards social contact; it also protects the heart."
+     "why": "It is the quality of close relationships that matters."
     },
     {
-     "q": "In the caring study, what raised the risk of dying by 30%?",
-     "a": "Each major stressful life event, for people who did not help others",
+     "q": "What best predicted how healthy the men would be at 80?",
+     "a": "How satisfied they were with their relationships at 50",
      "o": [
-      "Each major stressful life event, for people who did not help others",
-      "Spending time helping neighbours",
-      "Living alone",
-      "Being over 60"
+      "How satisfied they were with their relationships at 50",
+      "Their cholesterol levels at 50",
+      "Their income at 50",
+      "How much they exercised at 20"
      ],
-     "why": "People who spent time caring for others showed no stress-related increase in risk."
+     "why": "Relationship satisfaction at 50, not cholesterol, predicted healthy ageing."
     },
     {
-     "q": "What does she advise in the Q&A about choosing a stressful job?",
-     "a": "Follow what gives your life meaning and trust yourself to handle the stress.",
+     "q": "What did the happiest retirees do?",
+     "a": "They replaced work colleagues with new friends.",
      "o": [
-      "Follow what gives your life meaning and trust yourself to handle the stress.",
-      "Always choose the calmer job.",
-      "Avoid jobs that involve other people.",
-      "Take the job with the higher salary."
+      "They replaced work colleagues with new friends.",
+      "They moved to a new country.",
+      "They kept working full-time.",
+      "They spent more time alone."
      ],
-     "why": "Chasing meaning is better for health than trying to avoid discomfort."
+     "why": "He says they actively replaced workmates with new playmates."
     }
    ],
    "listen": [
     {
-     "q": "Describe the eight-year study and its surprising finding.",
-     "hint": "How many people? Which belief mattered?",
+     "q": "Describe the study and its two groups of participants.",
+     "hint": "How long? How many men? Which two groups?",
      "keys": [
       [
-       "30,000",
-       "thirty thousand",
-       "eight years",
-       "adults"
+       "75",
+       "seventy-five",
+       "1938"
       ],
       [
-       "believ",
-       "harmful"
+       "724",
+       "harvard"
       ],
       [
-       "43",
-       "lowest",
-       "higher risk"
+       "boston",
+       "poor"
       ]
      ],
      "min": 22,
-     "model": "Researchers followed about 30,000 American adults for eight years. People with high stress had a 43 percent higher risk of dying, but only if they also believed that stress was harmful to their health."
+     "model": "The study has followed the lives of 724 men for 75 years. One group were sophomores at Harvard, and the other group were boys from the poorest neighbourhoods of Boston."
     },
     {
-     "q": "Explain what changed when people learned to see their stress response as helpful.",
-     "hint": "Feelings … heart … blood vessels",
+     "q": "Explain the three big lessons about relationships.",
+     "hint": "loneliness … quality … the brain",
      "keys": [
       [
-       "vessel"
+       "lonel",
+       "isolat",
+       "connect"
       ],
       [
-       "relax"
+       "quality",
+       "conflict"
       ],
       [
-       "confident",
-       "confidence",
-       "less anxious",
-       "energ"
+       "brain",
+       "memor"
       ]
      ],
-     "min": 22,
-     "model": "When participants were taught to see their pounding heart as a sign of energy, they felt more confident and less anxious, and their blood vessels stayed relaxed, a much healthier pattern similar to moments of joy and courage."
+     "min": 25,
+     "model": "First, social connections are good for us and loneliness is toxic. Second, it is the quality of close relationships, not the number, that matters, and high-conflict marriages are very bad for health. Third, good relationships protect our brains and memories."
     },
     {
-     "q": "Explain the role of oxytocin and what the caring study found.",
-     "hint": "Seeking support … 30 per cent …",
+     "q": "What predicted health at 80, and what practical advice does he give?",
+     "hint": "at the age of 50 … screens … family",
      "keys": [
       [
-       "oxytocin"
+       "50",
+       "fifty"
       ],
       [
-       "support",
-       "connect",
-       "help",
-       "caring",
-       "care"
+       "satisf"
       ],
       [
-       "30",
-       "resilien",
-       "no increase"
+       "screen",
+       "walk",
+       "reconcil",
+       "family",
+       "grudge"
       ]
      ],
      "min": 22,
-     "model": "Oxytocin is released when we are stressed and pushes us to seek support and connect with others. In a study of about 1,000 adults, every major stressful event raised the risk of dying by 30 percent, except for people who spent time caring for others."
+     "model": "Cholesterol at fifty did not predict health at eighty, but how satisfied people were with their relationships at fifty did. He suggests replacing screen time with people time and reconciling with family members."
     }
    ],
    "tasks": {
     "syn": {
      "title": "Summarise with precise vocabulary",
      "prompt": "Write a summary of the talk in 100–150 words. Replace every underlined word with a more precise or formal synonym.",
-     "text": "McGonigal [believes] that stress is not always [harmful]. How we [think] about it [changes] its [effect], and [helping] others builds resilience.",
+     "text": "Waldinger [claims] that [close] relationships make people [happier] and [healthier]. [Loneliness], on the other hand, [harms] both body and mind.",
      "words": [
       {
-       "w": "believes",
+       "w": "claims",
        "syn": [
         "contends",
         "maintains",
-        "argues",
-        "is convinced"
+        "asserts",
+        "demonstrates"
        ]
       },
       {
-       "w": "harmful",
+       "w": "close",
        "syn": [
-        "detrimental",
-        "damaging",
-        "injurious",
-        "toxic"
+        "warm",
+        "intimate",
+        "trusting",
+        "secure"
        ]
       },
       {
-       "w": "think",
+       "w": "happier",
        "syn": [
-        "perceive",
-        "view",
-        "regard",
-        "conceive"
+        "more content",
+        "more fulfilled",
+        "more satisfied",
+        "more cheerful"
        ]
       },
       {
-       "w": "changes",
+       "w": "healthier",
        "syn": [
-        "alters",
-        "transforms",
-        "shapes",
-        "modifies"
+        "in better health",
+        "fitter",
+        "more robust",
+        "physically sounder"
        ]
       },
       {
-       "w": "effect",
+       "w": "Loneliness",
        "syn": [
-        "impact",
-        "consequences",
-        "influence",
-        "toll"
+        "isolation",
+        "social isolation",
+        "disconnection",
+        "solitude"
        ]
       },
       {
-       "w": "helping",
+       "w": "harms",
        "syn": [
-        "caring for",
-        "assisting",
-        "supporting",
-        "aiding"
+        "undermines",
+        "damages",
+        "erodes",
+        "impairs"
        ]
       }
      ],
      "min": 100,
-     "model": "Health psychologist Kelly McGonigal confesses that for years she warned people that stress makes them ill, but she now contends that this message may be doing more damage than stress itself. In a study of 30,000 American adults, high stress raised the risk of dying by 43 per cent only among those who regarded stress as detrimental. Participants taught to perceive a pounding heart as energy felt more confident, and their blood vessels stayed relaxed, which suggests that our mindset alters the physical impact of stress. She also describes how oxytocin, released under pressure, drives us to seek company, and a second study showed that people who spent time caring for others showed no rise in stress-related mortality. Caring, she concludes, creates resilience."
+     "model": "Robert Waldinger, the fourth director of the Harvard Study of Adult Development, contends that the secret of a good life lies not in wealth or fame but in our relationships. For 75 years, researchers have followed 724 men, from Harvard students to boys raised in poor Boston tenements, collecting interviews, medical records and brain scans. Their findings are strikingly consistent: people with warm, trusting ties are more content and in better health, and they live longer. Social isolation, by contrast, is toxic, since it undermines physical well-being and accelerates the decline of the brain. Quality matters more than quantity, and secure relationships even protect memory. The good life, he concludes, is built on good relationships."
     },
     "rep": {
      "title": "Formal account in reported speech",
-     "prompt": "Write a formal account of McGonigal's talk for a workplace wellbeing newsletter (110–150 words), in reported speech. Use at least three different reporting verbs and no contractions.",
+     "prompt": "Write a formal account of Waldinger's talk for a college newsletter (110–150 words), in reported speech. Use at least three different reporting verbs and no contractions.",
      "verbs": [
       "explained",
       "stated",
@@ -1609,290 +1594,283 @@
      ],
      "min": 110,
      "starters": [
-      "McGonigal admitted that …",
-      "She explained that …",
-      "She stressed that …"
+      "Waldinger observed that …",
+      "He explained that …",
+      "He stressed that …"
      ],
-     "model": "Kelly McGonigal began by confessing that, for ten years, she had told people that stress made them ill. She admitted that she had changed her mind after reading a study of 30,000 adults. She explained that high stress had increased the risk of dying by 43 per cent, but only for people who believed that stress was harmful. She argued that the way people viewed their racing heart could alter how their body responded, and she pointed out that their blood vessels had stayed relaxed in that case. She stressed that oxytocin was released during stress and encouraged people to seek support. She concluded that caring for others created resilience and that people did not have to face challenges alone."
+     "model": "Robert Waldinger began by observing that, in a recent survey, most young adults had named wealth and fame as their main goals in life. He explained that his team had followed the lives of 724 men for 75 years, which made it one of the longest studies of adult life ever conducted. He stressed that the clearest lesson was that good relationships kept people happier and healthier. He warned that loneliness was toxic and pointed out that living in high-conflict marriages could be very damaging to health. He also noted that the men who had been most satisfied with their relationships at fifty were the healthiest at eighty. He concluded that the good life was built with good relationships."
     },
     "arg": {
      "type": "arg",
      "title": "Argue a position",
-     "prompt": "'Stress is good for us.' Write a formal argument (150–200 words). Use ideas from the talk, present the other side, and give your own view. No contractions.",
+     "prompt": "'Time spent on friendships is more important than time spent building a career.' Write a formal argument (150–200 words). Use ideas from the talk, present the other side, and give your own view. No contractions.",
      "min": 150,
      "starters": [
-      "It is often assumed that …",
+      "It is widely assumed that …",
       "Admittedly, …",
       "On the other hand, …",
       "In my view, …"
      ],
-     "model": "It is often assumed that stress is simply bad for us and that a healthy life is a calm one. Kelly McGonigal challenges this idea, and I largely agree with her. Moreover, her evidence is striking: in a large study, high stress was dangerous only for people who believed it was harmful. Furthermore, when people saw their racing heart as a source of energy, their bodies reacted in a healthier way. On the other hand, it would be naive to claim that all stress is good. Chronic pressure caused by poverty, illness or an unfair employer can damage health whatever our attitude, and nobody should be told to rethink a situation that needs to change. Nevertheless, much of the stress we feel comes from things that matter to us, such as exams, new jobs or caring for family. In my view, therefore, stress is neither good nor bad in itself. What matters is how we interpret it and whether we face it alone or with others."
+     "model": "It is widely assumed that a successful career is the surest route to a good life, and many young people plan their twenties around promotions rather than people. However, the evidence presented by Robert Waldinger suggests that this priority may be mistaken. His study found that close, trusting relationships predicted health in old age better than cholesterol levels did. Moreover, loneliness was linked to earlier physical decline and a shorter life. On the other hand, it would be unrealistic to dismiss work altogether. A stable income pays for housing and healthcare, and a meaningful job can itself be a source of friendship and purpose. Furthermore, financial insecurity can place serious strain on families. Nevertheless, these points do not justify sacrificing relationships for career success, since the two need not compete. In my view, therefore, friendships deserve at least as much deliberate investment as a career, because, unlike a job title, they are what remain when we retire."
     }
    }
   },
   {
-   "title": "The puzzle of motivation",
+   "title": "The danger of a single story",
    "channel": "TED",
-   "speaker": "Dan Pink",
-   "yt": "rrkrvAUbU9Y",
-   "source": "https://www.ted.com/talks/dan_pink_the_puzzle_of_motivation",
-   "length": "18:37",
+   "speaker": "Chimamanda Ngozi Adichie",
+   "yt": "D9Ihs241zeg",
+   "source": "https://www.ted.com/talks/chimamanda_ngozi_adichie_the_danger_of_a_single_story",
+   "length": "19:16",
    "level": "C2",
-   "intro": "A former lawyer builds a witty, evidence-based case that the way most organisations motivate people is out of date. Listen for the candle problem, the studies he cites and his three-part alternative.",
-   "summary": "Dan Pink jokes that he went to law school, did poorly and never practised law, but he wants to make a lawyerly, evidence-based case for rethinking how we run businesses. He presents Karl Duncker's candle problem: you must attach a candle to a wall using tacks, matches and a box, and the solution is to see the box as a platform rather than a container, overcoming functional fixedness. When Sam Glucksberg offered one group cash for speed, that group took about three and a half minutes longer on average. When the tacks were placed outside the box, making the task obvious, the rewarded group did better. Pink argues that if-then rewards narrow our focus, which helps with simple tasks with clear rules but hurts creative, conceptual work, and that this finding has been replicated for about forty years. He cites a study by Dan Ariely and colleagues at MIT, repeated in Madurai, India, where larger rewards led to worse performance once even basic cognitive skill was involved, and a London School of Economics review of 51 pay-for-performance studies. He calls this a mismatch between what science knows and what business does. Instead, he proposes a new approach built on intrinsic motivation: autonomy, mastery and purpose. His examples include Atlassian's FedEx Days, when engineers get 24 hours to work on anything and deliver it the next day, Google's 20 per cent time, results-only work environments with no fixed schedules, and the success of Wikipedia, made by unpaid volunteers, over Microsoft's paid, professionally managed Encarta.",
+   "intro": "The Nigerian novelist Chimamanda Ngozi Adichie explains how hearing only one story about a person, a place or a people leads to misunderstanding, using funny and moving examples from her own life.",
+   "summary": "Adichie grew up on a university campus in eastern Nigeria and read mostly British and American children's books, so when she began writing at about seven, her characters were white, played in the snow, ate apples and drank ginger beer, things she had never experienced. Discovering African writers such as Chinua Achebe and Camara Laye showed her that people like her could exist in literature. As a child she knew only that the family of Fide, the family's houseboy, was poor; when she visited his village and his mother showed her a beautiful basket his brother had made, she was startled, because poverty had been her single story of them. At 19, studying in the United States, her roommate was surprised that she spoke English so well, asked to hear her 'tribal music' and was disappointed by her Mariah Carey tape, and assumed she could not use a stove; the roommate pitied her before meeting her, because her single story of Africa was one of catastrophe. A professor told her that her novel was not 'authentically African', and when a student said it was a shame that Nigerian men were abusers like a character in her book, she replied that she had read American Psycho and that it was a shame young Americans were serial killers. On a trip to Mexico she felt ashamed when she realised that she had absorbed a single story of Mexicans from American debates about immigration. She links the single story to power, using the Igbo word nkali, 'to be greater than another', and argues that stereotypes are not necessarily untrue but are incomplete, that they rob people of dignity and stress how we are different rather than similar, and that when we reject the single story we regain a kind of paradise.",
    "vocab": [
     {
-     "w": "functional fixedness",
-     "m": "the tendency to see an object only in terms of its usual function"
+     "w": "impressionable",
+     "m": "easily influenced, especially because young or inexperienced"
     },
     {
-     "w": "if-then reward",
-     "m": "a reward promised on condition: if you do this, then you get that"
+     "w": "stereotype",
+     "m": "a fixed, oversimplified idea of what a type of person or place is like"
     },
     {
-     "w": "intrinsic motivation",
-     "m": "the drive to do something because it is interesting or meaningful in itself"
+     "w": "pity",
+     "m": "a feeling of sorrow for someone, often mixed with a sense of superiority"
     },
     {
-     "w": "autonomy",
-     "m": "the freedom to direct your own work and life"
+     "w": "catastrophe",
+     "m": "a sudden event causing great suffering or damage"
     },
     {
-     "w": "mastery",
-     "m": "the urge to get better and better at something that matters"
+     "w": "dispossess",
+     "m": "to take away someone's land, property or rights"
     },
     {
-     "w": "folklore",
-     "m": "traditional beliefs that people accept without checking whether they are true"
+     "w": "dignity",
+     "m": "the quality of being worthy of respect"
     }
    ],
    "questions": [
     {
-     "q": "How does Pink describe his own legal career?",
-     "a": "He did poorly at law school and never practised law.",
+     "q": "What were the characters in Adichie's childhood stories like?",
+     "a": "Foreign: they played in the snow and ate apples.",
      "o": [
-      "He did poorly at law school and never practised law.",
-      "He was a successful judge for twenty years.",
-      "He left law to become an economist.",
-      "He still works as a lawyer part-time."
+      "Foreign: they played in the snow and ate apples.",
+      "Nigerian children from her campus.",
+      "Animals that could talk.",
+      "Members of her own family."
      ],
-     "why": "He opens with this self-deprecating confession before making his lawyerly case."
+     "why": "She copied the British and American books she read, although she had never seen snow."
     },
     {
-     "q": "What is the solution to the candle problem?",
-     "a": "Empty the box, tack it to the wall and use it as a platform.",
+     "q": "What changed her idea of what books could be about?",
+     "a": "Discovering African writers such as Chinua Achebe",
      "o": [
-      "Empty the box, tack it to the wall and use it as a platform.",
-      "Melt the candle and stick it to the wall.",
-      "Push the tacks straight through the candle.",
-      "Light the candle and hold it."
+      "Discovering African writers such as Chinua Achebe",
+      "Moving to the United States",
+      "A teacher who banned foreign books",
+      "Watching Nigerian films"
      ],
-     "why": "The trick is to see the box as more than a container for tacks."
+     "why": "African writers showed her that people like her could exist in literature."
     },
     {
-     "q": "In Glucksberg's first experiment, what happened to the group offered money?",
-     "a": "They took about three and a half minutes longer.",
+     "q": "What surprised her when she visited Fide's village?",
+     "a": "His brother had made a beautiful basket.",
      "o": [
-      "They took about three and a half minutes longer.",
-      "They solved it twice as fast.",
-      "They refused to take part.",
-      "They performed exactly the same."
+      "His brother had made a beautiful basket.",
+      "His family was richer than hers.",
+      "Fide had written a novel.",
+      "The village had a large library."
      ],
-     "why": "The incentive slowed them down on a task that needed creative thinking."
+     "why": "She had only ever heard that the family was poor."
     },
     {
-     "q": "What changed when the tacks were placed outside the box?",
-     "a": "The rewarded group did better, because the task became simple.",
+     "q": "What did her American roommate assume about her?",
+     "a": "That she did not know how to use a stove",
      "o": [
-      "The rewarded group did better, because the task became simple.",
-      "Nobody could solve the problem.",
-      "Both groups gave up.",
-      "The control group won easily."
+      "That she did not know how to use a stove",
+      "That she was a famous writer",
+      "That she was from Mexico",
+      "That she disliked American music"
      ],
-     "why": "With an obvious solution, a narrowed focus helps rather than hurts."
+     "why": "The roommate also expected 'tribal music' and was surprised by her English."
     },
     {
-     "q": "What did the MIT study find?",
-     "a": "Bigger rewards led to worse results once basic cognitive skill was needed.",
+     "q": "Why did a professor criticise her novel?",
+     "a": "He said it was not 'authentically African'.",
      "o": [
-      "Bigger rewards led to worse results once basic cognitive skill was needed.",
-      "Bigger rewards always improved results.",
-      "Rewards had no effect on mechanical tasks.",
-      "Only small rewards hurt performance."
+      "He said it was not 'authentically African'.",
+      "He thought it was too long.",
+      "He disliked its ending.",
+      "He said it was too sad."
      ],
-     "why": "Higher pay helped only with purely mechanical tasks."
+     "why": "Her characters were educated, middle-class people, which did not fit his idea of Africa."
     },
     {
-     "q": "What are the three elements of the approach Pink proposes?",
-     "a": "Autonomy, mastery and purpose",
+     "q": "Why did she feel ashamed in Mexico?",
+     "a": "She realised she had absorbed a single story about Mexicans.",
      "o": [
-      "Autonomy, mastery and purpose",
-      "Money, status and security",
-      "Rules, rewards and punishments",
-      "Speed, focus and competition"
+      "She realised she had absorbed a single story about Mexicans.",
+      "She could not speak Spanish.",
+      "She got lost in the city.",
+      "She was rude to a shopkeeper."
      ],
-     "why": "These are the building blocks of intrinsic motivation in his talk."
+     "why": "American debates about immigration had shaped her view of Mexicans."
     },
     {
-     "q": "What happens on Atlassian's FedEx Days?",
-     "a": "Engineers have 24 hours to work on anything they like and deliver it the next day.",
+     "q": "What does the Igbo word 'nkali' relate to?",
+     "a": "Power: being greater than another",
      "o": [
-      "Engineers have 24 hours to work on anything they like and deliver it the next day.",
-      "Staff deliver parcels for a charity.",
-      "Managers set extra-tight deadlines.",
-      "Teams compete for a large cash prize."
+      "Power: being greater than another",
+      "A traditional story",
+      "Friendship between neighbours",
+      "A kind of basket"
      ],
-     "why": "The name comes from the idea of delivering something overnight."
+     "why": "She uses nkali to explain how power shapes which stories are told."
     },
     {
-     "q": "Why does Pink contrast Wikipedia with Encarta?",
-     "a": "To show that volunteers driven by enjoyment beat a paid, managed project",
+     "q": "According to Adichie, what is the problem with stereotypes?",
+     "a": "They are incomplete.",
      "o": [
-      "To show that volunteers driven by enjoyment beat a paid, managed project",
-      "To criticise online encyclopedias",
-      "To show that Microsoft paid its writers too little",
-      "To argue that printed books are better"
+      "They are incomplete.",
+      "They are always false.",
+      "They are too complicated.",
+      "They only exist in literature."
      ],
-     "why": "No economist would have predicted that the unpaid model would win."
+     "why": "She argues that stereotypes are not necessarily untrue, but they are incomplete."
     }
    ],
    "listen": [
     {
-     "q": "Explain the candle problem and what happened when rewards were offered.",
-     "hint": "The box … functional fixedness … three and a half minutes",
+     "q": "Explain what she learned from Fide's family.",
+     "hint": "What did she know about them? What did she see?",
      "keys": [
       [
-       "candle"
+       "poor",
+       "poverty"
       ],
       [
-       "box",
-       "platform"
+       "basket"
       ],
       [
-       "longer",
-       "slower",
-       "three and a half",
-       "3.5"
+       "single story",
+       "only",
+       "one story"
       ]
      ],
-     "min": 27,
-     "model": "In the candle problem people must fix a candle to a wall, and the trick is to see the box of tacks as a platform. When Glucksberg offered cash to one group for speed, they actually took about three and a half minutes longer than the others."
+     "min": 25,
+     "model": "Adichie only knew that Fide's family was poor, so she pitied them. When she saw the beautiful basket his brother had made, she realised that poverty had been her single story about them."
     },
     {
-     "q": "Summarise the MIT study and what Pink calls the mismatch.",
-     "hint": "Mechanical versus cognitive … science versus business",
+     "q": "Describe her American roommate's reaction to her.",
+     "hint": "English … music … stove … pity",
      "keys": [
       [
-       "mit",
-       "ariely"
+       "english"
       ],
       [
-       "mechanical",
-       "cognitive"
+       "music",
+       "mariah",
+       "stove"
       ],
       [
-       "mismatch",
-       "science",
-       "business"
+       "pity",
+       "catastroph",
+       "single story"
       ]
      ],
-     "min": 27,
-     "model": "Researchers at MIT found that larger rewards improved purely mechanical tasks, but once even basic cognitive skill was needed they led to poorer performance. Pink calls the gap between this science and what business actually does a mismatch."
+     "min": 25,
+     "model": "Her American roommate was surprised that she spoke English so well, asked to hear her tribal music and assumed she could not use a stove. She felt pity for Adichie because she had a single story of Africa."
     },
     {
-     "q": "Define autonomy, mastery and purpose, and give one company example from the talk.",
-     "hint": "Three definitions + one company",
+     "q": "What does she say about power and stereotypes?",
+     "hint": "nkali … incomplete … dignity",
      "keys": [
       [
-       "autonomy"
+       "power",
+       "nkali"
       ],
       [
-       "mastery"
+       "incomplete",
+       "not untrue",
+       "not false"
       ],
       [
-       "purpose"
-      ],
-      [
-       "atlassian",
-       "google",
-       "fedex",
-       "20",
-       "results only",
-       "rowe"
+       "dignity"
       ]
      ],
-     "min": 27,
-     "model": "Autonomy is the urge to direct our own lives, mastery is the desire to get better at something that matters, and purpose is the wish to serve something larger than ourselves. For example, Atlassian lets engineers spend twenty-four hours on any project they choose."
+     "min": 28,
+     "model": "She argues that the single story is linked to power, which decides who tells stories and how they are told. Stereotypes are not necessarily untrue, but they are incomplete, and they rob people of their dignity."
     }
    ],
    "tasks": {
     "syn": {
      "title": "Summarise with sophisticated synonyms",
      "prompt": "Write a summary of the talk in 120–170 words. Replace every underlined word with a precise, sophisticated synonym.",
-     "text": "Pink [argues] that [rewards] often [hurt] [creative] work, and that [businesses] should [rely] on intrinsic motivation.",
+     "text": "Adichie [warns] that a single story [creates] stereotypes. Such stereotypes are not [false] but [incomplete], and they [rob] people of their [dignity].",
      "words": [
       {
-       "w": "argues",
+       "w": "warns",
        "syn": [
+        "cautions",
         "contends",
-        "maintains",
-        "insists",
-        "asserts"
+        "argues",
+        "alerts us"
        ]
       },
       {
-       "w": "rewards",
+       "w": "creates",
        "syn": [
-        "incentives",
-        "bonuses",
-        "carrots",
-        "inducements"
+        "breeds",
+        "generates",
+        "fosters",
+        "engenders",
+        "produces"
        ]
       },
       {
-       "w": "hurt",
+       "w": "false",
        "syn": [
-        "impair",
-        "undermine",
-        "damage",
-        "hamper",
-        "sabotage"
+        "untrue",
+        "inaccurate",
+        "baseless",
+        "unfounded"
        ]
       },
       {
-       "w": "creative",
+       "w": "incomplete",
        "syn": [
-        "inventive",
-        "imaginative",
-        "conceptual",
-        "innovative"
+        "partial",
+        "fragmentary",
+        "one-sided",
+        "lacking"
        ]
       },
       {
-       "w": "businesses",
+       "w": "rob",
        "syn": [
-        "companies",
-        "firms",
-        "organisations",
-        "organizations",
-        "employers"
+        "deprive",
+        "strip",
+        "divest"
        ]
       },
       {
-       "w": "rely",
+       "w": "dignity",
        "syn": [
-        "depend",
-        "draw",
-        "count"
+        "self-respect",
+        "humanity",
+        "self-worth",
+        "worth"
        ]
       }
      ],
      "min": 120,
-     "model": "Dan Pink, a self-confessed failed lawyer, contends that there is a mismatch between what science knows and what companies do. He begins with Duncker's candle problem, which can only be solved by overcoming functional fixedness and seeing the box of tacks as a platform. When Sam Glucksberg offered participants cash incentives, they took around three and a half minutes longer than the control group. Such if-then carrots work well for simple, mechanical tasks with a clear set of rules, but they tend to impair inventive, conceptual thinking, as studies at MIT and in India also suggest. Instead of the traditional stick-and-carrot model, Pink maintains that firms should depend on intrinsic motivation, built on autonomy, mastery and purpose. Atlassian's FedEx Days, Google's twenty per cent time and the triumph of Wikipedia over Encarta illustrate his point."
+     "model": "In this witty yet profound talk, the Nigerian novelist Chimamanda Ngozi Adichie cautions that a single story breeds stereotypes. As a child reading British and American books, she filled her own stories with snow and ginger beer, until African writers showed her that her world belonged in literature too. She recalls pitying the family of Fide, her family's houseboy, until a beautifully woven basket revealed how one-sided her view had been. Later, an American roommate greeted her with well-meaning condescension, and Adichie herself was ashamed to discover, on a visit to Mexico, that she had absorbed a narrow image of Mexicans. Drawing on the Igbo concept of nkali, she links such narratives to power. Stereotypes, she insists, are seldom entirely untrue, merely partial, yet they deprive people of their self-respect and emphasise difference over shared humanity."
     },
     "rep": {
      "title": "Formal account in reported speech",
-     "prompt": "Write a formal account of Pink's talk for a management newsletter (130–170 words), in reported speech. Use at least three different reporting verbs and no contractions.",
+     "prompt": "Write a formal account of Adichie's talk for a literary magazine (130–170 words), in reported speech. Use at least three different reporting verbs and no contractions.",
      "verbs": [
       "explained",
       "stated",
@@ -1930,29 +1908,35 @@
      ],
      "min": 130,
      "starters": [
-      "Pink confessed that …",
-      "He contended that …",
-      "He acknowledged that …"
+      "Adichie recalled that …",
+      "She admitted that …",
+      "She contended that …"
      ],
-     "model": "Dan Pink began by confessing that he had done poorly at law school and had never practised law. He contended that there was a mismatch between what science knew and what business did. He described the candle problem and explained that people who had been offered money had taken three and a half minutes longer to solve it. He acknowledged that such incentives worked well for simple tasks with clear rules, but he insisted that they could dull thinking when a task required creativity. He highlighted a study at MIT, which had found that larger bonuses had led to poorer performance once even basic cognitive skill was involved. He proposed a new approach built on autonomy, mastery and purpose, and he concluded that this could strengthen organisations and might even change the world."
+     "model": "Chimamanda Ngozi Adichie began by explaining that, as a young girl in Nigeria, she had written stories about white children who played in the snow, because those were the only characters she had met in books. She described how discovering African writers had shown her that people like her could also appear in literature. She admitted that she had once seen her family's houseboy only through his poverty, and she confessed that she had felt ashamed in Mexico when she realised that she had accepted a narrow image of Mexicans. She observed that her American roommate had pitied her before they had even met. She contended that the single story was closely connected to power, and she stressed that stereotypes were not necessarily untrue but were always incomplete. She concluded that rejecting the single story would allow people to regain a form of paradise."
     },
     "arg": {
      "type": "arg",
      "title": "Argue a position",
-     "prompt": "'Companies should stop paying performance bonuses.' Write a formal argument (200–260 words). Use ideas from the talk, present the other side, and give your own view. No contractions.",
+     "prompt": "'We can never truly understand a culture that we know only from books and screens.' Write a formal argument (200–260 words). Use ideas from the talk, present the other side, and give your own view. No contractions.",
      "min": 200,
      "starters": [
-      "It is widely assumed that …",
-      "Admittedly, critics …",
-      "Nevertheless, …",
-      "I would argue that …"
+      "It is often claimed that …",
+      "Admittedly, …",
+      "Critics of this view would argue that …",
+      "To my mind, …"
      ],
-     "model": "It is widely assumed that money is the most powerful way to motivate employees, and performance bonuses remain standard practice in many companies. Dan Pink, however, presents persuasive evidence that if-then incentives often backfire, and I would argue that companies should largely abandon them for creative work. Firstly, research from Glucksberg to MIT suggests that the prospect of a bonus narrows attention, which is precisely what conceptual work cannot afford. Moreover, bonuses quietly change the meaning of a task: work that might have been interesting becomes something done for a prize. Furthermore, they encourage employees to chase targets rather than quality, sometimes at the expense of colleagues or customers. Admittedly, critics have a fair point. For routine, mechanical jobs with clear rules, the same studies show that incentives can raise output, and some staff see bonuses as well-earned recognition. Abolishing them overnight could also feel like a pay cut and damage trust. Nevertheless, these objections argue for reform rather than preservation. Organisations could pay people fairly in their base salary, taking the issue of money off the table, and then invest in autonomy, opportunities for mastery and a sense of purpose. Therefore, while bonuses may keep a limited place in purely mechanical roles, they should no longer be the default. To my mind, a company that trusts its people will ultimately get more from them than one that tries to buy their effort."
+     "model": "It is often claimed that a culture can only be understood from the inside, and that books, films and news reports offer nothing more than a tourist's glimpse. Adichie's talk lends this view considerable weight. As a child, she absorbed so many foreign novels that she believed stories had to be about snow and apples, and as an adult she discovered that American media had given her a distorted picture of Mexico. Moreover, her roommate's assumptions show how secondhand images can harden into condescension. Critics of this view would argue, however, that it sets the bar impossibly high. Very few people can live in more than one or two countries, and literature is precisely how most of us meet lives unlike our own. Furthermore, Adichie herself was transformed by reading Achebe and Laye, which suggests that books can widen understanding as powerfully as they narrow it. Nevertheless, the problem she identifies is not reading as such, but reading only one kind of story. Therefore, the crucial variable is not whether our knowledge comes from books or from experience, but whether it is plural. In my view, a person who reads widely, questions who is telling each story and remains open to correction can understand a great deal about a culture without ever visiting it, although that understanding will always remain provisional. Consequently, the honest position is humility rather than despair: we can learn much from books and screens, provided we never mistake one story for the whole truth."
     }
    }
   }
  ],
  "past": [
+  {
+   "week": "2026-W46",
+   "title": "How to practice effectively...for just about anything",
+   "yt": "f2O6mQkFiiw",
+   "doc": "https://claude.ai/code/artifact/10ce6177-c180-4273-9c2e-a8796219dcda"
+  },
   {
    "week": "2026-W45",
    "title": "The benefits of good posture",
@@ -1978,5 +1962,5 @@
    "doc": "https://claude.ai/code/artifact/b22ef9e7-f91f-4179-9aa9-8c602ccc5764"
   }
  ],
- "doc": "https://claude.ai/code/artifact/10ce6177-c180-4273-9c2e-a8796219dcda"
+ "doc": "https://claude.ai/code/artifact/729f0aca-3046-4842-ba8b-3efb2ba91ce1"
 }

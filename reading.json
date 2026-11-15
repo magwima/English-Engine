@@ -1,1079 +1,1076 @@
 {
- "week": "2026-W46",
- "title": "One towel instead of three",
+ "week": "2026-W47",
+ "title": "Shh! Why your plans might work better in secret",
  "level": "B1–B2",
  "minutes": 6,
- "intro": "A magazine-style article about small habits and waste, on the same topic as this week's video. Marta Nowak is a made-up character; the text was written for Psotek English",
+ "intro": "A magazine-style article about sharing our goals with other people, on the same topic as this week's video. Kasia is a made-up character; the text was written for Psotek English",
  "paras": [
-  "Think about the last time you washed your hands in a public toilet. How many paper towels did you take? Two? Three? Most of us do not even think about it. We pull, we dry, we throw the towels in the bin and walk away. But small habits like this, repeated by millions of people every day, can create a surprising amount of waste.",
-  "Marta Nowak, who manages a busy office building in Kraków, decided to find out how much paper her building used. 'I counted the boxes we ordered,' she says, 'and I was shocked. We were buying paper towels every week, and most of them went straight into the bin after a few seconds.' Her problem is a common one in offices, schools and shopping centres.",
-  "Marta did not want to remove the towels or pay for expensive hand dryers. Instead, she tried something simpler. She put a small poster above every sink with just two words: shake and fold. The idea is to shake your wet hands over the sink about a dozen times, and then fold one towel in half before you dry them. A folded towel absorbs more water, so one is usually enough.",
-  "At first, some people laughed at the posters, and a few colleagues said the idea was silly. But after a month, the building was ordering far fewer boxes of towels, and the bins in the washrooms were no longer full by lunchtime. The cleaners were happy, too, because they had less rubbish to carry out every evening. 'Nobody complained that their hands were wet,' Marta says with a smile.",
-  "Of course, paper towels are only a small part of the waste problem. But changing one tiny habit can make people notice others: the extra plastic bag, the coffee cup used for five minutes, the lights left on in an empty room. As Marta puts it, 'You do not have to save the planet in one day. You can start by using one towel instead of three.'"
+  "Every January, social media fills up with promises. People announce that they are going to run a marathon, learn Spanish or finally write that novel. Friends reply with hearts, thumbs up and messages like 'You can do it!' It feels wonderful. But by February, many of those plans have quietly disappeared, and nobody mentions them again.",
+  "Why does this happen? One possible explanation is that talking about a goal can give us a small reward too early. When people praise our plan, we enjoy a feeling of success before we have done any real work. For some people, that warm feeling is enough, and the motivation to start slowly fades. Psychologists have discussed this idea for many years, and it may explain why so many good intentions never become real habits.",
+  "Kasia, a 24-year-old nurse from Gdańsk, knows this feeling well. 'Last year I told everyone I was going to learn the guitar,' she says. 'I talked about it for weeks. I even bought a guitar. Then I played it twice.' This year she tried something different. She decided to practise English every evening and told nobody. 'It felt strange at first,' she admits, 'but I wanted the result, not the applause.' Six months later, she passed an important exam.",
+  "Of course, keeping quiet is not the only answer. Some people really need support from others, especially when a goal is difficult, like giving up smoking. The trick may be how you share it. Instead of saying, 'I'm going to get fit!', you could say, 'I want to get fit, so I'm going to the gym three times a week. Please ask me every Friday if I went.' This way, the conversation is about the hard work, not the dream.",
+  "So, the next time you have a big plan, try a small experiment. Keep it to yourself for a month, or share only the boring details. You might be surprised by how much more you get done when nobody is clapping. If it works, you can always tell everyone later, when there is something real to celebrate."
  ],
  "gloss": [
   {
-   "w": "habit",
-   "m": "something you do often, usually without thinking about it"
+   "w": "announce",
+   "m": "to tell people something publicly"
   },
   {
-   "w": "bin",
-   "m": "a container for rubbish"
+   "w": "praise",
+   "m": "to say that someone has done something well"
   },
   {
-   "w": "sink",
-   "m": "the bowl in a bathroom or kitchen where you wash your hands or dishes"
+   "w": "motivation",
+   "m": "the wish or energy to do something"
   },
   {
-   "w": "absorb",
-   "m": "to take in liquid, like a sponge"
+   "w": "fade",
+   "m": "to slowly become weaker and then disappear"
   },
   {
-   "w": "rubbish",
-   "m": "things that people throw away"
+   "w": "applause",
+   "m": "people clapping their hands to show they like something"
   }
  ],
  "tfng": [
   {
-   "s": "The writer says most people do not think about how many towels they take.",
+   "s": "Many people share their plans online in January.",
    "a": "T",
-   "why": "\"Most of us do not even think about it.\""
+   "why": "\"Every January, social media fills up with promises.\""
   },
   {
-   "s": "Marta manages an office building in Warsaw.",
+   "s": "Kasia played her guitar every day last year.",
    "a": "F",
-   "why": "Her building is in Kraków."
+   "why": "\"Then I played it twice.\""
   },
   {
-   "s": "Marta decided to pay for new hand dryers.",
+   "s": "Kasia told her friends about her English practice.",
    "a": "F",
-   "why": "\"Marta did not want to remove the towels or pay for expensive hand dryers.\""
+   "why": "She \"told nobody\"."
   },
   {
-   "s": "The posters had two words on them.",
-   "a": "T",
-   "why": "\"just two words: shake and fold\""
-  },
-  {
-   "s": "After the change, the cleaners had more rubbish to carry out.",
-   "a": "F",
-   "why": "\"they had less rubbish to carry out every evening\""
-  },
-  {
-   "s": "Marta's company now sells the posters to other offices.",
+   "s": "Kasia's exam took place in Gdańsk.",
    "a": "NG",
-   "why": "The text does not say anything about selling the posters."
+   "why": "The text says she passed an important exam, but not where it took place."
+  },
+  {
+   "s": "The writer thinks nobody should ever share a goal.",
+   "a": "F",
+   "why": "\"keeping quiet is not the only answer. Some people really need support\""
+  },
+  {
+   "s": "Giving up smoking is given as an example of a difficult goal.",
+   "a": "T",
+   "why": "\"especially when a goal is difficult, like giving up smoking\""
   }
  ],
  "mc": [
   {
-   "q": "How did Marta find out how much paper the building used?",
-   "a": "She counted the boxes they ordered.",
+   "q": "According to the article, why can talking about a goal be a problem?",
+   "a": "We feel successful before doing any work.",
    "o": [
-    "She counted the boxes they ordered.",
-    "She asked the cleaners.",
-    "She weighed the bins.",
-    "She read a report from the city."
+    "We feel successful before doing any work.",
+    "Our friends do not believe us.",
+    "It takes too much time.",
+    "Other people copy our plans."
    ],
-   "why": "\"I counted the boxes we ordered\""
+   "why": "\"we enjoy a feeling of success before we have done any real work\""
   },
   {
-   "q": "Why is one folded towel usually enough?",
-   "a": "It absorbs more water.",
+   "q": "What did Kasia buy last year?",
+   "a": "A guitar",
    "o": [
-    "It is bigger.",
-    "It absorbs more water.",
-    "It is made of recycled paper.",
-    "It dries more quickly."
+    "A guitar",
+    "An English book",
+    "Running shoes",
+    "A gym ticket"
    ],
-   "why": "\"A folded towel absorbs more water, so one is usually enough.\""
+   "why": "\"I even bought a guitar.\""
   },
   {
-   "q": "What happened after a month?",
-   "a": "The building ordered far fewer boxes of towels.",
+   "q": "What does the writer suggest saying when you share a goal?",
+   "a": "Describe the work you will do and ask someone to check on you.",
    "o": [
-    "The building ordered far fewer boxes of towels.",
-    "People complained about wet hands.",
-    "Marta took the posters down.",
-    "The office installed hand dryers."
+    "Describe the work you will do and ask someone to check on you.",
+    "Say that the goal is easy.",
+    "Post a photo of the result.",
+    "Tell only your family."
    ],
-   "why": "\"the building was ordering far fewer boxes of towels\""
+   "why": "\"I'm going to the gym three times a week. Please ask me every Friday if I went.\""
   },
   {
-   "q": "What is the main message of the last paragraph?",
-   "a": "Changing one small habit can help us notice other waste.",
+   "q": "What is the main idea of the article?",
+   "a": "Keeping plans private, or sharing only the boring details, can help us finish them.",
    "o": [
-    "Changing one small habit can help us notice other waste.",
-    "Paper towels are the biggest waste problem.",
-    "Offices should ban plastic bags.",
-    "Saving the planet is impossible."
+    "Keeping plans private, or sharing only the boring details, can help us finish them.",
+    "Social media helps everyone reach their goals.",
+    "New Year is the best time to start a plan.",
+    "Nurses have no time for hobbies."
    ],
-   "why": "\"changing one tiny habit can make people notice others\""
+   "why": "\"Keep it to yourself for a month, or share only the boring details.\""
   }
  ],
  "words": [
   {
-   "q": "In paragraph 1, \"walk away\" means…",
-   "a": "leave",
+   "q": "In paragraph 1, \"quietly disappeared\" means…",
+   "a": "stopped without anyone noticing",
    "o": [
-    "leave",
-    "run quickly",
-    "come back",
-    "stand still"
+    "stopped without anyone noticing",
+    "became very loud",
+    "were finished successfully",
+    "were stolen"
    ]
   },
   {
-   "q": "In paragraph 2, \"went straight into the bin\" means…",
-   "a": "were thrown away immediately",
+   "q": "In paragraph 2, \"slowly fades\" means…",
+   "a": "gradually becomes weaker",
    "o": [
-    "were thrown away immediately",
-    "were put in a drawer",
-    "were used again",
-    "were sent back to the shop"
+    "gradually becomes weaker",
+    "quickly grows stronger",
+    "stays the same",
+    "changes colour"
    ]
   },
   {
-   "q": "In paragraph 4, \"by lunchtime\" means…",
-   "a": "not later than lunchtime",
+   "q": "In paragraph 3, \"not the applause\" means…",
+   "a": "not the praise from other people",
    "o": [
-    "not later than lunchtime",
-    "after lunch",
-    "only during lunch",
-    "during the night"
+    "not the praise from other people",
+    "not the money",
+    "not the music",
+    "not the exam"
    ]
   },
   {
-   "q": "In paragraph 5, \"As Marta puts it\" means…",
-   "a": "As Marta says it",
+   "q": "In paragraph 4, \"The trick\" means…",
+   "a": "the clever way to do it",
    "o": [
-    "As Marta says it",
-    "As Marta writes it on a poster",
-    "As Marta disagrees",
-    "As Marta puts it on the table"
+    "the clever way to do it",
+    "a magic show",
+    "a lie to friends",
+    "a difficult problem"
    ]
   }
  ],
  "respond": {
-  "prompt": "Write 60–100 words: Which small habit creates waste at home, at school or at work? What could you change, and do you think other people would follow you?",
+  "prompt": "Write 60–100 words: Do you usually tell people about your plans? Describe a goal you have and say whether you will share it, and why.",
   "min": 60,
   "max": 100
  },
  "levels": [
   {
-   "title": "What is in Ola's bag?",
+   "title": "A visit to Grandma's house",
    "level": "A1",
    "minutes": 3,
    "tfOnly": true,
-   "intro": "An easy text about a student and her very big bag, like Anna's bag in this week's video. Ola and Tomek are made-up people; the text was written for Psotek English",
+   "intro": "An easy story about the rooms in a house, on the same topic as this week's video. Zosia and her grandma are made-up people; the text was written for Psotek English",
    "paras": [
-    "Ola is a student. She is twenty years old, and she lives in Rzeszów. Every day, she goes to class with her big green bag.",
-    "What is in the bag? There is a book, a pen and a small notebook. There is a phone, a water bottle and an apple. There are keys too.",
-    "Today, Ola's friend Tomek needs a pen. 'Can I have a pen, please?' he asks. Ola looks in her bag. She finds a book, a map of the city and an umbrella. But where is the pen?",
-    "Ola takes everything out of the bag. The pen is at the bottom, under the umbrella! Tomek laughs. 'Your bag is very big,' he says. 'It is like a house!'"
+    "Zosia is ten years old. Every Sunday, she visits her grandma. Grandma lives in a small yellow house near the river.",
+    "The kitchen is Zosia's favourite room. Grandma cooks soup there, and they eat together at a big wooden table. The kitchen is warm, and it smells good.",
+    "After lunch, they go to the living room. Grandma sits in her old green chair and relaxes. Zosia reads a book on the sofa. The cat sleeps next to the window.",
+    "The bathroom and the bedrooms are upstairs. Today Zosia cannot see Grandma. 'Grandma, where are you?' she calls. 'I am in the bedroom!' Grandma answers. 'Come upstairs, please.' On the bed, there is a new blue jumper for Zosia."
    ],
    "gloss": [
     {
-     "w": "bag",
-     "m": "you carry your things in it"
+     "w": "grandma",
+     "m": "your mother's or father's mother"
     },
     {
-     "w": "notebook",
-     "m": "a small book with empty pages; you write in it"
+     "w": "wooden",
+     "m": "made of wood"
     },
     {
-     "w": "keys",
-     "m": "small metal things; they open a door"
+     "w": "smells",
+     "m": "you notice it with your nose"
     },
     {
-     "w": "umbrella",
-     "m": "you hold it over your head when it rains"
+     "w": "sofa",
+     "m": "a long, soft seat for two or three people"
     },
     {
-     "w": "bottom",
-     "m": "the lowest part of something"
+     "w": "jumper",
+     "m": "a warm piece of clothing for the top of your body"
     }
    ],
    "tfng": [
     {
-     "s": "Ola is a student.",
+     "s": "Zosia visits her grandma every Sunday.",
      "a": "T",
-     "why": "\"Ola is a student.\""
+     "why": "\"Every Sunday, she visits her grandma.\""
     },
     {
-     "s": "Ola's bag is small.",
+     "s": "Grandma's house is big.",
      "a": "F",
-     "why": "She has a \"big green bag\"."
+     "why": "Grandma lives in a \"small yellow house\"."
     },
     {
-     "s": "There is an apple in the bag.",
+     "s": "Zosia and Grandma eat in the kitchen.",
      "a": "T",
-     "why": "\"There is a phone, a water bottle and an apple.\""
+     "why": "\"they eat together at a big wooden table\" in the kitchen."
     },
     {
-     "s": "Tomek needs a book.",
+     "s": "The cat sleeps on the sofa.",
      "a": "F",
-     "why": "Tomek needs a pen."
+     "why": "\"The cat sleeps next to the window.\" Zosia is on the sofa."
     },
     {
-     "s": "The pen is under the umbrella.",
+     "s": "The bedrooms are upstairs.",
      "a": "T",
-     "why": "\"The pen is at the bottom, under the umbrella!\""
+     "why": "\"The bathroom and the bedrooms are upstairs.\""
     }
    ],
    "mc": [
     {
-     "q": "What colour is Ola's bag?",
-     "a": "Green",
+     "q": "What colour is Grandma's house?",
+     "a": "Yellow",
      "o": [
+      "Yellow",
       "Green",
-      "Red",
-      "Black"
+      "Blue"
      ],
-     "why": "\"her big green bag\""
+     "why": "\"a small yellow house near the river\""
     },
     {
-     "q": "What does Tomek want?",
-     "a": "A pen",
+     "q": "What does Grandma do in the living room?",
+     "a": "She relaxes in her chair.",
      "o": [
-      "A map",
-      "A pen",
-      "An apple"
+      "She cooks soup.",
+      "She relaxes in her chair.",
+      "She reads a book."
      ],
-     "why": "\"Can I have a pen, please?\""
+     "why": "\"Grandma sits in her old green chair and relaxes.\""
     },
     {
-     "q": "Where is the pen?",
-     "a": "At the bottom of the bag",
+     "q": "Where is Grandma when Zosia calls?",
+     "a": "In the bedroom",
      "o": [
-      "At the bottom of the bag",
-      "In Tomek's hand",
-      "On the table"
+      "In the kitchen",
+      "In the bedroom",
+      "In the garden"
      ],
-     "why": "\"The pen is at the bottom, under the umbrella!\""
+     "why": "\"I am in the bedroom!\""
     }
    ],
    "words": [
     {
-     "q": "In paragraph 2, \"There are keys too\" means…",
-     "a": "There are also keys.",
+     "q": "In paragraph 2, \"favourite room\" means…",
+     "a": "the room she likes best",
      "o": [
-      "There are also keys.",
-      "There are two keys.",
-      "There are no keys."
+      "the room she likes best",
+      "the biggest room",
+      "a room she does not like"
      ]
     },
     {
-     "q": "In paragraph 4, \"takes everything out\" means…",
-     "a": "takes all the things from the bag",
+     "q": "In paragraph 3, \"relaxes\" means…",
+     "a": "rests and feels calm",
      "o": [
-      "takes all the things from the bag",
-      "puts all the things in the bag",
-      "closes the bag"
+      "rests and feels calm",
+      "works very hard",
+      "goes to sleep at night"
      ]
     },
     {
-     "q": "In paragraph 4, \"Tomek laughs\" means…",
-     "a": "Tomek thinks it is funny.",
+     "q": "In paragraph 4, \"Come upstairs\" means…",
+     "a": "go up to the higher floor",
      "o": [
-      "Tomek thinks it is funny.",
-      "Tomek is sad.",
-      "Tomek is angry."
+      "go up to the higher floor",
+      "go out of the house",
+      "go down to the kitchen"
      ]
     }
    ],
    "respond": {
-    "prompt": "Write 20–50 words: What is in your bag today? Is your bag big or small?",
+    "prompt": "Write 20–50 words: What is your favourite room at home? What do you do there?",
     "min": 20,
     "max": 50
    }
   },
   {
-   "title": "My first evening at circus school",
+   "title": "The cheapest holiday was the best",
    "level": "A2",
    "minutes": 4,
    "tfOnly": true,
-   "intro": "A short story about an adult's first evening at circus school, on the same topic as this week's video. The writer, Ewa and Bruno are made-up people; the text was written for Psotek English",
+   "intro": "A story about choosing a holiday, on the same topic as this week's video. Ewa, the narrator, and her brother Kuba are made-up people; the text was written for Psotek English",
    "paras": [
-    "Last month, my friend Ewa asked me a strange question: 'Do you want to try circus school with me?' I am thirty-two, I work in an office, and I am not very sporty. But I said yes, because I wanted to try something new.",
-    "The school was in an old sports hall. There were about twelve people in our group, and most of them were adults like us. Our teacher, Bruno, was a juggler. He worked in a real circus for ten years, and now he teaches in the evenings.",
-    "First, we did some stretching. Then Bruno gave everyone three soft balls. Juggling looked easy when he did it, but it was very difficult for me. The balls fell on the floor again and again, and everybody laughed – but in a friendly way.",
-    "After the break, we tried the trapeze. It was only one metre above the floor, and there was a thick mat under it. I was nervous, but Bruno helped me. When I sat on the bar and swung gently, I felt like a child again.",
-    "Is circus a sport or an art? After one evening, I think it is both. You need strong arms and a lot of practice, like an athlete, but you also need to move gracefully and smile at the audience. Next week, I am going back – and this time I want to juggle three balls!"
+    "My name is Ewa. Last summer, my brother Kuba and I wanted a holiday. We had only one week and not much money, so we went to a travel agency in our town to ask for ideas.",
+    "The travel agent showed us three trips. The first was a hotel in the mountains. It looked beautiful, but it was expensive. The second was a cruise on a big ship. It was more expensive than the mountains, and Kuba gets seasick, so we said no. The third was a week in Spain by plane. It was the most expensive trip of all!",
+    "We thanked the agent and went to a café to think. Then Kuba had an idea. 'Why don't we take the train to the seaside?' he said. The train was cheaper than the plane. It was slower too, but we didn't mind.",
+    "We stayed in a small, cozy room above a bakery in a little town by the sea. Every morning we bought fresh bread downstairs. We swam, walked on the beach and played cards in the evening. It rained on Wednesday, so we visited a museum instead.",
+    "It was not the fanciest holiday, but it was the happiest week of my summer. Now, when friends ask me about holidays, I always say: a great holiday doesn't need to be expensive."
    ],
    "gloss": [
     {
-     "w": "stretching",
-     "m": "making your arms, legs and body long to warm up before sport"
+     "w": "travel agency",
+     "m": "a shop where you can buy trips and holidays"
     },
     {
-     "w": "juggler",
-     "m": "a person who throws and catches several balls at the same time"
+     "w": "cruise",
+     "m": "a holiday on a big ship that visits different places"
     },
     {
-     "w": "mat",
-     "m": "a thick, soft thing on the floor so you do not get hurt"
+     "w": "seasick",
+     "m": "feeling ill because a boat is moving on the water"
     },
     {
-     "w": "swing (swung)",
-     "m": "to move from side to side or backwards and forwards in the air"
+     "w": "cozy",
+     "m": "small, warm and comfortable"
     },
     {
-     "w": "audience",
-     "m": "the people who watch a show"
+     "w": "bakery",
+     "m": "a shop that makes and sells bread and cakes"
     }
    ],
    "tfng": [
     {
-     "s": "The writer works in an office.",
-     "a": "T",
-     "why": "\"I work in an office\""
-    },
-    {
-     "s": "Ewa is the writer's sister.",
+     "s": "Ewa and Kuba had a lot of money for their holiday.",
      "a": "F",
-     "why": "Ewa is the writer's friend."
+     "why": "They had \"not much money\"."
     },
     {
-     "s": "There were about twelve people in the group.",
-     "a": "T",
-     "why": "\"There were about twelve people in our group\""
-    },
-    {
-     "s": "Bruno worked in a circus for ten years.",
-     "a": "T",
-     "why": "\"He worked in a real circus for ten years\""
-    },
-    {
-     "s": "Juggling was easy for the writer.",
+     "s": "The cruise was cheaper than the mountain hotel.",
      "a": "F",
-     "why": "\"it was very difficult for me\""
+     "why": "The cruise \"was more expensive than the mountains\"."
     },
     {
-     "s": "The trapeze was very high above the floor.",
+     "s": "The trip to Spain was the most expensive.",
+     "a": "T",
+     "why": "\"It was the most expensive trip of all!\""
+    },
+    {
+     "s": "Kuba had the idea to go by train.",
+     "a": "T",
+     "why": "\"Then Kuba had an idea. 'Why don't we take the train to the seaside?'\""
+    },
+    {
+     "s": "Their room was above a bakery.",
+     "a": "T",
+     "why": "\"a small, cozy room above a bakery\""
+    },
+    {
+     "s": "It was sunny every day.",
      "a": "F",
-     "why": "\"It was only one metre above the floor\""
+     "why": "\"It rained on Wednesday.\""
     }
    ],
    "mc": [
     {
-     "q": "Why did the writer say yes to Ewa?",
-     "a": "Because the writer wanted to try something new",
+     "q": "Why did they say no to the cruise?",
+     "a": "Kuba gets seasick.",
      "o": [
-      "Because the writer wanted to try something new",
-      "Because the writer loves sport",
-      "Because Ewa paid for the lessons",
-      "Because the writer worked in a circus"
+      "Kuba gets seasick.",
+      "Ewa is afraid of water.",
+      "The ship was too small.",
+      "It was too short."
      ],
-     "why": "\"I said yes, because I wanted to try something new.\""
+     "why": "\"Kuba gets seasick, so we said no.\""
     },
     {
-     "q": "Where was the circus school?",
-     "a": "In an old sports hall",
+     "q": "How did they travel to the seaside?",
+     "a": "By train",
      "o": [
-      "In a big tent",
-      "In an old sports hall",
-      "In a park",
-      "In a theatre"
+      "By plane",
+      "By ship",
+      "By train",
+      "By car"
      ],
-     "why": "\"The school was in an old sports hall.\""
+     "why": "\"Why don't we take the train to the seaside?\""
     },
     {
-     "q": "How did the writer feel before the trapeze?",
-     "a": "Nervous",
+     "q": "What did they do on Wednesday?",
+     "a": "They visited a museum.",
      "o": [
-      "Bored",
-      "Angry",
-      "Nervous",
-      "Sleepy"
+      "They swam in the sea.",
+      "They visited a museum.",
+      "They went home.",
+      "They played cards all day."
      ],
-     "why": "\"I was nervous, but Bruno helped me.\""
+     "why": "\"It rained on Wednesday, so we visited a museum instead.\""
     },
     {
-     "q": "What does the writer think about circus at the end?",
-     "a": "It is a sport and an art.",
+     "q": "What does Ewa think now?",
+     "a": "A great holiday does not need to be expensive.",
      "o": [
-      "It is a sport and an art.",
-      "It is only a sport.",
-      "It is only for children.",
-      "It is too dangerous."
+      "A great holiday does not need to be expensive.",
+      "Holidays by plane are the best.",
+      "Cruises are the most fun.",
+      "Travel agents are not helpful."
      ],
-     "why": "\"After one evening, I think it is both.\""
+     "why": "\"a great holiday doesn't need to be expensive\""
     }
    ],
    "words": [
     {
-     "q": "In paragraph 3, \"again and again\" means…",
-     "a": "many times",
+     "q": "In paragraph 2, \"the most expensive trip of all\" means…",
+     "a": "it cost more than the other trips",
      "o": [
-      "many times",
-      "only once",
-      "never",
-      "very slowly"
+      "it cost more than the other trips",
+      "it cost less than the other trips",
+      "it was the longest trip"
      ]
     },
     {
-     "q": "In paragraph 4, \"swung gently\" means…",
-     "a": "moved softly backwards and forwards",
+     "q": "In paragraph 3, \"we didn't mind\" means…",
+     "a": "it was not a problem for us",
      "o": [
-      "moved softly backwards and forwards",
-      "jumped very high",
-      "fell to the floor",
-      "stood still"
+      "it was not a problem for us",
+      "we were very angry",
+      "we forgot about it"
      ]
     },
     {
-     "q": "In paragraph 5, \"going back\" means…",
-     "a": "going there again",
+     "q": "In paragraph 4, \"instead\" means…",
+     "a": "in place of the beach",
      "o": [
-      "going there again",
-      "staying at home",
-      "going home early",
-      "going to a new school"
+      "in place of the beach",
+      "after the beach",
+      "with the beach"
      ]
     }
    ],
    "respond": {
-    "prompt": "Write 40–70 words: Would you like to try circus school? Which skill would you like to learn: juggling, the trapeze or something else? Why?",
+    "prompt": "Write 40–70 words: Tell me about a holiday or trip you remember. Where did you go, how did you travel, and what did you do?",
     "min": 40,
     "max": 70
    }
   },
   {
-   "title": "One towel instead of three",
+   "title": "Shh! Why your plans might work better in secret",
    "level": "B1",
    "minutes": 6,
-   "intro": "A magazine-style article about small habits and waste, on the same topic as this week's video. Marta Nowak is a made-up character; the text was written for Psotek English",
+   "intro": "A magazine-style article about sharing our goals with other people, on the same topic as this week's video. Kasia is a made-up character; the text was written for Psotek English",
    "paras": [
-    "Think about the last time you washed your hands in a public toilet. How many paper towels did you take? Two? Three? Most of us do not even think about it. We pull, we dry, we throw the towels in the bin and walk away. But small habits like this, repeated by millions of people every day, can create a surprising amount of waste.",
-    "Marta Nowak, who manages a busy office building in Kraków, decided to find out how much paper her building used. 'I counted the boxes we ordered,' she says, 'and I was shocked. We were buying paper towels every week, and most of them went straight into the bin after a few seconds.' Her problem is a common one in offices, schools and shopping centres.",
-    "Marta did not want to remove the towels or pay for expensive hand dryers. Instead, she tried something simpler. She put a small poster above every sink with just two words: shake and fold. The idea is to shake your wet hands over the sink about a dozen times, and then fold one towel in half before you dry them. A folded towel absorbs more water, so one is usually enough.",
-    "At first, some people laughed at the posters, and a few colleagues said the idea was silly. But after a month, the building was ordering far fewer boxes of towels, and the bins in the washrooms were no longer full by lunchtime. The cleaners were happy, too, because they had less rubbish to carry out every evening. 'Nobody complained that their hands were wet,' Marta says with a smile.",
-    "Of course, paper towels are only a small part of the waste problem. But changing one tiny habit can make people notice others: the extra plastic bag, the coffee cup used for five minutes, the lights left on in an empty room. As Marta puts it, 'You do not have to save the planet in one day. You can start by using one towel instead of three.'"
+    "Every January, social media fills up with promises. People announce that they are going to run a marathon, learn Spanish or finally write that novel. Friends reply with hearts, thumbs up and messages like 'You can do it!' It feels wonderful. But by February, many of those plans have quietly disappeared, and nobody mentions them again.",
+    "Why does this happen? One possible explanation is that talking about a goal can give us a small reward too early. When people praise our plan, we enjoy a feeling of success before we have done any real work. For some people, that warm feeling is enough, and the motivation to start slowly fades. Psychologists have discussed this idea for many years, and it may explain why so many good intentions never become real habits.",
+    "Kasia, a 24-year-old nurse from Gdańsk, knows this feeling well. 'Last year I told everyone I was going to learn the guitar,' she says. 'I talked about it for weeks. I even bought a guitar. Then I played it twice.' This year she tried something different. She decided to practise English every evening and told nobody. 'It felt strange at first,' she admits, 'but I wanted the result, not the applause.' Six months later, she passed an important exam.",
+    "Of course, keeping quiet is not the only answer. Some people really need support from others, especially when a goal is difficult, like giving up smoking. The trick may be how you share it. Instead of saying, 'I'm going to get fit!', you could say, 'I want to get fit, so I'm going to the gym three times a week. Please ask me every Friday if I went.' This way, the conversation is about the hard work, not the dream.",
+    "So, the next time you have a big plan, try a small experiment. Keep it to yourself for a month, or share only the boring details. You might be surprised by how much more you get done when nobody is clapping. If it works, you can always tell everyone later, when there is something real to celebrate."
    ],
    "gloss": [
     {
-     "w": "habit",
-     "m": "something you do often, usually without thinking about it"
+     "w": "announce",
+     "m": "to tell people something publicly"
     },
     {
-     "w": "bin",
-     "m": "a container for rubbish"
+     "w": "praise",
+     "m": "to say that someone has done something well"
     },
     {
-     "w": "sink",
-     "m": "the bowl in a bathroom or kitchen where you wash your hands or dishes"
+     "w": "motivation",
+     "m": "the wish or energy to do something"
     },
     {
-     "w": "absorb",
-     "m": "to take in liquid, like a sponge"
+     "w": "fade",
+     "m": "to slowly become weaker and then disappear"
     },
     {
-     "w": "rubbish",
-     "m": "things that people throw away"
+     "w": "applause",
+     "m": "people clapping their hands to show they like something"
     }
    ],
    "tfng": [
     {
-     "s": "The writer says most people do not think about how many towels they take.",
+     "s": "Many people share their plans online in January.",
      "a": "T",
-     "why": "\"Most of us do not even think about it.\""
+     "why": "\"Every January, social media fills up with promises.\""
     },
     {
-     "s": "Marta manages an office building in Warsaw.",
+     "s": "Kasia played her guitar every day last year.",
      "a": "F",
-     "why": "Her building is in Kraków."
+     "why": "\"Then I played it twice.\""
     },
     {
-     "s": "Marta decided to pay for new hand dryers.",
+     "s": "Kasia told her friends about her English practice.",
      "a": "F",
-     "why": "\"Marta did not want to remove the towels or pay for expensive hand dryers.\""
+     "why": "She \"told nobody\"."
     },
     {
-     "s": "The posters had two words on them.",
-     "a": "T",
-     "why": "\"just two words: shake and fold\""
-    },
-    {
-     "s": "After the change, the cleaners had more rubbish to carry out.",
-     "a": "F",
-     "why": "\"they had less rubbish to carry out every evening\""
-    },
-    {
-     "s": "Marta's company now sells the posters to other offices.",
+     "s": "Kasia's exam took place in Gdańsk.",
      "a": "NG",
-     "why": "The text does not say anything about selling the posters."
+     "why": "The text says she passed an important exam, but not where it took place."
+    },
+    {
+     "s": "The writer thinks nobody should ever share a goal.",
+     "a": "F",
+     "why": "\"keeping quiet is not the only answer. Some people really need support\""
+    },
+    {
+     "s": "Giving up smoking is given as an example of a difficult goal.",
+     "a": "T",
+     "why": "\"especially when a goal is difficult, like giving up smoking\""
     }
    ],
    "mc": [
     {
-     "q": "How did Marta find out how much paper the building used?",
-     "a": "She counted the boxes they ordered.",
+     "q": "According to the article, why can talking about a goal be a problem?",
+     "a": "We feel successful before doing any work.",
      "o": [
-      "She counted the boxes they ordered.",
-      "She asked the cleaners.",
-      "She weighed the bins.",
-      "She read a report from the city."
+      "We feel successful before doing any work.",
+      "Our friends do not believe us.",
+      "It takes too much time.",
+      "Other people copy our plans."
      ],
-     "why": "\"I counted the boxes we ordered\""
+     "why": "\"we enjoy a feeling of success before we have done any real work\""
     },
     {
-     "q": "Why is one folded towel usually enough?",
-     "a": "It absorbs more water.",
+     "q": "What did Kasia buy last year?",
+     "a": "A guitar",
      "o": [
-      "It is bigger.",
-      "It absorbs more water.",
-      "It is made of recycled paper.",
-      "It dries more quickly."
+      "A guitar",
+      "An English book",
+      "Running shoes",
+      "A gym ticket"
      ],
-     "why": "\"A folded towel absorbs more water, so one is usually enough.\""
+     "why": "\"I even bought a guitar.\""
     },
     {
-     "q": "What happened after a month?",
-     "a": "The building ordered far fewer boxes of towels.",
+     "q": "What does the writer suggest saying when you share a goal?",
+     "a": "Describe the work you will do and ask someone to check on you.",
      "o": [
-      "The building ordered far fewer boxes of towels.",
-      "People complained about wet hands.",
-      "Marta took the posters down.",
-      "The office installed hand dryers."
+      "Describe the work you will do and ask someone to check on you.",
+      "Say that the goal is easy.",
+      "Post a photo of the result.",
+      "Tell only your family."
      ],
-     "why": "\"the building was ordering far fewer boxes of towels\""
+     "why": "\"I'm going to the gym three times a week. Please ask me every Friday if I went.\""
     },
     {
-     "q": "What is the main message of the last paragraph?",
-     "a": "Changing one small habit can help us notice other waste.",
+     "q": "What is the main idea of the article?",
+     "a": "Keeping plans private, or sharing only the boring details, can help us finish them.",
      "o": [
-      "Changing one small habit can help us notice other waste.",
-      "Paper towels are the biggest waste problem.",
-      "Offices should ban plastic bags.",
-      "Saving the planet is impossible."
+      "Keeping plans private, or sharing only the boring details, can help us finish them.",
+      "Social media helps everyone reach their goals.",
+      "New Year is the best time to start a plan.",
+      "Nurses have no time for hobbies."
      ],
-     "why": "\"changing one tiny habit can make people notice others\""
+     "why": "\"Keep it to yourself for a month, or share only the boring details.\""
     }
    ],
    "words": [
     {
-     "q": "In paragraph 1, \"walk away\" means…",
-     "a": "leave",
+     "q": "In paragraph 1, \"quietly disappeared\" means…",
+     "a": "stopped without anyone noticing",
      "o": [
-      "leave",
-      "run quickly",
-      "come back",
-      "stand still"
+      "stopped without anyone noticing",
+      "became very loud",
+      "were finished successfully",
+      "were stolen"
      ]
     },
     {
-     "q": "In paragraph 2, \"went straight into the bin\" means…",
-     "a": "were thrown away immediately",
+     "q": "In paragraph 2, \"slowly fades\" means…",
+     "a": "gradually becomes weaker",
      "o": [
-      "were thrown away immediately",
-      "were put in a drawer",
-      "were used again",
-      "were sent back to the shop"
+      "gradually becomes weaker",
+      "quickly grows stronger",
+      "stays the same",
+      "changes colour"
      ]
     },
     {
-     "q": "In paragraph 4, \"by lunchtime\" means…",
-     "a": "not later than lunchtime",
+     "q": "In paragraph 3, \"not the applause\" means…",
+     "a": "not the praise from other people",
      "o": [
-      "not later than lunchtime",
-      "after lunch",
-      "only during lunch",
-      "during the night"
+      "not the praise from other people",
+      "not the money",
+      "not the music",
+      "not the exam"
      ]
     },
     {
-     "q": "In paragraph 5, \"As Marta puts it\" means…",
-     "a": "As Marta says it",
+     "q": "In paragraph 4, \"The trick\" means…",
+     "a": "the clever way to do it",
      "o": [
-      "As Marta says it",
-      "As Marta writes it on a poster",
-      "As Marta disagrees",
-      "As Marta puts it on the table"
+      "the clever way to do it",
+      "a magic show",
+      "a lie to friends",
+      "a difficult problem"
      ]
     }
    ],
    "respond": {
-    "prompt": "Write 60–100 words: Which small habit creates waste at home, at school or at work? What could you change, and do you think other people would follow you?",
+    "prompt": "Write 60–100 words: Do you usually tell people about your plans? Describe a goal you have and say whether you will share it, and why.",
     "min": 60,
     "max": 100
    }
   },
   {
-   "title": "Practise smarter, not longer",
+   "title": "Sleep: the habit we keep sacrificing",
    "level": "B2",
    "minutes": 7,
-   "intro": "A magazine-style article about practising smarter rather than longer, on the same topic as this week's video. Piotr is a made-up person; the text was written for Psotek English",
+   "intro": "A magazine article about why we give up sleep and why we shouldn't, on the same topic as this week's video. Michał is a made-up character; the text was written for Psotek English",
    "paras": [
-    "For three years, Piotr practised the piano for two hours every evening, and for three years he barely improved. He played his favourite pieces from beginning to end, over and over again, stumbling in the same places every time. His family, who had to listen to the same mistakes night after night, were even less impressed. 'I thought hours were the secret,' he admits. 'If I wasn't getting better, I assumed I simply wasn't putting in enough time.'",
-    "Piotr's story will ring a bell for anyone who has tried to learn a skill as an adult. We tend to measure practice in hours, because hours are easy to count. Yet researchers who study expert performers have long argued that the quality of practice matters far more than its quantity. Practising what we already do well feels pleasant and productive, which is exactly why it is so tempting. Mindless repetition, it seems, mostly teaches us to repeat our mistakes more fluently.",
-    "Things changed when Piotr found a new teacher, who asked him a simple question: 'Which four bars do you hate playing?' Instead of running through whole pieces, he began to work only on those difficult passages. He played them painfully slowly at first, so that his fingers learned the correct movements, and sped up only when he could play them perfectly several times in a row. His phone stayed in another room, and he practised in focused twenty-minute blocks with short breaks in between.",
-    "Perhaps the most surprising change was what he did away from the piano. On the bus to work, he would close his eyes and play the difficult passages in his head, imagining each finger landing on the right key. It sounds like wishful thinking, but mental rehearsal is widely used by athletes and musicians, and many of them believe it helps to strengthen the patterns they build during physical practice.",
-    "Six months later, Piotr practises for less than an hour a day, yet he has made more progress than in the previous three years put together. He is quick to add that there is no magic formula. 'It's harder work, to be honest,' he says. 'When you practise your weaknesses, you can't hide behind the parts you already play well. But at least now I know the time isn't wasted.'"
+    "Ask a group of students how they slept last night and you will hear the same answers: 'Not enough.' 'I was up until two.' 'I'll catch up at the weekend.' For many of us, sleep is the first thing we cut when life gets busy. We treat it like a luxury, something to enjoy once all the important work is done. We stay up to finish an essay, watch one more episode or chat with friends, and promise ourselves an early night tomorrow.",
+    "Yet scientists increasingly describe sleep as one of the pillars of good health, alongside food and exercise. While we are asleep, the body is far from idle. It repairs itself, the brain sorts through the day's experiences, and memories are strengthened. Skimp on sleep for a few nights and the effects soon show: we forget things, struggle to focus and snap at the people we love.",
+    "Take Michał, a typical 19-year-old student in Wrocław. During exam season he burns the candle at both ends, revising late into the night and drinking coffee to stay sharp in the morning. Ironically, his marks often get worse, not better. Information that he reads at midnight simply does not stick, because his exhausted brain has no chance to store it properly. By the end of the week he is irritable, and even simple tasks seem to take twice as long.",
+    "Part of the problem is that modern life seems designed to keep us awake. Phones glow on bedside tables, messages arrive at all hours, and streaming services start the next episode before we have decided whether we want it. It is hardly surprising that so many people find it hard to switch off. Experts often recommend simple steps: a regular bedtime, a dark and cool bedroom, and no screens for the last half hour of the day. Teachers, parents and employers could help too, for example by not expecting replies to messages late at night.",
+    "None of this is rocket science, but it does require a change of attitude. Instead of seeing sleep as wasted time, we could think of it as an investment that pays off the next day in better concentration, a calmer mood and a sharper memory. In other words, a good night's sleep is not a reward for hard work; it is part of the work itself."
    ],
    "gloss": [
     {
-     "w": "barely",
-     "m": "only just; almost not"
+     "w": "catch up (on sleep)",
+     "m": "to sleep more later to make up for sleep you lost"
     },
     {
-     "w": "stumble",
-     "m": "to make a mistake or stop suddenly while playing, speaking or walking"
+     "w": "idle",
+     "m": "not working or not active"
     },
     {
-     "w": "passage",
-     "m": "a short section of a piece of music or a text"
+     "w": "skimp on",
+     "m": "to use or give less of something than is needed"
     },
     {
-     "w": "mental rehearsal",
-     "m": "practising a skill in your imagination"
+     "w": "burn the candle at both ends",
+     "m": "to work or study very late and get up early, so that you become exhausted"
     },
     {
-     "w": "magic formula",
-     "m": "an easy method that always works"
+     "w": "switch off",
+     "m": "to stop thinking about work or problems and relax"
     }
    ],
    "tfng": [
     {
-     "s": "Piotr practised for two hours every evening for three years.",
+     "s": "Many students say they do not sleep enough.",
      "a": "T",
-     "why": "\"For three years, Piotr practised the piano for two hours every evening\""
+     "why": "Their answers are \"Not enough\" and \"I was up until two.\""
     },
     {
-     "s": "Piotr's first teacher told him to practise only the difficult passages.",
+     "s": "The writer believes sleep is a luxury.",
      "a": "F",
-     "why": "It was his new teacher who changed his approach."
+     "why": "The writer says we \"treat it like a luxury\" but argues it is a pillar of health."
     },
     {
-     "s": "Piotr played the difficult passages slowly at first.",
+     "s": "During sleep, memories become stronger.",
      "a": "T",
-     "why": "\"He played them painfully slowly at first\""
+     "why": "\"memories are strengthened\""
     },
     {
-     "s": "Piotr kept his phone next to the piano while he practised.",
+     "s": "Michał studies in Kraków.",
      "a": "F",
-     "why": "\"His phone stayed in another room\""
+     "why": "He is \"a typical 19-year-old student in Wrocław\"."
     },
     {
-     "s": "Piotr gave his first concert after six months.",
+     "s": "Michał drinks energy drinks before exams.",
      "a": "NG",
-     "why": "The text does not mention a concert."
+     "why": "The text mentions coffee, but not energy drinks."
     },
     {
-     "s": "Piotr now practises for more than two hours a day.",
-     "a": "F",
-     "why": "\"Piotr practises for less than an hour a day\""
+     "s": "Experts recommend avoiding screens for the last half hour of the day.",
+     "a": "T",
+     "why": "\"no screens for the last half hour of the day\""
     }
    ],
    "mc": [
     {
-     "q": "At first, why did Piotr think he was not improving?",
-     "a": "He believed he was not practising for enough hours.",
+     "q": "What happens when people skimp on sleep for a few nights, according to the writer?",
+     "a": "They become forgetful and irritable.",
      "o": [
-      "He believed he was not practising for enough hours.",
-      "He thought his piano was too old.",
-      "He thought his pieces were too easy.",
-      "He blamed his family for the noise."
+      "They become forgetful and irritable.",
+      "They become more creative.",
+      "They lose weight quickly.",
+      "They stop dreaming."
      ],
-     "why": "\"I assumed I simply wasn't putting in enough time.\""
+     "why": "\"we forget things, struggle to focus and snap at the people we love\""
     },
     {
-     "q": "According to the writer, what does mindless repetition mostly do?",
-     "a": "It teaches us to repeat our mistakes more fluently.",
+     "q": "Why do Michał's marks often get worse?",
+     "a": "His tired brain cannot store what he reads late at night.",
      "o": [
-      "It quickly turns us into experts.",
-      "It teaches us to repeat our mistakes more fluently.",
-      "It makes practice more enjoyable.",
-      "It improves our memory."
+      "His tired brain cannot store what he reads late at night.",
+      "He drinks too little coffee.",
+      "He studies the wrong subjects.",
+      "He does not revise at all."
      ],
-     "why": "\"Mindless repetition, it seems, mostly teaches us to repeat our mistakes more fluently.\""
+     "why": "\"his exhausted brain has no chance to store it properly\""
     },
     {
-     "q": "What did Piotr do on the bus to work?",
-     "a": "He played the difficult passages in his head.",
+     "q": "Which of these is NOT one of the experts' tips?",
+     "a": "A large meal before bed",
      "o": [
-      "He listened to piano music.",
-      "He read about famous musicians.",
-      "He played the difficult passages in his head.",
-      "He wrote notes for his teacher."
+      "A regular bedtime",
+      "A dark, cool bedroom",
+      "No screens before bed",
+      "A large meal before bed"
      ],
-     "why": "\"he would close his eyes and play the difficult passages in his head\""
+     "why": "The text lists a regular bedtime, a dark and cool bedroom and no screens."
     },
     {
-     "q": "How does Piotr describe his new way of practising?",
-     "a": "It is harder, but the time is not wasted.",
+     "q": "What is the writer's main message?",
+     "a": "Sleep should be seen as part of our work, not as a reward.",
      "o": [
-      "It is a magic formula.",
-      "It is easier and more relaxing.",
-      "It is harder, but the time is not wasted.",
-      "It takes more hours than before."
+      "Sleep should be seen as part of our work, not as a reward.",
+      "Students should study only in the morning.",
+      "Phones should be banned from homes.",
+      "Coffee is the best way to stay alert."
      ],
-     "why": "\"It's harder work ... But at least now I know the time isn't wasted.\""
+     "why": "\"a good night's sleep is not a reward for hard work; it is part of the work itself\""
     }
    ],
    "words": [
     {
-     "q": "In paragraph 2, \"ring a bell\" means…",
-     "a": "sound familiar",
+     "q": "In paragraph 1, \"catch up\" means…",
+     "a": "sleep more later to make up for lost sleep",
      "o": [
-      "sound familiar",
-      "make a loud noise",
-      "call someone on the phone",
-      "seem impossible"
+      "sleep more later to make up for lost sleep",
+      "meet friends",
+      "finish homework early",
+      "wake up earlier"
      ]
     },
     {
-     "q": "In paragraph 3, \"in a row\" means…",
-     "a": "one after another, without a break",
+     "q": "In paragraph 2, \"Skimp on\" means…",
+     "a": "not give enough of",
      "o": [
-      "one after another, without a break",
-      "in a straight line",
-      "together with other people",
-      "at the same time"
+      "not give enough of",
+      "enjoy a lot of",
+      "plan carefully",
+      "talk about"
      ]
     },
     {
-     "q": "In paragraph 4, \"wishful thinking\" means…",
-     "a": "believing something because you want it to be true",
+     "q": "In paragraph 3, \"does not stick\" means…",
+     "a": "is not remembered",
      "o": [
-      "believing something because you want it to be true",
-      "a very careful plan",
-      "a scientific fact",
-      "a feeling of sadness"
+      "is not remembered",
+      "is not interesting",
+      "is not correct",
+      "is not printed"
      ]
     },
     {
-     "q": "In paragraph 5, \"put together\" means…",
-     "a": "added together",
+     "q": "In paragraph 5, \"rocket science\" means…",
+     "a": "something very difficult to understand",
      "o": [
-      "added together",
-      "built from pieces",
-      "organised neatly",
-      "kept separate"
+      "something very difficult to understand",
+      "a subject at university",
+      "something very fast",
+      "a new invention"
      ]
     }
    ],
    "respond": {
-    "prompt": "Write 80–120 words: Think of a skill you are learning, such as English. How do you usually practise it? Which of Piotr's changes would you try, and why?",
+    "prompt": "Write 80–120 words: How well do you sleep during busy periods? Describe one habit you could change and how it might help you.",
     "min": 80,
     "max": 120
    }
   },
   {
-   "title": "Should we stop fearing stress?",
+   "title": "Why friendship deserves a place in the diary",
    "level": "C1",
    "minutes": 8,
-   "intro": "An opinion piece about whether stress is always harmful, on the same topic as this week's video; the text was written for Psotek English",
+   "intro": "An opinion piece about making time for the people who matter, on the same topic as this week's video; the text was written for Psotek English",
    "paras": [
-    "Few words have had as bad a reputation over the last few decades as 'stress'. We are told that it ruins our sleep, weakens our immune system and shortens our lives, and an entire industry of apps, retreats and scented candles has grown up around the promise of making it go away. It would seem strange, then, to suggest that stress might occasionally be on our side. Yet that is precisely what a growing number of psychologists are now arguing, or at least hinting at.",
-    "Their case rests on a deceptively simple idea: the way we interpret our body's stress response may shape what that response does to us. A racing heart and quick, shallow breathing can be read as signs that something is going wrong, or as signs that the body is preparing to rise to a challenge. Some research suggests that people who are encouraged to adopt the second interpretation not only feel more confident before a stressful task but may also show a healthier physical reaction. If that is true, then the belief that stress is harmful could, ironically, be part of what makes it harmful.",
-    "There is also a social side to the story that tends to get overlooked. When we are under pressure, many of us instinctively reach out: we call a friend, ask a colleague for advice or simply want company. Rather than treating this as a weakness, some researchers see it as part of the stress response itself, a built-in nudge to seek support and to offer it. On this view, a difficult period at work or at home is not something to be endured alone, but a moment when connection with others matters most.",
-    "None of this, however, means that we should welcome every pressure in our lives with open arms. Long-term stress that comes from money worries, an unreasonable workplace or caring for a relative without any help is not a mindset problem, and it would be both unfair and unhelpful to tell people in such situations that they simply need to think more positively. The danger of the 'stress can be good' message is that it shifts responsibility onto individuals while leaving the causes of their stress untouched.",
-    "Perhaps the most reasonable position lies somewhere in between. We can work to reduce the stress that harms us without assuming that every anxious moment is a threat to our health. Before a job interview, an exam or a difficult conversation, it may be worth reminding ourselves that a pounding heart is not necessarily a warning sign. It might, after all, simply be our body's way of telling us that what lies ahead matters."
+    "Ask people what they want from life and many will mention success, money or a home of their own. Fewer will say 'friends', and yet when people look back on their lives, it is relationships, rather than promotions, that they tend to talk about. It seems that we know, at some level, what matters most; we simply fail to act on it. There is nothing shameful about wanting a comfortable life, of course, and ambition has its own rewards. The difficulty lies in the order of our priorities.",
+    "Part of the problem is that friendship rarely comes with a deadline. Work sends reminders, bills arrive on schedule and our phones bombard us with notifications, but no one sends an alert to say that we have not called an old friend in six months. As a result, relationships are quietly pushed to the bottom of the to-do list, on the assumption that they will still be there when life calms down. Too often, they are not. Friends move away, children grow up, colleagues change jobs, and the people we meant to see 'soon' slowly become names we scroll past.",
+    "It would be naive, of course, to suggest that the answer is simply to socialise more. A packed calendar of dinners and parties can be just as exhausting as overtime, and a large circle of acquaintances is no guarantee against feeling alone. Arguably, what most of us need is not more contact but deeper contact: the kind of relationship in which we can admit that we are struggling without fearing judgement. Such relationships are rarely built at large gatherings; they grow slowly, through shared routines and the small favours that show someone can be relied upon.",
+    "There is also a case for treating relationships as a skill rather than a matter of luck. We plan our exercise and our careers with considerable care, so why not our friendships? This might mean booking a regular walk with a friend, putting the phone away during family meals, or making the first move to repair a relationship that has gone cold. None of these gestures is dramatic, but taken together they may well shape the quality of our later years. Retirement, in particular, tends to expose how much of our social life was quietly supplied by the workplace.",
+    "Admittedly, there is something slightly uncomfortable about scheduling affection, as if warmth could be managed like a project. Yet the alternative, waiting for a perfect moment that never comes, seems far riskier. If we are prepared to invest time and money in our pensions, it is perhaps not unreasonable to invest a little in the people who will, one hopes, still be around to share our retirement with us."
    ],
    "gloss": [
     {
-     "w": "reputation",
-     "m": "the opinion that people generally have of someone or something"
+     "w": "bombard",
+     "m": "to direct a large, continuous amount of something at someone"
     },
     {
-     "w": "deceptively",
-     "m": "in a way that makes something seem simpler or easier than it really is"
+     "w": "acquaintance",
+     "m": "a person you know slightly but who is not a close friend"
     },
     {
-     "w": "nudge",
-     "m": "a gentle push or reminder to do something"
+     "w": "naive",
+     "m": "showing a lack of experience or judgement; too simple"
     },
     {
-     "w": "endure",
-     "m": "to suffer something difficult or unpleasant for a long time"
+     "w": "go cold",
+     "m": "(of a relationship) to become distant and lose its warmth"
     },
     {
-     "w": "mindset",
-     "m": "a person's typical way of thinking about things"
+     "w": "make the first move",
+     "m": "to be the first person to act, especially to start or repair a relationship"
     }
    ],
    "tfng": [
     {
-     "s": "The writer says an industry has grown up around making stress go away.",
+     "s": "The writer suggests that most people are aware, on some level, that relationships matter.",
      "a": "T",
-     "why": "\"an entire industry of apps, retreats and scented candles has grown up around the promise of making it go away\""
+     "why": "\"we know, at some level, what matters most\""
     },
     {
-     "s": "According to the writer, all psychologists now agree that stress is good for us.",
-     "a": "F",
-     "why": "Only \"a growing number of psychologists\" are arguing or hinting at it."
-    },
-    {
-     "s": "Some research suggests that how we interpret stress may affect how our body reacts.",
+     "s": "According to the writer, work and bills remind us of their demands, but friendships do not.",
      "a": "T",
-     "why": "People who adopt the second interpretation \"may also show a healthier physical reaction\"."
+     "why": "\"no one sends an alert to say that we have not called an old friend\""
     },
     {
-     "s": "The writer sees reaching out to others under pressure as a sign of weakness.",
+     "s": "The writer recommends going to as many social events as possible.",
      "a": "F",
-     "why": "\"Rather than treating this as a weakness, some researchers see it as part of the stress response itself\""
+     "why": "\"It would be naive ... to suggest that the answer is simply to socialise more.\""
     },
     {
-     "s": "The writer has personally taken part in a study on stress.",
+     "s": "The writer argues that a large circle of acquaintances prevents loneliness.",
+     "a": "F",
+     "why": "It \"is no guarantee against feeling alone\"."
+    },
+    {
+     "s": "The writer has recently lost touch with a close friend.",
      "a": "NG",
-     "why": "The text never says whether the writer has taken part in any study."
+     "why": "The writer gives no personal information of this kind."
     },
     {
-     "s": "The writer thinks people under long-term stress should simply think more positively.",
+     "s": "The writer finds the idea of scheduling affection entirely natural.",
      "a": "F",
-     "why": "It \"would be both unfair and unhelpful\" to tell them that."
+     "why": "\"there is something slightly uncomfortable about scheduling affection\""
     }
    ],
    "mc": [
     {
-     "q": "What is the 'deceptively simple idea' in paragraph 2?",
-     "a": "Our interpretation of the stress response may shape its effects.",
+     "q": "According to paragraph 2, why are friendships often neglected?",
+     "a": "They come with no deadlines or reminders.",
      "o": [
-      "Our interpretation of the stress response may shape its effects.",
-      "Stress always damages our health.",
-      "Breathing exercises can remove stress completely.",
-      "We should avoid challenging situations."
+      "They come with no deadlines or reminders.",
+      "People dislike their old friends.",
+      "Friends live too far away.",
+      "Phones make friendships unnecessary."
      ],
-     "why": "\"the way we interpret our body's stress response may shape what that response does to us\""
+     "why": "\"friendship rarely comes with a deadline\""
     },
     {
-     "q": "According to paragraph 3, what may be part of the stress response itself?",
-     "a": "A desire to seek support and to offer it",
+     "q": "What does the writer mean by \"deeper contact\"?",
+     "a": "Relationships in which we can be honest about our difficulties",
      "o": [
-      "A need to be alone",
-      "A desire to seek support and to offer it",
-      "A loss of interest in work",
-      "Anger towards colleagues"
+      "Relationships in which we can be honest about our difficulties",
+      "Meeting friends more often",
+      "Talking for longer on the phone",
+      "Joining clubs and societies"
      ],
-     "why": "\"a built-in nudge to seek support and to offer it\""
+     "why": "\"the kind of relationship in which we can admit that we are struggling\""
     },
     {
-     "q": "What danger does the writer see in the 'stress can be good' message?",
-     "a": "It may put responsibility on individuals and ignore the causes of stress.",
+     "q": "Which suggestion does the writer make in paragraph 4?",
+     "a": "Booking a regular walk with a friend",
      "o": [
-      "It may make people lazy at work.",
-      "It may increase the sales of relaxation apps.",
-      "It may put responsibility on individuals and ignore the causes of stress.",
-      "It may make job interviews more difficult."
+      "Booking a regular walk with a friend",
+      "Changing career",
+      "Moving closer to family",
+      "Deleting social media"
      ],
-     "why": "\"it shifts responsibility onto individuals while leaving the causes of their stress untouched\""
+     "why": "\"booking a regular walk with a friend\""
     },
     {
      "q": "What is the writer's overall position?",
-     "a": "We should reduce harmful stress without fearing every anxious moment.",
+     "a": "We should deliberately invest time in relationships, despite the awkwardness.",
      "o": [
-      "Stress is always good for us.",
-      "Stress is always bad for us.",
-      "We should reduce harmful stress without fearing every anxious moment.",
-      "We should ignore our body's signals."
+      "We should deliberately invest time in relationships, despite the awkwardness.",
+      "Friendships should develop naturally without planning.",
+      "Careers matter more than friends.",
+      "Pensions are more important than people."
      ],
-     "why": "\"We can work to reduce the stress that harms us without assuming that every anxious moment is a threat to our health.\""
+     "why": "The final paragraph admits the discomfort but says waiting \"seems far riskier\"."
     }
    ],
    "words": [
     {
-     "q": "In paragraph 1, \"on our side\" means…",
-     "a": "helping us rather than working against us",
+     "q": "In paragraph 2, \"bombard us with\" means…",
+     "a": "send us a very large number of",
      "o": [
-      "helping us rather than working against us",
-      "standing next to us",
-      "in agreement with our enemies",
-      "hidden from view"
+      "send us a very large number of",
+      "protect us from",
+      "rarely give us",
+      "attack us physically with"
      ]
     },
     {
-     "q": "In paragraph 2, \"rise to a challenge\" means…",
-     "a": "deal successfully with a difficult situation",
+     "q": "In paragraph 3, \"no guarantee against\" means…",
+     "a": "does not make sure we avoid",
      "o": [
-      "deal successfully with a difficult situation",
-      "avoid a difficult situation",
-      "complain about a problem",
-      "stand up quickly"
+      "does not make sure we avoid",
+      "is the main cause of",
+      "is a promise of",
+      "has nothing to do with"
      ]
     },
     {
-     "q": "In paragraph 4, \"with open arms\" means…",
-     "a": "eagerly and gladly",
+     "q": "In paragraph 4, \"gone cold\" means…",
+     "a": "become distant and less warm",
      "o": [
-      "eagerly and gladly",
-      "carefully and slowly",
-      "with great suspicion",
-      "without noticing"
+      "become distant and less warm",
+      "become physically cold",
+      "ended in a fight",
+      "become more exciting"
      ]
     },
     {
-     "q": "In paragraph 5, \"lies somewhere in between\" means…",
-     "a": "is not at either extreme",
+     "q": "In paragraph 5, \"one hopes\" means…",
+     "a": "it is to be hoped",
      "o": [
-      "is not at either extreme",
-      "is impossible to find",
-      "is not completely true",
-      "is hidden in the middle of the text"
+      "it is to be hoped",
+      "only one person hopes",
+      "nobody expects",
+      "it is certain"
      ]
     }
    ],
    "respond": {
-    "prompt": "Write 120–170 words: Think of a stressful situation you faced recently. How did your body react, and how did you interpret it? Does this article change how you might see a similar situation in future?",
+    "prompt": "Write 120–170 words: Should we plan time with friends and family as carefully as we plan our work or studies? Give your opinion with examples from your own life.",
     "min": 120,
     "max": 170
    }
   },
   {
-   "title": "The trouble with carrots",
+   "title": "The country I had already decided I knew",
    "level": "C2",
    "minutes": 9,
-   "intro": "A reflective essay about rewards and motivation, on the same topic as this week's video; the text was written for Psotek English",
+   "intro": "A reflective essay about the stories we absorb about other places and people, on the same topic as this week's video. The narrator is fictional; the text was written for Psotek English",
    "paras": [
-    "As a child, I was paid a modest sum for every book I finished during the summer holidays. The scheme, devised by a well-meaning aunt, worked brilliantly for about a fortnight. I raced through slim novels, skimmed anything with large print and developed a keen eye for which titles offered the best return on my time. By August I had earned a small fortune and could barely recall a single plot. I had, in short, learned to read for money, which is not quite the same thing as learning to love reading.",
-    "I have thought about that aunt's experiment many times since, usually while sitting in meetings where incentives were being discussed with the solemnity of scripture. The assumption behind most of them is disarmingly simple: if you want people to do more of something, reward them for it. For routine, clearly defined work, this carrot-and-stick logic often holds water. Pay someone per box packed and, within limits, more boxes will be packed. The trouble begins when the task calls for imagination rather than effort, when the path to a solution is not a straight line but a maze.",
-    "In such cases, a dangling reward can have a curiously narrowing effect. We fix our eyes on the prize and, in doing so, lose sight of the periphery, which is precisely where unexpected solutions tend to lurk. A considerable body of behavioural research suggests that conditional rewards can, under certain circumstances, actually impair performance on creative and conceptual tasks. One need not take every study at face value to recognise the pattern; anyone who has tried to be witty on demand, or original against a deadline, has felt the same tightening of the mind.",
-    "What seems to sustain people through difficult, open-ended work is something altogether less tangible: a measure of control over what they do and how they do it, the slow satisfaction of getting better at something, and a sense that the work serves an end larger than themselves. These are hardly novel insights – craftsmen, scholars and gardeners have known them for centuries – yet organisations persist in treating them as optional extras, to be bolted on once the bonus structure is in place. The irony is that such conditions cost remarkably little, while the incentives they could replace often cost a great deal.",
-    "I do not mean to suggest that money is irrelevant; people who are underpaid will, quite rightly, think about little else. The point is rather that once pay is fair, it ceases to be the lever that matters most. My aunt, to her credit, eventually abandoned her scheme. The following summer she simply left a pile of books on the kitchen table and said nothing at all. I read every one of them, and I still remember most of them today."
+    "Long before I ever travelled abroad, I had a remarkably detailed picture of a dozen countries I had never seen. Some of it came from novels, some from the evening news, some from a single holiday photograph pinned to a classroom wall. I could have told you, with complete confidence, what people in those countries ate, how they dressed and what worried them. None of these pictures struck me as incomplete; that, in retrospect, was precisely the problem. A story heard often enough stops feeling like a story at all and begins to masquerade as plain fact.",
+    "There is nothing sinister about this, at least at first. The mind is a ruthless economist: faced with far more information than it can possibly process, it files whole nations, professions and generations under convenient headings. The trouble begins when the heading hardens into a verdict. Once we are sure we know what 'those people' are like, every new encounter is quietly bent to fit the template, and anything that refuses to fit is dismissed as the exception that proves the rule. Worse still, the process is almost invisible from the inside, since a prejudice rarely announces itself as such; it simply feels like common sense.",
+    "I learned this during a summer job abroad, when a colleague asked me, with entirely genuine curiosity, whether it stayed dark all day during the winter in my country. I laughed, mildly offended, and then, rather more uncomfortably, remembered a question I had put to her the week before about her own homeland, a question every bit as lopsided. I had asked such questions for years; I had simply never been on the receiving end of one.",
+    "What, then, is the remedy? Not, I suspect, the abolition of generalisations, which is neither possible nor desirable; without them we would drown in particulars. The more modest and more demanding task is to keep our stories plural: to read the novelist as well as the news report, to notice when a whole continent is being summed up in a single image, and to ask, whenever a description feels effortlessly familiar, who is telling it and what they have left out. Curiosity, in this sense, is less a personality trait than a discipline. It also means accepting that our own country is, for someone else, just as much a collection of hand-me-down images.",
+    "None of this guarantees that we will ever see others as they see themselves. But it does change the direction of travel. A single story invites us to look at people; a multitude of stories obliges us, sooner or later, to look with them. And it is in that quiet shift, from spectator to companion, that something like understanding begins to take root."
    ],
    "gloss": [
     {
-     "w": "devise",
-     "m": "to invent a plan or method, usually after careful thought"
+     "w": "masquerade as",
+     "m": "to pretend to be something that one is not"
     },
     {
-     "w": "solemnity",
-     "m": "great seriousness, as at an important ceremony"
+     "w": "sinister",
+     "m": "suggesting that something harmful or evil is happening"
     },
     {
-     "w": "periphery",
-     "m": "the outer edge of an area or of your attention"
+     "w": "template",
+     "m": "a fixed pattern used as a model for making other things"
     },
     {
-     "w": "lurk",
-     "m": "to wait or exist somewhere hidden, often unnoticed"
+     "w": "lopsided",
+     "m": "unbalanced; showing only one side or aspect"
     },
     {
-     "w": "tangible",
-     "m": "real and concrete; able to be seen, measured or touched"
+     "w": "on the receiving end",
+     "m": "being the person to whom something, usually unpleasant, is done"
     }
    ],
    "tfng": [
     {
-     "s": "The writer's aunt paid the writer for each book finished.",
+     "s": "Before travelling, the writer had clear ideas about countries he or she had never visited.",
      "a": "T",
-     "why": "\"I was paid a modest sum for every book I finished\""
+     "why": "\"I had a remarkably detailed picture of a dozen countries I had never seen.\""
     },
     {
-     "s": "By August, the writer could remember the plots of most of the books.",
+     "s": "The writer claims the mind is unable to sort large amounts of information.",
      "a": "F",
-     "why": "The writer \"could barely recall a single plot\"."
+     "why": "The mind \"files whole nations, professions and generations under convenient headings\"."
     },
     {
-     "s": "The writer believes rewards never work for any kind of task.",
+     "s": "The writer's colleague asked a question about the writer's country.",
+     "a": "T",
+     "why": "She asked whether it \"stayed dark all day during the winter in my country\"."
+    },
+    {
+     "s": "The writer had never asked anyone a similar question.",
      "a": "F",
-     "why": "For routine, clearly defined work, the logic \"often holds water\"."
+     "why": "\"I had asked such questions for years.\""
     },
     {
-     "s": "The writer's aunt later became a teacher.",
+     "s": "The writer studied abroad for several years.",
      "a": "NG",
-     "why": "The text says nothing about the aunt's job."
+     "why": "The text mentions only a summer job abroad, not studying."
     },
     {
-     "s": "The writer thinks control, mastery and purpose are expensive to provide.",
+     "s": "The writer believes we should stop generalising altogether.",
      "a": "F",
-     "why": "\"such conditions cost remarkably little\""
-    },
-    {
-     "s": "The writer read all the books left on the kitchen table the following summer.",
-     "a": "T",
-     "why": "\"I read every one of them\""
+     "why": "The abolition of generalisations is \"neither possible nor desirable\"."
     }
    ],
    "mc": [
     {
-     "q": "What did the writer learn from the aunt's first scheme?",
-     "a": "To read for money rather than for pleasure",
+     "q": "Why does the writer call the mind \"a ruthless economist\"?",
+     "a": "It simplifies information by sorting it into categories.",
      "o": [
-      "To read for money rather than for pleasure",
-      "To love reading",
-      "To read quickly with full understanding",
-      "To save money carefully"
+      "It simplifies information by sorting it into categories.",
+      "It is interested mainly in money.",
+      "It refuses to accept new information.",
+      "It remembers every detail it receives."
      ],
-     "why": "\"I had, in short, learned to read for money\""
+     "why": "\"it files whole nations, professions and generations under convenient headings\""
     },
     {
-     "q": "According to the writer, when does carrot-and-stick logic work best?",
-     "a": "For routine, clearly defined work",
+     "q": "When, according to the writer, do generalisations become harmful?",
+     "a": "When they harden into fixed judgements",
      "o": [
-      "For creative, open-ended tasks",
-      "For routine, clearly defined work",
-      "For work done against a deadline",
-      "For decisions made in meetings"
+      "When they harden into fixed judgements",
+      "When they are based on novels",
+      "When they are shared with colleagues",
+      "When they concern the weather"
      ],
-     "why": "\"For routine, clearly defined work, this carrot-and-stick logic often holds water.\""
+     "why": "\"The trouble begins when the heading hardens into a verdict.\""
     },
     {
-     "q": "Why can rewards narrow our thinking, according to paragraph 3?",
-     "a": "We focus on the prize and miss solutions at the edges.",
+     "q": "What does the writer recommend in paragraph 4?",
+     "a": "Seeking out many different stories and asking who tells them",
      "o": [
-      "We become too tired to think.",
-      "We focus on the prize and miss solutions at the edges.",
-      "We stop trusting our managers.",
-      "We forget the rules of the task."
+      "Seeking out many different stories and asking who tells them",
+      "Avoiding the news completely",
+      "Travelling to every continent",
+      "Trusting only personal experience"
      ],
-     "why": "\"We fix our eyes on the prize and ... lose sight of the periphery\""
+     "why": "\"keep our stories plural ... ask ... who is telling it and what they have left out\""
     },
     {
-     "q": "What is the writer's view of money in paragraph 5?",
-     "a": "Fair pay matters, but beyond that it is not the most important lever.",
+     "q": "What does the final paragraph suggest?",
+     "a": "Many stories help us to see the world alongside other people.",
      "o": [
-      "Money is completely irrelevant.",
-      "Higher bonuses always lead to better work.",
-      "Fair pay matters, but beyond that it is not the most important lever.",
-      "Everyone should be paid by results."
+      "Many stories help us to see the world alongside other people.",
+      "Understanding other people is impossible.",
+      "A single story is enough if it is accurate.",
+      "Travel always removes prejudice."
      ],
-     "why": "\"once pay is fair, it ceases to be the lever that matters most\""
+     "why": "\"a multitude of stories obliges us, sooner or later, to look with them\""
     }
    ],
    "words": [
     {
-     "q": "In paragraph 2, \"holds water\" means…",
-     "a": "is valid or convincing",
+     "q": "In paragraph 1, \"masquerade as\" means…",
+     "a": "pretend to be",
      "o": [
-      "is valid or convincing",
-      "is easy to understand",
-      "is completely false",
-      "is kept secret"
+      "pretend to be",
+      "dress up for a party as",
+      "slowly turn into",
+      "be translated as"
      ]
     },
     {
-     "q": "In paragraph 3, \"at face value\" means…",
-     "a": "as true, without questioning it",
+     "q": "In paragraph 2, \"the exception that proves the rule\" means…",
+     "a": "an unusual case used to defend the general belief",
      "o": [
-      "as true, without questioning it",
-      "at a reduced price",
-      "very critically",
-      "only in public"
+      "an unusual case used to defend the general belief",
+      "a case that destroys the general belief",
+      "a legal exception",
+      "a rule that has no exceptions"
      ]
     },
     {
-     "q": "In paragraph 4, \"bolted on\" means…",
-     "a": "added later as an extra, not built in from the start",
+     "q": "In paragraph 3, \"on the receiving end\" means…",
+     "a": "the person to whom something is done",
      "o": [
-      "added later as an extra, not built in from the start",
-      "locked away safely",
-      "removed in a hurry",
-      "planned from the very beginning"
+      "the person to whom something is done",
+      "the person who asks the questions",
+      "the end of a phone call",
+      "the winner of a prize"
      ]
     },
     {
-     "q": "In paragraph 5, \"to her credit\" means…",
-     "a": "in a way that deserves praise",
+     "q": "In paragraph 5, \"take root\" means…",
+     "a": "begin to grow and become established",
      "o": [
-      "in a way that deserves praise",
-      "using her bank card",
-      "to her great surprise",
-      "against her wishes"
+      "begin to grow and become established",
+      "be pulled out completely",
+      "travel to a new place",
+      "become hidden"
      ]
     }
    ],
    "respond": {
-    "prompt": "Write 150–220 words: Think of something you did for a reward and something you did for its own sake. How did the two experiences differ? Reflect on what really motivates you.",
+    "prompt": "Write 150–220 words: Think of a place or a group of people you once knew only through one kind of story. How did your view change, or how might it change?",
     "min": 150,
     "max": 220
    }
