@@ -69,7 +69,9 @@ async function currentUser(req, env) {
   const row = await env.DB.prepare("SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? AND s.expires > ?").bind(h, now()).first();
   return row || null;
 }
-const publicUser = u => ({ id: u.id, nick: u.nick || u.name || "", name: u.name || "", email: u.email || "", viaKey: !!u.key_hash, role: u.role, rev: u.rev || 0, created: u.created });
+const hasGoogle = u => !!u.sub && !String(u.sub).startsWith("key-");
+const publicUser = u => ({ id: u.id, nick: u.nick || u.name || "", name: u.name || "", email: u.email || "", viaKey: !!u.key_hash, google: hasGoogle(u), role: u.role, rev: u.rev || 0, created: u.created });
+const EMAIL_RE = /^[^\s@<>"']{1,64}@[^\s@<>"']+\.[a-z]{2,}$/i;
 
 /* ---------- API ---------- */
 async function api(req, env, url, ctx) {
@@ -138,11 +140,32 @@ async function api(req, env, url, ctx) {
     await env.DB.batch(stmts);
     return json({ ok: true, rev: t });
   }
+  /* students who signed in with a personal key can link their Google account (then either works) */
+  if (p === "/api/link-google" && m === "POST") {
+    if (hasGoogle(u)) return json({ error: "already linked" }, 400);
+    const { credential } = await req.json().catch(() => ({}));
+    if (!credential || typeof credential !== "string" || credential.length > 8000) return json({ error: "no credential" }, 400);
+    const g = await verifyGoogle(credential, env); if (!g) return json({ error: "sign-in failed" }, 401);
+    if (env.TEACHER_EMAIL_SHA256 && (await sha256hex(String(g.email).toLowerCase())) === env.TEACHER_EMAIL_SHA256) return json({ error: "teacher account" }, 403);
+    const other = await env.DB.prepare("SELECT id FROM users WHERE sub = ?").bind(g.sub).first();
+    if (other && other.id !== u.id) return json({ error: "google in use" }, 409);
+    await env.DB.prepare("UPDATE users SET sub = ?, email = ?, name = CASE WHEN name IS NULL OR name = '' THEN ? ELSE name END WHERE id = ?").bind(g.sub, g.email, g.name || "", u.id).run();
+    return json({ user: publicUser({ ...u, sub: g.sub, email: g.email }) });
+  }
+  /* ...or just leave an email address (empty = remove it). Accounts linked to Google keep Google's address. */
+  if (p === "/api/email" && m === "POST") {
+    if (hasGoogle(u)) return json({ error: "google email" }, 400);
+    const { email } = await req.json().catch(() => ({}));
+    const e = String(email || "").trim().slice(0, 160);
+    if (e && !EMAIL_RE.test(e)) return json({ error: "bad email" }, 400);
+    await env.DB.prepare("UPDATE users SET email = ? WHERE id = ?").bind(e, u.id).run();
+    return json({ user: publicUser({ ...u, email: e }) });
+  }
   if (p === "/api/export" && m === "GET") {
     const progress = await loadProgress(env, u.id);
     const s = await env.DB.prepare("SELECT json, updated FROM summary WHERE user_id = ?").bind(u.id).first();
     const msgs = (await env.DB.prepare("SELECT body, created FROM messages WHERE user_id = ? ORDER BY created").bind(u.id).all()).results;
-    return new Response(JSON.stringify({ account: { email: u.email || null, signIn: u.key_hash ? "personal key" : "Google", name: u.name, nick: u.nick, created: new Date(u.created).toISOString(), lastSeen: new Date(u.last_seen).toISOString() }, progress, summaryForTeacher: s ? JSON.parse(s.json) : null, messages: msgs }, null, 1),
+    return new Response(JSON.stringify({ account: { email: u.email || null, signIn: u.key_hash ? (hasGoogle(u) ? "personal key and Google" : "personal key") : "Google", name: u.name, nick: u.nick, created: new Date(u.created).toISOString(), lastSeen: new Date(u.last_seen).toISOString() }, progress, summaryForTeacher: s ? JSON.parse(s.json) : null, messages: msgs }, null, 1),
       { headers: { "content-type": "application/json; charset=utf-8", "content-disposition": `attachment; filename="psotek-my-data.json"`, "cache-control": "no-store" } });
   }
   if (p === "/api/account" && m === "DELETE") { await deleteUser(env, u.id); return json({ ok: true }, 200, { "set-cookie": sessionCookie("", 0) }); }
@@ -159,8 +182,8 @@ async function api(req, env, url, ctx) {
   if (p.startsWith("/api/teacher/")) {
     if (u.role !== "teacher") return json({ error: "teachers only" }, 403);
     if (p === "/api/teacher/students" && m === "GET") {
-      const rows = (await env.DB.prepare("SELECT u.id, u.nick, u.name, u.email, u.key_hash IS NOT NULL AS via_key, u.created, u.last_seen, s.json, s.updated FROM users u LEFT JOIN summary s ON s.user_id = u.id WHERE u.role = 'student' ORDER BY u.last_seen DESC").all()).results;
-      return json({ students: rows.map(r => ({ id: r.id, nick: r.nick, name: r.name, email: r.email, viaKey: !!r.via_key, created: r.created, lastSeen: r.last_seen, updated: r.updated, summary: r.json ? JSON.parse(r.json) : null })) });
+      const rows = (await env.DB.prepare("SELECT u.id, u.nick, u.name, u.email, u.key_hash IS NOT NULL AS via_key, u.sub, u.created, u.last_seen, s.json, s.updated FROM users u LEFT JOIN summary s ON s.user_id = u.id WHERE u.role = 'student' ORDER BY u.last_seen DESC").all()).results;
+      return json({ students: rows.map(r => ({ id: r.id, nick: r.nick, name: r.name, email: r.email, viaKey: !!r.via_key, google: hasGoogle(r), created: r.created, lastSeen: r.last_seen, updated: r.updated, summary: r.json ? JSON.parse(r.json) : null })) });
     }
     if (p === "/api/teacher/messages" && m === "GET") {
       const rows = (await env.DB.prepare("SELECT m.id, m.body, m.created, m.done, u.nick, u.name, u.email FROM messages m LEFT JOIN users u ON u.id = m.user_id ORDER BY m.created DESC LIMIT 200").all()).results;

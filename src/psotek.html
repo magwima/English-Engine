@@ -6927,6 +6927,7 @@ async function finishLogin(r){
     location.reload(); }
 function accountHTML(){ return `<h2 class="mini">Your account</h2>
     <p class="whoami" style="margin:0 0 8px">Signed in as <b>${esc(me.email||me.nick)}</b>${me.viaKey?" with your personal key":""}. Your progress saves automatically.${me.viaKey?" Keep your key safe: you need it to sign in on another device or after signing out. If you lose it, ask your teacher for a new one.":""}</p>
+    ${linkHTML()}
     ${me.role==="teacher"?`<p style="margin:0 0 8px"><a class="btn" href="/teacher" target="_blank" rel="noopener">Open the teacher dashboard</a></p>`:""}
     <div class="row" style="margin:0 0 8px;flex-wrap:wrap"><button class="btn ghost" type="button" id="aOut">Sign out</button><a class="btn ghost" href="/api/export" download>Download my data</a><button class="btn ghost" type="button" id="aDel">Delete my account</button></div>
     <div id="aDelBox" hidden class="panel" style="margin:0 0 10px;padding:12px"><p style="margin:0 0 8px"><b>Delete your account?</b> Your saved progress, words, video work and messages are removed from Psotek for good. This can't be undone.</p>
@@ -6936,7 +6937,43 @@ function accountHTML(){ return `<h2 class="mini">Your account</h2>
     <label class="sr" for="aMsg">Message to your teacher</label><textarea id="aMsg" class="tin" rows="3" maxlength="2000" placeholder="A question, a problem, or a privacy request…"></textarea>
     <div class="row" style="margin:6px 0 0"><button class="btn ghost" type="button" id="aSend">Send</button><span class="hintline" id="aSent" aria-live="polite" style="margin:0"></span></div>
     <p class="hintline" style="margin:6px 0 0"><a href="/privacy" target="_blank" rel="noopener">Privacy notice</a></p>`; }
-function wireAccount(){ if(!$("#aOut")) return;
+/* key accounts: link Google, or leave an email so the teacher can reach you (and send a new key if you lose yours) */
+function linkHTML(){ if(!me || !me.viaKey) return "";
+  if(me.google) return `<p class="hintline" style="margin:0 0 10px">Google linked: <b>${esc(me.email)}</b>. You can sign in with Google or with your key.</p>`;
+  return `<div class="panel" id="linkBox" style="margin:0 0 12px;padding:12px">
+    <h3 class="mini" style="margin:0 0 4px">Add Google or your email</h3>
+    <p class="hintline" style="margin:0 0 10px">So you don't depend only on your key. Both are optional.</p>
+    <p style="margin:0 0 6px"><b>Link your Google account</b>: then you can sign in with Google on any device, and your key still works.</p>
+    <div id="lgBtn" class="gbtn" aria-live="polite"><p class="hintline">Loading Google…</p></div>
+    <p class="err" id="lgErr" hidden></p>
+    <p style="margin:12px 0 6px"><b>Or add your email</b>: your teacher can use it to contact you or send you a new key. No newsletters.</p>
+    <div class="inrow"><label class="sr" for="emIn">Your email address</label><input class="tin" id="emIn" type="email" autocomplete="email" maxlength="160" placeholder="name@example.com" value="${esc(me.email||"")}"><button class="btn ghost" type="button" id="emGo">${me.email?"Change":"Save"}</button>${me.email?`<button class="btn ghost" type="button" id="emDel">Remove</button>`:""}</div>
+    <p class="hintline" id="emMsg" aria-live="polite" style="margin:6px 0 0"></p></div>`; }
+function wireLink(){ const box=$("#linkBox"); if(!box) return;
+  const msg=$("#emMsg"), inp=$("#emIn");
+  const saveEmail=async val=>{ msg.textContent=""; const b=$("#emGo"); b.disabled=true;
+    try{ const r=await apiFetch("/api/email",{method:"POST",body:JSON.stringify({email:val})});
+      if(r.status===400){ msg.textContent="That doesn't look like an email address. Check it and try again."; inp.focus(); return; }
+      if(!r.ok) throw 0; me=(await r.json()).user;
+      paintDisp(); const m2=$("#emMsg"); if(m2) m2.textContent=val?"Saved. Your teacher can see it now.":"Removed."; }
+    catch(e){ msg.textContent="Couldn't save. Check your internet connection."; } finally{ if(document.body.contains(b)) b.disabled=false; } };
+  $("#emGo").onclick=()=>{ const v=inp.value.trim(); if(!v){ inp.focus(); return; } saveEmail(v); };
+  inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); $("#emGo").click(); } });
+  if($("#emDel")) $("#emDel").onclick=()=>saveEmail("");
+  const lerr=$("#lgErr");
+  const onLink=async resp=>{ lerr.hidden=true;
+    try{ const r=await apiFetch("/api/link-google",{method:"POST",body:JSON.stringify({credential:resp.credential})});
+      if(r.status===409){ lerr.textContent="That Google account already has its own Psotek account. Ask your teacher to join them."; lerr.hidden=false; return; }
+      if(r.status===403){ lerr.textContent="That's the teacher's Google account. Use your own."; lerr.hidden=false; return; }
+      if(!r.ok) throw 0; me=(await r.json()).user; paintDisp(); }
+    catch(e){ lerr.textContent="Linking didn't work. Please try again."; lerr.hidden=false; } };
+  const lg=(typeof helpLang==="function"?helpLang():"")||"";
+  Promise.all([apiFetch("/api/config").then(r=>r.json()), loadGis()]).then(([cfg])=>{ const el=$("#lgBtn"); if(!el) return;
+    if(!cfg.clientId){ el.innerHTML=`<p class="hintline">Google isn't available right now.</p>`; return; }
+    google.accounts.id.initialize({client_id:cfg.clientId, callback:onLink, ux_mode:"popup", auto_select:false, use_fedcm_for_prompt:true});
+    el.innerHTML=""; google.accounts.id.renderButton(el,{theme:"outline",size:"large",shape:"pill",text:"continue_with",width:260,locale:lg||"en"}); })
+  .catch(()=>{ const el=$("#lgBtn"); if(el) el.innerHTML=`<p class="hintline">Google couldn't load. Check your internet connection.</p>`; }); }
+function wireAccount(){ if(!$("#aOut")) return; wireLink();
   $("#aOut").onclick=async()=>{ await pushNow(false); try{ await apiFetch("/api/logout",{method:"POST",body:"{}"}); }catch(e){} try{ if(window.google) google.accounts.id.disableAutoSelect(); }catch(e){} location.reload(); };
   $("#aDel").onclick=()=>{ $("#aDelBox").hidden=false; $("#aDelNo").focus(); };
   $("#aDelNo").onclick=()=>{ $("#aDelBox").hidden=true; };

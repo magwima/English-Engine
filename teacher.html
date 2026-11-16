@@ -242,7 +242,7 @@ function render(){
           <span>Words marked as known: ${s.known||0}</span>
           <span>Words practised: ${(s.words||[]).length}${s.vl!=null?` · word level ${LV[s.vl]}`:""}</span>
           <span>Tense lab: ${s.xp||0} XP, practising at ${LV[s.lv]||"–"}</span>
-          <span>${s.viaKey?"Signs in with a personal key":"Email: "+esc(s.email||"–")}</span>
+          <span>${s.viaKey?(s.google?"Signs in with a personal key or Google":"Signs in with a personal key"):"Signs in with Google"} · Email: ${s.email?esc(s.email):`<span class="dim">${s.viaKey?"not added yet":"–"}</span>`}</span>
           ${s.viaKey?`<span><button class="btn ghost" type="button" data-rekey="${esc(id)}" data-nick="${esc(s.nick)}">Make a new key</button> <span class="dim">(if the student lost theirs)</span></span>`:""}
           <span>Account created: ${s.firstAdded?new Date(s.firstAdded).toLocaleDateString():"–"}</span>
           ${s.edited?`<span style="color:var(--err)">One of this student's codes didn't pass the check, so its numbers may have been changed by hand.</span>`:""}
@@ -286,7 +286,7 @@ const api=(p,o={})=>fetch(p,{credentials:"same-origin",...o,headers:{"x-psotek":
 /* a student's saved summary (the same data as an old progress code) turned into a row for the table */
 function fromSummary(x){ const s=x.summary||{}; const weeks={}; Object.entries(s.w||{}).forEach(([k,v])=>{ if(Array.isArray(v)) weeks[k]={sec:num(v[0],604800),ans:num(v[1]),cor:num(v[2])}; });
   const video={}; Object.entries(s.vid||{}).forEach(([k,v])=>{ if(v&&typeof v==="object") video[k]={at:num(v.at,1e15),ti:String(v.ti||""),s:Array.isArray(v.s)?v.s:null,q:Array.isArray(v.q)?v.q:[],t:v.t&&typeof v.t==="object"?v.t:{},ok:Array.isArray(v.ok)?v.ok:[]}; });
-  return {_id:x.id, nick:x.nick||x.name||"?", email:x.email, viaKey:!!x.viaKey, weeks, video, words:Array.isArray(s.pw)?s.pw:[], xp:num(s.xp), lv:s.lv!=null?Math.min(5,num(s.lv)):null, vl:s.vl!=null?Math.min(5,num(s.vl)):null,
+  return {_id:x.id, nick:x.nick||x.name||"?", email:x.email, viaKey:!!x.viaKey, google:!!x.google, weeks, video, words:Array.isArray(s.pw)?s.pw:[], xp:num(s.xp), lv:s.lv!=null?Math.min(5,num(s.lv)):null, vl:s.vl!=null?Math.min(5,num(s.vl)):null,
     known:num(s.k), c:num(s.c), a:num(s.a), codeTs:x.updated||x.lastSeen, firstAdded:x.created, lastSeen:x.lastSeen, edited:false}; }
 async function load(){
   let r; try{ r=await api("/api/teacher/students"); }catch(e){ loaded=true; $("#noDb").textContent="Couldn't reach psotnyjez.com. Check your connection and reload."; $("#noDb").hidden=false; render(); return; }
