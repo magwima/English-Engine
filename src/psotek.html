@@ -2432,7 +2432,7 @@ function saveAct(){ const keys=Object.keys(act.weeks).sort(); keys.slice(0,Math.
 function track(ok){ const w=wk(); w.ans++; if(ok) w.cor++; saveAct(); if(typeof psoReact==="function") psoReact(ok); if(typeof bgNote==="function") bgNote(ok); }
 let lastInput=Date.now();
 ["pointerdown","keydown","wheel","touchstart"].forEach(ev=>document.addEventListener(ev,()=>{ lastInput=Date.now(); },{passive:true,capture:true}));
-setInterval(()=>{ if(document.visibilityState==="visible" && Date.now()-lastInput<90000 && act.nick && route!=="game"){ wk().sec+=15; saveAct(); } },15000);
+setInterval(()=>{ if(typeof acctGone!=="undefined" && acctGone) return; if(document.visibilityState==="visible" && Date.now()-lastInput<90000 && act.nick && route!=="game"){ wk().sec+=15; saveAct(); } },15000);
 
 function openGate(){ $("#gatePso").innerHTML=psotek("happy")+`<p class="psobub">Cześć! I'm Psotek. Let's practise.</p>`; $("#gateLang").innerHTML=langSeg(); $("#gate").hidden=false; $("#nickIn").value=act.nick||""; $("#nickErr").hidden=true; setTimeout(()=>$("#nickIn").focus(),30); }
 function wireMoveIn(){ const b=$("#moveBtn"); if(!b) return; b.onclick=()=>{ $("#moveErr").hidden=true;
@@ -6807,7 +6807,15 @@ function viewExam(){
    Progress still lives in this browser (so the app is fast and works offline), and a copy is saved to the student's
    account every few seconds. Signing in on a new device downloads it; two devices are merged, keeping the best of each. */
 const AUTH = (typeof ON_NEW!=="undefined" && ON_NEW) || (location.hostname==="localhost" && location.port==="8787");
-const SYNC_HASH="psotek-sync-hash", SYNC_REV="psotek-sync-rev", NO_SYNC=new Set([SYNC_HASH,SYNC_REV,"psotek-showlv"]);
+const SYNC_HASH="psotek-sync-hash", SYNC_REV="psotek-sync-rev", ACCT="psotek-acct", NO_SYNC=new Set([SYNC_HASH,SYNC_REV,ACCT,"psotek-showlv"]);
+/* ACCT = the account whose progress this browser holds. Signing in to a different account replaces it instead of mixing two students' progress,
+   and a tab left open from another account stops saving (the server also refuses saves meant for another account). */
+const acctGet=()=>{ try{ return localStorage.getItem(ACCT)||""; }catch(e){ return ""; } };
+const acctSet=id=>{ try{ localStorage.setItem(ACCT,id); }catch(e){} };
+function clearLocalProgress(){ try{ Object.keys(localSnapshot()).forEach(k=>localStorage.removeItem(k)); [SYNC_HASH,SYNC_REV,"psotek-showlv"].forEach(k=>localStorage.removeItem(k)); }catch(e){} }
+let acctGone=false;
+function otherAccount(){ if(acctGone) return; acctGone=true; clearInterval(syncTimer); me=null; location.reload(); }
+window.addEventListener("storage",e=>{ if(e.key===ACCT && me && e.newValue && e.newValue!==me.id) otherAccount(); });
 let me=null, syncTimer=0, syncBusy=false;
 const apiFetch=(path,opt={})=>fetch(path,{credentials:"same-origin",...opt,headers:{"x-psotek":"1","content-type":"application/json",...(opt.headers||{})}});
 function localSnapshot(){ const o={}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(MOVE_KEY(k) && !NO_SYNC.has(k)) o[k]=localStorage.getItem(k); } }catch(e){} return o; }
@@ -6830,13 +6838,15 @@ function mergeSnapshots(local, server){ const out={...server};
   return out; }
 function writeSnapshot(snap){ try{ Object.entries(snap).forEach(([k,v])=>localStorage.setItem(k,v)); }catch(e){} }
 async function pushNow(force){
-  if(!me || syncBusy) return; syncBusy=true;
+  if(!me || syncBusy || acctGone) return; syncBusy=true;
   try{ const snap=localSnapshot(), h=getHashes(), items={};
     Object.entries(snap).forEach(([k,v])=>{ const hv=hashStr(v); if(force || h[k]!==hv) items[k]=v; });
     const sum=progressData(); if(sum){ delete sum.ts; } const sh=hashStr(JSON.stringify(sum));
     if(!Object.keys(items).length && h.__summary===sh){ syncBusy=false; return; }
-    const r=await apiFetch("/api/progress",{method:"PUT",body:JSON.stringify({items,summary:sum,nick:act.nick})});
+    if(acctGet() && acctGet()!==me.id){ otherAccount(); return; }
+    const r=await apiFetch("/api/progress",{method:"PUT",body:JSON.stringify({uid:me.id,items,summary:sum,nick:act.nick})});
     if(r.status===401){ me=null; showSignIn(); return; }
+    if(r.status===409){ otherAccount(); return; }
     if(r.ok){ const j=await r.json(); Object.keys(items).forEach(k=>h[k]=hashStr(items[k])); h.__summary=sh; setHashes(h); try{ localStorage.setItem(SYNC_REV,String(j.rev)); }catch(e){} }
   }catch(e){} finally{ syncBusy=false; } }
 function startSync(){ clearInterval(syncTimer); syncTimer=setInterval(()=>pushNow(false),20000);
@@ -6847,6 +6857,12 @@ async function authBoot(){
   let r; try{ r=await apiFetch("/api/me"); }catch(e){ return; } /* offline: keep practising, it saves later */
   if(r.status===401){ showSignIn(); return; } if(!r.ok) return;
   me=(await r.json()).user;
+  const owner=acctGet();
+  if(owner && owner!==me.id){ /* this browser holds another account's progress: swap it for this account's */
+    try{ const pr=await apiFetch("/api/progress"); if(pr.ok){ const {progress,rev}=await pr.json(); clearLocalProgress(); writeSnapshot(progress||{}); acctSet(me.id);
+      localStorage.setItem(SYNC_REV,String(rev||me.rev)); const h={}; Object.entries(progress||{}).forEach(([k,v])=>h[k]=hashStr(v)); setHashes(h); location.reload(); return; } }catch(e){}
+    me=null; return; }
+  if(!owner) acctSet(me.id);
   const localRev=+(localStorage.getItem(SYNC_REV)||0);
   if(me.rev>localRev){ /* another device saved newer progress: bring it here */
     try{ const pr=await apiFetch("/api/progress"); if(pr.ok){ const {progress,rev}=await pr.json(); const merged=mergeSnapshots(localSnapshot(),progress||{});
@@ -6895,14 +6911,18 @@ async function onGoogle(resp){ const err=$("#signErr"); err.hidden=true;
 /* after Google or a personal key: bring this device's progress and the account's together, save, reload */
 async function finishLogin(r){
     const {user,progress}=await r.json(); me=user;
+    /* progress on this device from a different account stays with that account; progress made before any sign-in moves into this one */
+    const owner=acctGet(), switched=!!owner && owner!==user.id;
+    if(switched){ acctGone=true; clearInterval(syncTimer); clearLocalProgress(); }  /* acctGone: this tab's old state must not be saved again before the reload */
+    acctSet(user.id);
     const local=localSnapshot(), merged=mergeSnapshots(local,progress||{});
     writeSnapshot(merged);
     const a=JSON.parse(localStorage.getItem(ACT_STORE)||"{}"); if(!a.nick){ a.nick=user.nick||"Student"; localStorage.setItem(ACT_STORE,JSON.stringify(a)); }
-    const fresh=!Object.keys(progress||{}).length && answersSoFar()===0 && !Object.values(JSON.parse(localStorage.getItem(ACT_STORE)||"{}").weeks||{}).some(w=>w.ans);
+    const fresh=!Object.keys(progress||{}).length && (switched || answersSoFar()===0) && !Object.values(JSON.parse(localStorage.getItem(ACT_STORE)||"{}").weeks||{}).some(w=>w.ans);
     if(fresh){ startSet({lv:0,words:0,round:0,done:0,at:Date.now()}); localStorage.setItem("psotek-showlv","1"); }
     localStorage.removeItem(SYNC_HASH); localStorage.setItem(SYNC_REV,"0");
     /* save the merged copy before reloading, so the account has everything from this device */
-    const items=localSnapshot(); const pr=await apiFetch("/api/progress",{method:"PUT",body:JSON.stringify({items,nick:a.nick})});
+    const items=localSnapshot(); const pr=await apiFetch("/api/progress",{method:"PUT",body:JSON.stringify({uid:user.id,items,nick:a.nick})});
     if(pr.ok){ const j=await pr.json(); const h={}; Object.entries(items).forEach(([k,v])=>h[k]=hashStr(v)); setHashes(h); localStorage.setItem(SYNC_REV,String(j.rev)); }
     location.reload(); }
 function accountHTML(){ return `<h2 class="mini">Your account</h2>

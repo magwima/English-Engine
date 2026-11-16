@@ -124,6 +124,8 @@ async function api(req, env, url, ctx) {
   if (p === "/api/progress" && m === "PUT") {
     const body = await req.json().catch(() => null);
     if (!body || typeof body.items !== "object") return json({ error: "bad body" }, 400);
+    /* a tab still open from another account (or from before this check existed) must not save into the account signed in now */
+    if (body.uid !== u.id) return json({ error: "wrong account" }, 409);
     const entries = Object.entries(body.items).filter(([k, v]) => ALLOWED_KEY.test(k) && (typeof v === "string" || v === null));
     let total = 0; for (const [, v] of entries) { if (v && v.length > MAX_ITEM) return json({ error: "too big" }, 413); total += v ? v.length : 0; }
     if (total > MAX_TOTAL) return json({ error: "too big" }, 413);
