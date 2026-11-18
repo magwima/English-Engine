@@ -1,6 +1,6 @@
 # Psotek English (website version)
 
-This folder is Psotek English (formerly English Engine), the practice site for Dasz's English students. It is published at **https://psotnyjez.com** by Cloudflare, and every push to `main` goes live there automatically. The old GitHub Pages address still works while students move their progress.
+This folder is Psotek English (formerly English Engine), a free English-practice app for anyone. It has no sign-in and collects no data: all progress stays in each learner's browser. It is published at **https://psotnyjez.com** by Cloudflare, and every push to `main` goes live there automatically. The old GitHub Pages address still works while students move their progress.
 
 ## What's in the folder
 
@@ -13,6 +13,7 @@ This folder is Psotek English (formerly English Engine), the practice site for D
 | `vocab-archive/` | Previous months' word sets, shown under "Previous vocabulary". |
 | `video.json`, `reading.json` | This week's six videos (one per level) and the reading. |
 | `word-grove.html` | Word Grove: Word Hunt, Tile Rush and Crossplay. |
+| `old-account.html`, `privacy.html` | Until 2 Dec 2026 former students can download or delete their old account data at /old-account; on 3 Dec the server deletes all of it. The privacy notice (EN/PL/RO) says no data is collected. |
 | `favicon.*`, `icon-*.png`, `apple-touch-icon.png`, `site.webmanifest` | The Psotek icon in browser tabs and on phone home screens. |
 | `_headers` | Lets browsers keep `app.js` and `extra.js` for a year (their links change with every build). |
 | `.nojekyll` | Tells GitHub Pages to publish the files exactly as they are. |

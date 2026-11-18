@@ -1,6 +1,6 @@
 // Cloudflare settings for psotnyjez.com.
 // Plain files (index.html, app.js, vocab.json …) are served from this folder, except what's in .assetsignore.
-// Requests to /api/* go to src/worker.js: Google sign-in, saved progress, the teacher dashboard and privacy rights.
+// Requests to /api/* go to src/worker.js. Psotek has no accounts any more: until 3 Dec 2026 /api/* only lets former students download or delete old data.
 // Every push to main goes live automatically.
 {
   "name": "psotek",
@@ -20,7 +20,7 @@
     // SHA-256 of the teacher's Google email: that account opens the teacher dashboard.
     "TEACHER_EMAIL_SHA256": "ac7628c3f06bda2add24237fe12b47e9ccee8e8daf756620030167fc6678b619"
   },
-  // Once a day: delete accounts unused for 6 months, and old sign-ins.
+  // Once a day: clear old sign-ins. From 3 Dec 2026 it empties the database (all old account data).
   "triggers": { "crons": ["17 3 * * *"] },
-  "observability": { "enabled": true }
+  "observability": { "enabled": false }   // no request logs kept
 }

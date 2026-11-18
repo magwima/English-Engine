@@ -1,4 +1,4 @@
-window.EXTRA_SRC="extra.js?v=82d0cd68bf";
+window.EXTRA_SRC="extra.js?v=4a78f050b3";
 
 /* SITE_MODE is true only in the GitHub Pages copy: there, YouTube videos can play inside the page. */
 const SITE_MODE = true;
@@ -1332,7 +1332,7 @@ function saveAct(){ const keys=Object.keys(act.weeks).sort(); keys.slice(0,Math.
 function track(ok){ const w=wk(); w.ans++; if(ok) w.cor++; saveAct(); if(typeof psoReact==="function") psoReact(ok); if(typeof bgNote==="function") bgNote(ok); }
 let lastInput=Date.now();
 ["pointerdown","keydown","wheel","touchstart"].forEach(ev=>document.addEventListener(ev,()=>{ lastInput=Date.now(); },{passive:true,capture:true}));
-setInterval(()=>{ if(typeof acctGone!=="undefined" && acctGone) return; if(document.visibilityState==="visible" && Date.now()-lastInput<90000 && act.nick && route!=="game"){ wk().sec+=15; saveAct(); } },15000);
+setInterval(()=>{ if(document.visibilityState==="visible" && Date.now()-lastInput<90000 && act.nick && route!=="game"){ wk().sec+=15; saveAct(); } },15000);
 
 function openGate(){ $("#gatePso").innerHTML=psotek("happy")+`<p class="psobub">Cześć! I'm Psotek. Let's practise.</p>`; $("#gateLang").innerHTML=langSeg(); $("#gate").hidden=false; $("#nickIn").value=act.nick||""; $("#nickErr").hidden=true; setTimeout(()=>$("#nickIn").focus(),30); }
 function wireMoveIn(){ const b=$("#moveBtn"); if(!b) return; b.onclick=()=>{ $("#moveErr").hidden=true;
@@ -2171,17 +2171,6 @@ function viewProgress(){
     </div>
     <div class="weeks" role="img" aria-label="Minutes practised in the last four weeks: ${last4.map(o=>Math.round(o.x.sec/60)).join(", ")}">${last4.map((o,i)=>`<div><span>${Math.round(o.x.sec/60)}</span><i style="height:${Math.max(3,o.x.sec/maxSec*60)}px"></i><span>${i===3?"This week":o.k.slice(-3)}</span></div>`).join("")}</div>
   </div>
-  ${typeof AUTH!=="undefined" && AUTH && me ? `<div class="panel"><h2 class="h3">Your teacher sees your progress</h2><p style="margin:0;max-width:62ch">You're signed in as <b>${esc(me.email||me.nick)}</b>, so your progress, words, video answers and writing are saved to your account and your teacher sees them automatically. No code needed.</p></div>` : ""}
-  <div class="panel" ${typeof AUTH!=="undefined" && AUTH && me ? "hidden" : ""}>
-    <h2 class="h3">Send your progress to your teacher</h2>
-    <p style="margin:0 0 12px;max-width:62ch">Make a code, copy it, and send it to your teacher by message or email. A new code always includes everything so far, including your video answers and writing, so you can send one every week.</p>
-    <div class="row" style="margin-top:0"><button class="btn" type="button" id="mkCode">Make my progress code</button></div>
-    <div id="codeOut" hidden style="margin-top:14px">
-      <label class="sr" for="codeTxt">Your progress code</label>
-      <textarea class="codebox" id="codeTxt" readonly></textarea>
-      <div class="row" style="margin-top:10px"><button class="btn" type="button" id="cpCode">Copy code</button><span class="mark" id="cpMark" aria-live="polite"></span></div>
-    </div>
-  </div>
   <div class="panel">
     <h2 class="h3">Word by word · ${LV[state.vlv]}</h2>
     <p style="margin:-4px 0 10px;color:var(--muted)">Today's words and every ${LV[state.vlv]} word you've practised.</p>
@@ -2198,10 +2187,6 @@ function viewProgress(){
         :`<button class="btn ghost" type="button" id="reset">Reset word progress</button>`}
     </div>
   </div>`;
-  $("#mkCode").onclick=()=>{ if(!act.nick){ openGate(); return; } $("#codeTxt").value=progressCode(); $("#codeOut").hidden=false; $("#cpMark").textContent=""; };
-  $("#cpCode").onclick=()=>{ const t=$("#codeTxt"); const done=()=>{ $("#cpMark").className="mark ok"; $("#cpMark").textContent="✓ Copied. Now paste it in a message to your teacher."; };
-    const manual=()=>{ t.select(); $("#cpMark").className="mark"; $("#cpMark").textContent="Press Ctrl+C (or long-press) to copy."; };
-    try{ navigator.clipboard.writeText(t.value).then(done,manual); }catch(e){ manual(); } };
   if(weakest) $("#practiseWeak").onclick=()=>startRound("word", weakest.w.id);
   if(resetAsk){ $("#resetYes").onclick=()=>{ ALLW.forEach(w=>{ state.stats[w.id]={c:0,a:0}; state.uses[w.id]=0; }); state.known={}; state.srs={}; scr.solved={}; round=null; flash=null; resetAsk=false; save(); viewProgress(); };
     $("#resetNo").onclick=()=>{ resetAsk=false; viewProgress(); }; }
@@ -2228,7 +2213,7 @@ function paintDisp(){
     <h2 class="mini">Menu</h2>
     <div class="seg3" role="radiogroup" aria-label="Menu">${[["simple","Simple"],["full","Full"]].map(([v,l])=>`<button type="button" role="radio" data-menu="${v}" aria-checked="${(simpleMenu()?"simple":"full")===v}">${l}</button>`).join("")}</div>
     <p class="hintline" style="margin:6px 0 0">Simple shows Today, Words, Tenses and Video; the rest is under More.</p>
-    ${typeof AUTH!=="undefined" && AUTH && me ? accountHTML() : ""}
+    ${supportHTML()}
     <h2 class="mini">Name</h2>
     <p class="whoami" style="margin:0">${act.nick?`Practising as <b>${esc(act.nick)}</b>`:"No nickname yet."} <button class="linkbtn" type="button" id="dNick">Change</button></p>`;
   $$("[data-th]").forEach(b=>b.onclick=()=>{ disp.theme=b.dataset.th; try{ localStorage.setItem(DISP,JSON.stringify(disp)); }catch(e){} applyDisp(); paintDisp(); });
@@ -2236,7 +2221,6 @@ function paintDisp(){
   $$("[data-pso]").forEach(b=>b.onclick=()=>{ disp.pso=b.dataset.pso==="true"; try{ localStorage.setItem(DISP,JSON.stringify(disp)); }catch(e){} paintDisp(); if(route==="today") render(); });
   $$("[data-menu]").forEach(b=>b.onclick=()=>{ try{ localStorage.setItem(MENU_KEY,b.dataset.menu); }catch(e){} paintDisp(); paintNav(); });
   $("#dNick").onclick=()=>{ $("#disp").hidden=true; openGate(); };
-  if(typeof wireAccount==="function") wireAccount();
 }
 function openDisp(){ paintDisp(); $("#disp").hidden=false; setTimeout(()=>{ const b=$("#disp [aria-checked=true]"); if(b) b.focus(); },30); }
 $$("[data-disp]").forEach(b=>b.addEventListener("click",openDisp));
@@ -3530,8 +3514,7 @@ function viewVideoWatch(){
       <ul class="checks" id="lk_${i}" hidden></ul><p class="model" id="lm_${i}" hidden>${esc(l.model)}</p></div>`).join("")}</div>
   <h2 class="sec">4 · Write about it</h2>
   ${TK.map(task).join("")}
-  ${typeof AUTH!=="undefined" && AUTH && me ? `<div class="panel vsend"><div><h3>Your teacher sees this work</h3><p>Your answers and writing are saved to your account automatically.</p></div></div>` : `<div class="panel vsend"><div><h3>Send your work to your teacher</h3><p>Your progress code now includes this week's video answers and writing.</p></div>
-    <button class="btn" type="button" data-go="progress">Make my progress code</button></div>`}`;
+  <p class="hintline" style="margin-top:14px">Your answers and writing are saved only on this device.</p>`;
   $$("#vq .opt").forEach(b=>b.onclick=()=>{ const i=+b.closest(".vqi").dataset.q; if(S.mc[i]!==undefined) return; const q=V.questions[i]; const ok=b.dataset.o===q.a;
     S.mc[i]=b.dataset.o; S.at=Date.now(); saveVid(); track(ok); markDay(); save(); const y=window.scrollY; viewVideo(); window.scrollTo(0,y); if(ok) burst($(`.vqi[data-q="${i}"] .opt.right`),6); });
   const rs=$("#vqReset"); if(rs) rs.onclick=()=>{ S.mc={}; saveVid(); const y=window.scrollY; viewVideo(); window.scrollTo(0,y); };
@@ -3934,192 +3917,21 @@ wst.texts ||= {};
 
 
 
-/* ---------- Accounts: Google sign-in on psotnyjez.com ----------
-   Progress still lives in this browser (so the app is fast and works offline), and a copy is saved to the student's
-   account every few seconds. Signing in on a new device downloads it; two devices are merged, keeping the best of each. */
-const AUTH = (typeof ON_NEW!=="undefined" && ON_NEW) || (location.hostname==="localhost" && location.port==="8787");
-const SYNC_HASH="psotek-sync-hash", SYNC_REV="psotek-sync-rev", ACCT="psotek-acct", NO_SYNC=new Set([SYNC_HASH,SYNC_REV,ACCT,"psotek-showlv"]);
-/* ACCT = the account whose progress this browser holds. Signing in to a different account replaces it instead of mixing two students' progress,
-   and a tab left open from another account stops saving (the server also refuses saves meant for another account). */
-const acctGet=()=>{ try{ return localStorage.getItem(ACCT)||""; }catch(e){ return ""; } };
-const acctSet=id=>{ try{ localStorage.setItem(ACCT,id); }catch(e){} };
-function clearLocalProgress(){ try{ Object.keys(localSnapshot()).forEach(k=>localStorage.removeItem(k)); [SYNC_HASH,SYNC_REV,"psotek-showlv"].forEach(k=>localStorage.removeItem(k)); }catch(e){} }
-let acctGone=false;
-function otherAccount(){ if(acctGone) return; acctGone=true; clearInterval(syncTimer); me=null; location.reload(); }
-window.addEventListener("storage",e=>{ if(e.key===ACCT && me && e.newValue && e.newValue!==me.id) otherAccount(); });
-let me=null, syncTimer=0, syncBusy=false;
-const apiFetch=(path,opt={})=>fetch(path,{credentials:"same-origin",...opt,headers:{"x-psotek":"1","content-type":"application/json",...(opt.headers||{})}});
-function localSnapshot(){ const o={}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(MOVE_KEY(k) && !NO_SYNC.has(k)) o[k]=localStorage.getItem(k); } }catch(e){} return o; }
-const hashStr=s=>sum36(String(s))+":"+String(s).length;
-function getHashes(){ try{ return JSON.parse(localStorage.getItem(SYNC_HASH)||"{}")||{}; }catch(e){ return {}; } }
-function setHashes(h){ try{ localStorage.setItem(SYNC_HASH,JSON.stringify(h)); }catch(e){} }
-/* merging two saved copies: numbers keep the higher value, lists are joined, true wins, and a word's stats come from the copy with more answers */
-function mergeVal(a,b){
-  if(a===undefined) return b; if(b===undefined) return a;
-  if(typeof a==="number" && typeof b==="number") return Math.max(a,b);
-  if(typeof a==="boolean" || typeof b==="boolean") return !!a || !!b;
-  if(Array.isArray(a) && Array.isArray(b)){ const seen=new Set(a.map(x=>JSON.stringify(x))); return a.concat(b.filter(x=>!seen.has(JSON.stringify(x)))); }
-  if(a && b && typeof a==="object" && typeof b==="object"){
-    if(typeof a.a==="number" && typeof b.a==="number" && "c" in a && "c" in b) return a.a>=b.a ? {...b,...a,t:Math.max(a.t||0,b.t||0)} : {...a,...b,t:Math.max(a.t||0,b.t||0)};
-    const o={}; new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{ o[k]=mergeVal(a[k],b[k]); }); return o; }
-  return a; }
-function mergeSnapshots(local, server){ const out={...server};
-  Object.entries(local).forEach(([k,v])=>{ if(!(k in server)){ out[k]=v; return; } let A,B; try{ A=JSON.parse(v); B=JSON.parse(server[k]); }catch(e){ out[k]=v; return; }
-    const m=mergeVal(A,B); if(k===ACT_STORE && B && B.id){ m.id=B.id; m.nick=(A&&A.nick)||B.nick; } out[k]=JSON.stringify(m); });
-  return out; }
-function writeSnapshot(snap){ try{ Object.entries(snap).forEach(([k,v])=>localStorage.setItem(k,v)); }catch(e){} }
-async function pushNow(force){
-  if(!me || syncBusy || acctGone) return; syncBusy=true;
-  try{ const snap=localSnapshot(), h=getHashes(), items={};
-    Object.entries(snap).forEach(([k,v])=>{ const hv=hashStr(v); if(force || h[k]!==hv) items[k]=v; });
-    const sum=progressData(); if(sum){ delete sum.ts; } const sh=hashStr(JSON.stringify(sum));
-    if(!Object.keys(items).length && h.__summary===sh){ syncBusy=false; return; }
-    if(acctGet() && acctGet()!==me.id){ otherAccount(); return; }
-    const r=await apiFetch("/api/progress",{method:"PUT",body:JSON.stringify({uid:me.id,items,summary:sum,nick:act.nick})});
-    if(r.status===401){ me=null; showSignIn(); return; }
-    if(r.status===409){ otherAccount(); return; }
-    if(r.ok){ const j=await r.json(); Object.keys(items).forEach(k=>h[k]=hashStr(items[k])); h.__summary=sh; setHashes(h); try{ localStorage.setItem(SYNC_REV,String(j.rev)); }catch(e){} }
-  }catch(e){} finally{ syncBusy=false; } }
-function startSync(){ clearInterval(syncTimer); syncTimer=setInterval(()=>pushNow(false),20000);
-  document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden") pushNow(false); }); }
-async function authBoot(){
-  /* sign-in is only required once the Google key is set on the server; until then Psotek works as before */
-  try{ const c=await (await apiFetch("/api/config")).json(); if(!c.clientId){ if(!act.nick) openGate(); return; } }catch(e){ if(!act.nick && !localStorage.getItem(SYNC_REV)) openGate(); return; }
-  let r; try{ r=await apiFetch("/api/me"); }catch(e){ return; } /* offline: keep practising, it saves later */
-  if(r.status===401){ showSignIn(); return; } if(!r.ok) return;
-  me=(await r.json()).user;
-  const owner=acctGet();
-  if(owner && owner!==me.id){ /* this browser holds another account's progress: swap it for this account's */
-    try{ const pr=await apiFetch("/api/progress"); if(pr.ok){ const {progress,rev}=await pr.json(); clearLocalProgress(); writeSnapshot(progress||{}); acctSet(me.id);
-      localStorage.setItem(SYNC_REV,String(rev||me.rev)); const h={}; Object.entries(progress||{}).forEach(([k,v])=>h[k]=hashStr(v)); setHashes(h); location.reload(); return; } }catch(e){}
-    me=null; return; }
-  if(!owner) acctSet(me.id);
-  const localRev=+(localStorage.getItem(SYNC_REV)||0);
-  if(me.rev>localRev){ /* another device saved newer progress: bring it here */
-    try{ const pr=await apiFetch("/api/progress"); if(pr.ok){ const {progress,rev}=await pr.json(); const merged=mergeSnapshots(localSnapshot(),progress||{});
-      writeSnapshot(merged); localStorage.setItem(SYNC_REV,String(rev||me.rev)); const h={}; Object.entries(progress||{}).forEach(([k,v])=>h[k]=hashStr(v)); setHashes(h); location.reload(); return; } }catch(e){} }
-  if(!act.nick && me.nick){ act.nick=me.nick; saveAct(); paintWho(); }
-  if(localStorage.getItem("psotek-showlv")){ localStorage.removeItem("psotek-showlv"); $("#gate").hidden=false; showLevelStep(); }
-  startSync(); pushNow(false);
-  if(route==="progress") render(); }
-let gisP=null;
-function loadGis(){ if(!gisP) gisP=new Promise((res,rej)=>{ const sc=document.createElement("script"); sc.src="https://accounts.google.com/gsi/client"; sc.async=true; sc.onload=res; sc.onerror=rej; document.head.appendChild(sc); }); return gisP; }
-async function showSignIn(){
-  const g=$("#gate"), f=$("#gateForm"); g.hidden=false;
-  f.querySelectorAll(":scope > *").forEach(el=>el.hidden=true);
-  let box=$("#gateSign"); if(!box){ box=document.createElement("div"); box.id="gateSign"; f.appendChild(box); } box.hidden=false;
-  const lg=(typeof helpLang==="function"?helpLang():"")||"";
-  box.innerHTML=`<div class="gatepso">${psotek("happy")}<p class="psobub">Cześć! Bună! Hi! Sign in and let's practise.</p></div>
-    <h2 class="h3" id="signH">Sign in to Psotek</h2>
-    <p>Use your Google account. Your progress is saved to your account, so it follows you to any phone or computer, and your teacher can see how you're doing.</p>
-    <div id="gBtn" class="gbtn" aria-live="polite"><p class="hintline">Loading Google sign-in…</p></div>
-    <p class="err" id="signErr" hidden></p>
-    <details class="keybox" id="keyBox"><summary>No Google account? Use your personal key</summary>
-      <p class="hintline" style="margin:8px 0">Your teacher can give you a personal key. It looks like <b>PSO-ABCDE-12345</b>. Keep it private: it opens your account.</p>
-      <div class="inrow"><label class="sr" for="keyIn">Your personal key</label><input class="tin" id="keyIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PSO-XXXXX-XXXXX" maxlength="24"><button class="btn" type="button" id="keyGo">Sign in</button></div>
-      <p class="err" id="keyErr" hidden></p></details>
-    <p class="hintline" style="margin:12px 0 0">With Google we only get your name and email; with a personal key, only the name your teacher typed. Read the <a href="/privacy" target="_blank" rel="noopener">privacy notice</a> · <a href="/privacy#pl" target="_blank" rel="noopener" lang="pl">Prywatność</a> · <a href="/privacy#ro" target="_blank" rel="noopener" lang="ro">Confidențialitate</a>.</p>`;
-  const ki=$("#keyIn"), kgo=$("#keyGo"), kerr=$("#keyErr");
-  const keyLogin=async()=>{ const v=ki.value.trim(); if(v.replace(/[^a-z0-9]/gi,"").length<10){ kerr.textContent="Type the whole key, for example PSO-ABCDE-12345."; kerr.hidden=false; ki.focus(); return; }
-    kerr.hidden=true; kgo.disabled=true;
-    try{ const r=await apiFetch("/api/key-login",{method:"POST",body:JSON.stringify({key:v})});
-      if(r.status===429){ kerr.textContent="Too many wrong keys. Wait 15 minutes and try again."; kerr.hidden=false; return; }
-      if(!r.ok){ kerr.textContent="That key didn't work. Check it with your teacher."; kerr.hidden=false; return; }
-      await finishLogin(r); }
-    catch(e){ kerr.textContent="Couldn't sign in. Check your internet connection."; kerr.hidden=false; }
-    finally{ kgo.disabled=false; } };
-  kgo.onclick=keyLogin; ki.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); keyLogin(); } });
-  try{ const [cfg]=await Promise.all([apiFetch("/api/config").then(r=>r.json()), loadGis()]);
-    if(!cfg.clientId){ $("#gBtn").innerHTML=`<p class="hintline">Sign-in isn't switched on yet. Try again later.</p>`; return; }
-    google.accounts.id.initialize({client_id:cfg.clientId, callback:onGoogle, ux_mode:"popup", auto_select:false, use_fedcm_for_prompt:true});
-    $("#gBtn").innerHTML=""; google.accounts.id.renderButton($("#gBtn"),{theme:"filled_blue",size:"large",shape:"pill",text:"continue_with",width:280,locale:lg||"en"});
-  }catch(e){ $("#gBtn").innerHTML=`<p class="hintline">Google sign-in couldn't load. Check your internet connection and reload the page.</p>`; } }
-async function onGoogle(resp){ const err=$("#signErr"); err.hidden=true;
-  try{ const r=await apiFetch("/api/login",{method:"POST",body:JSON.stringify({credential:resp.credential})});
-    if(!r.ok) throw new Error("login");
-    await finishLogin(r);
-  }catch(e){ err.textContent="Sign-in didn't work. Please try again."; err.hidden=false; } }
-/* after Google or a personal key: bring this device's progress and the account's together, save, reload */
-async function finishLogin(r){
-    const {user,progress}=await r.json(); me=user;
-    /* progress on this device from a different account stays with that account; progress made before any sign-in moves into this one */
-    const owner=acctGet(), switched=!!owner && owner!==user.id;
-    if(switched){ acctGone=true; clearInterval(syncTimer); clearLocalProgress(); }  /* acctGone: this tab's old state must not be saved again before the reload */
-    acctSet(user.id);
-    const local=localSnapshot(), merged=mergeSnapshots(local,progress||{});
-    writeSnapshot(merged);
-    const a=JSON.parse(localStorage.getItem(ACT_STORE)||"{}"); if(!a.nick){ a.nick=user.nick||"Student"; localStorage.setItem(ACT_STORE,JSON.stringify(a)); }
-    const fresh=!Object.keys(progress||{}).length && (switched || answersSoFar()===0) && !Object.values(JSON.parse(localStorage.getItem(ACT_STORE)||"{}").weeks||{}).some(w=>w.ans);
-    if(fresh){ startSet({lv:0,words:0,round:0,done:0,at:Date.now()}); localStorage.setItem("psotek-showlv","1"); }
-    localStorage.removeItem(SYNC_HASH); localStorage.setItem(SYNC_REV,"0");
-    /* save the merged copy before reloading, so the account has everything from this device */
-    const items=localSnapshot(); const pr=await apiFetch("/api/progress",{method:"PUT",body:JSON.stringify({uid:user.id,items,nick:a.nick})});
-    if(pr.ok){ const j=await pr.json(); const h={}; Object.entries(items).forEach(([k,v])=>h[k]=hashStr(v)); setHashes(h); localStorage.setItem(SYNC_REV,String(j.rev)); }
-    location.reload(); }
-function accountHTML(){ return `<h2 class="mini">Your account</h2>
-    <p class="whoami" style="margin:0 0 8px">Signed in as <b>${esc(me.email||me.nick)}</b>${me.viaKey?" with your personal key":""}. Your progress saves automatically.${me.viaKey?" Keep your key safe: you need it to sign in on another device or after signing out. If you lose it, ask your teacher for a new one.":""}</p>
-    ${linkHTML()}
-    ${me.role==="teacher"?`<p style="margin:0 0 8px"><a class="btn" href="/teacher" target="_blank" rel="noopener">Open the teacher dashboard</a></p>`:""}
-    <div class="row" style="margin:0 0 8px;flex-wrap:wrap"><button class="btn ghost" type="button" id="aOut">Sign out</button><a class="btn ghost" href="/api/export" download>Download my data</a><button class="btn ghost" type="button" id="aDel">Delete my account</button></div>
-    <div id="aDelBox" hidden class="panel" style="margin:0 0 10px;padding:12px"><p style="margin:0 0 8px"><b>Delete your account?</b> Your saved progress, words, video work and messages are removed from Psotek for good. This can't be undone.</p>
-      <label style="display:flex;gap:8px;align-items:center;margin:0 0 10px"><input type="checkbox" id="aDelLocal" checked> Also remove the progress saved on this device</label>
-      <div class="row" style="margin:0"><button class="btn" type="button" id="aDelYes" style="background:var(--coral-deep)">Yes, delete everything</button><button class="btn ghost" type="button" id="aDelNo">Keep my account</button></div></div>
-    <h2 class="mini">Contact your teacher</h2>
-    <label class="sr" for="aMsg">Message to your teacher</label><textarea id="aMsg" class="tin" rows="3" maxlength="2000" placeholder="A question, a problem, or a privacy request…"></textarea>
-    <div class="row" style="margin:6px 0 0"><button class="btn ghost" type="button" id="aSend">Send</button><span class="hintline" id="aSent" aria-live="polite" style="margin:0"></span></div>
-    <p class="hintline" style="margin:6px 0 0"><a href="/privacy" target="_blank" rel="noopener">Privacy notice</a></p>`; }
-/* key accounts: link Google, or leave an email so the teacher can reach you (and send a new key if you lose yours) */
-function linkHTML(){ if(!me || !me.viaKey) return "";
-  if(me.google) return `<p class="hintline" style="margin:0 0 10px">Google linked: <b>${esc(me.email)}</b>. You can sign in with Google or with your key.</p>`;
-  return `<div class="panel" id="linkBox" style="margin:0 0 12px;padding:12px">
-    <h3 class="mini" style="margin:0 0 4px">Add Google or your email</h3>
-    <p class="hintline" style="margin:0 0 10px">So you don't depend only on your key. Both are optional.</p>
-    <p style="margin:0 0 6px"><b>Link your Google account</b>: then you can sign in with Google on any device, and your key still works.</p>
-    <div id="lgBtn" class="gbtn" aria-live="polite"><p class="hintline">Loading Google…</p></div>
-    <p class="err" id="lgErr" hidden></p>
-    <p style="margin:12px 0 6px"><b>Or add your email</b>: your teacher can use it to contact you or send you a new key. No newsletters.</p>
-    <div class="inrow"><label class="sr" for="emIn">Your email address</label><input class="tin" id="emIn" type="email" autocomplete="email" maxlength="160" placeholder="name@example.com" value="${esc(me.email||"")}"><button class="btn ghost" type="button" id="emGo">${me.email?"Change":"Save"}</button>${me.email?`<button class="btn ghost" type="button" id="emDel">Remove</button>`:""}</div>
-    <p class="hintline" id="emMsg" aria-live="polite" style="margin:6px 0 0"></p></div>`; }
-function wireLink(){ const box=$("#linkBox"); if(!box) return;
-  const msg=$("#emMsg"), inp=$("#emIn");
-  const saveEmail=async val=>{ msg.textContent=""; const b=$("#emGo"); b.disabled=true;
-    try{ const r=await apiFetch("/api/email",{method:"POST",body:JSON.stringify({email:val})});
-      if(r.status===400){ msg.textContent="That doesn't look like an email address. Check it and try again."; inp.focus(); return; }
-      if(!r.ok) throw 0; me=(await r.json()).user;
-      paintDisp(); const m2=$("#emMsg"); if(m2) m2.textContent=val?"Saved. Your teacher can see it now.":"Removed."; }
-    catch(e){ msg.textContent="Couldn't save. Check your internet connection."; } finally{ if(document.body.contains(b)) b.disabled=false; } };
-  $("#emGo").onclick=()=>{ const v=inp.value.trim(); if(!v){ inp.focus(); return; } saveEmail(v); };
-  inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); $("#emGo").click(); } });
-  if($("#emDel")) $("#emDel").onclick=()=>saveEmail("");
-  const lerr=$("#lgErr");
-  const onLink=async resp=>{ lerr.hidden=true;
-    try{ const r=await apiFetch("/api/link-google",{method:"POST",body:JSON.stringify({credential:resp.credential})});
-      if(r.status===409){ lerr.textContent="That Google account already has its own Psotek account. Ask your teacher to join them."; lerr.hidden=false; return; }
-      if(r.status===403){ lerr.textContent="That's the teacher's Google account. Use your own."; lerr.hidden=false; return; }
-      if(!r.ok) throw 0; me=(await r.json()).user; paintDisp(); }
-    catch(e){ lerr.textContent="Linking didn't work. Please try again."; lerr.hidden=false; } };
-  const lg=(typeof helpLang==="function"?helpLang():"")||"";
-  Promise.all([apiFetch("/api/config").then(r=>r.json()), loadGis()]).then(([cfg])=>{ const el=$("#lgBtn"); if(!el) return;
-    if(!cfg.clientId){ el.innerHTML=`<p class="hintline">Google isn't available right now.</p>`; return; }
-    google.accounts.id.initialize({client_id:cfg.clientId, callback:onLink, ux_mode:"popup", auto_select:false, use_fedcm_for_prompt:true});
-    el.innerHTML=""; google.accounts.id.renderButton(el,{theme:"outline",size:"large",shape:"pill",text:"continue_with",width:260,locale:lg||"en"}); })
-  .catch(()=>{ const el=$("#lgBtn"); if(el) el.innerHTML=`<p class="hintline">Google couldn't load. Check your internet connection.</p>`; }); }
-function wireAccount(){ if(!$("#aOut")) return; wireLink();
-  $("#aOut").onclick=async()=>{ await pushNow(false); try{ await apiFetch("/api/logout",{method:"POST",body:"{}"}); }catch(e){} try{ if(window.google) google.accounts.id.disableAutoSelect(); }catch(e){} location.reload(); };
-  $("#aDel").onclick=()=>{ $("#aDelBox").hidden=false; $("#aDelNo").focus(); };
-  $("#aDelNo").onclick=()=>{ $("#aDelBox").hidden=true; };
-  $("#aDelYes").onclick=async()=>{ const b=$("#aDelYes"); b.disabled=true; try{ const r=await apiFetch("/api/account",{method:"DELETE"}); if(!r.ok) throw 0;
-      if($("#aDelLocal").checked){ Object.keys(localSnapshot()).forEach(k=>localStorage.removeItem(k)); } [SYNC_HASH,SYNC_REV].forEach(k=>localStorage.removeItem(k)); location.reload(); }
-    catch(e){ b.disabled=false; b.textContent="Couldn't delete. Try again"; } };
-  $("#aSend").onclick=async()=>{ const t=$("#aMsg").value.trim(); if(t.length<2){ $("#aMsg").focus(); return; } $("#aSend").disabled=true;
-    try{ const r=await apiFetch("/api/contact",{method:"POST",body:JSON.stringify({body:t})}); if(!r.ok) throw 0; $("#aMsg").value=""; $("#aSent").textContent="Sent. Your teacher will see it in the dashboard."; }
-    catch(e){ $("#aSent").textContent="Couldn't send. Try again later."; } finally{ $("#aSend").disabled=false; } }; }
+/* ---------- No accounts ----------
+   Psotek has no sign-in and saves nothing online: all progress stays in this browser, and nobody (not even the teacher) can see it.
+   The only contact is the support address, for when the app is down. Old accounts can be downloaded at /old-account until 2 December 2026. */
+const AUTH = false, me = null;
+const SUPPORT_EMAIL = ["mike","kahuhu"].join("")+"@"+["gmail","com"].join(".");   /* built here so spam robots reading the page source don't pick it up */
+const OLD_ACCOUNTS_UNTIL = Date.UTC(2026,11,3);   /* 3 Dec 2026 00:00 UTC: old account data is deleted */
+function supportHTML(){ return `<h2 class="mini">Support</h2>
+    <p class="hintline" style="margin:0 0 6px">Psotek is free. If the app is down or something is broken, email <a href="mailto:${SUPPORT_EMAIL}?subject=Psotek%20support">${SUPPORT_EMAIL}</a>.</p>
+    <p class="hintline" style="margin:0">Your progress is saved only on this device. Psotek collects no data about you. <a href="/privacy" target="_blank" rel="noopener">Privacy</a></p>
+    ${Date.now()<OLD_ACCOUNTS_UNTIL?`<p class="hintline" style="margin:6px 0 0">Had a Psotek account before? <a href="/old-account" target="_blank" rel="noopener">Download or delete your old account data</a> before 2 December 2026.</p>`:""}`; }
 
 /* ---------- Start ---------- */
 applyDisp();
-wireGate(); saveAct(); paintWho(); if(!AUTH && !act.nick) openGate();
+wireGate(); saveAct(); paintWho(); if(!act.nick) openGate();
 render();
-if(AUTH) authBoot();
 setTimeout(()=>loadExtra(), 1200); /* fetch the other rooms quietly once the first screen is up */
 if(MOVED) setTimeout(()=>{ psoSay("happy", act.nick ? `Welcome to the new home, ${act.nick}!` : "Welcome to the new home!"); },800);
 

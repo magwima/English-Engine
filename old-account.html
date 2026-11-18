@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Psotek English · Your old account</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#FFFCF5;--surface:#fff;--ink:#1B2140;--muted:#5B6280;--line:#E4DFD0;--blue:#1A56E8;--err:#C93A22}
+@media (prefers-color-scheme:dark){:root{--bg:#121630;--surface:#1C2142;--ink:#EEF0FA;--muted:#A9B0D0;--line:#323A68;--blue:#7AA2FF;--err:#FF8A70;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:28px 16px 64px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+header img{width:48px;height:48px}
+h1{font-size:1.7rem;line-height:1.2;margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}
+.small{color:var(--muted);font-size:.92rem}
+a{color:var(--blue)}
+button,.btn{font:inherit;font-weight:600;border:2px solid var(--blue);background:var(--blue);color:#fff;border-radius:12px;padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+button.ghost{background:transparent;color:var(--blue)}
+button.danger{background:var(--err);border-color:var(--err)}
+button:disabled{opacity:.5;cursor:default}
+input{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 12px;width:100%;max-width:260px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.err{color:var(--err)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="favicon.svg" alt=""><div><h1>Your old Psotek account</h1><div class="small">psotnyjez.com</div></div></header>
+
+<p>Psotek no longer has accounts and no longer saves anything online. Your progress now stays only on your own device.</p>
+<p>If you had an account before, you can download a copy of what was saved, or delete it now. <b>On 3 December 2026 every old account is deleted automatically.</b> You don't need to do anything if you don't want a copy.</p>
+
+<div class="card" id="signin">
+  <b>Sign in to your old account</b>
+  <div class="row" id="gBtn"><span class="small">Loading Google sign-in…</span></div>
+  <p class="small" style="margin:14px 0 4px">Or use the personal key your teacher gave you (PSO-XXXXX-XXXXX):</p>
+  <div class="row"><input id="key" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PSO-XXXXX-XXXXX" maxlength="24" aria-label="Personal key"><button type="button" id="keyGo">Sign in</button></div>
+  <p class="err" id="err" hidden></p>
+</div>
+
+<div class="card" id="acct" hidden>
+  <p style="margin:0">Signed in as <b id="who"></b>.</p>
+  <div class="row">
+    <a class="btn" href="/api/export" download>Download my old data</a>
+    <button type="button" class="danger" id="del">Delete it now</button>
+    <button type="button" class="ghost" id="out">Sign out</button>
+  </div>
+  <p class="small" id="msg" aria-live="polite"></p>
+</div>
+
+<div class="card" id="gone" hidden><p style="margin:0">Old accounts have been deleted. Psotek keeps no data about anyone.</p></div>
+
+<p class="small">Questions, or the app is down? Email <span id="sup">the support address on the <a href="/privacy">privacy page</a></span>. · <a href="/">Back to Psotek</a> · <a href="/privacy">Privacy</a></p>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+{ const m=["mike","kahuhu"].join("")+"@"+["gmail","com"].join("."); $("#sup").innerHTML=`<a href="mailto:${m}?subject=Psotek%20support">${m}</a>`; }
+const api=(p,o={})=>fetch(p,{credentials:"same-origin",...o,headers:{"x-psotek":"1","content-type":"application/json"}});
+const fail=t=>{ $("#err").textContent=t; $("#err").hidden=false; };
+function show(user){ $("#signin").hidden=true; $("#acct").hidden=false; $("#who").textContent=user.email||user.nick||"your account"; }
+async function done(r){
+  if(r.status===404) return fail("There is no old Psotek account for that Google account. Nothing to download.");
+  if(r.status===429) return fail("Too many wrong keys. Wait 15 minutes and try again.");
+  if(r.status===410) return gone();
+  if(!r.ok) return fail("That didn't work. Check your key, or try again.");
+  show((await r.json()).user);
+}
+function gone(){ $("#signin").hidden=true; $("#acct").hidden=true; $("#gone").hidden=false; }
+$("#keyGo").onclick=async()=>{ $("#err").hidden=true; try{ await done(await api("/api/key-login",{method:"POST",body:JSON.stringify({key:$("#key").value})})); }catch(e){ fail("Couldn't connect. Check your internet."); } };
+$("#key").addEventListener("keydown",e=>{ if(e.key==="Enter") $("#keyGo").click(); });
+$("#out").onclick=async()=>{ try{ await api("/api/logout",{method:"POST",body:"{}"}); }catch(e){} location.reload(); };
+$("#del").onclick=async()=>{ if(!confirm("Delete your old account and everything saved in it? This can't be undone.")) return;
+  $("#del").disabled=true; try{ const r=await api("/api/account",{method:"DELETE"}); if(!r.ok) throw 0; $("#acct").innerHTML='<p style="margin:0">Deleted. Nothing about you is kept online any more.</p>'; }
+  catch(e){ $("#del").disabled=false; $("#msg").textContent="Couldn't delete. Try again."; } };
+(async()=>{
+  let cfg; try{ const r=await api("/api/config"); if(r.status===410) return gone(); cfg=await r.json(); }catch(e){ return; }
+  try{ const r=await api("/api/me"); if(r.ok) return show((await r.json()).user); }catch(e){}
+  if(!cfg.clientId){ $("#gBtn").innerHTML=""; return; }
+  const sc=document.createElement("script"); sc.src="https://accounts.google.com/gsi/client"; sc.async=true;
+  sc.onload=()=>{ google.accounts.id.initialize({client_id:cfg.clientId, ux_mode:"popup", auto_select:false,
+      callback:async resp=>{ $("#err").hidden=true; try{ await done(await api("/api/login",{method:"POST",body:JSON.stringify({credential:resp.credential})})); }catch(e){ fail("Couldn't connect. Check your internet."); } } });
+    $("#gBtn").innerHTML=""; google.accounts.id.renderButton($("#gBtn"),{theme:"filled_blue",size:"large",shape:"pill",text:"signin_with",width:260}); };
+  sc.onerror=()=>{ $("#gBtn").innerHTML='<span class="small">Google sign-in couldn\'t load. Use your key, or reload the page.</span>'; };
+  document.head.appendChild(sc);
+})();
+</script>
+</body>
+</html>

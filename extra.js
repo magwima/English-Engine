@@ -614,7 +614,7 @@ function viewBadges(){
       <p class="bgdesc">${esc(bgDesc(b,t))}</p>
       ${!b.secret&&nx!=null?`<div class="bgbar" role="progressbar" aria-valuemin="0" aria-valuemax="${nx}" aria-valuenow="${Math.min(v,nx)}" aria-label="${esc(b.en)} progress"><i style="width:${pct}%"></i></div><p class="bgnext">${Math.min(v,nx)} / ${nx}</p>`:""}
     </article>`; }).join("")}</div>
-  <p class="hintline" style="margin-top:18px">Your badges go into your progress code, so your teacher can see them too.</p>`;
+  `;
 }
 const TIMES=["past","present","future"];
 const ASPECTS=["simple","continuous","perfect","perfect continuous"];
