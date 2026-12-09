@@ -2,6 +2,7 @@
    Stage 1: teacher sign-in, students (add, edit, pause, archive, personal keys) and level assignment.
    Stage 2: class library, a syllabus per level, each student's course (order, skips, extra classes),
             and the student's syllabus page ("Got it" on first sign-in).
+   Stage 3: "taught today" (any date), and the student's Classes list with each class's materials.
 
    Access rules, checked on every request:
    - Only the Google account whose email hashes to TEACHER_EMAIL_SHA256 is the teacher. Only the teacher sees all students.
@@ -131,6 +132,24 @@ async function route(req, env, url) {
   if (who.role === "student" && p === "/my/syllabus/seen" && m === "POST") {
     if (!who.student.syllabus_seen) await env.DB.prepare("UPDATE cl_students SET syllabus_seen = ? WHERE id = ?").bind(now(), who.student.id).run();
     return json({ ok: true });
+  }
+
+  /* --- the student's own classes (stage 3): only classes the teacher marked as taught to this student --- */
+  if (who.role === "student" && p === "/my/classes" && m === "GET") {
+    const r = (await env.DB.prepare(`SELECT t.id, t.taught_on, c.title, c.topic FROM cl_taught t JOIN cl_classes c ON c.id = t.class_id
+      WHERE t.student_id = ? ORDER BY t.taught_on DESC, t.created DESC`).bind(who.student.id).all()).results;
+    return json({ classes: r.map(x => ({ id: x.id, date: x.taught_on, title: x.title, topic: x.topic })) });
+  }
+  if (who.role === "student" && m === "GET") {
+    const mc = p.match(/^\/my\/classes\/([A-Za-z0-9_-]{8,40})$/);
+    if (mc) {
+      const x = await env.DB.prepare(`SELECT t.id, t.taught_on, c.title, c.topic, c.content FROM cl_taught t JOIN cl_classes c ON c.id = t.class_id
+        WHERE t.id = ? AND t.student_id = ?`).bind(mc[1], who.student.id).first();
+      if (!x) return json({ error: "not found" }, 404);   // someone else's, or not taught: the same answer either way
+      const c = JSON.parse(x.content || "{}");
+      if (c.video?.trueFalse) c.video.trueFalse = c.video.trueFalse.map(t => ({ statement: t.statement }));   // statements only, so it works as revision
+      return json({ class: { id: x.id, date: x.taught_on, title: x.title, topic: x.topic, content: c } });
+    }
   }
 
   /* --- teacher only from here on --- */
@@ -365,9 +384,10 @@ async function libraryRoute(p, m, body, env, url) {
   if (mm) {
     const st = await env.DB.prepare("SELECT id, level FROM cl_students WHERE id = ?").bind(mm[1]).first();
     if (!st) return json({ error: "no such student" }, 404);
-    const course = async () => (await env.DB.prepare(`SELECT c.id, c.title, c.topic, c.level, c.student_id, c.archived, k.position, k.skipped
+    const course = async () => (await env.DB.prepare(`SELECT c.id, c.title, c.topic, c.level, c.student_id, c.archived, k.position, k.skipped,
+      (SELECT json_group_array(json_object('id', t.id, 'date', t.taught_on)) FROM (SELECT id, taught_on FROM cl_taught WHERE student_id = k.student_id AND class_id = c.id ORDER BY taught_on) t) taught
       FROM cl_course k JOIN cl_classes c ON c.id = k.class_id WHERE k.student_id = ? ORDER BY k.position`).bind(st.id).all()).results
-      .map(r => ({ id: r.id, title: r.title, topic: r.topic, level: r.level, extra: !!r.student_id, archived: !!r.archived, skipped: !!r.skipped }));
+      .map(r => ({ id: r.id, title: r.title, topic: r.topic, level: r.level, extra: !!r.student_id, archived: !!r.archived, skipped: !!r.skipped, taught: JSON.parse(r.taught || "[]") }));
     if (!mm[2] && m === "GET") return json({ course: await course() });
     if (mm[2] && m === "POST") { const added = st.level ? await assignCourse(env, st.id, st.level) : 0; return json({ added, course: await course() }); }
     if (!mm[2] && m === "PUT") {   // new order and skips: the list must hold exactly the classes already in the course
@@ -379,6 +399,31 @@ async function libraryRoute(p, m, body, env, url) {
       if (ids.length) await env.DB.batch(b.items.map((it, i) => env.DB.prepare("UPDATE cl_course SET position = ?, skipped = ? WHERE student_id = ? AND class_id = ?").bind(i + 1, it.skipped ? 1 : 0, st.id, String(it.id))));
       return json({ course: await course() });
     }
+  }
+  /* --- "taught today" (stage 3) --- */
+  mm = p.match(new RegExp(`^/students/(${ID_RE})/taught$`));
+  if (mm && m === "POST") {
+    const st = await env.DB.prepare("SELECT id, status FROM cl_students WHERE id = ?").bind(mm[1]).first();
+    if (!st) return json({ error: "no such student" }, 404);
+    if (st.status === "archived") throw new Bad("bring the student back first");
+    const b = await body();
+    const date = String(b.date || "");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || isNaN(Date.parse(date + "T00:00:00Z")) || new Date(date + "T00:00:00Z").toISOString().slice(0, 10) !== date) throw new Bad("date: YYYY-MM-DD");
+    if (Date.parse(date + "T00:00:00Z") > now() + 2 * 864e5) throw new Bad("that date is in the future");
+    const c = await env.DB.prepare("SELECT id, student_id FROM cl_classes WHERE id = ?").bind(String(b.classId || "")).first();
+    if (!c || (c.student_id && c.student_id !== st.id)) throw new Bad("no such class", 404);   // another student's extra class can't be given
+    const dup = await env.DB.prepare("SELECT id FROM cl_taught WHERE student_id = ? AND class_id = ? AND taught_on = ?").bind(st.id, c.id, date).first();
+    if (dup) return json({ taught: { id: dup.id, date } });
+    const id = randomId(12);
+    await env.DB.batch([
+      env.DB.prepare("INSERT INTO cl_taught (id, student_id, class_id, taught_on, created) VALUES (?,?,?,?,?)").bind(id, st.id, c.id, date, now()),
+      env.DB.prepare("INSERT OR IGNORE INTO cl_course (student_id, class_id, position) VALUES (?, ?, (SELECT COALESCE(MAX(position), 0) + 1 FROM cl_course WHERE student_id = ?))").bind(st.id, c.id, st.id)]);
+    return json({ taught: { id, date } }, 201);
+  }
+  mm = p.match(new RegExp(`^/taught/(${ID_RE})$`));
+  if (mm && m === "DELETE") {   // undo a "taught" ticked by mistake (the class itself and the course stay)
+    const r = await env.DB.prepare("DELETE FROM cl_taught WHERE id = ?").bind(mm[1]).run();
+    return r.meta.changes ? json({ ok: true }) : json({ error: "not found" }, 404);
   }
   return json({ error: "not found" }, 404);
 }
