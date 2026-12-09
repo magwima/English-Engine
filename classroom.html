@@ -71,6 +71,7 @@ legend{font-weight:800;padding:0 6px}
 .course li::before{content:counter(c);min-width:1.6em;color:var(--muted);font-weight:700}
 .course .name{white-space:normal;overflow:visible}
 .course h2,.card>h2:first-child{margin-top:0}
+.course a.name{display:block;text-decoration:none}.course a.name:hover{text-decoration:underline}
 .course li.skipped .name{text-decoration:line-through;color:var(--muted)}
 button.sm{padding:4px 10px;min-height:36px;min-width:36px}
 a.sm{padding:4px 6px}
@@ -138,8 +139,8 @@ b.ok{color:var(--ok)} b.no{color:var(--err)} .anskey{font-size:.85rem;color:var(
 .chips span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:600;font-size:.92rem}
 </style>
 <link rel="stylesheet" href="/classroom-theme.css">
-<link rel="stylesheet" href="/classroom-deck.css">
-<script src="/classroom-deck.js"></script>
+<link rel="stylesheet" href="/classroom-deck.css?v=2">
+<script src="/classroom-deck.js?v=2"></script>
 </head>
 <body>
 <div class="wrap">
@@ -548,7 +549,7 @@ async function classForm(id,level,forStudent){
   const hw=(k,t,label,mins)=>`<fieldset><legend>${label} <span class="small">${mins}</span></legend>
     ${ta(k+"I","Instructions",t?.instructions,"",2)}${ta(k+"Q","Questions",unlines(t?.questions),"one per line; write ___ for a gap",4)}${ta(k+"A","Answers",(t?.answers||[]).join("\n"),"one per line, same order as the questions; empty line = open question; a / b if either is right. Students see them only after handing in",4)}
     ${ta(k+"W","Writing task",t?.writing,"optional",2)}${inp(k+"N","Minimum words",t?.minWords,"optional",'inputmode="numeric"')}</fieldset>`;
-  app.innerHTML=`<div class="row" style="margin-top:0;justify-content:space-between"><a href="${back}">← ${st?esc(st.name):"Library"}</a>${c?`<span class="row" style="margin:0;gap:8px"><button type="button" class="ghost" id="cppt">⤓ PowerPoint</button><a class="btn" href="#present/${esc(c.id)}">▶ Present</a></span>`:""}</div>
+  app.innerHTML=`<div class="row" style="margin-top:0;justify-content:space-between"><a href="${c?"#present/"+esc(c.id):back}">← ${c?"Back to the slides":st?esc(st.name):"Library"}</a>${c?`<span class="row" style="margin:0;gap:8px"><button type="button" class="ghost" id="cppt">⤓ PowerPoint</button><a class="btn" href="#present/${esc(c.id)}">▶ Present</a></span>`:""}</div>
   <form class="card" id="cf" novalidate><h2 style="margin-top:0">${c?"Edit class":st?`Extra class for ${esc(st.name)}`:`New ${esc(level)} class`}</h2>
     ${inp("title","Title",c?.title,"","maxlength=150 required")}${inp("topic","Topic",c?.topic,"","maxlength=150")}
     ${st?"":`<label for="level">Level</label><select id="level">${levels.map(l=>`<option value="${l.code}" ${(c?c.level:level)===l.code?"selected":""}>${l.code} · ${esc(l.name)}</option>`).join("")}</select>
@@ -617,7 +618,7 @@ Students only see answers after they check.</pre></details>
     if(!body.title.trim()){ $("#err").textContent="Please add a title."; $("#err").hidden=false; return; }
     $("#save").disabled=true;
     try{ const d=c?await api("/classes/"+c.id,{method:"PATCH",body:JSON.stringify(body)}):await api("/classes",{method:"POST",body:JSON.stringify(body)});
-      location.hash=st?"student/"+st.id:"library/"+d.class.level; }
+      location.hash="present/"+d.class.id; }
     catch(err){ $("#save").disabled=false; $("#err").textContent=err.message; $("#err").hidden=false; } };
 }
 
@@ -647,12 +648,12 @@ async function coursePanel(s){
     box.innerHTML=`<h2 style="margin-top:0">Course</h2>
       ${next&&!dirty?`<div class="next"><span class="small">Next class</span><b>${esc(next.title)}</b>
         <div class="row" style="margin-top:6px"><input type="date" id="tdate" value="${today()}" max="${today()}" aria-label="Date taught" style="max-width:170px"><button type="button" id="tnext">Taught ✓</button></div></div>`:""}
-      ${items.length?`<ol class="course">${items.map((c,i)=>`<li class="${c.skipped?"skipped":""}"><span class="grow"><span class="name">${esc(c.title)}</span>
+      ${items.length?`<ol class="course">${items.map((c,i)=>`<li class="${c.skipped?"skipped":""}"><span class="grow"><a class="name" href="#present/${esc(c.id)}">${esc(c.title)}</a>
         <span class="small">${esc([c.extra?"extra class":c.level,c.skipped?"skipped":"",c.archived?"archived":""].filter(Boolean).join(" · "))}</span>
         ${c.taught.map(t=>`<span class="taught">✓ ${esc(fmtDate(t.date))} <button type="button" class="link" data-undo="${esc(t.id)}" aria-label="Undo taught on ${esc(fmtDate(t.date))}">undo</button></span>`).join("")}
         ${dirty?"":`<button type="button" class="link" data-tk="${i}">Mark taught…</button>`}</span>
         <button type="button" class="ghost sm" data-up="${i}" ${i?"":"disabled"} aria-label="Move up">↑</button><button type="button" class="ghost sm" data-dn="${i}" ${i<items.length-1?"":"disabled"} aria-label="Move down">↓</button>
-        <button type="button" class="ghost sm" data-sk="${i}">${c.skipped?"Use":"Skip"}</button> <a class="sm" href="#present/${esc(c.id)}">Open</a> <a class="sm" href="#class/${esc(c.id)}">Edit</a></li>`).join("")}</ol>`
+        <button type="button" class="ghost sm" data-sk="${i}">${c.skipped?"Use":"Skip"}</button> <a class="btn sm" href="#present/${esc(c.id)}">▶ Open</a></li>`).join("")}</ol>`
         :`<p class="small">${s.level?`No ${esc(s.level)} classes in the library yet.`:"Choose a level first."}</p>`}
       <div class="row">${dirty?'<button type="button" id="csave">Save order</button>':""}<button type="button" class="ghost" id="cextra">+ Extra class</button>${s.level?'<button type="button" class="ghost" id="csync">Add new library classes</button>':""}</div>
       <p class="small" id="cmsg" aria-live="polite"></p>`;
