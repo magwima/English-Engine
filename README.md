@@ -14,8 +14,9 @@ This folder is Psotek English (formerly English Engine), a free English-practice
 | `video.json`, `reading.json` | This week's six videos (one per level) and the reading. |
 | `word-grove.html` | Word Grove: Word Hunt, Tile Rush and Crossplay. |
 | `old-account.html`, `privacy.html` | Until 2 Dec 2026 former students can download or delete their old account data at /old-account; on 3 Dec the server deletes all of it. The privacy notice (EN/PL/RO) says no data is collected. |
-| `classroom.html` | **Psotek Classroom** at /classroom: a private area for the teacher's own one-to-one students (stage 1: the teacher adds, edits, pauses and archives students and sets their level; students sign in with Google or a personal key). Plain HTML, no build needed. |
+| `classroom.html` | **Psotek Classroom** at /classroom: a private area for the teacher's own one-to-one students (the teacher adds, edits, pauses and archives students, sets their level, writes the class library and a syllabus per level, and orders, skips or adds classes in each student's course; students sign in with Google or a personal key and see their syllabus). Plain HTML, no build needed. |
 | `src/worker.js`, `src/classroom.js`, `src/google.js` | The server (not published as files). `classroom.js` handles /api/class/* and checks on every request who is asking: only the teacher sees all students; a student only ever gets their own record. |
+| `tests/` | Classroom tests (`classroom-access.mjs`, `classroom-stage2.mjs`): run against `npx wrangler dev --local --var DEV_FAKE:1`. Not published. |
 | `src/classroom-schema.sql` | The Classroom tables (all named `cl_…`) in the D1 database. Run once before the Classroom is used: `npx wrangler d1 execute psotek --remote --file src/classroom-schema.sql` (safe to run again). |
 | `favicon.*`, `icon-*.png`, `apple-touch-icon.png`, `site.webmanifest` | The Psotek icon in browser tabs and on phone home screens. |
 | `_headers` | Lets browsers keep `app.js` and `extra.js` for a year (their links change with every build). |
