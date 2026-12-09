@@ -19,6 +19,7 @@ import { notifyRoute, makeNotify, sendReminders } from "./classroom-notify.js";
 import { reportRoute } from "./classroom-report.js";
 import { profileRoute } from "./classroom-profile.js";
 import { statsRoute } from "./classroom-stats.js";
+import { calendarRoute } from "./classroom-calendar.js";
 import { parseSlides, classSlides, withoutAnswers, findExercise, exerciseProgress } from "./classroom-slides.js";
 
 const TEACHER_DAYS = 30, STUDENT_DAYS = 60;
@@ -230,6 +231,9 @@ async function route(req, env, url, ctx) {
   /* --- numbers for the side panels (the student's own, or the whole classroom for the teacher) --- */
   const st = await statsRoute(x);
   if (st) return st;
+  /* --- the lesson calendar: the student's own lessons, or booking and moving lessons for the teacher --- */
+  const cal = await calendarRoute(x);
+  if (cal) return cal;
   const work = await workRoute(x);
   if (work) return work;
   /* --- questions to the teacher (stage 6): classroom-questions.js checks the role itself --- */

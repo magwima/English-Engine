@@ -1,0 +1,202 @@
+/* Psotek Classroom: the lesson calendar (page side). Loaded before the main script; it uses the page's helpers
+   ($, esc, api, app, nav, students, studentNav …) only when its functions run.
+   Every date and time here is Polish time (Europe/Warsaw), like the teacher's bookings. */
+"use strict";
+const CAL_TZ="Europe/Warsaw";
+const calToday=()=>new Intl.DateTimeFormat("en-CA",{timeZone:CAL_TZ}).format(new Date());
+const calAdd=(day,n)=>{ const d=new Date(day+"T00:00:00Z"); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); };
+const calMonday=day=>{ const d=new Date(day+"T00:00:00Z"); return calAdd(day,-((d.getUTCDay()+6)%7)); };
+const calFmt=(day,o)=>new Date(day+"T12:00:00Z").toLocaleDateString("en-GB",{timeZone:"UTC",...o});
+const calLong=day=>calFmt(day,{weekday:"long",day:"numeric",month:"long"});
+const calShort=day=>calFmt(day,{weekday:"short",day:"numeric",month:"short"});
+const calMonthName=ym=>calFmt(ym+"-01",{month:"long",year:"numeric"});
+const calEnd=(t,min)=>{ const m=+t.slice(0,2)*60+ +t.slice(3)+min; return String(Math.floor(m/60)%24).padStart(2,"0")+":"+String(m%60).padStart(2,"0"); };
+const MODE_TXT={online:"Online",in_person:"In person"};
+/* When the phone is set to another time zone, also show the lesson in the phone's own time. */
+function calYourTime(l){
+  const mine=Intl.DateTimeFormat().resolvedOptions().timeZone; if(!mine||mine===CAL_TZ) return "";
+  const f=z=>new Date(l.start).toLocaleTimeString("en-GB",{timeZone:z,hour:"2-digit",minute:"2-digit"});
+  const a=f(CAL_TZ), b=f(mine); return a===b?"":` <span class="small">(${esc(b)} your time)</span>`;
+}
+const calIsLink=p=>/^https:\/\//i.test(p||"");
+function calGoogleLink(l){   // opens Google Calendar with the lesson filled in, only when the student taps it
+  const z=t=>new Date(t).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+  const q=new URLSearchParams({action:"TEMPLATE",text:"English lesson",dates:z(l.start)+"/"+z(l.start+l.minutes*6e4),
+    details:(l.mode==="online"?"Online lesson":"In-person lesson")+(calIsLink(l.place)?"\nJoin: "+l.place:"")+"\nhttps://psotnyjez.com/classroom#calendar",location:l.place||""});
+  return "https://calendar.google.com/calendar/render?"+q;
+}
+
+/* ---------- one lesson, as the student sees it ---------- */
+function calLessonHtml(l,full){
+  const off=l.status==="cancelled";
+  return `<div class="ev lesson${off?" off":""}">
+    <div class="evt"><b>${esc(l.time)}–${esc(calEnd(l.time,l.minutes))}</b>${calYourTime(l)} <span>English lesson · ${MODE_TXT[l.mode]||""}</span>${off?' <span class="pill paused">Cancelled</span>':""}</div>
+    ${l.movedFrom&&!off?`<div class="small">Moved from ${esc(calShort(l.movedFrom.slice(0,10)))} ${esc(l.movedFrom.slice(11))}</div>`:""}
+    ${l.note?`<div class="small evnote">${esc(l.note)}</div>`:""}
+    ${!off&&l.place&&!calIsLink(l.place)?`<div class="small">📍 ${esc(l.place)}</div>`:""}
+    ${full&&!off?`<div class="row evact">${calIsLink(l.place)?`<a class="btn sm" href="${esc(l.place)}" target="_blank" rel="noopener">Join the lesson</a>`:""}
+      <a class="btn ghostbtn sm" href="/api/class/my/lessons/${esc(l.id)}.ics" download>＋ Add to my calendar</a>
+      <a class="small" href="${esc(calGoogleLink(l))}" target="_blank" rel="noopener">Google Calendar</a></div>`:""}</div>`;
+}
+/* The "next lesson" box on the student's page and on top of the calendar. */
+function calNextHtml(n){
+  if(!n) return `<div class="sidecard nextl"><div class="sidehead"><b>Next lesson</b></div><p class="small" style="margin:0">No lesson booked yet. Your teacher will add it here.</p></div>`;
+  return `<div class="sidecard nextl"><div class="sidehead"><b>Next lesson</b><a class="small" href="#calendar">Calendar →</a></div>
+    <p class="nld">${esc(n.day===calToday()?"Today":n.day===calAdd(calToday(),1)?"Tomorrow":calLong(n.day))}</p>${calLessonHtml(n,true)}</div>`;
+}
+async function studentNextLesson(){
+  const t=calToday(); let d; try{ d=await api(`/my/calendar?from=${t}&to=${t}`); }catch(e){ return; }
+  const side=$("#side"); if(!side||$("#side .nextl")) return;
+  side.insertAdjacentHTML("afterbegin",calNextHtml(d.next));
+}
+
+/* ---------- student: month or week calendar ---------- */
+let calView=null;
+async function studentCalendar(h){
+  studentNav(true);
+  if(!calView){ try{ calView=localStorage.getItem("psotek-calview"); }catch(e){} calView=calView==="week"?"week":"month"; }
+  const t=calToday(), mm=h.match(/^calendar\/(\d{4}-\d{2})$/), mw=h.match(/^calendar\/week\/(\d{4}-\d{2}-\d{2})$/);
+  if(mw) calView="week"; else if(mm) calView="month";
+  let from,to,title,prev,next,start;
+  if(calView==="week"){ start=calMonday(mw?mw[1]:t); from=start; to=calAdd(start,6); title=`${calFmt(from,{day:"numeric",month:"short"})} – ${calFmt(to,{day:"numeric",month:"short",year:"numeric"})}`;
+    prev="#calendar/week/"+calAdd(start,-7); next="#calendar/week/"+calAdd(start,7); }
+  else { const ym=mm?mm[1]:t.slice(0,7); start=ym; from=calMonday(ym+"-01");
+    const shift=n=>{ const x=new Date(ym+"-01T00:00:00Z"); x.setUTCMonth(x.getUTCMonth()+n); return x.toISOString().slice(0,7); };
+    to=calAdd(calMonday(calAdd(shift(1)+"-01",-1)),6); title=calMonthName(ym); prev="#calendar/"+shift(-1); next="#calendar/"+shift(1); }
+  app.innerHTML=`<p><a href="#">← My page</a></p><h1 class="bighead">My calendar</h1>
+    <div id="nextL"></div>
+    <div class="calbar"><a class="btn ghostbtn sm" href="${prev}" aria-label="Earlier">‹</a><h2 class="calt" aria-live="polite">${esc(title)}</h2><a class="btn ghostbtn sm" href="${next}" aria-label="Later">›</a>
+      <span class="grow"></span><div class="tabs" role="group" aria-label="Show"><button type="button" data-v="month" aria-pressed="${calView==="month"}">Month</button><button type="button" data-v="week" aria-pressed="${calView==="week"}">Week</button></div></div>
+    <div id="calg"><p class="small">Loading…</p></div>
+    <div id="cald" aria-live="polite"></div>
+    <div class="legend callegend"><span><i class="k-lesson"></i>Lesson</span><span><i class="k-hw"></i>Homework due</span><span><i class="k-taught"></i>Class taught</span></div>
+    <p class="row"><a class="btn ghostbtn" href="/api/class/my/calendar.ics" download>＋ Add all my lessons to my calendar</a></p>
+    <p class="small">All times are Polish time (Europe/Warsaw). If your teacher moves a lesson, add it to your calendar again.</p>`;
+  app.querySelectorAll(".calbar .tabs button").forEach(b=>b.onclick=()=>{ calView=b.dataset.v; try{ localStorage.setItem("psotek-calview",calView); }catch(e){}
+    location.hash=calView==="week"?"calendar/week/"+calMonday(t):"calendar/"+t.slice(0,7); });
+  let d; try{ d=await api(`/my/calendar?from=${from}&to=${to}`); }catch(e){ $("#calg").innerHTML=`<p class="err">${esc(e.message)}</p>`; return; }
+  if(!$("#calg")) return;
+  $("#nextL").innerHTML=calNextHtml(d.next);
+  const by={}; const put=(day,k,v)=>{ (by[day]=by[day]||{lessons:[],hw:[],taught:[]})[k].push(v); };
+  d.lessons.forEach(l=>put(l.day,"lessons",l)); d.homework.forEach(h=>put(h.due,"hw",h)); d.taught.forEach(x=>put(x.day,"taught",x));
+  const dayItems=day=>{ const b=by[day]; if(!b) return '<p class="small" style="margin:4px 0">Nothing on this day.</p>';
+    return b.lessons.map(l=>calLessonHtml(l,true)).join("")
+      +b.taught.map(x=>`<a class="ev taught" href="#c/${esc(x.id)}">✓ Class taught: <b>${esc(x.title)}</b></a>`).join("")
+      +b.hw.map(x=>`<a class="ev hw" href="#hw/${esc(x.id)}">📝 Homework due: <b>${esc(x.title||"")}</b> <span class="small">${esc({todo:"to do",submitted:"handed in",marked:"marked"}[x.status]||"")}</span></a>`).join(""); };
+  if(calView==="week"){
+    $("#calg").innerHTML=`<div class="wlist">${Array.from({length:7},(_,i)=>{ const day=calAdd(from,i);
+      return `<section class="wli${day===d.today?" today":""}"><h3>${esc(calFmt(day,{weekday:"long",day:"numeric",month:"short"}))}${day===d.today?' <span class="pill">Today</span>':""}</h3>${dayItems(day)}</section>`; }).join("")}</div>`;
+    return;
+  }
+  const ym=start, days=[]; for(let day=from; day<=to; day=calAdd(day,1)) days.push(day);
+  const pick=day=>{ app.querySelectorAll(".mday[aria-pressed]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===day));
+    $("#cald").innerHTML=`<div class="card dayc"><h3 style="margin-top:0">${esc(calLong(day))}</h3>${dayItems(day)}</div>`; };
+  $("#calg").innerHTML=`<div class="month" role="grid" aria-label="${esc(calMonthName(ym))}">${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(w=>`<span class="mwd" aria-hidden="true">${w}</span>`).join("")}
+    ${days.map(day=>{ const b=by[day], out=day.slice(0,7)!==ym, live=b&&b.lessons.filter(l=>l.status!=="cancelled");
+      const lab=[calLong(day),b&&b.lessons.length?`${b.lessons.length} lesson${b.lessons.length>1?"s":""}`:"",b&&b.hw.length?"homework due":"",b&&b.taught.length?"class taught":""].filter(Boolean).join(", ");
+      return `<button type="button" class="mday${out?" out":""}${day===d.today?" today":""}" data-d="${day}" aria-pressed="false" aria-label="${esc(lab)}">
+        <span class="mn">${+day.slice(8)}</span>
+        ${live&&live.length?`<span class="mt">${esc(live[0].time)}</span>`:""}
+        <span class="mk">${b&&b.lessons.length?`<i class="k-lesson${live.length?"":" off"}"></i>`:""}${b&&b.hw.length?'<i class="k-hw"></i>':""}${b&&b.taught.length?'<i class="k-taught"></i>':""}</span></button>`; }).join("")}</div>`;
+  app.querySelectorAll(".mday").forEach(b=>b.onclick=()=>pick(b.dataset.d));
+  const first=days.find(x=>x>=d.today&&x.slice(0,7)===ym&&by[x])||(d.today.slice(0,7)===ym?d.today:days.find(x=>x.slice(0,7)===ym&&by[x]));
+  if(first) pick(first);
+}
+
+/* ---------- teacher: every student's lessons, week by week ---------- */
+async function teacherCalendar(week){
+  const t=calToday(), from=calMonday(week||t), to=calAdd(from,6);
+  app.innerHTML=nav("Calendar")+`<h1 class="bighead">Calendar</h1>
+    <div class="calbar"><a class="btn ghostbtn sm" href="#calendar/${calAdd(from,-7)}" aria-label="Previous week">‹</a>
+      <h2 class="calt">${esc(calFmt(from,{day:"numeric",month:"short"}))} – ${esc(calFmt(to,{day:"numeric",month:"short",year:"numeric"}))}</h2>
+      <a class="btn ghostbtn sm" href="#calendar/${calAdd(from,7)}" aria-label="Next week">›</a>${from!==calMonday(t)?`<a class="small" href="#calendar">This week</a>`:""}
+      <span class="grow"></span><a class="btn" href="#lesson/new">+ Book a lesson</a></div>
+    <p class="small" id="wsum">Loading…</p><div id="wk"></div><p class="small">Polish time (Europe/Warsaw). Tap a lesson to move or cancel it.</p>`;
+  let d; try{ d=await api(`/calendar?from=${from}&to=${to}`); }catch(e){ $("#wk").innerHTML=`<p class="err">${esc(e.message)}</p>`; return; }
+  if(!$("#wk")) return;
+  const live=d.lessons.filter(l=>l.status==="scheduled"), mins=live.reduce((n,l)=>n+l.minutes,0);
+  $("#wsum").textContent=live.length?`${live.length} lesson${live.length>1?"s":""} this week · ${Math.round(mins/6)/10} hours · ${new Set(live.map(l=>l.studentId)).size} student${new Set(live.map(l=>l.studentId)).size>1?"s":""}`:"No lessons booked this week.";
+  const taught=new Set(d.taught.map(x=>x.studentId+"|"+x.day));
+  $("#wk").innerHTML=`<div class="week">${Array.from({length:7},(_,i)=>{ const day=calAdd(from,i), ls=d.lessons.filter(l=>l.day===day), hw=d.homeworkDue[day]||0;
+    return `<section class="wday${day===d.today?" today":""}${ls.length?"":" empty"}"><h3><span>${esc(calFmt(day,{weekday:"short"}))}</span> <b>${+day.slice(8)}</b></h3>
+      ${ls.map(l=>{ const done=taught.has(l.studentId+"|"+l.day), past=l.day<d.today;
+        return `<a class="tl t-${tint(LEVELS_I(l.level))}${l.status==="cancelled"?" off":""}" href="#lesson/${esc(l.id)}">
+          <b>${esc(l.time)}</b><span class="tln">${esc(l.student)}</span>
+          <span class="small">${l.minutes} min · ${MODE_TXT[l.mode]}${l.status==="cancelled"?" · cancelled":""}${done?" · ✓ taught":past&&l.status==="scheduled"?" · not marked":""}</span></a>`; }).join("")}
+      ${hw?`<span class="small hwd">📝 ${hw} homework due</span>`:""}
+      ${ls.length?"":'<span class="small none">—</span>'}</section>`; }).join("")}</div>`;
+}
+
+/* ---------- teacher: book, move or cancel a lesson ---------- */
+async function lessonForm(id,sid){
+  let l=null;
+  if(id){ try{ l=(await api("/lessons/"+id)).lesson; }catch(e){ app.innerHTML=`<p class="err">${esc(e.message)}</p>`; return; } }
+  const st=students.find(s=>s.id===(l?l.studentId:sid));
+  const back=l?"#calendar/"+calMonday(l.day):st?"#student/"+st.id:"#calendar";
+  const pick=students.filter(s=>s.status!=="archived");
+  const lens=[30,45,60,75,90,120]; if(l&&!lens.includes(l.minutes)) lens.push(l.minutes);
+  let last={}; try{ last=JSON.parse(localStorage.getItem("psotek-lesson-last")||"{}"); }catch(e){}
+  const v={day:l?l.day:calAdd(calToday(),1),time:l?l.time:(last.time||"17:00"),minutes:l?l.minutes:(last.minutes||60),mode:l?l.mode:(last.mode||"online"),place:l?l.place:""};
+  app.innerHTML=`<p><a href="${back}">← ${l?"Calendar":st?esc(st.name):"Calendar"}</a></p>
+  <form class="card" id="lf" novalidate><h2 style="margin-top:0">${l?`Lesson with ${esc(st?st.name:"student")}`:"Book a lesson"}</h2>
+    ${l&&l.status==="cancelled"?`<p class="pill paused" style="display:inline-block">Cancelled</p>${l.note?`<p class="small">Note: ${esc(l.note)}</p>`:""}`:""}
+    ${l?"":`<label for="lst">Student</label><select id="lst" required><option value="">Choose…</option>${pick.map(s=>`<option value="${esc(s.id)}" ${st&&st.id===s.id?"selected":""}>${esc(s.name)}${s.level?" · "+esc(s.level):""}</option>`).join("")}</select>`}
+    <div class="two"><div><label for="lday">Date</label><input type="date" id="lday" value="${esc(v.day)}" required></div>
+      <div><label for="ltime">Time <span class="small">(Polish time)</span></label><input type="time" id="ltime" value="${esc(v.time)}" step="300" required></div></div>
+    <label for="lmin">Length</label><select id="lmin">${lens.sort((a,b)=>a-b).map(n=>`<option value="${n}" ${n===v.minutes?"selected":""}>${n} minutes</option>`).join("")}</select>
+    <label>Where</label><div class="radios"><label><input type="radio" name="lmode" value="online" ${v.mode==="online"?"checked":""}> Online</label><label><input type="radio" name="lmode" value="in_person" ${v.mode==="in_person"?"checked":""}> In person</label></div>
+    <label for="lplace" id="lplacel">${v.mode==="online"?"Meeting link":"Place"} <span class="small">(optional)</span></label>
+    <input id="lplace" maxlength="300" value="${esc(v.place)}" autocomplete="off" autocapitalize="none" placeholder="${v.mode==="online"?"https://meet.google.com/…":"e.g. Café Nero, ul. Długa 5"}">
+    ${l?"":`<label class="chk"><input type="checkbox" id="lrep"> <span><b>Repeat every week</b><br><span class="small">Same day and time.</span></span></label>
+      <div id="lrepw" hidden><label for="lweeks">For how many weeks?</label><input id="lweeks" type="number" inputmode="numeric" min="2" max="52" value="12" style="max-width:120px"></div>`}
+    ${l&&l.series?`<fieldset><legend>Change</legend><div class="radios"><label><input type="radio" name="lscope" value="one" checked> Only this lesson</label><label><input type="radio" name="lscope" value="following"> This and the following weeks</label></div></fieldset>`:""}
+    <label for="lnote">${l?"Note for the student":"Note for the student"} <span class="small">(optional${l?", e.g. why it moved":""}; the student sees it)</span></label><input id="lnote" maxlength="500" value="${esc(l&&l.status!=="cancelled"?l.note:"")}">
+    <div class="row"><button type="submit" id="lsave">${l?"Save changes":"Book"}</button>
+      ${l&&l.status==="scheduled"?'<button type="button" class="ghost" id="lcancel">Cancel lesson…</button>':""}
+      ${l&&l.status==="cancelled"?'<button type="button" class="ghost" id="lrestore">Undo cancel</button>':""}
+      ${l?'<button type="button" class="link" id="lrm">Remove (booked by mistake)</button>':""}</div>
+    ${l&&st?`<p class="small"><a href="#student/${esc(st.id)}">Open ${esc(st.name)}'s page</a> to mark the class as taught.</p>`:""}
+    <p class="err" id="lerr" role="alert" hidden></p><div id="lwarn"></div></form>`;
+  const err=t=>{ $("#lerr").textContent=t; $("#lerr").hidden=!t; };
+  const modeEl=()=>document.querySelector("input[name=lmode]:checked").value;
+  document.querySelectorAll("input[name=lmode]").forEach(r=>r.onchange=()=>{ const on=modeEl()==="online";
+    $("#lplacel").firstChild.textContent=on?"Meeting link ":"Place "; $("#lplace").placeholder=on?"https://meet.google.com/…":"e.g. Café Nero, ul. Długa 5"; });
+  if($("#lrep")) $("#lrep").onchange=()=>{ $("#lrepw").hidden=!$("#lrep").checked; };
+  const scope=()=>{ const r=document.querySelector("input[name=lscope]:checked"); return r?r.value:"one"; };
+  const done=(r,day)=>{ const c=r.clashes||[];
+    if(!c.length){ location.hash="calendar/"+calMonday(day); return; }
+    $("#lwarn").innerHTML=`<div class="next warn"><b>Saved, but it overlaps with:</b><ul>${c.map(x=>`<li>${esc(calShort(x.day))} ${esc(x.time)} · ${esc(x.student)}</li>`).join("")}</ul>
+      <div class="row"><a class="btn" href="#calendar/${calMonday(day)}">OK, go to the calendar</a></div></div>`; };
+  $("#lf").onsubmit=async e=>{ e.preventDefault(); err("");
+    const b={day:$("#lday").value,time:$("#ltime").value,minutes:+$("#lmin").value,mode:modeEl(),place:$("#lplace").value,note:$("#lnote").value};
+    if(!l&&!$("#lst").value) return err("Choose a student.");
+    if(!b.day||!b.time) return err("Choose a date and a time.");
+    if(!l&&$("#lrep").checked) b.repeatWeeks=+$("#lweeks").value;
+    $("#lsave").disabled=true;
+    try{ try{ localStorage.setItem("psotek-lesson-last",JSON.stringify({time:b.time,minutes:b.minutes,mode:b.mode})); }catch(x){}
+      const r=l?await api("/lessons/"+l.id,{method:"PATCH",body:JSON.stringify({...b,scope:scope()})})
+        :await api("/students/"+$("#lst").value+"/lessons",{method:"POST",body:JSON.stringify(b)});
+      done(r,b.day); }
+    catch(x){ err(x.message); } $("#lsave").disabled=false; };
+  if($("#lcancel")) $("#lcancel").onclick=async()=>{
+    const many=scope()==="following";
+    const note=prompt(`Cancel ${many?"this and the following lessons":"this lesson"}? Add a note for the student (optional), e.g. "I'm ill, sorry. We'll catch up next week."`,$("#lnote").value||"");
+    if(note===null) return;
+    try{ await api("/lessons/"+l.id+"/cancel",{method:"POST",body:JSON.stringify({note,scope:scope()})}); location.hash="calendar/"+calMonday(l.day); }catch(x){ err(x.message); } };
+  if($("#lrestore")) $("#lrestore").onclick=async()=>{ try{ await api("/lessons/"+l.id+"/restore",{method:"POST",body:"{}"}); lessonForm(l.id); }catch(x){ err(x.message); } };
+  if($("#lrm")) $("#lrm").onclick=async()=>{ const many=scope()==="following";
+    if(!confirm(`Remove ${many?"this and the following lessons":"this lesson"} completely? Use this only for a booking made by mistake. To call off a real lesson, use "Cancel lesson" so the student sees it.`)) return;
+    try{ await api("/lessons/"+l.id+"?scope="+scope(),{method:"DELETE"}); location.hash="calendar/"+calMonday(l.day); }catch(x){ err(x.message); } };
+}
+/* teacher: the lessons box on a student's page */
+async function studentLessonsPanel(s){
+  const box=$("#slessons"); if(!box) return;
+  let r; try{ r=(await api("/students/"+s.id+"/lessons")).lessons; }catch(e){ box.innerHTML=`<p class="err">${esc(e.message)}</p>`; return; }
+  const t=calToday(), up=r.filter(l=>l.day>=t), past=r.filter(l=>l.day<t).reverse().slice(0,3);
+  const li=l=>`<li><a href="#lesson/${esc(l.id)}"><span class="grow"><span class="name">${esc(calShort(l.day))} · ${esc(l.time)}</span>
+    <span class="small">${l.minutes} min · ${MODE_TXT[l.mode]}${l.series?" · weekly":""}${l.status==="cancelled"?" · cancelled":""}</span></span></a></li>`;
+  box.innerHTML=`<h2 style="margin-top:0">Lessons</h2>
+    ${up.length?`<ul class="list">${up.slice(0,6).map(li).join("")}</ul>${up.length>6?`<p class="small">and ${up.length-6} more in the <a href="#calendar">calendar</a></p>`:""}`:'<p class="small">No lessons booked.</p>'}
+    ${past.length?`<details><summary class="small">Recent lessons</summary><ul class="list">${past.map(li).join("")}</ul></details>`:""}
+    ${s.status!=="archived"?`<div class="row"><a class="btn" href="#lesson/new/${esc(s.id)}">+ Book a lesson</a></div>`:""}`;
+}

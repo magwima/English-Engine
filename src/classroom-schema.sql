@@ -178,3 +178,25 @@ CREATE TABLE IF NOT EXISTS cl_class_answers (
   created INTEGER NOT NULL,
   PRIMARY KEY (taught_id, ex_id)
 );
+
+-- The lesson calendar. Day and time are Polish time (Europe/Warsaw), as the teacher typed them.
+-- A weekly booking makes one row per week with the same series_id. Cancelled lessons stay (crossed out, with the note).
+CREATE TABLE IF NOT EXISTS cl_lessons (
+  id TEXT PRIMARY KEY,
+  student_id TEXT NOT NULL REFERENCES cl_students(id),
+  series_id TEXT,                   -- same id for every week of a "repeat weekly" booking
+  day TEXT NOT NULL,                -- 'YYYY-MM-DD'
+  time TEXT NOT NULL,               -- 'HH:MM'
+  minutes INTEGER NOT NULL DEFAULT 60,
+  mode TEXT NOT NULL DEFAULT 'online' CHECK (mode IN ('online','in_person')),
+  place TEXT,                       -- the meeting link (online) or the address (in person)
+  status TEXT NOT NULL DEFAULT 'scheduled' CHECK (status IN ('scheduled','cancelled')),
+  note TEXT,                        -- shown to the student: why it moved or was cancelled
+  moved_from TEXT,                  -- 'YYYY-MM-DD HH:MM' before it was moved
+  reminded INTEGER,                 -- when the "lesson tomorrow" reminder went out
+  created INTEGER NOT NULL,
+  updated INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS cl_lessons_day ON cl_lessons(day, time);
+CREATE INDEX IF NOT EXISTS cl_lessons_student ON cl_lessons(student_id, day);
+CREATE INDEX IF NOT EXISTS cl_lessons_series ON cl_lessons(series_id);
