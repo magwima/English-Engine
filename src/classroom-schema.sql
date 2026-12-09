@@ -49,6 +49,16 @@ CREATE TABLE IF NOT EXISTS cl_students (
 );
 CREATE INDEX IF NOT EXISTS cl_students_status ON cl_students(status);
 
+-- The student's own profile, written by the student: a short bio, their goals and a photo.
+-- The photo is in the private R2 bucket (FILES) at photo_key; only this student and the teacher can open it.
+CREATE TABLE IF NOT EXISTS cl_profiles (
+  student_id TEXT PRIMARY KEY REFERENCES cl_students(id),
+  bio TEXT,
+  goals TEXT,
+  photo_key TEXT,
+  updated INTEGER NOT NULL
+);
+
 -- One syllabus page per level (stage 2).
 CREATE TABLE IF NOT EXISTS cl_syllabus (
   level TEXT PRIMARY KEY REFERENCES cl_levels(code),

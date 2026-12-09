@@ -17,6 +17,7 @@ import { workRoute, removeOldRecordings } from "./classroom-work.js";
 import { questionRoute, inboxReplies } from "./classroom-questions.js";
 import { notifyRoute, makeNotify, sendReminders } from "./classroom-notify.js";
 import { reportRoute } from "./classroom-report.js";
+import { profileRoute } from "./classroom-profile.js";
 
 const TEACHER_DAYS = 30, STUDENT_DAYS = 60;
 const KEY_WINDOW = 15 * 60e3, KEY_TRIES = 8;
@@ -166,6 +167,9 @@ async function route(req, env, url, ctx) {
   /* --- notification settings and this device's phone notifications (stage 7), both roles --- */
   const nr = await notifyRoute(x);
   if (nr) return nr;
+  /* --- the student's own profile (photo, bio, goals) and progress; the teacher can see a student's profile --- */
+  const pr = await profileRoute(x);
+  if (pr) return pr;
   const work = await workRoute(x);
   if (work) return work;
   /* --- questions to the teacher (stage 6): classroom-questions.js checks the role itself --- */

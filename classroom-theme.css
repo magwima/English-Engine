@@ -1,0 +1,202 @@
+/* Psotek Classroom: the look (warm beige, soft pastel cards, rounded windows).
+   Loaded after the page's own styles, so these win. No web fonts and no images except the hedgehog, so it stays fast on phones. */
+:root{
+  --bg:#F6F0E7;--surface:#FFFCF7;--ink:#2B211A;--muted:#7A6B5F;--line:#EADFD1;
+  --blue:#2B211A;--onp:#FFF8EF;--soft:#F0E6D9;--sun:#F2C36B;--err:#B03E26;--ok:#3B7650;
+  --beige:#F1E6D8;--sand:#E8D9C6;
+  --rose:#F5D3CC;--peach:#F8DFC3;--lilac:#DED6F3;--mint:#D1EAD9;--sky:#D6E5F2;
+  --rose-ink:#8A3B2E;--lilac-ink:#4E3F8F;--mint-ink:#2F6644;--peach-ink:#8A5420;
+  --r-lg:28px;--r-md:20px;--r-sm:14px;
+  --shadow:0 1px 2px rgba(60,40,20,.05),0 10px 30px -12px rgba(60,40,20,.18);
+  --display:ui-rounded,"SF Pro Rounded","Nunito","Varela Round","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#1A1511;--surface:#241D17;--ink:#F3EADF;--muted:#B8A898;--line:#3A2F26;
+  --blue:#F3EADF;--onp:#241D17;--soft:#30271F;--err:#FF9479;--ok:#86D3A2;--beige:#211A15;--sand:#30271F;
+  --rose:#4A2E2A;--peach:#4A3725;--lilac:#352F52;--mint:#25402F;--sky:#25364A;
+  --rose-ink:#FFC9BD;--lilac-ink:#D9D0FF;--mint-ink:#B8EBC9;--peach-ink:#FFD9AE;
+  --shadow:0 10px 30px -12px rgba(0,0,0,.6);
+}}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.005em}
+h1,h2,h3,.wm,.pno,.score,.stat b{font-family:var(--display)}
+h2{font-size:1.25rem;letter-spacing:-.01em}
+a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px}
+::selection{background:var(--peach)}
+
+/* buttons: dark pills, like the sign-in */
+button,.btn{background:var(--blue);border-color:var(--blue);color:var(--onp);border-radius:999px;padding:10px 20px;font-weight:650;transition:transform .15s ease,opacity .15s}
+button:active:not(:disabled),.btn:active{transform:scale(.97)}
+button.ghost,a.ghostbtn{background:transparent;color:var(--ink);border-color:var(--sand)}
+button.ghost:hover,a.ghostbtn:hover{border-color:var(--ink)}
+button.link{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+input,select,textarea{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-sm);transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px var(--soft)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* rounded windows */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:18px 20px;box-shadow:var(--shadow)}
+.list li a{background:var(--surface);border-color:var(--line);border-radius:var(--r-sm);transition:transform .15s,box-shadow .15s}
+.list li a:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.lvl{background:var(--peach);color:var(--peach-ink);border-radius:14px}
+.date{color:var(--muted)}
+.pill,.st{background:var(--soft);color:var(--ink)}
+.st.todo{background:var(--peach);color:var(--peach-ink)}
+.st.marked{background:var(--mint);color:var(--mint-ink)}
+.pill.paused{background:var(--peach);color:var(--peach-ink)}
+.next{background:var(--beige)}
+.key{background:var(--beige);border-radius:var(--r-sm)}
+.stat{background:var(--surface);border-radius:var(--r-sm)}
+.bub{background:var(--surface)}
+.bub.me{background:var(--lilac)}
+.fb{border-left-color:var(--sun)}
+.tabs button{border-color:var(--line);color:var(--ink);background:var(--surface)}
+.tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--onp)}
+/* teacher sections as pastel pills (like category chips) */
+.tnav{border:0;gap:6px;padding:4px 0 8px}
+.tnav a{border:0;border-radius:999px;padding:8px 16px;background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.tnav a[aria-current="page"]{background:var(--ink);color:var(--onp);box-shadow:none}
+
+/* ---------- page frame ---------- */
+.wrap{max-width:860px;padding:14px 16px calc(96px + env(safe-area-inset-bottom))}
+header.top{display:flex;align-items:center;gap:10px;margin:2px 0 14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:1;min-width:0}
+.brand img{width:40px;height:40px;border-radius:50%;background:var(--beige)}
+.wm{display:flex;flex-direction:column;font-weight:800;font-size:1.35rem;line-height:.95;letter-spacing:-.03em}
+.wm small{font:600 .72rem/1.3 system-ui,sans-serif;letter-spacing:.14em;text-transform:lowercase;color:var(--muted);margin-top:3px}
+.avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--beige);flex:none;display:block}
+.foot{margin-top:36px;text-align:center}
+
+/* ---------- sign-in (warm beige, the hedgehog, nothing else) ---------- */
+body.is-signin{background:var(--beige)}
+body.is-signin header.top,body.is-signin .foot{display:none}
+body.is-signin .wrap{max-width:1180px;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+.hero{display:grid;grid-template-columns:1fr;grid-template-areas:"mark" "art" "copy";gap:4px;align-items:center;min-height:calc(100vh - 30px);min-height:calc(100svh - 30px);padding:6px 4px 0}
+.hero .wm-big{grid-area:mark;font-family:var(--display);font-weight:800;font-size:clamp(2.8rem,9vw,5.6rem);line-height:.85;letter-spacing:-.055em;color:var(--ink);margin:0}
+.hero .wm-big small{display:block;font:600 clamp(.85rem,1.6vw,1.05rem)/1 system-ui,sans-serif;letter-spacing:.22em;margin:12px 0 0 .3em;color:var(--ink);opacity:.8}
+.hero-art{grid-area:art;position:relative;display:grid;place-items:center;margin:8px 0 0}
+.hero-art::before{content:"";position:absolute;width:min(74vw,520px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 42%,#FFF9F1 0,#F7EDE0 46%,transparent 70%)}
+.hero-art img{position:relative;width:min(50vw,460px);height:auto;filter:drop-shadow(0 26px 30px rgba(90,58,30,.18));animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.hero-art img{animation:none}}
+.hero-copy{grid-area:copy;max-width:440px}
+.hero-copy h1{font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.02;letter-spacing:-.035em;margin:8px 0 12px;font-weight:800}
+.hero-copy .lead{font-size:1.02rem;line-height:1.55;color:var(--ink);opacity:.82;margin:0 0 22px;max-width:36ch}
+.signin-box{display:flex;flex-direction:column;gap:12px}
+#gBtn{min-height:44px;margin:0}
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--sand)}
+.keyrow{display:flex;gap:8px;background:var(--surface);border-radius:999px;padding:5px;box-shadow:var(--shadow);max-width:400px}
+.keyrow input{border:0;background:transparent;border-radius:999px;padding:10px 14px;font:600 1rem/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;min-width:0}
+.keyrow input:focus{box-shadow:none}
+.keyrow button{flex:none;display:inline-flex;align-items:center;gap:8px}
+.kl{margin:0;font-size:.85rem;font-weight:650;color:var(--muted)}
+.fine{font-size:.82rem;color:var(--muted);max-width:44ch;margin:18px 0 0;line-height:1.5}
+.fine a{color:var(--muted)}
+@media (min-width:860px){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"mark art" "copy art";grid-template-rows:auto 1fr;gap:0 40px;padding:28px 12px 12px}
+  .hero .wm-big{align-self:end}
+  .hero-copy{align-self:start;margin-top:clamp(28px,7vh,80px)}
+  .hero-art img{width:min(38vw,470px)}
+  .hero-art::before{width:min(46vw,620px)}
+}
+
+/* ---------- student: navigation (bottom bar on phones, side rail on wide screens) ---------- */
+.snav{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:2px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;box-shadow:0 12px 30px -10px rgba(60,40,20,.35)}
+.snav a{white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px;padding:7px 10px 5px;border-radius:999px;text-decoration:none;color:var(--muted);font-size:.68rem;font-weight:650}
+.snav a svg{width:22px;height:22px}
+.snav a[aria-current="page"]{background:var(--ink);color:var(--onp)}
+@media (min-width:980px){
+  body.is-student .wrap{padding-left:120px;max-width:980px}
+  .snav{left:20px;top:20px;bottom:20px;transform:none;flex-direction:column;justify-content:center;border-radius:var(--r-lg);padding:10px 8px;background:var(--beige)}
+  .snav a{min-width:0;width:60px;padding:10px 0 8px;border-radius:18px}
+}
+
+/* ---------- student: profile (editorial, like a magazine spread) ---------- */
+.prof{position:relative;display:grid;grid-template-columns:1fr;gap:18px;background:var(--surface);border-radius:var(--r-lg);padding:18px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:18px}
+.prof-photo{position:relative;width:100%;max-width:300px;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,var(--peach),var(--rose));margin:0 auto}
+.prof-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.prof-photo img.ph{object-fit:contain;padding:18%;opacity:.95}
+.prof-photo .phbtn{position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:center}
+.prof-photo .phbtn label{margin:0;display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:rgba(255,252,247,.92);color:#2B211A;border-radius:999px;padding:8px 14px;font-size:.85rem;font-weight:650;box-shadow:0 4px 14px rgba(0,0,0,.12);backdrop-filter:blur(6px)}
+.prof-photo .phbtn input{position:absolute;width:1px;height:1px;opacity:0}
+.prof-body{min-width:0;display:flex;flex-direction:column}
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.prof-name{font-size:clamp(2rem,7vw,3.2rem);line-height:.98;letter-spacing:-.04em;margin:0 0 12px;font-weight:800;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{font-size:.8rem;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--peach);color:var(--peach-ink)}
+.chip.alt{background:var(--lilac);color:var(--lilac-ink)}
+.prof-text{display:grid;gap:14px;grid-template-columns:1fr}
+.prof-text h3{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin:0 0 4px;color:var(--muted);font-family:inherit}
+.prof-text p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+.prof-text p.empty{color:var(--muted);font-style:italic}
+.prof-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.prof .sq{position:absolute;right:18px;top:18px;width:26px;height:16px;background:var(--sun)}
+.prof .vert{display:none}
+@media (min-width:640px){
+  .prof{grid-template-columns:minmax(0,240px) minmax(0,1fr);padding:22px;gap:26px}
+  .prof-photo{max-width:none;margin:0}
+  .prof-text{grid-template-columns:1fr 1fr}
+}
+@media (min-width:860px){
+  .prof{padding:26px 74px 26px 26px}
+  .prof .vert{display:block;position:absolute;right:22px;top:56px;writing-mode:vertical-rl;font:800 .8rem/1 var(--display);letter-spacing:.32em;text-transform:uppercase;color:var(--ink)}
+}
+
+/* ---------- student: Part 01 Classes, Part 02 Homework ---------- */
+.parts{display:grid;gap:14px}
+.part{border-radius:var(--r-lg);background:var(--rose);color:var(--ink);overflow:hidden;box-shadow:var(--shadow)}
+.part.p2{background:var(--lilac)}
+.part>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:20px 22px;min-height:96px}
+.part>summary::-webkit-details-marker{display:none}
+.pno{display:flex;align-items:baseline;gap:4px;font-weight:800;font-size:3rem;line-height:.9;letter-spacing:-.05em}
+.pno small{font-size:.95rem;letter-spacing:0;font-weight:800}
+.ptitle{flex:1;min-width:0}
+.ptitle b{display:block;font:800 1.35rem/1.1 var(--display);letter-spacing:-.02em}
+.ptitle span{display:block;font-size:.88rem;opacity:.75;margin-top:4px}
+.ring{--p:0;flex:none;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ink) calc(var(--p)*1%),rgba(43,33,26,.12) 0);position:relative;font:800 .85rem/1 var(--display)}
+.ring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--surface)}
+.ring b{position:relative}
+.chev{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.55);transition:transform .25s}
+.part[open] .chev{transform:rotate(180deg)}
+.pbody{padding:0 14px 14px}
+.pbody .inner{background:var(--surface);border-radius:var(--r-md);padding:16px}
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:14px}
+.mini{background:var(--bg);border-radius:var(--r-sm);padding:10px 12px}
+.mini b{display:block;font:800 1.6rem/1.05 var(--display);letter-spacing:-.03em}
+.mini span{font-size:.78rem;color:var(--muted)}
+.bar{height:10px;border-radius:999px;background:var(--soft);overflow:hidden;margin:4px 0 6px}
+.bar i{display:block;height:100%;border-radius:999px;background:var(--ink);transition:width .6s ease}
+.barlbl{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-bottom:12px}
+.pbody .list li a{background:var(--bg);border-color:transparent}
+.pbody h4{margin:14px 0 2px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.count{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;background:var(--ink);color:var(--onp);font:700 .75rem/1.6 system-ui,sans-serif;vertical-align:middle}
+@media (prefers-color-scheme:dark){.ring{background:conic-gradient(var(--ink) calc(var(--p)*1%),rgba(255,255,255,.14) 0)}.chev{background:rgba(255,255,255,.1)}}
+
+/* ask + inbox */
+.duo{display:grid;gap:14px;margin-top:14px}
+.ask{background:var(--mint);border-radius:var(--r-lg);padding:20px 22px;box-shadow:var(--shadow)}
+.ask h2{margin:0 0 4px}
+.ask label{color:var(--mint-ink);font-weight:500}
+.ask textarea{background:var(--surface);border-color:transparent}
+.sect{font:800 1.3rem/1.2 var(--display);letter-spacing:-.02em;margin:26px 0 8px}
+
+/* teacher: the student's own profile on their page */
+.tprof{display:flex;gap:14px;align-items:flex-start;background:var(--beige);border-radius:var(--r-sm);padding:12px 14px;margin:0 0 14px}
+.tprof p{margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.avatar.lg{width:72px;height:72px;border-radius:18px}
+.ptitle .count{display:inline-block;margin:0 0 0 6px;opacity:1;font-size:.72rem}
+@media (max-width:639px){
+  .prof-photo{max-width:210px}
+  .prof .sq{display:none}
+  .prof-body{text-align:center;align-items:center}
+  .chips,.prof-actions{justify-content:center}
+  .prof-text{text-align:left;width:100%}
+}
+@media (max-width:520px){
+  .part>summary{gap:12px;padding:18px 16px;min-height:84px}
+  .pno{font-size:2.3rem}
+  .ptitle b{font-size:1.15rem}
+  .ring{width:52px;height:52px;font-size:.75rem}
+  .chev{display:none}
+}
+#pf{width:100%;text-align:left}

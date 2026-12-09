@@ -9,7 +9,7 @@
 <link rel="manifest" href="/classroom.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Classroom">
-<meta name="theme-color" content="#1A56E8">
+<meta name="theme-color" content="#F1E6D8">
 <meta name="robots" content="noindex">
 <style>
 :root{--bg:#FFFCF5;--surface:#fff;--ink:#1B2140;--muted:#5B6280;--line:#E4DFD0;--blue:#1A56E8;--soft:#E3ECFF;--sun:#FFCE32;--err:#C93A22;--ok:#1E7F4F}
@@ -135,12 +135,13 @@ b.ok{color:var(--ok)} b.no{color:var(--err)} .anskey{font-size:.85rem;color:var(
 @keyframes blink{50%{opacity:.25}}
 .topics li{margin:8px 0}
 </style>
+<link rel="stylesheet" href="/classroom-theme.css">
 </head>
 <body>
 <div class="wrap">
-<header><img src="favicon.svg" alt=""><h1>Psotek Classroom</h1><button type="button" class="link" id="out" hidden>Sign out</button></header>
+<header class="top"><a class="brand" href="#"><img src="/classroom-hedgehog-head.svg" alt=""><span class="wm">Psotek<small>classroom</small></span></a><span id="hav"></span><button type="button" class="link" id="out" hidden>Sign out</button></header>
 <main id="app"><p class="small">Loading…</p></main>
-<p class="small" style="margin-top:28px"><a href="/">Psotek English</a> · <a href="/privacy">Privacy</a></p>
+<p class="small foot"><a href="/">Psotek English</a> · <a href="/privacy">Privacy</a></p>
 </div>
 <script>
 "use strict";
@@ -162,15 +163,23 @@ let me=null, levels=[], students=[], tab="active";
 /* ---------- sign in ---------- */
 let cfg=null;
 function signIn(msg){
-  $("#out").hidden=true;
-  app.innerHTML=`<div class="card">
-    <p style="margin-top:0">For students. Sign in with the Google account your teacher has, or with your personal key.</p>
-    <div class="row" id="gBtn"><span class="small">Loading Google sign-in…</span></div>
-    <label for="key">Personal key</label>
-    <div class="row" style="margin-top:0"><input id="key" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="20" style="max-width:220px"><button type="button" id="keyGo">Sign in</button></div>
-    <p class="err" id="err" ${msg?"":"hidden"}>${esc(msg||"")}</p>
-  </div>
-  <p class="small">Your classroom keeps your name, email, level and the work you do here so your teacher can follow your progress. Only you and your teacher can see it. See the <a href="/privacy">privacy notice</a>.</p>`;
+  $("#out").hidden=true; document.body.className="is-signin"; studentNav(false); $("#hav").innerHTML="";
+  app.innerHTML=`<section class="hero">
+    <p class="wm-big">Psotek<small>classroom</small></p>
+    <div class="hero-art"><img src="/classroom-hedgehog.svg" alt="Psotek the hedgehog" width="460" height="460" fetchpriority="high"></div>
+    <div class="hero-copy">
+      <h1>Welcome to your classroom.</h1>
+      <p class="lead">For students. Sign in with the Google account your teacher has, or with your personal key.</p>
+      <div class="signin-box">
+        <div id="gBtn"><span class="small">Loading Google sign-in…</span></div>
+        <div class="or">or</div>
+        <label for="key" class="kl">Personal key</label>
+        <div class="keyrow"><input id="key" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="20"><button type="button" id="keyGo">Sign in <span aria-hidden="true">→</span></button></div>
+        <p class="err" id="err" ${msg?"":"hidden"}>${esc(msg||"")}</p>
+      </div>
+      <p class="fine">Your classroom keeps your name, email, level and the work you do here so your teacher can follow your progress. Only you and your teacher can see it. See the <a href="/privacy">privacy notice</a>.</p>
+    </div>
+  </section>`;
   const fail=t=>{ $("#err").textContent=t; $("#err").hidden=false; };
   const go=async(path,body)=>{ $("#err").hidden=true;
     try{ await api(path,{method:"POST",body:JSON.stringify(body)}); await start(); }
@@ -179,7 +188,7 @@ function signIn(msg){
   $("#key").addEventListener("keydown",e=>{ if(e.key==="Enter") $("#keyGo").click(); });
   if(!cfg||!cfg.clientId){ $("#gBtn").innerHTML=""; return; }
   const draw=()=>{ google.accounts.id.initialize({client_id:cfg.clientId,ux_mode:"popup",auto_select:false,callback:r=>go("/login",{credential:r.credential})});
-    $("#gBtn").innerHTML=""; google.accounts.id.renderButton($("#gBtn"),{theme:"filled_blue",size:"large",shape:"pill",text:"signin_with",width:260}); };
+    $("#gBtn").innerHTML=""; google.accounts.id.renderButton($("#gBtn"),{theme:"filled_black",size:"large",shape:"pill",text:"signin_with",width:300}); };
   if(window.google&&google.accounts) return draw();
   const sc=document.createElement("script"); sc.src="https://accounts.google.com/gsi/client"; sc.async=true; sc.onload=draw;
   sc.onerror=()=>{ $("#gBtn").innerHTML='<span class="small">Google sign-in couldn\'t load. Use your key, or reload the page.</span>'; };
@@ -191,7 +200,9 @@ $("#out").onclick=async()=>{ try{ await api("/logout",{method:"POST",body:"{}"})
 let syl=null;
 async function studentRoute(){
   if(!me||me.role!=="student") return;
+  document.body.className="is-student";
   if(!syl){ try{ syl=await api("/my/syllabus"); }catch(e){ app.innerHTML=`<p class="err">${esc(e.message)}</p>`; return; } }
+  studentNav(true); if(!prof) api("/my/profile").then(r=>{ prof=prof||r.profile; headerAvatar(); }).catch(()=>{});
   const h=location.hash.slice(1);
   if(!syl.seen&&syl.topics.length) return syllabusPage(true);   // first sign-in: the syllabus, with "Got it"
   if(h==="syllabus") return syllabusPage(false);
@@ -216,27 +227,121 @@ function syllabusPage(first){
     try{ await api("/my/syllabus/seen",{method:"POST",body:"{}"}); syl.seen=true; me.student.syllabusSeen=true; history.replaceState(null,"","#"); studentHome(me); }
     catch(e){ $("#got").disabled=false; $("#err").textContent=e.message; $("#err").hidden=false; } };
 }
+/* ---------- student: navigation, profile and progress ---------- */
+const ICO={
+  home:'<path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/>',
+  syllabus:'<path d="M5 4.5h9.5L19 9v10.5H5z"/><path d="M14.5 4.5V9H19M8.5 13h7M8.5 16.5h5"/>',
+  questions:'<path d="M5 5h14v10H10l-4 4v-4H5z"/><path d="M9.5 9h5M9.5 12h3"/>',
+  notify:'<path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5z"/><path d="M10 20.5h4"/>'
+};
+const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
+function studentNav(on){
+  let n=$("#snav");
+  if(!on){ if(n) n.remove(); return; }
+  if(!n){ n=document.createElement("nav"); n.id="snav"; n.className="snav"; n.setAttribute("aria-label","My classroom"); document.body.appendChild(n); }
+  const h=location.hash.slice(1), cur=h==="syllabus"||h==="questions"||h==="notify"?h:(h===""?"home":"");
+  n.innerHTML=[["home","","Home"],["syllabus","syllabus","Syllabus"],["questions","questions","Questions"],["notify","notify","Alerts"]]
+    .filter(([k])=>k!=="syllabus"||(syl&&syl.topics.length))
+    .map(([k,href,t])=>`<a href="#${href}" ${cur===k?'aria-current="page"':""}>${icon(k)}<span>${t}</span></a>`).join("");
+}
+let prof=null;
+const photoUrl=()=>prof&&prof.hasPhoto?"/api/class/my/photo?v="+prof.photoV:"";
+function headerAvatar(){ $("#hav").innerHTML=photoUrl()?`<a href="#" aria-label="My page"><img class="avatar" src="${photoUrl()}" alt=""></a>`:""; }
+/* Shrink a photo to 512 px on the phone before sending: quicker, and it drops the camera's hidden data (place, time). */
+async function shrinkPhoto(file){
+  let src;
+  try{ src=await createImageBitmap(file); }
+  catch(e){ src=await new Promise((ok,no)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=()=>no(new Error("This photo can't be opened here. Try a JPG or PNG.")); i.src=URL.createObjectURL(file); }); }
+  const w=src.width, h=src.height, S=512, k=Math.min(1,S/Math.min(w,h)), cw=Math.round(Math.min(w,h*4/5)*k), ch=Math.round(Math.min(h,w*5/4)*k);
+  const c=document.createElement("canvas"); c.width=cw; c.height=ch;
+  const sw=cw/k, sh=ch/k; c.getContext("2d").drawImage(src,(w-sw)/2,(h-sh)/2,sw,sh,0,0,cw,ch);
+  return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error("This photo can't be used. Try another one.")),"image/jpeg",.86));
+}
 function studentHome(d){
   const s=d.student;
-  app.innerHTML=`<div class="card"><h2 style="margin-top:0">Hello, ${esc(s.name)}!</h2>
-    <p style="margin-bottom:0">${d.level?`Your level: <b>${esc(d.level.code)}</b> (${esc(d.level.name)}).`:"Your teacher will choose your level soon."}</p>
-    ${s.status==="paused"?'<p class="small">Your lessons are on a break at the moment.</p>':""}
-    <div class="row">${syl&&syl.topics.length?'<a class="btn ghostbtn" href="#syllabus">My syllabus</a>':""}<a class="btn ghostbtn" href="#notify">🔔 Notifications</a></div></div>
-    <h2>Homework</h2><div id="myhw"><p class="small">Loading…</p></div>
-    <form class="card" id="ask"><h2 style="margin-top:0">Ask your teacher</h2>
-      <label for="qbody" class="small">A question about a lesson, homework or English. Only your teacher sees it.</label>
-      <textarea id="qbody" rows="3" maxlength="2000"></textarea>
-      <div class="row"><button type="submit" id="qsend">Send</button><a href="#questions">My questions</a></div><p class="small" id="qmsg" aria-live="polite"></p></form>
-    <h2>Inbox</h2><div id="inbox"><p class="small">Loading…</p></div>
-    <h2>Classes</h2><div id="myc"><p class="small">Loading…</p></div>`;
-  myHomeworkList(); myInbox();
+  const lvl=d.level?`${esc(d.level.code)} · ${esc(d.level.name)}`:"Level coming soon";
+  app.innerHTML=`<section class="prof" aria-label="My profile">
+      <div class="prof-photo" id="pph"></div>
+      <div class="prof-body">
+        <p class="eyebrow">My profile</p>
+        <h1 class="prof-name">${esc(s.name)}</h1>
+        <div class="chips"><span class="chip">${lvl}</span>${s.status==="paused"?'<span class="chip alt">On a break</span>':""}</div>
+        <div id="ptext"><p class="small">Loading…</p></div>
+      </div>
+      <span class="sq" aria-hidden="true"></span><span class="vert" aria-hidden="true">Psotek classroom</span>
+    </section>
+    <div class="parts">
+      <details class="part p1" id="pc"><summary><span class="pno"><small>Part.</small>01</span><span class="ptitle"><b>Classes</b><span id="pcs">Your lessons so far</span></span><span class="ring" id="pcr" hidden><b></b></span><span class="chev" aria-hidden="true">⌄</span></summary>
+        <div class="pbody"><div class="inner" id="pcb"><p class="small">Loading…</p></div></div></details>
+      <details class="part p2" id="ph"><summary><span class="pno"><small>Part.</small>02</span><span class="ptitle"><b>Homework <span class="count" id="phn" hidden></span></b><span id="phs">What to do and how it went</span></span><span class="ring" id="phr" hidden><b></b></span><span class="chev" aria-hidden="true">⌄</span></summary>
+        <div class="pbody"><div class="inner" id="phb"><p class="small">Loading…</p></div></div></details>
+    </div>
+    <div class="duo">
+      <form class="ask" id="ask"><h2>Ask your teacher</h2>
+        <label for="qbody" class="small">A question about a lesson, homework or English. Only your teacher sees it.</label>
+        <textarea id="qbody" rows="3" maxlength="2000"></textarea>
+        <div class="row"><button type="submit" id="qsend">Send</button><a href="#questions">My questions</a></div><p class="small" id="qmsg" aria-live="polite"></p></form>
+    </div>
+    <h2 class="sect">Inbox</h2><div id="inbox"><p class="small">Loading…</p></div>`;
+  myInbox(); profilePanel(); progressPanels();
   $("#ask").onsubmit=async e=>{ e.preventDefault(); const t=$("#qbody").value.trim(); if(!t){ $("#qmsg").textContent="Write your question first."; return; }
     $("#qsend").disabled=true;
     try{ await api("/my/questions",{method:"POST",body:JSON.stringify({body:t})}); $("#qbody").value=""; $("#qmsg").innerHTML='Sent. Your teacher\'s answer will appear in your inbox. <a href="#questions">See your questions</a>'; }
     catch(err){ $("#qmsg").textContent=err.message; } $("#qsend").disabled=false; };
-  api("/my/classes").then(r=>{ $("#myc").innerHTML=r.classes.length?`<ul class="list">${r.classes.map(c=>`<li><a href="#c/${esc(c.id)}"><span class="date">${esc(fmtDate(c.date))}</span>
+}
+async function profilePanel(edit){
+  if(!$("#ptext")) return;
+  if(!prof){ try{ prof=(await api("/my/profile")).profile; }catch(e){ $("#ptext").innerHTML=`<p class="err">${esc(e.message)}</p>`; return; } }
+  headerAvatar();
+  $("#pph").innerHTML=`${photoUrl()?`<img src="${photoUrl()}" alt="My photo">`:`<img class="ph" src="/classroom-hedgehog-head.svg" alt="">`}
+    <div class="phbtn"><label>${prof.hasPhoto?"Change photo":"＋ Add a photo"}<input type="file" id="phf" accept="image/*"></label></div>`;
+  $("#phf").onchange=async()=>{ const f=$("#phf").files[0]; if(!f) return;
+    const lb=$("#pph label"); lb.firstChild.textContent="Uploading…";
+    try{ const fd=new FormData(); fd.append("photo",await shrinkPhoto(f),"photo.jpg"); prof=(await apiForm("/my/photo",fd)).profile; profilePanel(); }
+    catch(e){ lb.firstChild.textContent=prof.hasPhoto?"Change photo":"＋ Add a photo"; alertMsg(e.message); } };
+  const para=(v,empty)=>v?`<p>${esc(v)}</p>`:`<p class="empty">${empty}</p>`;
+  if(!edit){
+    $("#ptext").innerHTML=`<div class="prof-text"><div><h3>About me</h3>${para(prof.bio,"A few words about you: your work, your hobbies, why English.")}</div>
+      <div><h3>My goals</h3>${para(prof.goals||me.student.goal,"What do you want to do in English? Write it here.")}</div></div>
+      <div class="prof-actions"><button type="button" class="ghost sm" id="pedit">${prof.bio||prof.goals?"Edit":"Write about me"}</button><span class="small err" id="pmsg" aria-live="polite"></span></div>`;
+    $("#pedit").onclick=()=>profilePanel(true); return;
+  }
+  $("#ptext").innerHTML=`<form id="pf"><label for="pbio">About me <span class="small">(only you and your teacher see this)</span></label><textarea id="pbio" maxlength="600" rows="3">${esc(prof.bio)}</textarea>
+    <label for="pgoals">My goals</label><textarea id="pgoals" maxlength="600" rows="3" placeholder="e.g. speak confidently in meetings, pass B2 exam in June">${esc(prof.goals)}</textarea>
+    <div class="prof-actions"><button type="submit" id="psave">Save</button><button type="button" class="ghost" id="pcancel">Cancel</button>${prof.hasPhoto?'<button type="button" class="link" id="prm">Remove photo</button>':""}</div>
+    <p class="small err" id="pmsg" aria-live="polite"></p></form>`;
+  $("#pbio").focus();
+  $("#pcancel").onclick=()=>profilePanel();
+  if($("#prm")) $("#prm").onclick=async()=>{ if(!confirm("Remove your photo?")) return; try{ prof=(await api("/my/photo",{method:"DELETE"})).profile; profilePanel(true); }catch(e){ $("#pmsg").textContent=e.message; } };
+  $("#pf").onsubmit=async e=>{ e.preventDefault(); $("#psave").disabled=true;
+    try{ prof=(await api("/my/profile",{method:"PUT",body:JSON.stringify({bio:$("#pbio").value,goals:$("#pgoals").value})})).profile; profilePanel(); }
+    catch(err){ $("#psave").disabled=false; $("#pmsg").textContent=err.message; } };
+}
+function alertMsg(t){ const m=$("#pmsg"); if(m) m.textContent=t; else alert(t); }
+const ring=(el,pct)=>{ el.hidden=false; el.style.setProperty("--p",pct); el.querySelector("b").textContent=pct+"%"; };
+const bar=(pct,l,r)=>`<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><div class="barlbl"><span>${l}</span><span>${r}</span></div>`;
+async function progressPanels(){
+  let g; try{ g=(await api("/my/progress")).progress; }catch(e){ $("#pcb").innerHTML=$("#phb").innerHTML=`<p class="err">${esc(e.message)}</p>`; return; }
+  if(!$("#pc")) return;
+  const c=g.classes, h=g.homework;
+  const cp=c.inCourse?Math.round(100*c.courseDone/c.inCourse):0;
+  $("#pcs").textContent=c.inCourse?`${c.courseDone} of ${c.inCourse} classes in your course`:c.taught?`${c.taught} ${c.taught===1?"class":"classes"} so far`:"Your lessons so far";
+  if(c.inCourse) ring($("#pcr"),cp);
+  $("#pcb").innerHTML=`<div class="minis"><div class="mini"><b>${c.taught}</b><span>classes had</span></div>${c.inCourse?`<div class="mini"><b>${Math.max(0,c.inCourse-c.courseDone)}</b><span>still to go</span></div>`:""}</div>
+    ${c.inCourse?bar(cp,"Course progress",cp+"%"):""}
+    ${syl&&syl.topics.length?'<p style="margin:0 0 6px"><a href="#syllabus">See your syllabus →</a></p>':""}
+    <h4>Your classes</h4><div id="myc"><p class="small">Loading…</p></div>`;
+  const done=h.handedIn+h.marked, hp=h.given?Math.round(100*done/h.given):0;
+  $("#phs").textContent=h.given?`${done} of ${h.given} handed in`+(h.averageScore!==null?` · average ${h.averageScore}%`:""):"Nothing yet";
+  if(h.given) ring($("#phr"),hp);
+  if(h.todo){ $("#phn").textContent=h.todo+" to do"; $("#phn").hidden=false; }
+  $("#phb").innerHTML=`<div class="minis"><div class="mini"><b>${h.todo}</b><span>to do</span></div><div class="mini"><b>${h.handedIn}</b><span>waiting for marking</span></div><div class="mini"><b>${h.marked}</b><span>marked</span></div><div class="mini"><b>${h.averageScore!==null?h.averageScore+"%":"–"}</b><span>average score</span></div></div>
+    ${h.given?bar(hp,"Handed in",hp+"%"):""}
+    <h4>Your homework</h4><div id="myhw"><p class="small">Loading…</p></div>`;
+  myHomeworkList();
+  api("/my/classes").then(r=>{ if(!$("#myc")) return; $("#myc").innerHTML=r.classes.length?`<ul class="list">${r.classes.map(c=>`<li><a href="#c/${esc(c.id)}"><span class="date">${esc(fmtDate(c.date))}</span>
       <span class="grow"><span class="name">${esc(c.title)}</span><span class="small">${esc(c.topic||"")}</span></span></a></li>`).join("")}</ul>`
-      :'<p class="small">Your classes will appear here after each lesson.</p>'; }).catch(e=>{ $("#myc").innerHTML=`<p class="err">${esc(e.message)}</p>`; });
+      :'<p class="small">Your classes will appear here after each lesson.</p>'; }).catch(e=>{ if($("#myc")) $("#myc").innerHTML=`<p class="err">${esc(e.message)}</p>`; });
 }
 async function studentClass(id){
   app.innerHTML='<p class="small">Loading…</p>';
@@ -305,6 +410,7 @@ function studentPage(s,newKey){
       ${newKey?`<div class="card" style="border-color:var(--blue)"><b>Personal key for ${esc(s.name)}</b><div class="key">${esc(newKey)}</div>
         <p class="small" style="margin:0">Give this key to the student now. It is shown only this once; if it's lost, make a new one.</p>
         <div class="row"><button type="button" class="ghost" id="copy">Copy key</button></div></div>`:""}
+      <div id="sprof"></div>
       <dl>${row("Level",lvlName(s.level))}${row("Sign-in",[s.email,s.hasKey?"personal key":""].filter(Boolean).join(" + "))}${row("Goal",s.goal)}${row("Job",s.job)}${row("Interests",s.interests)}
         ${row("Who pays",s.payer==="company"?("Company"+(s.company?": "+s.company:"")):"Self")}${row("Last seen",s.lastSeen?new Date(s.lastSeen).toLocaleDateString():"never")}</dl>
       ${s.notes?`<h2>Private notes <span class="small">(only you see these)</span></h2><p style="white-space:pre-wrap;margin:0">${esc(s.notes)}</p>`:""}
@@ -315,7 +421,7 @@ function studentPage(s,newKey){
       <p class="small" id="msg" aria-live="polite"></p></div>
     ${s.status!=="archived"?'<div class="card" id="course"><p class="small">Loading course…</p></div>':""}
     <div class="card" id="shw"><p class="small">Loading homework…</p></div>`;
-  coursePanel(s); studentHwPanel(s);
+  coursePanel(s); studentHwPanel(s); teacherProfile(s);
   const msg=t=>{ $("#msg").textContent=t; };
   const setStatus=async st=>{ try{ const d=await api("/students/"+s.id,{method:"PATCH",body:JSON.stringify({status:st})}); upd(d.student); studentPage(d.student); }catch(e){ msg(e.message); } };
   $("#edit").onclick=()=>location.hash="student/"+s.id+"/edit";
@@ -326,6 +432,13 @@ function studentPage(s,newKey){
   if($("#arch")) $("#arch").onclick=()=>{ if(confirm(`Archive ${s.name}? They are signed out and can't sign in until you bring them back. Nothing is deleted.`)) setStatus("archived"); };
   if($("#key")) $("#key").onclick=async()=>{ if(s.hasKey&&!confirm("Make a new key? The old key stops working at once.")) return;
     try{ const d=await api("/students/"+s.id+"/key",{method:"POST",body:"{}"}); s.hasKey=true; upd(s); studentPage(s,d.key); }catch(e){ msg(e.message); } };
+}
+/* what the student wrote about themselves, and their photo (only the teacher and that student can open it) */
+async function teacherProfile(s){
+  let p; try{ p=(await api("/students/"+s.id+"/profile")).profile; }catch(e){ return; }
+  const box=$("#sprof"); if(!box||(!p.hasPhoto&&!p.bio&&!p.goals)) return;
+  box.innerHTML=`<div class="tprof">${p.hasPhoto?`<img class="avatar lg" src="/api/class/students/${esc(s.id)}/photo?v=${p.photoV}" alt="${esc(s.name)}">`:""}
+    <div class="grow">${p.bio?`<p><span class="small">About me (written by ${esc(s.name)})</span><br>${esc(p.bio)}</p>`:""}${p.goals?`<p><span class="small">Their goals</span><br>${esc(p.goals)}</p>`:""}</div></div>`;
 }
 const upd=s=>{ const i=students.findIndex(x=>x.id===s.id); if(i<0) students.push(s); else students[i]=s; };
 
@@ -829,6 +942,7 @@ async function start(){
   try{ me=await api("/me"); }catch(e){ return; }
   $("#out").hidden=false;
   if(me.role==="student") return studentRoute();
+  document.body.className="is-teacher";
   levels=(await api("/levels")).levels; await loadStudents(); route();
 }
 (async()=>{
