@@ -5,10 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Psotek Classroom</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/classroom-apple-touch-icon.png">
 <link rel="manifest" href="/classroom.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Classroom">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#F1E6D8">
 <meta name="robots" content="noindex">
 <style>
@@ -143,6 +145,8 @@ b.ok{color:var(--ok)} b.no{color:var(--err)} .anskey{font-size:.85rem;color:var(
 <link rel="stylesheet" href="/classroom-theme.css?v=3">
 <link rel="stylesheet" href="/classroom-deck.css?v=3">
 <script src="/classroom-deck.js?v=3"></script>
+<link rel="stylesheet" href="/classroom-cal.css?v=4">
+<script src="/classroom-cal.js?v=3"></script>
 </head>
 <body>
 <div class="wrap">
@@ -216,6 +220,7 @@ async function studentRoute(){
   if(h==="syllabus") return syllabusPage(false);
   if(h==="questions") return myQuestions();
   if(h==="notify") return notifyPage(false);
+  if(h==="calendar"||h.startsWith("calendar/")) return studentCalendar(h);
   const mc=h.match(/^c\/([\w-]+)$/); if(mc) return studentClass(mc[1]);
   const mh=h.match(/^hw\/([\w-]+)$/); if(mh) return myHomework(mh[1]);
   return studentHome(me);
@@ -291,15 +296,16 @@ const ICO={
   home:'<path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/>',
   syllabus:'<path d="M5 4.5h9.5L19 9v10.5H5z"/><path d="M14.5 4.5V9H19M8.5 13h7M8.5 16.5h5"/>',
   questions:'<path d="M5 5h14v10H10l-4 4v-4H5z"/><path d="M9.5 9h5M9.5 12h3"/>',
-  notify:'<path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5z"/><path d="M10 20.5h4"/>'
+  notify:'<path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5z"/><path d="M10 20.5h4"/>',
+  calendar:'<rect x="4.5" y="5.5" width="15" height="14" rx="2"/><path d="M4.5 10h15M8.5 3.5v4M15.5 3.5v4"/><path d="M8 13.5h2M11 13.5h2M14 13.5h2M8 16.5h2M11 16.5h2"/>'
 };
 const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
 function studentNav(on){
   let n=$("#snav");
   if(!on){ if(n) n.remove(); return; }
   if(!n){ n=document.createElement("nav"); n.id="snav"; n.className="snav"; n.setAttribute("aria-label","My classroom"); document.body.appendChild(n); }
-  const h=location.hash.slice(1), cur=h==="syllabus"||h==="questions"||h==="notify"?h:(h===""?"home":"");
-  n.innerHTML=[["home","","Home"],["syllabus","syllabus","Syllabus"],["questions","questions","Questions"],["notify","notify","Alerts"]]
+  const h=location.hash.slice(1), cur=h==="syllabus"||h==="questions"||h==="notify"?h:h.startsWith("calendar")?"calendar":(h===""?"home":"");
+  n.innerHTML=[["home","","Home"],["calendar","calendar","Calendar"],["syllabus","syllabus","Syllabus"],["questions","questions","Questions"],["notify","notify","Alerts"]]
     .filter(([k])=>k!=="syllabus"||(syl&&syl.topics.length))
     .map(([k,href,t])=>`<a href="#${href}" ${cur===k?'aria-current="page"':""}>${icon(k)}<span>${t}</span></a>`).join("");
 }
@@ -319,7 +325,7 @@ async function shrinkPhoto(file){
 function studentHome(d){
   const s=d.student;
   const lvl=d.level?`${esc(d.level.code)} · ${esc(d.level.name)}`:"Level coming soon";
-  app.innerHTML=dash(`<section class="prof" aria-label="My profile">
+  app.innerHTML=`<div id="a2hs"></div>`+dash(`<section class="prof" aria-label="My profile">
       <div class="prof-photo" id="pph"></div>
       <div class="prof-body">
         <p class="eyebrow">My profile</p>
@@ -341,7 +347,7 @@ function studentHome(d){
         <div class="row"><button type="submit" id="qsend">Send</button><a href="#questions">My questions</a></div><p class="small" id="qmsg" aria-live="polite"></p></form>
     </div>
     <h2 class="sect">Inbox</h2><div id="inbox"><p class="small">Loading…</p></div>`,"sside");
-  myInbox(); profilePanel(); progressPanels(); studentSide();
+  myInbox(); profilePanel(); progressPanels(); studentSide().then(studentNextLesson); showInstallHint();
   $("#ask").onsubmit=async e=>{ e.preventDefault(); const t=$("#qbody").value.trim(); if(!t){ $("#qmsg").textContent="Write your question first."; return; }
     $("#qsend").disabled=true;
     try{ await api("/my/questions",{method:"POST",body:JSON.stringify({body:t})}); $("#qbody").value=""; $("#qmsg").innerHTML='Sent. Your teacher\'s answer will appear in your inbox. <a href="#questions">See your questions</a>'; }
@@ -414,6 +420,10 @@ function route(){
   setTimeout(refreshBadges,0);
   if(h==="questions") return questionsPage();
   if(h==="notify") return notifyPage(true);
+  if(h==="data") return dataPage();
+  { const c=h.match(/^calendar(?:\/(\d{4}-\d{2}-\d{2}))?$/); if(c) return teacherCalendar(c[1]); }
+  { const c=h.match(/^lesson\/new(?:\/([\w-]+))?$/); if(c) return lessonForm(null,c[1]); }
+  { const c=h.match(/^lesson\/([\w-]+)$/); if(c) return lessonForm(c[1]); }
   { const r=h.match(/^report\/([\w-]+)$/); if(r) return reportPage(r[1]); }
   { const q=h.match(/^questions\/([\w-]+)$/); if(q) return questionThread(q[1]); }
   if(h==="new") return studentForm(null);
@@ -434,12 +444,12 @@ window.addEventListener("hashchange",route);
 function studentList(){
   const n=st=>students.filter(s=>s.status===st).length;
   const shown=students.filter(s=>s.status===tab);
-  app.innerHTML=nav("Students")+dash(`<h1 class="bighead">Your students</h1><p class="lede">Open a student to see their course, homework and progress.</p>`,`
+  app.innerHTML=nav("Students")+`<div id="a2hs"></div>`+dash(`<h1 class="bighead">Your students</h1><p class="lede">Open a student to see their course, homework and progress.</p>`,`
     <div class="tabs" role="group" aria-label="Show">${["active","paused","archived"].map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===tab}">${t[0].toUpperCase()+t.slice(1)} (${n(t)})</button>`).join("")}</div>
     ${shown.length?`<div class="cgrid sm">${shown.map((s,i)=>courseCard({title:s.name},LEVELS_I(s.level),"#student/"+esc(s.id),{tag:s.level||"No level yet",meta:esc([s.job,s.payer==="company"?(s.company||"company pays"):""].filter(Boolean).join(" · ")||(s.email||"personal key"))})).join("")}</div>`
       :`<p class="small">${tab==="active"?"No students yet. Add your first one.":"Nobody here."}</p>`}
     <div class="fab"><button type="button" id="add">+ Add student</button></div>`,"tside");
-  teacherSide();
+  teacherSide(); showInstallHint();
   app.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{ tab=b.dataset.t; studentList(); });
   $("#add").onclick=()=>location.hash="new";
 }
@@ -460,9 +470,10 @@ function studentPage(s,newKey){
         ${s.status==="paused"?'<button type="button" class="ghost" id="resume">Resume</button>':""}
         ${s.status!=="archived"?'<button type="button" class="ghost" id="key">New personal key</button><button type="button" class="danger" id="arch">Archive</button>':'<button type="button" class="ghost" id="back">Bring back</button>'}</div>
       <p class="small" id="msg" aria-live="polite"></p></div>
+    <div class="card" id="slessons"><p class="small">Loading lessons…</p></div>
     ${s.status!=="archived"?'<div class="card" id="course"><p class="small">Loading course…</p></div>':""}
     <div class="card" id="shw"><p class="small">Loading homework…</p></div>`;
-  coursePanel(s); studentHwPanel(s); teacherProfile(s);
+  coursePanel(s); studentHwPanel(s); teacherProfile(s); studentLessonsPanel(s);
   const msg=t=>{ $("#msg").textContent=t; };
   const setStatus=async st=>{ try{ const d=await api("/students/"+s.id,{method:"PATCH",body:JSON.stringify({status:st})}); upd(d.student); studentPage(d.student); }catch(e){ msg(e.message); } };
   $("#edit").onclick=()=>location.hash="student/"+s.id+"/edit";
@@ -515,7 +526,7 @@ function studentForm(s){
 /* ---------- teacher: navigation ---------- */
 function nav(cur){
   const b=k=>`<span class="badge" data-b="${k}" ${me&&me[k]?"":"hidden"}>${me&&me[k]||""}</span>`;
-  return `<nav class="tnav" aria-label="Sections">${[["","Students"],["marking","Marking",b("toMark")],["questions","Questions",b("questions")],["library","Library"],["syllabus","Syllabus"],["notify","🔔"]].map(([h,t,x])=>`<a href="#${h}" ${cur===t?'aria-current="page"':""}${t==="🔔"?' aria-label="Notifications" title="Notifications"':""}>${t}${x||""}</a>`).join("")}</nav>`;
+  return `<nav class="tnav" aria-label="Sections">${[["","Students"],["calendar","Calendar",b("moves")],["marking","Marking",b("toMark")],["questions","Questions",b("questions")],["library","Library"],["syllabus","Syllabus"],["data","Data"],["notify","🔔"]].map(([h,t,x])=>`<a href="#${h}" ${cur===t?'aria-current="page"':""}${t==="🔔"?' aria-label="Notifications" title="Notifications"':""}>${t}${x||""}</a>`).join("")}</nav>`;
 }
 const lines=v=>String(v||"").split("\n").map(x=>x.trim()).filter(Boolean);
 const cells=(v,keys)=>lines(v).map(l=>{ const p=l.split("|").map(x=>x.trim()); const o={}; keys.forEach((k,i)=>o[k]=i===keys.length-1?p.slice(i).join(" | "):(p[i]||"")); return o; });
@@ -1018,6 +1029,43 @@ async function myHomework(id){
     try{ await apiForm("/my/homework/"+id+"/submit",fd); try{ localStorage.removeItem(dk); }catch(e){} if(h.hasKey){ myHomework(id); scrollTo(0,0); } else location.hash=""; }
     catch(err){ $("#hs").disabled=false; $("#hs").textContent="Hand in"; $("#err").textContent=err.message; $("#err").hidden=false; } };
 }
+
+/* ---------- the teacher's spreadsheets and backup ---------- */
+function dataPage(){
+  let last=null; try{ last=+localStorage.getItem("psotek-backup")||null; }catch(e){}
+  const old=!last||Date.now()-last>30*864e5;
+  app.innerHTML=nav("Data")+`<h1 class="bighead">Data</h1><p class="lede">Download your classroom as spreadsheets, or keep a full backup.</p>
+    <div class="card"><h2 style="margin-top:0">Spreadsheets</h2><p class="small">CSV files. They open in Excel, Numbers or Google Sheets. Polish characters are kept.</p>
+      <div class="dl"><a class="btn" id="dlS" href="/api/class/export/students.csv" download>⤓ Students and progress</a><a class="btn ghostbtn" href="/api/class/export/homework.csv" download>⤓ All homework and marks</a><a class="btn ghostbtn" href="/api/class/export/lessons.csv" download>⤓ All lessons</a></div>
+      <label class="chk"><input type="checkbox" id="dlN"> <span>Include my private notes in the students file<br><span class="small">Leave this off if you'll share the file, e.g. with a company that pays.</span></span></label></div>
+    <div class="card"><h2 style="margin-top:0">Backup</h2>
+      <p>One file with everything in the Classroom: students, courses, classes, homework, marks, messages and lessons. Keep it somewhere safe (it has your students' details).</p>
+      <p class="small">Not inside: uploaded files and voice recordings (they stay in file storage), sign-ins and phone notification settings. Cloudflare also keeps a few days of database history (Time Travel), so a recent mistake can be undone even without this file.</p>
+      <div class="row"><a class="btn" id="dlB" href="/api/class/backup.json" download>⤓ Download a backup</a></div>
+      <p class="small ${old?"err":""}" id="dlL">${last?`Last backup from this device: ${esc(new Date(last).toLocaleDateString())}.`:"No backup downloaded on this device yet."}${old?" A monthly backup is a good habit.":""}</p></div>`;
+  $("#dlN").onchange=()=>{ $("#dlS").href="/api/class/export/students.csv"+($("#dlN").checked?"?notes=1":""); };
+  $("#dlB").onclick=()=>{ try{ localStorage.setItem("psotek-backup",Date.now()); }catch(e){} setTimeout(()=>{ $("#dlL").className="small"; $("#dlL").textContent="Backup downloaded. Keep it somewhere safe."; },300); };
+}
+
+/* ---------- put the Classroom on the home screen (needed on iPhone for phone notifications) ---------- */
+let installEv=null;
+window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); installEv=e; const h=$("#a2hs"); if(h) showInstallHint(); });
+window.addEventListener("appinstalled",()=>{ installEv=null; const h=$("#a2hs"); if(h) h.remove(); });
+function installDismissed(){ try{ const t=+localStorage.getItem("psotek-a2hs")||0; return Date.now()-t<30*864e5; }catch(e){ return false; } }
+function showInstallHint(){
+  const box=$("#a2hs"); if(!box||standalone()||installDismissed()) return;
+  const ios=isIOS(), safari=ios&&/Safari/.test(navigator.userAgent)&&!/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
+  if(!installEv&&!ios) return;
+  const share='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Share" role="img" style="vertical-align:-3px"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v9h14v-9h-1"/></svg>';
+  box.innerHTML=`<div class="a2hs"><img src="/classroom-icon-192.png" alt="" width="52" height="52"><div class="grow"><b>Put the Classroom on your home screen</b>
+      <p class="small">${installEv?"It opens like an app, and you can get lesson and homework reminders.":safari?`Tap ${share} <b>Share</b>, then <b>Add to Home Screen</b>. Open it from there to get lesson and homework reminders on your iPhone.`
+        :"Open this page in <b>Safari</b>, tap <b>Share</b>, then <b>Add to Home Screen</b>. Then you can get reminders on your iPhone."}</p>
+      ${installEv?'<button type="button" id="a2go" class="sm">Install</button>':""}</div>
+    <button type="button" class="link a2x" id="a2x" aria-label="Not now">✕</button></div>`;
+  $("#a2x").onclick=()=>{ try{ localStorage.setItem("psotek-a2hs",Date.now()); }catch(e){} box.innerHTML=""; };
+  if($("#a2go")) $("#a2go").onclick=async()=>{ const ev=installEv; installEv=null; ev.prompt(); try{ await ev.userChoice; }catch(e){} box.innerHTML=""; };
+}
+if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("/classroom-sw.js",{scope:"/classroom"}).catch(()=>{}));
 
 /* ---------- start ---------- */
 async function start(){

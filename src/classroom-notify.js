@@ -8,9 +8,11 @@
    "Turn on" on their own device (table cl_push_subs). */
 
 const SITE = "https://psotnyjez.com/classroom";
+import { lessonReminders } from "./classroom-calendar.js";
 export const TYPES = {
-  student: { assigned: "New homework", marked: "Homework marked", answer: "Answer to your question", reminder: "Homework due tomorrow" },
-  teacher: { submitted: "Homework handed in", question: "New question from a student" },
+  student: { assigned: "New homework", marked: "Homework marked", answer: "Answer to your question", reminder: "Homework due tomorrow",
+    schedule: "Lesson booked, moved or cancelled", lesson: "Lesson tomorrow" },
+  teacher: { submitted: "Homework handed in", question: "New question from a student", lessons: "Tomorrow's lessons", moveRequest: "A student asks to move a lesson" },
 };
 /* Where phones may send push messages: the browsers' own push services only. */
 const PUSH_HOSTS = [/^fcm\.googleapis\.com$/, /^updates\.push\.services\.mozilla\.com$/, /^[a-z0-9.-]+\.push\.services\.mozilla\.com$/,
@@ -119,6 +121,10 @@ function message(role, type, d) {
     reminder: ["Homework due tomorrow", `${d.count > 1 ? `${d.count} homework tasks are` : `${t} is`} due tomorrow.`, "/classroom"],
     submitted: [`${d.student || "A student"} handed in homework`, `${d.student || "A student"} handed in ${d.title ? `"${d.title}"` : "homework"}.`, d.homeworkId ? `/classroom#mark/${d.homeworkId}` : "/classroom#marking"],
     question: [`${d.student || "A student"} asked a question`, "Open the Classroom to answer.", d.studentId ? `/classroom#questions/${d.studentId}` : "/classroom#questions"],
+    schedule: scheduleMsg(d),
+    lesson: ["Lesson tomorrow", `${d.count > 1 ? d.count + " lessons tomorrow, the first" : "Your English lesson is tomorrow"} at ${d.time} (Polish time)${d.mode === "in_person" ? ", in person" : ", online"}.`, "/classroom#calendar"],
+    moveRequest: [`${d.student || "A student"} asks to move a lesson`, `${d.student || "A student"} asks to move the lesson on ${fmt(d.day)} at ${d.time}. Open the calendar to answer.`, d.lessonId ? `/classroom#lesson/${d.lessonId}` : "/classroom#calendar"],
+    lessons: [`Tomorrow: ${d.list?.length || 0} lesson${d.list?.length === 1 ? "" : "s"}`, (d.list || []).join(", ") + ".", "/classroom#calendar"],
   }[type];
   const url = SITE.replace(/\/classroom$/, "") + m[2];
   return { subject: m[0], short: m[1], path: m[2],
@@ -126,6 +132,19 @@ function message(role, type, d) {
     html: `<div style="font-family:system-ui,sans-serif;font-size:16px;line-height:1.5;color:#1d2433;max-width:520px">
       <p>${esc(m[1])}</p><p><a href="${esc(url)}" style="display:inline-block;background:#1E5BE6;color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:700">Open the Classroom</a></p>
       <p style="color:#6b7280;font-size:13px">Psotek Classroom. To change which emails you get, open the Classroom and go to Notifications.</p></div>` };
+}
+
+function scheduleMsg(d) {   // booked, moved, updated or cancelled; the note is the teacher's own words to the student
+  const when = `${fmt(d.day)} at ${d.time} (Polish time)`, many = d.weeks > 1 ? ` and the next ${d.weeks - 1} week${d.weeks > 2 ? "s" : ""}` : "";
+  const note = d.note ? ` Note: ${d.note}` : "";
+  const m = {
+    booked: [d.weeks > 1 ? "Weekly lessons booked" : "Lesson booked", `${d.weeks > 1 ? "Every week from" : "New lesson:"} ${when}${d.weeks > 1 ? `, ${d.weeks} lessons` : ""}${d.mode === "in_person" ? ", in person" : ", online"}.`],
+    moved: ["Lesson moved", `Your lesson is now ${when}${many}.${note}`],
+    updated: ["Lesson details changed", `Your lesson on ${when} has new details. Open the calendar to see them.${note}`],
+    cancelled: ["Lesson cancelled", `Your lesson on ${when}${many} is cancelled.${note}`],
+    declined: ["Your lesson stays as it is", `Your teacher can't move the lesson on ${when}.${note}`],
+  }[d.change] || ["Your calendar changed", "Open the Classroom to see it."];
+  return [m[0], m[1], "/classroom#calendar"];
 }
 
 async function sendEmail(env, to, msg) {
@@ -200,5 +219,7 @@ export async function sendReminders(env, ctx, t = Date.now()) {
   const r = (await env.DB.prepare(`SELECT h.student_id, COUNT(*) n, MIN(c.title) title FROM cl_homework h JOIN cl_students s ON s.id = h.student_id
     LEFT JOIN cl_classes c ON c.id = h.class_id WHERE h.status = 'todo' AND h.due_on = ? AND s.status = 'active' GROUP BY h.student_id`).bind(tomorrow).all()).results;
   for (const x of r) await send(env, x.student_id, "reminder", { count: x.n, title: x.title }).catch(e => console.error("reminder", e?.message));
-  return r.length;
+  let lessons = 0;
+  try { lessons = await lessonReminders(env, (who, type, data) => send(env, who, type, data), t); } catch (e) { console.error("lesson reminders", e?.message); }
+  return r.length + lessons;
 }

@@ -1,0 +1,153 @@
+/* Psotek Classroom: the lesson calendar (student month/week, teacher week, booking form). Uses the theme's colours. */
+.calbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
+.calbar .calt{margin:0 4px;font-size:1.15rem;min-width:0}
+.calbar .btn.sm{min-width:40px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;padding:6px 12px;font-size:1.2rem;text-decoration:none}
+.calbar .tabs{margin:0}
+.calbar .grow{flex:1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two>div{min-width:0}
+.two input{width:100%;box-sizing:border-box}
+
+/* student: month grid */
+.month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;background:var(--surface);border-radius:var(--r-md);padding:10px;box-shadow:var(--shadow)}
+.mwd{text-align:center;font-size:.72rem;font-weight:700;color:var(--muted);padding:2px 0 4px}
+.mday{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:58px;padding:6px 2px 4px;border-radius:12px;color:var(--ink);text-align:center}
+.mday:hover{background:var(--soft)}
+.mday:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.mday.out{opacity:.38}
+.mday .mn{font-weight:700;font-size:.95rem;line-height:1.5;min-width:26px;border-radius:999px}
+.mday.today .mn{background:var(--ink);color:var(--onp)}
+.mday[aria-pressed="true"]{background:var(--peach);color:var(--peach-ink)}
+.mday .mt{font-size:.66rem;font-weight:700;color:var(--muted);line-height:1.1}
+.mday .mk{display:flex;gap:3px;margin-top:auto;min-height:8px}
+.mday .mk i,.callegend i{display:inline-block;width:8px;height:8px;border-radius:50%}
+.k-lesson{background:#3F6FD8}.k-lesson.off{background:transparent;box-shadow:inset 0 0 0 1.5px #3F6FD8}
+.k-hw{background:#E0892B}.k-taught{background:#3B7650}
+.callegend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin:10px 2px}
+.callegend span{display:inline-flex;align-items:center;gap:6px}
+.dayc{margin-top:12px}
+
+/* one item */
+.ev{display:block;border-radius:var(--r-sm);padding:10px 12px;margin:6px 0;background:var(--beige);color:var(--ink);text-decoration:none;border-left:4px solid #3F6FD8}
+.ev.hw{border-left-color:#E0892B}
+.ev.taught{border-left-color:#3B7650}
+a.ev:hover{background:var(--soft)}
+.ev.off .evt b,.ev.off .evt>span:not(.pill){text-decoration:line-through;color:var(--muted)}
+.ev .evnote{white-space:pre-wrap;margin-top:2px}
+.ev .evact{margin:8px 0 0;gap:8px;align-items:center;flex-wrap:wrap}
+.ev .btn.sm,.ev a.ghostbtn.sm{padding:7px 14px;font-size:.86rem;text-decoration:none}
+.nextl .nld{margin:2px 0 0;font:800 1.15rem/1.3 var(--display)}
+#nextL .sidecard{margin-bottom:12px}
+
+/* student: week list */
+.wlist{display:flex;flex-direction:column;gap:8px}
+.wli{background:var(--surface);border-radius:var(--r-md);padding:12px 14px;box-shadow:var(--shadow)}
+.wli h3{margin:0 0 4px;font-size:1rem}
+.wli.today{box-shadow:inset 0 0 0 2px var(--ink),var(--shadow)}
+
+/* teacher: week */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.wday{background:var(--surface);border-radius:var(--r-md);padding:10px 8px;min-height:140px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
+.wday h3{margin:0 0 2px;font-size:.85rem;color:var(--muted);display:flex;gap:6px;align-items:baseline}
+.wday h3 b{color:var(--ink);font-size:1.1rem}
+.wday.today{box-shadow:inset 0 0 0 2px var(--ink),var(--shadow)}
+.wday .none{color:var(--muted)}
+.tl{display:flex;flex-direction:column;border-radius:12px;padding:8px 9px;text-decoration:none;color:var(--ink);background:var(--sky);line-height:1.25}
+.tl.t-rose{background:var(--rose)}.tl.t-peach{background:var(--peach)}.tl.t-lilac{background:var(--lilac)}.tl.t-mint{background:var(--mint)}.tl.t-sky{background:var(--sky)}
+.tl b{font-size:.95rem}
+.tl .tln{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tl .small{color:inherit;opacity:.8;font-size:.74rem}
+.tl.off{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);opacity:.7}
+.tl.off b,.tl.off .tln{text-decoration:line-through}
+.tl:hover{filter:brightness(.97)}
+.hwd{margin-top:auto}
+.next.warn{border-left:4px solid #E0892B;margin-top:12px}
+.next.warn ul{margin:6px 0;padding-left:20px}
+
+@media (max-width:820px){
+  .week{grid-template-columns:1fr;gap:6px}
+  .wday{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:flex-start;padding:10px 12px}
+  .wday h3{width:100%;margin:0}
+  .wday .tl{flex:1 1 220px}
+  .wday.empty{opacity:.75}
+  .wday.empty h3{width:auto}
+  .wday .hwd{width:100%}
+}
+@media (max-width:420px){
+  .month{padding:6px;gap:2px}
+  .mday{min-height:50px;border-radius:10px}
+  .mday .mt{font-size:.6rem}
+  .two{grid-template-columns:1fr}
+}
+@media (prefers-color-scheme:dark){
+  .k-lesson{background:#8FB0FF}.k-lesson.off{box-shadow:inset 0 0 0 1.5px #8FB0FF}
+  .ev{border-left-color:#8FB0FF}
+}
+
+/* "Put the Classroom on your home screen" */
+.a2hs{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border-radius:var(--r-md);padding:14px 14px 14px 16px;margin:0 0 14px;box-shadow:var(--shadow);border-left:4px solid var(--sun)}
+.a2hs img{border-radius:12px;flex:none}
+.a2hs .grow{flex:1;min-width:0}
+.a2hs p{margin:4px 0 0}
+.a2hs .a2x{flex:none;text-decoration:none;font-size:1.1rem;padding:4px 8px;min-width:36px;min-height:36px}
+.a2hs button.sm{margin-top:8px;padding:8px 18px}
+
+/* teacher: Data page */
+.dl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.dl .btn{text-decoration:none}
+
+/* asking to move a lesson; the teacher's list of requests */
+.evreq{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--peach);color:var(--peach-ink);font-size:.9rem}
+.evreq.no{background:var(--soft);color:var(--ink)}
+.evreq .link{font-size:.9rem;color:inherit;padding:0 4px;min-height:0}
+.mvf{margin-top:10px}
+.mvf textarea{width:100%;box-sizing:border-box}
+.ev button.link.small{padding:0;min-height:0;font-size:.86rem}
+.tlq{font-size:.72rem;font-weight:700;margin-top:2px}
+.reqs{margin:0 0 12px;border-left:4px solid #E0892B}
+.reqs h2 .badge{vertical-align:middle}
+
+/* ---------- student calendar, one day at a time: thin numbers, a red circle, the country ---------- */
+body.is-cal{--cal-bg:#E9E9EA;--cal-ink:#2A2A2E;--cal-mute:#A3A3A8;--cal-red:#E95D6C;background:var(--cal-bg)}
+body.is-cal .wrap{background:transparent}
+.dcal{position:relative;color:var(--cal-ink);text-align:center;padding:4px 0 10px;user-select:none;-webkit-user-select:none}
+.dc-month{display:flex;align-items:center;justify-content:center;gap:18px;font:300 .78rem/1 system-ui,-apple-system,"Helvetica Neue",sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--cal-mute);margin:4px 0 6px}
+.dc-month a{color:var(--cal-mute);text-decoration:none;font-size:1.3rem;letter-spacing:0;padding:6px 10px;min-width:32px}
+.dc-strip{display:flex;align-items:baseline;gap:4px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:6px 40%;margin:0 -16px;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.dc-strip::-webkit-scrollbar{display:none}
+.dc-d{all:unset;cursor:pointer;flex:none;scroll-snap-align:center;font:200 1.05rem/1 "Helvetica Neue",system-ui,-apple-system,sans-serif;letter-spacing:.06em;color:var(--cal-mute);padding:10px 7px 12px;position:relative;transition:font-size .2s ease,color .2s ease}
+.dc-d.has::after{content:"";position:absolute;left:50%;bottom:2px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--cal-red)}
+.dc-d.today{color:var(--cal-ink)}
+.dc-d.on{font-size:3rem;font-weight:200;color:var(--cal-ink);letter-spacing:.08em;padding:0 10px 6px}
+.dc-d.on::after{bottom:-6px;width:6px;height:6px;margin-left:-3px}
+.dc-d:focus-visible{outline:1px solid var(--cal-ink);outline-offset:2px;border-radius:6px}
+.dc-stage{position:relative;height:min(78vw,340px);display:flex;align-items:center;justify-content:center;margin:14px 0 6px;touch-action:pan-y}
+.dc-line{position:absolute;z-index:0;left:calc(50% - 46px);top:-14px;bottom:-30px;width:1px;background:rgba(0,0,0,.14)}
+.dc-sun{width:min(70vw,300px);height:min(70vw,300px);border-radius:50%;background:var(--cal-red);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  position:relative;z-index:1;animation:dcIn .35s ease;padding:24px;box-sizing:border-box}
+@keyframes dcIn{from{transform:scale(.94);opacity:.6}to{transform:none;opacity:1}}
+.dc-sun b{font:200 3.6rem/1 "Helvetica Neue",system-ui,-apple-system,sans-serif;letter-spacing:.04em}
+.dc-sun b.sm{font-size:1.9rem;letter-spacing:.06em}
+.dc-sun b.off{text-decoration:line-through;text-decoration-thickness:1px;opacity:.85}
+.dc-k{font:400 .72rem/1 system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;opacity:.9;min-height:.72rem}
+.dc-s{font:300 .95rem/1.3 system-ui,sans-serif;letter-spacing:.04em;max-width:85%;opacity:.95}
+.dc-country{display:flex;align-items:center;justify-content:center;gap:18px;margin:26px 0 4px;font:300 1.25rem/1 "Helvetica Neue",system-ui,-apple-system,sans-serif;letter-spacing:.38em;color:var(--cal-ink)}
+.dc-country i{width:20px;height:20px;border-radius:50%;background:var(--cal-red);flex:none}
+.dc-more{all:unset;cursor:pointer;display:block;margin:14px auto 0;color:var(--cal-mute);font-size:1.3rem;padding:4px 16px}
+.dc-next{min-height:1.5em;margin-top:2px}
+.dc-next .link{color:var(--cal-mute);font-size:.88rem;text-decoration:none;letter-spacing:.04em;padding:4px 8px;min-height:0}
+.dc-details{background:#F4F4F5;border-radius:24px;padding:16px 16px 10px;margin:16px 0 12px;scroll-margin-top:12px}
+.dc-details h2{font:400 .8rem/1.2 system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--cal-mute);margin:2px 0 10px;text-align:center}
+body.is-cal .dc-details .ev{background:#fff;border-left-color:var(--cal-red)}
+body.is-cal .dc-details .ev.hw{border-left-color:#E0892B}
+body.is-cal .dc-details .ev.taught{border-left-color:#3B7650}
+body.is-cal .dc-details .ev .evt b{font-weight:500}
+body.is-cal .dc-extra .card{background:#F4F4F5;box-shadow:none;border:0;border-radius:24px}
+body.is-cal header.top,body.is-cal .foot{opacity:.85}
+@media (min-width:900px){ .dcal,.dc-details,.dc-extra{max-width:520px;margin-left:auto;margin-right:auto} }
+@media (prefers-color-scheme:dark){
+  body.is-cal{--cal-bg:#1C1C1F;--cal-ink:#EDEDF0;--cal-mute:#77777E}
+  .dc-details,body.is-cal .dc-extra .card{background:#26262A}
+  body.is-cal .dc-details .ev{background:#303035;color:#EDEDF0}
+  .dc-line{background:rgba(255,255,255,.14)}
+}
