@@ -65,7 +65,7 @@ async function studentNextLesson(){
 document.addEventListener("click",async e=>{
   const ask=e.target.closest("[data-mv]"), back=e.target.closest("[data-mvx]");
   if(!ask&&!back) return;
-  if(back){ try{ await api("/my/lessons/"+back.dataset.mvx+"/move-request",{method:"DELETE"}); studentRoute(); }catch(x){ alert(x.message); } return; }
+  if(back){ try{ await api("/my/lessons/"+back.dataset.mvx+"/move-request",{method:"DELETE"}); calData=null; studentRoute(); }catch(x){ alert(x.message); } return; }
   const l=calSeen[ask.dataset.mv]; if(!l) return;
   document.querySelectorAll(".mvbox").forEach(b=>b.innerHTML="");
   const ev=ask.closest(".ev"), box=ev&&ev.querySelector(".mvbox"); if(!box) return;
@@ -77,7 +77,7 @@ document.addEventListener("click",async e=>{
   $("#mvc").onclick=()=>{ box.innerHTML=""; };
   box.querySelector("form").onsubmit=async ev=>{ ev.preventDefault();
     const b={message:$("#mvm").value,day:$("#mvd").value||null,time:$("#mvd").value?$("#mvt").value:null};
-    try{ await api("/my/lessons/"+l.id+"/move-request",{method:"POST",body:JSON.stringify(b)}); studentRoute(); }
+    try{ await api("/my/lessons/"+l.id+"/move-request",{method:"POST",body:JSON.stringify(b)}); calData=null; studentRoute(); }
     catch(x){ $("#mve").textContent=x.message==="write a message or choose a new time"?"Write a message or choose a new day.":x.message; $("#mve").hidden=false; } };
 });
 /* the private calendar link: subscribe once, moved lessons update by themselves */
@@ -104,58 +104,79 @@ async function calFeedPanel(){
 }
 
 /* ---------- student: month or week calendar ---------- */
-let calView=null;
+/* ---------- student: the calendar, one day at a time ----------
+   A strip of thin day numbers along the top (swipe it, or swipe the circle), a big red circle for the chosen day
+   with the lesson time inside, and the country the phone is in underneath. The day's details follow below. */
+const TZ_COUNTRY={"Europe/Warsaw":"Poland","Europe/Bucharest":"Romania","Europe/Chisinau":"Moldova","Europe/Kiev":"Ukraine","Europe/Kyiv":"Ukraine","Europe/London":"United Kingdom",
+  "Europe/Dublin":"Ireland","Europe/Berlin":"Germany","Europe/Vienna":"Austria","Europe/Prague":"Czechia","Europe/Bratislava":"Slovakia","Europe/Budapest":"Hungary","Europe/Vilnius":"Lithuania",
+  "Europe/Riga":"Latvia","Europe/Tallinn":"Estonia","Europe/Minsk":"Belarus","Europe/Paris":"France","Europe/Brussels":"Belgium","Europe/Amsterdam":"Netherlands","Europe/Luxembourg":"Luxembourg",
+  "Europe/Madrid":"Spain","Europe/Lisbon":"Portugal","Europe/Rome":"Italy","Europe/Zurich":"Switzerland","Europe/Copenhagen":"Denmark","Europe/Stockholm":"Sweden","Europe/Oslo":"Norway",
+  "Europe/Helsinki":"Finland","Europe/Athens":"Greece","Europe/Sofia":"Bulgaria","Europe/Belgrade":"Serbia","Europe/Zagreb":"Croatia","Europe/Ljubljana":"Slovenia","Europe/Istanbul":"Türkiye",
+  "Asia/Tbilisi":"Georgia","Asia/Dubai":"United Arab Emirates","America/New_York":"United States","America/Chicago":"United States","America/Denver":"United States","America/Los_Angeles":"United States",
+  "America/Toronto":"Canada","America/Vancouver":"Canada","Australia/Sydney":"Australia","Asia/Tokyo":"Japan","Africa/Nairobi":"Kenya"};
+function calCountry(){ const z=Intl.DateTimeFormat().resolvedOptions().timeZone||CAL_TZ; return TZ_COUNTRY[z]||z.split("/").pop().replace(/_/g," "); }
+const calMonthOf=day=>day.slice(0,7);
+const calShiftMonth=(ym,n)=>{ const x=new Date(ym+"-01T00:00:00Z"); x.setUTCMonth(x.getUTCMonth()+n); return x.toISOString().slice(0,7); };
+let calData=null;   // {ym, d (from the API), by}
 async function studentCalendar(h){
-  studentNav(true);
-  if(!calView){ try{ calView=localStorage.getItem("psotek-calview"); }catch(e){} calView=calView==="week"?"week":"month"; }
-  const t=calToday(), mm=h.match(/^calendar\/(\d{4}-\d{2})$/), mw=h.match(/^calendar\/week\/(\d{4}-\d{2}-\d{2})$/);
-  if(mw) calView="week"; else if(mm) calView="month";
-  let from,to,title,prev,next,start;
-  if(calView==="week"){ start=calMonday(mw?mw[1]:t); from=start; to=calAdd(start,6); title=`${calFmt(from,{day:"numeric",month:"short"})} – ${calFmt(to,{day:"numeric",month:"short",year:"numeric"})}`;
-    prev="#calendar/week/"+calAdd(start,-7); next="#calendar/week/"+calAdd(start,7); }
-  else { const ym=mm?mm[1]:t.slice(0,7); start=ym; from=calMonday(ym+"-01");
-    const shift=n=>{ const x=new Date(ym+"-01T00:00:00Z"); x.setUTCMonth(x.getUTCMonth()+n); return x.toISOString().slice(0,7); };
-    to=calAdd(calMonday(calAdd(shift(1)+"-01",-1)),6); title=calMonthName(ym); prev="#calendar/"+shift(-1); next="#calendar/"+shift(1); }
-  app.innerHTML=`<p><a href="#">← My page</a></p><h1 class="bighead">My calendar</h1>
-    <div id="nextL"></div>
-    <div class="calbar"><a class="btn ghostbtn sm" href="${prev}" aria-label="Earlier">‹</a><h2 class="calt" aria-live="polite">${esc(title)}</h2><a class="btn ghostbtn sm" href="${next}" aria-label="Later">›</a>
-      <span class="grow"></span><div class="tabs" role="group" aria-label="Show"><button type="button" data-v="month" aria-pressed="${calView==="month"}">Month</button><button type="button" data-v="week" aria-pressed="${calView==="week"}">Week</button></div></div>
-    <div id="calg"><p class="small">Loading…</p></div>
-    <div id="cald" aria-live="polite"></div>
-    <div class="legend callegend"><span><i class="k-lesson"></i>Lesson</span><span><i class="k-hw"></i>Homework due</span><span><i class="k-taught"></i>Class taught</span></div>
-    <div class="card" id="calfeed"></div>
-    <p class="small">All times are Polish time (Europe/Warsaw). Or <a href="/api/class/my/calendar.ics" download>download all your lessons once</a> (.ics file; moved lessons won't update).</p>`;
-  calFeedPanel();
-  app.querySelectorAll(".calbar .tabs button").forEach(b=>b.onclick=()=>{ calView=b.dataset.v; try{ localStorage.setItem("psotek-calview",calView); }catch(e){}
-    location.hash=calView==="week"?"calendar/week/"+calMonday(t):"calendar/"+t.slice(0,7); });
-  let d; try{ d=await api(`/my/calendar?from=${from}&to=${to}`); }catch(e){ $("#calg").innerHTML=`<p class="err">${esc(e.message)}</p>`; return; }
-  if(!$("#calg")) return;
-  $("#nextL").innerHTML=calNextHtml(d.next);
-  const by={}; const put=(day,k,v)=>{ (by[day]=by[day]||{lessons:[],hw:[],taught:[]})[k].push(v); };
-  d.lessons.forEach(l=>put(l.day,"lessons",l)); d.homework.forEach(h=>put(h.due,"hw",h)); d.taught.forEach(x=>put(x.day,"taught",x));
-  const dayItems=day=>{ const b=by[day]; if(!b) return '<p class="small" style="margin:4px 0">Nothing on this day.</p>';
-    return b.lessons.map(l=>calLessonHtml(l,true)).join("")
-      +b.taught.map(x=>`<a class="ev taught" href="#c/${esc(x.id)}">✓ Class taught: <b>${esc(x.title)}</b></a>`).join("")
-      +b.hw.map(x=>`<a class="ev hw" href="#hw/${esc(x.id)}">📝 Homework due: <b>${esc(x.title||"")}</b> <span class="small">${esc({todo:"to do",submitted:"handed in",marked:"marked"}[x.status]||"")}</span></a>`).join(""); };
-  if(calView==="week"){
-    $("#calg").innerHTML=`<div class="wlist">${Array.from({length:7},(_,i)=>{ const day=calAdd(from,i);
-      return `<section class="wli${day===d.today?" today":""}"><h3>${esc(calFmt(day,{weekday:"long",day:"numeric",month:"short"}))}${day===d.today?' <span class="pill">Today</span>':""}</h3>${dayItems(day)}</section>`; }).join("")}</div>`;
-    return;
+  studentNav(true); document.body.classList.add("is-cal");
+  const t=calToday();
+  let day=t; const md=h.match(/^calendar\/(\d{4}-\d{2}-\d{2})$/), mm=h.match(/^calendar\/(\d{4}-\d{2})$/), mw=h.match(/^calendar\/week\/(\d{4}-\d{2}-\d{2})$/);
+  if(md) day=md[1]; else if(mw) day=mw[1]; else if(mm) day=mm[1]===calMonthOf(t)?t:mm[1]+"-01";
+  const ym=calMonthOf(day);
+  if(!calData||calData.ym!==ym||!$("#dcal")){
+    app.innerHTML=`<section class="dcal" id="dcal" aria-label="My calendar">
+      <div class="dc-month"><a href="#calendar/${calShiftMonth(ym,-1)}-01" aria-label="Previous month">‹</a><span>${esc(calMonthName(ym))}</span><a href="#calendar/${calShiftMonth(ym,1)}-01" aria-label="Next month">›</a></div>
+      <div class="dc-strip" id="dcs" role="tablist" aria-label="Days"></div>
+      <div class="dc-stage" id="dcst"><span class="dc-line" aria-hidden="true"></span><div class="dc-sun" id="dcsun" aria-live="polite"></div></div>
+      <p class="dc-country"><i aria-hidden="true"></i><span>${esc(calCountry())}</span></p>
+      <button type="button" class="dc-more" id="dcmore" aria-label="Show this day's details">︿</button>
+      <div class="dc-next" id="dcnext"></div>
+    </section>
+    <section class="dc-details" id="dcd" aria-live="polite"><p class="small">Loading…</p></section>
+    <div class="dc-extra"><div class="card" id="calfeed"></div>
+      <p class="small">All times are Polish time (Europe/Warsaw). Or <a href="/api/class/my/calendar.ics" download>download all your lessons once</a> (.ics file; moved lessons won't update).</p></div>`;
+    calFeedPanel();
+    $("#dcmore").onclick=()=>$("#dcd").scrollIntoView({behavior:"smooth",block:"start"});
+    /* swipe the circle left or right for the next or previous day */
+    let x0=null; const st=$("#dcst");
+    st.addEventListener("touchstart",e=>{ x0=e.touches[0].clientX; },{passive:true});
+    st.addEventListener("touchend",e=>{ if(x0===null) return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>50) calGo(calAdd(calData.sel,dx<0?1:-1)); },{passive:true});
+    const first=ym+"-01", last=calAdd(calShiftMonth(ym,1)+"-01",-1);
+    let d; try{ d=await api(`/my/calendar?from=${first}&to=${last}`); }catch(e){ $("#dcd").innerHTML=`<p class="err">${esc(e.message)}</p>`; return; }
+    if(!$("#dcal")) return;
+    const by={}; const put=(k,f,v)=>{ (by[k]=by[k]||{lessons:[],hw:[],taught:[]})[f].push(v); };
+    d.lessons.forEach(l=>put(l.day,"lessons",l)); d.homework.forEach(x=>put(x.due,"hw",x)); d.taught.forEach(x=>put(x.day,"taught",x));
+    calData={ym,d,by,first,last,sel:null};
+    const days=[]; for(let x=first; x<=last; x=calAdd(x,1)) days.push(x);
+    $("#dcs").innerHTML=days.map(x=>{ const b=by[x], live=b&&b.lessons.some(l=>l.status==="scheduled");
+      return `<button type="button" role="tab" class="dc-d${x===d.today?" today":""}${live?" has":""}" data-d="${x}" aria-label="${esc(calLong(x))}${live?", lesson":""}">${x.slice(8)}</button>`; }).join("");
+    $("#dcs").querySelectorAll(".dc-d").forEach(b=>b.onclick=()=>calGo(b.dataset.d));
+    const n=d.next; $("#dcnext").innerHTML=n?`<button type="button" class="link" data-go="${esc(n.day)}">Next lesson: ${esc(calShort(n.day))}, ${esc(n.time)} →</button>`:"";
+    const ng=$("#dcnext [data-go]"); if(ng) ng.onclick=()=>calGo(ng.dataset.go);
   }
-  const ym=start, days=[]; for(let day=from; day<=to; day=calAdd(day,1)) days.push(day);
-  const pick=day=>{ app.querySelectorAll(".mday[aria-pressed]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===day));
-    $("#cald").innerHTML=`<div class="card dayc"><h3 style="margin-top:0">${esc(calLong(day))}</h3>${dayItems(day)}</div>`; };
-  $("#calg").innerHTML=`<div class="month" role="grid" aria-label="${esc(calMonthName(ym))}">${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(w=>`<span class="mwd" aria-hidden="true">${w}</span>`).join("")}
-    ${days.map(day=>{ const b=by[day], out=day.slice(0,7)!==ym, live=b&&b.lessons.filter(l=>l.status!=="cancelled");
-      const lab=[calLong(day),b&&b.lessons.length?`${b.lessons.length} lesson${b.lessons.length>1?"s":""}`:"",b&&b.hw.length?"homework due":"",b&&b.taught.length?"class taught":""].filter(Boolean).join(", ");
-      return `<button type="button" class="mday${out?" out":""}${day===d.today?" today":""}" data-d="${day}" aria-pressed="false" aria-label="${esc(lab)}">
-        <span class="mn">${+day.slice(8)}</span>
-        ${live&&live.length?`<span class="mt">${esc(live[0].time)}</span>`:""}
-        <span class="mk">${b&&b.lessons.length?`<i class="k-lesson${live.length?"":" off"}"></i>`:""}${b&&b.hw.length?'<i class="k-hw"></i>':""}${b&&b.taught.length?'<i class="k-taught"></i>':""}</span></button>`; }).join("")}</div>`;
-  app.querySelectorAll(".mday").forEach(b=>b.onclick=()=>pick(b.dataset.d));
-  const first=days.find(x=>x>=d.today&&x.slice(0,7)===ym&&by[x])||(d.today.slice(0,7)===ym?d.today:days.find(x=>x.slice(0,7)===ym&&by[x]));
-  if(first) pick(first);
+  calShow(day);
 }
+function calGo(day){ history.replaceState(null,"","#calendar/"+day); if(calData&&calMonthOf(day)===calData.ym) calShow(day); else studentCalendar("calendar/"+day); }
+function calShow(day){
+  if(!calData) return;
+  const {by,d}=calData, b=by[day]||{lessons:[],hw:[],taught:[]}; calData.sel=day;
+  $("#dcs").querySelectorAll(".dc-d").forEach(x=>{ const on=x.dataset.d===day; x.classList.toggle("on",on); x.setAttribute("aria-selected",on); if(on) x.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"}); });
+  const live=b.lessons.filter(l=>l.status==="scheduled"), l=live[0]||b.lessons[0];
+  const wd=calFmt(day,{weekday:"long"});
+  let inner;
+  if(l){ const off=l.status==="cancelled";
+    inner=`<span class="dc-k">${off?"Cancelled":day===d.today?"Today":wd}</span><b class="${off?"off":""}">${esc(l.time)}</b><span class="dc-s">English lesson · ${esc((MODE_TXT[l.mode]||"").toLowerCase())}</span>${live.length>1?`<span class="dc-s">+ ${live.length-1} more</span>`:""}`; }
+  else if(b.hw.length) inner=`<span class="dc-k">${esc(wd)}</span><b class="sm">Homework due</b><span class="dc-s">${esc(b.hw[0].title||"")}</span>`;
+  else if(b.taught.length) inner=`<span class="dc-k">${esc(wd)}</span><b class="sm">✓ Class</b><span class="dc-s">${esc(b.taught[0].title)}</span>`;
+  else inner=`<span class="dc-k">${day===d.today?"Today":""}</span><b class="sm">${esc(wd)}</b><span class="dc-s">No lesson</span>`;
+  $("#dcsun").innerHTML=inner;
+  const items=b.lessons.map(x=>calLessonHtml(x,true)).join("")
+    +b.taught.map(x=>`<a class="ev taught" href="#c/${esc(x.id)}">✓ Class taught: <b>${esc(x.title)}</b></a>`).join("")
+    +b.hw.map(x=>`<a class="ev hw" href="#hw/${esc(x.id)}">📝 Homework due: <b>${esc(x.title||"")}</b> <span class="small">${esc({todo:"to do",submitted:"handed in",marked:"marked"}[x.status]||"")}</span></a>`).join("");
+  $("#dcd").innerHTML=`<h2>${esc(calLong(day))}</h2>${items||'<p class="small">Nothing on this day.</p>'}`;
+}
+window.addEventListener("hashchange",()=>{ if(!location.hash.startsWith("#calendar")) document.body.classList.remove("is-cal"); });
 
 /* ---------- teacher: every student's lessons, week by week ---------- */
 async function teacherCalendar(week){

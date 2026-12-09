@@ -106,3 +106,48 @@ a.ev:hover{background:var(--soft)}
 .tlq{font-size:.72rem;font-weight:700;margin-top:2px}
 .reqs{margin:0 0 12px;border-left:4px solid #E0892B}
 .reqs h2 .badge{vertical-align:middle}
+
+/* ---------- student calendar, one day at a time: thin numbers, a red circle, the country ---------- */
+body.is-cal{--cal-bg:#E9E9EA;--cal-ink:#2A2A2E;--cal-mute:#A3A3A8;--cal-red:#E95D6C;background:var(--cal-bg)}
+body.is-cal .wrap{background:transparent}
+.dcal{position:relative;color:var(--cal-ink);text-align:center;padding:4px 0 10px;user-select:none;-webkit-user-select:none}
+.dc-month{display:flex;align-items:center;justify-content:center;gap:18px;font:300 .78rem/1 system-ui,-apple-system,"Helvetica Neue",sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--cal-mute);margin:4px 0 6px}
+.dc-month a{color:var(--cal-mute);text-decoration:none;font-size:1.3rem;letter-spacing:0;padding:6px 10px;min-width:32px}
+.dc-strip{display:flex;align-items:baseline;gap:4px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:6px 40%;margin:0 -16px;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.dc-strip::-webkit-scrollbar{display:none}
+.dc-d{all:unset;cursor:pointer;flex:none;scroll-snap-align:center;font:200 1.05rem/1 "Helvetica Neue",system-ui,-apple-system,sans-serif;letter-spacing:.06em;color:var(--cal-mute);padding:10px 7px 12px;position:relative;transition:font-size .2s ease,color .2s ease}
+.dc-d.has::after{content:"";position:absolute;left:50%;bottom:2px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--cal-red)}
+.dc-d.today{color:var(--cal-ink)}
+.dc-d.on{font-size:3rem;font-weight:200;color:var(--cal-ink);letter-spacing:.08em;padding:0 10px 6px}
+.dc-d.on::after{bottom:-6px;width:6px;height:6px;margin-left:-3px}
+.dc-d:focus-visible{outline:1px solid var(--cal-ink);outline-offset:2px;border-radius:6px}
+.dc-stage{position:relative;height:min(78vw,340px);display:flex;align-items:center;justify-content:center;margin:14px 0 6px;touch-action:pan-y}
+.dc-line{position:absolute;z-index:0;left:calc(50% - 46px);top:-14px;bottom:-30px;width:1px;background:rgba(0,0,0,.14)}
+.dc-sun{width:min(70vw,300px);height:min(70vw,300px);border-radius:50%;background:var(--cal-red);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  position:relative;z-index:1;animation:dcIn .35s ease;padding:24px;box-sizing:border-box}
+@keyframes dcIn{from{transform:scale(.94);opacity:.6}to{transform:none;opacity:1}}
+.dc-sun b{font:200 3.6rem/1 "Helvetica Neue",system-ui,-apple-system,sans-serif;letter-spacing:.04em}
+.dc-sun b.sm{font-size:1.9rem;letter-spacing:.06em}
+.dc-sun b.off{text-decoration:line-through;text-decoration-thickness:1px;opacity:.85}
+.dc-k{font:400 .72rem/1 system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;opacity:.9;min-height:.72rem}
+.dc-s{font:300 .95rem/1.3 system-ui,sans-serif;letter-spacing:.04em;max-width:85%;opacity:.95}
+.dc-country{display:flex;align-items:center;justify-content:center;gap:18px;margin:26px 0 4px;font:300 1.25rem/1 "Helvetica Neue",system-ui,-apple-system,sans-serif;letter-spacing:.38em;color:var(--cal-ink)}
+.dc-country i{width:20px;height:20px;border-radius:50%;background:var(--cal-red);flex:none}
+.dc-more{all:unset;cursor:pointer;display:block;margin:14px auto 0;color:var(--cal-mute);font-size:1.3rem;padding:4px 16px}
+.dc-next{min-height:1.5em;margin-top:2px}
+.dc-next .link{color:var(--cal-mute);font-size:.88rem;text-decoration:none;letter-spacing:.04em;padding:4px 8px;min-height:0}
+.dc-details{background:#F4F4F5;border-radius:24px;padding:16px 16px 10px;margin:16px 0 12px;scroll-margin-top:12px}
+.dc-details h2{font:400 .8rem/1.2 system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--cal-mute);margin:2px 0 10px;text-align:center}
+body.is-cal .dc-details .ev{background:#fff;border-left-color:var(--cal-red)}
+body.is-cal .dc-details .ev.hw{border-left-color:#E0892B}
+body.is-cal .dc-details .ev.taught{border-left-color:#3B7650}
+body.is-cal .dc-details .ev .evt b{font-weight:500}
+body.is-cal .dc-extra .card{background:#F4F4F5;box-shadow:none;border:0;border-radius:24px}
+body.is-cal header.top,body.is-cal .foot{opacity:.85}
+@media (min-width:900px){ .dcal,.dc-details,.dc-extra{max-width:520px;margin-left:auto;margin-right:auto} }
+@media (prefers-color-scheme:dark){
+  body.is-cal{--cal-bg:#1C1C1F;--cal-ink:#EDEDF0;--cal-mute:#77777E}
+  .dc-details,body.is-cal .dc-extra .card{background:#26262A}
+  body.is-cal .dc-details .ev{background:#303035;color:#EDEDF0}
+  .dc-line{background:rgba(255,255,255,.14)}
+}
