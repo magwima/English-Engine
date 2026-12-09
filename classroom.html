@@ -82,6 +82,19 @@ a.sm{padding:4px 6px}
 .vocab dd{margin:0 0 4px;color:var(--ink)}
 button.say{background:none;border:0;padding:2px 6px;min-height:0;font-size:1rem;cursor:pointer}
 a.ghostbtn{background:transparent;color:var(--blue)}
+.next .radios{flex-direction:column;gap:0}
+.st{font-size:.8rem;font-weight:800;border-radius:999px;padding:2px 10px;white-space:nowrap;background:var(--soft);color:var(--blue)}
+.st.todo{background:#FFF1C2;color:#7A5A00}
+.st.marked{background:#DDF5E8;color:#1E7F4F}
+.hwl{list-style:none;padding:0;margin:0}
+.hwl li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:8px 0}
+.fb{border-left:4px solid var(--blue);padding:4px 0 4px 12px;margin:10px 0}
+.score{font-size:1.6rem;font-weight:800;line-height:1.1}
+.answers li{margin:6px 0}
+.writing{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px}
+img.upl{max-width:100%;border-radius:10px;display:block;margin-bottom:6px}
+a.inb{display:block;color:var(--ink);text-decoration:none}
+audio{width:100%;margin-top:6px}
 .topics li{margin:8px 0}
 </style>
 </head>
@@ -145,6 +158,7 @@ async function studentRoute(){
   if(!syl.seen&&syl.topics.length) return syllabusPage(true);   // first sign-in: the syllabus, with "Got it"
   if(h==="syllabus") return syllabusPage(false);
   const mc=h.match(/^c\/([\w-]+)$/); if(mc) return studentClass(mc[1]);
+  const mh=h.match(/^hw\/([\w-]+)$/); if(mh) return myHomework(mh[1]);
   return studentHome(me);
 }
 function syllabusHtml(){
@@ -168,7 +182,10 @@ function studentHome(d){
     <p style="margin-bottom:0">${d.level?`Your level: <b>${esc(d.level.code)}</b> (${esc(d.level.name)}).`:"Your teacher will choose your level soon."}</p>
     ${s.status==="paused"?'<p class="small">Your lessons are on a break at the moment.</p>':""}
     ${syl&&syl.topics.length?'<div class="row"><a class="btn ghostbtn" href="#syllabus">My syllabus</a></div>':""}</div>
+    <h2>Homework</h2><div id="myhw"><p class="small">Loading…</p></div>
+    <h2>Inbox</h2><div id="inbox"><p class="small">Loading…</p></div>
     <h2>Classes</h2><div id="myc"><p class="small">Loading…</p></div>`;
+  myHomeworkList(); myInbox();
   api("/my/classes").then(r=>{ $("#myc").innerHTML=r.classes.length?`<ul class="list">${r.classes.map(c=>`<li><a href="#c/${esc(c.id)}"><span class="date">${esc(fmtDate(c.date))}</span>
       <span class="grow"><span class="name">${esc(c.title)}</span><span class="small">${esc(c.topic||"")}</span></span></a></li>`).join("")}</ul>`
       :'<p class="small">Your classes will appear here after each lesson.</p>'; }).catch(e=>{ $("#myc").innerHTML=`<p class="err">${esc(e.message)}</p>`; });
@@ -203,6 +220,8 @@ function route(){
   m=h.match(/^syllabus(?:\/(\w\d))?$/); if(m) return syllabusEditor(m[1]);
   m=h.match(/^class\/new\/(\w\d)$/); if(m) return classForm(null,m[1],null);
   m=h.match(/^class\/([\w-]+)$/); if(m) return classForm(m[1]);
+  if(h==="marking") return queuePage();
+  m=h.match(/^mark\/([\w-]+)$/); if(m) return markPage(m[1]);
   m=h.match(/^extra\/([\w-]+)$/); if(m){ const s=students.find(x=>x.id===m[1]); if(s) return classForm(null,null,s); }
   m=h.match(/^student\/([\w-]+)(\/edit)?$/);
   if(m){ const s=students.find(x=>x.id===m[1]); if(!s){ location.hash=""; return; } return m[2]?studentForm(s):studentPage(s); }
@@ -238,8 +257,9 @@ function studentPage(s,newKey){
         ${s.status==="paused"?'<button type="button" class="ghost" id="resume">Resume</button>':""}
         ${s.status!=="archived"?'<button type="button" class="ghost" id="key">New personal key</button><button type="button" class="danger" id="arch">Archive</button>':'<button type="button" class="ghost" id="back">Bring back</button>'}</div>
       <p class="small" id="msg" aria-live="polite"></p></div>
-    ${s.status!=="archived"?'<div class="card" id="course"><p class="small">Loading course…</p></div>':""}`;
-  coursePanel(s);
+    ${s.status!=="archived"?'<div class="card" id="course"><p class="small">Loading course…</p></div>':""}
+    <div class="card" id="shw"><p class="small">Loading homework…</p></div>`;
+  coursePanel(s); studentHwPanel(s);
   const msg=t=>{ $("#msg").textContent=t; };
   const setStatus=async st=>{ try{ const d=await api("/students/"+s.id,{method:"PATCH",body:JSON.stringify({status:st})}); upd(d.student); studentPage(d.student); }catch(e){ msg(e.message); } };
   $("#edit").onclick=()=>location.hash="student/"+s.id+"/edit";
@@ -284,7 +304,7 @@ function studentForm(s){
 
 /* ---------- teacher: navigation ---------- */
 function nav(cur){
-  return `<nav class="tnav" aria-label="Sections">${[["","Students"],["library","Library"],["syllabus","Syllabus"]].map(([h,t])=>`<a href="#${h}" ${cur===t?'aria-current="page"':""}>${t}</a>`).join("")}</nav>`;
+  return `<nav class="tnav" aria-label="Sections">${[["","Students"],["marking","Marking"],["library","Library"],["syllabus","Syllabus"]].map(([h,t])=>`<a href="#${h}" ${cur===t?'aria-current="page"':""}>${t}</a>`).join("")}</nav>`;
 }
 const lines=v=>String(v||"").split("\n").map(x=>x.trim()).filter(Boolean);
 const cells=(v,keys)=>lines(v).map(l=>{ const p=l.split("|").map(x=>x.trim()); const o={}; keys.forEach((k,i)=>o[k]=i===keys.length-1?p.slice(i).join(" | "):(p[i]||"")); return o; });
@@ -399,7 +419,9 @@ async function coursePanel(s){
     box.querySelectorAll("[data-dn]").forEach(b=>b.onclick=()=>mv(+b.dataset.dn,+b.dataset.dn+1));
     box.querySelectorAll("[data-sk]").forEach(b=>b.onclick=()=>{ const c=items[+b.dataset.sk]; c.skipped=!c.skipped; draw(true); });
     $("#cextra").onclick=()=>location.hash="extra/"+s.id;
-    const mark=async(c,date)=>{ try{ await api("/students/"+s.id+"/taught",{method:"POST",body:JSON.stringify({classId:c.id,date})}); items=(await api("/students/"+s.id+"/course")).course; draw(false); $("#cmsg").textContent=`Marked "${c.title}" as taught on ${fmtDate(date)}. ${s.name} can see it now.`; }catch(e){ $("#cmsg").textContent=e.message; } };
+    const mark=async(c,date)=>{ try{ await api("/students/"+s.id+"/taught",{method:"POST",body:JSON.stringify({classId:c.id,date})}); items=(await api("/students/"+s.id+"/course")).course; draw(false);
+      const said=`Marked "${c.title}" as taught on ${fmtDate(date)}. ${s.name} can see it now.`; $("#cmsg").textContent=said;
+      hwPanel(box,s,c.id,c.title,extra=>{ if($("#cmsg")) $("#cmsg").textContent=said+(extra?" "+extra:""); studentHwPanel(s); }); }catch(e){ $("#cmsg").textContent=e.message; } };
     if($("#tnext")) $("#tnext").onclick=()=>mark(next,$("#tdate").value);
     box.querySelectorAll("[data-tk]").forEach(b=>b.onclick=()=>{ const c=items[+b.dataset.tk];
       b.outerHTML=`<span class="row" style="margin-top:4px"><input type="date" value="${today()}" max="${today()}" aria-label="Date taught" style="max-width:170px"><button type="button" class="sm">Save</button></span>`;
@@ -410,6 +432,144 @@ async function coursePanel(s){
     if($("#csave")) $("#csave").onclick=async()=>{ try{ items=(await api("/students/"+s.id+"/course",{method:"PUT",body:JSON.stringify({items:items.map(c=>({id:c.id,skipped:c.skipped}))})})).course; draw(false); $("#cmsg").textContent="Saved."; }catch(e){ $("#cmsg").textContent=e.message; } };
   };
   draw(false);
+}
+
+/* ---------- homework (stage 4) ---------- */
+const apiForm=async(p,fd)=>{ const r=await fetch("/api/class"+p,{method:"POST",credentials:"same-origin",headers:{"x-psotek":"1"},body:fd});
+  let d={}; try{ d=await r.json(); }catch(e){} if(r.status===401){ me=null; signIn(); throw new Error("signed out"); } if(!r.ok) throw new Error(d.error||"Something went wrong"); return d; };
+const KIND={short:"Short homework",long:"Long homework",speaking:"Speaking homework"};
+const STATUS={todo:"To do",submitted:"Handed in",marked:"Marked"};
+const plusDays=n=>{ const d=new Date(); d.setDate(d.getDate()+n); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const words=t=>(String(t||"").trim().match(/\S+/g)||[]).length;
+const verdictTxt=v=>v==="well_done"?"Well done":v==="try_again"?"Try again":"";
+function fbHtml(f){
+  return `<div class="fb"><div class="small">${esc(new Date(f.created).toLocaleDateString())}</div>
+    ${f.score!==null&&f.score!==undefined?`<div class="score">${esc(f.score)}<span class="small">/100</span></div>`:""}${f.verdict?`<span class="pill ${f.verdict==="try_again"?"paused":""}">${verdictTxt(f.verdict)}</span>`:""}
+    ${f.comment?`<p style="white-space:pre-wrap;margin:6px 0 0">${esc(f.comment)}</p>`:""}
+    ${f.hasAudio?`<audio controls preload="none" src="/api/class/files/f/${esc(f.id)}"></audio>`:""}</div>`;
+}
+function subHtml(sub,task){
+  if(!sub) return '<p class="small">Nothing handed in yet.</p>';
+  const qs=(task&&task.questions)||[];
+  return `<div class="small">Handed in ${esc(new Date(sub.created).toLocaleString())}</div>
+    ${(sub.answers||[]).length?`<ol class="answers">${sub.answers.map((a,i)=>`<li>${qs[i]?`<span class="small">${esc(qs[i])}</span><br>`:""}<b>${esc(a)}</b></li>`).join("")}</ol>`:""}
+    ${sub.writing?`<div class="writing">${esc(sub.writing)}</div><div class="small">${words(sub.writing)} words</div>`:""}
+    ${sub.file?`<p>${sub.file.type.startsWith("image/")?`<img class="upl" src="/api/class/files/s/${esc(sub.id)}/file" alt="Uploaded photo">`:""}
+      <a href="/api/class/files/s/${esc(sub.id)}/file" target="_blank" rel="noopener">📎 ${esc(sub.file.name)}</a> <span class="small">${Math.ceil(sub.file.size/1024)} KB</span></p>`:""}
+    ${(sub.audio||[]).map((a,i)=>`<p><span class="small">${esc(a.q||"Answer "+(i+1))}</span><br><audio controls preload="none" src="/api/class/files/s/${esc(sub.id)}/audio${i}"></audio></p>`).join("")}`;
+}
+function taskHtml(t){
+  if(!t) return "";
+  return `${t.instructions?`<p style="white-space:pre-wrap">${esc(t.instructions)}</p>`:""}`;
+}
+
+/* teacher: assign right after "taught" */
+async function hwPanel(box,s,classId,title,done){
+  let c; try{ c=(await api("/classes/"+classId)).class; }catch(e){ return done(); }
+  const have=Object.keys(KIND).filter(k=>k==="short"?c.shortTask:k==="long"?c.longTask:c.speakingTask);
+  if(!have.length){ return done(`"${title}" has no homework written yet.`); }
+  const w=document.createElement("div"); w.className="next"; w.innerHTML=`<b>Homework for "${esc(title)}"?</b>
+    <div class="radios">${have.map(k=>`<label><input type="checkbox" value="${k}" ${k==="short"?"checked":""}> ${KIND[k]}</label>`).join("")}</div>
+    <div class="row"><label class="small" style="margin:0">Due <input type="date" class="due" value="${plusDays(7)}" min="${today()}" style="max-width:170px"></label></div>
+    <div class="row"><button type="button" class="go">Give homework</button><button type="button" class="ghost no">No homework</button></div><p class="err" hidden></p>`;
+  box.prepend(w);
+  w.querySelector(".no").onclick=()=>{ w.remove(); done(); };
+  w.querySelector(".go").onclick=async()=>{ const kinds=[...w.querySelectorAll("input[type=checkbox]:checked")].map(i=>i.value);
+    if(!kinds.length){ w.querySelector(".err").textContent="Tick at least one."; w.querySelector(".err").hidden=false; return; }
+    try{ await api("/students/"+s.id+"/homework",{method:"POST",body:JSON.stringify({classId,kinds,due:w.querySelector(".due").value})}); w.remove(); done(`Homework given, due ${fmtDate(w.querySelector(".due").value)}.`); }
+    catch(e){ w.querySelector(".err").textContent=e.message; w.querySelector(".err").hidden=false; } };
+}
+async function studentHwPanel(s){
+  const box=$("#shw"); if(!box) return;
+  let r; try{ r=(await api("/students/"+s.id+"/homework")).homework; }catch(e){ box.innerHTML=`<p class="err">${esc(e.message)}</p>`; return; }
+  box.innerHTML=`<h2 style="margin-top:0">Homework</h2>${r.length?`<ul class="hwl">${r.map(h=>`<li><span class="grow"><span class="name">${esc(h.title||"")}</span>
+    <span class="small">${KIND[h.kind]} · due ${esc(fmtDate(h.due))}</span></span><span class="st ${h.status}">${STATUS[h.status]}</span>
+    ${h.status==="todo"?`<button type="button" class="link" data-rm="${esc(h.id)}">take back</button>`:`<a href="#mark/${esc(h.id)}">${h.status==="submitted"?"Mark":"Open"}</a>`}</li>`).join("")}</ul>`:'<p class="small">No homework given yet.</p>'}`;
+  box.querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{ if(!confirm("Take back this homework? The student won't see it any more.")) return;
+    try{ await api("/homework/"+b.dataset.rm,{method:"DELETE"}); studentHwPanel(s); }catch(e){ alert(e.message); } });
+}
+async function queuePage(){
+  app.innerHTML=nav("Marking")+`<h2>Marking</h2><div id="q"><p class="small">Loading…</p></div>`;
+  try{ const q=(await api("/queue")).queue;
+    $("#q").innerHTML=q.length?`<ul class="list">${q.map(h=>`<li><a href="#mark/${esc(h.id)}"><span class="grow"><span class="name">${esc(h.student)}</span>
+      <span class="small">${esc(h.title||"")} · ${KIND[h.kind]} · handed in ${esc(new Date(h.submitted).toLocaleDateString())}${h.due?` · due ${esc(fmtDate(h.due))}`:""}</span></span></a></li>`).join("")}</ul>`
+      :'<p class="small">Nothing to mark. 🎉</p>'; }
+  catch(e){ $("#q").innerHTML=`<p class="err">${esc(e.message)}</p>`; }
+}
+async function markPage(id){
+  app.innerHTML='<p class="small">Loading…</p>';
+  let h; try{ h=(await api("/homework/"+id)).homework; }catch(e){ app.innerHTML=`<p class="err">${esc(e.message)}</p>`; return; }
+  const t=h.task||{};
+  app.innerHTML=`<p><a href="#marking">← Marking</a> · <a href="#student/${esc(h.studentId)}">${esc(h.student)}</a></p>
+    <h2 style="margin-bottom:0">${esc(h.student)}: ${esc(h.title||"")}</h2><p class="small" style="margin-top:2px">${KIND[h.kind]} · due ${esc(fmtDate(h.due))} · ${STATUS[h.status]}</p>
+    <div class="card"><h2 style="margin-top:0">The task</h2>${taskHtml(t)}${t.writing?`<p><b>Writing:</b> ${esc(t.writing)}${t.minWords?` <span class="small">(at least ${t.minWords} words)</span>`:""}</p>`:""}
+      ${(t.questions||[]).length&&!(h.submissions[0]&&h.submissions[0].answers&&h.submissions[0].answers.length)?`<ol>${t.questions.map(q=>`<li>${esc(q)}</li>`).join("")}</ol>`:""}</div>
+    <div class="card"><h2 style="margin-top:0">Handed in</h2>${subHtml(h.submissions[0],t)}
+      ${h.submissions.length>1?`<details><summary class="small">Earlier versions (${h.submissions.length-1})</summary>${h.submissions.slice(1).map(s=>subHtml(s,t)).join("<hr>")}</details>`:""}</div>
+    ${h.feedback.length?`<div class="card"><h2 style="margin-top:0">Your feedback so far</h2>${h.feedback.map(fbHtml).join("")}</div>`:""}
+    ${h.submissions.length?`<form class="card" id="mf"><h2 style="margin-top:0">Mark it</h2>
+      <label for="score">Score <span class="small">(0–100, optional)</span></label><input id="score" inputmode="numeric" style="max-width:120px">
+      <div class="radios" style="margin-top:8px"><label><input type="radio" name="v" value="" checked> No verdict</label><label><input type="radio" name="v" value="well_done"> Well done</label><label><input type="radio" name="v" value="try_again"> Try again</label></div>
+      <label for="cm">Comment</label><textarea id="cm" rows="5"></textarea>
+      <div id="vn"></div>
+      <div class="row"><button type="submit" id="ms">Send feedback</button></div><p class="err" id="err" hidden></p></form>`:""}`;
+  if(!$("#mf")) return;
+  const voice=typeof voiceNoteBox==="function"?voiceNoteBox($("#vn")):null;
+  $("#mf").onsubmit=async e=>{ e.preventDefault(); $("#err").hidden=true; $("#ms").disabled=true;
+    const mark={score:$("#score").value.trim()===""?null:Number($("#score").value),verdict:$("#mf").v.value||null,comment:$("#cm").value};
+    try{ const fd=new FormData(); fd.append("mark",JSON.stringify(mark)); if(voice&&voice.blob()) fd.append("audio",voice.blob(),"voice-note");
+      await apiForm("/homework/"+id+"/mark",fd); location.hash="marking"; }
+    catch(err){ $("#ms").disabled=false; $("#err").textContent=err.message; $("#err").hidden=false; } };
+}
+
+/* student: homework list, one homework, inbox */
+async function myHomeworkList(){
+  const box=$("#myhw"); if(!box) return;
+  try{ const r=(await api("/my/homework")).homework;
+    box.innerHTML=r.length?`<ul class="list">${r.map(h=>`<li><a href="#hw/${esc(h.id)}"><span class="grow"><span class="name">${esc(h.title||"")}</span>
+      <span class="small">${KIND[h.kind]} · due ${esc(fmtDate(h.due))}</span></span><span class="st ${h.tryAgain?"todo":h.status}">${h.tryAgain?"Try again":STATUS[h.status]}</span></a></li>`).join("")}</ul>`
+      :'<p class="small">No homework at the moment.</p>'; }
+  catch(e){ box.innerHTML=`<p class="err">${esc(e.message)}</p>`; }
+}
+async function myInbox(){
+  const box=$("#inbox"); if(!box) return;
+  try{ const r=(await api("/my/inbox")).inbox;
+    box.innerHTML=r.length?r.slice(0,20).map(i=>i.type==="feedback"
+      ?`<a class="card inb" href="#hw/${esc(i.homeworkId)}"><b>Feedback: ${esc(i.title||"")}</b> <span class="small">${KIND[i.kind]}</span>${fbHtml(i)}</a>`
+      :(typeof inboxItemHtml==="function"?inboxItemHtml(i):"")).join("")
+      :'<p class="small">Your teacher\'s feedback will appear here.</p>'; }
+  catch(e){ box.innerHTML=`<p class="err">${esc(e.message)}</p>`; }
+}
+async function myHomework(id){
+  app.innerHTML='<p class="small">Loading…</p>';
+  let h; try{ h=(await api("/my/homework/"+id)).homework; }catch(e){ app.innerHTML=`<p><a href="#">← My page</a></p><p class="err">This homework isn't available.</p>`; return; }
+  const t=h.task||{}, sub=h.submission||{}, last=h.feedback[0];
+  const open=h.status!=="marked"||(last&&last.verdict==="try_again");
+  const prev=(sub.answers||[]);
+  app.innerHTML=`<p><a href="#">← My page</a></p>
+    <h2 style="margin-bottom:0">${esc(h.title||"")}</h2><p class="small" style="margin-top:2px">${KIND[h.kind]} · due ${esc(fmtDate(h.due))} · ${STATUS[h.status]}</p>
+    ${h.feedback.length?`<div class="card"><h2 style="margin-top:0">Feedback</h2>${h.feedback.map(fbHtml).join("")}</div>`:""}
+    ${open?`<form class="card" id="hf"><h2 style="margin-top:0">${h.status==="submitted"?"Change your answers":"Your homework"}</h2>${taskHtml(t)}
+      ${(t.questions||[]).map((q,i)=>`<label for="q${i}">${i+1}. ${esc(q)}</label><input id="q${i}" value="${esc(prev[i]||"")}" autocomplete="off">`).join("")}
+      ${t.writing?`<label for="wr">${esc(t.writing)}${t.minWords?` <span class="small">(at least ${t.minWords} words)</span>`:""}</label><textarea id="wr" rows="10">${esc(sub.writing||"")}</textarea><div class="small" id="wc"></div>`:""}
+      <div id="spk"></div>
+      ${h.kind!=="speaking"?`<label for="file">Or upload your work <span class="small">(PDF, Word or a photo, up to 10 MB)</span></label>
+      <input type="file" id="file" accept=".pdf,.doc,.docx,.odt,image/*">`:""}
+      <div class="row"><button type="submit" id="hs">${h.status==="submitted"?"Hand in again":"Hand in"}</button></div><p class="err" id="err" hidden></p>
+      ${sub.created?`<p class="small">Last handed in ${esc(new Date(sub.created).toLocaleString())}.</p>`:""}</form>`
+      :`<div class="card"><h2 style="margin-top:0">What you handed in</h2>${subHtml(h.submission,t)}</div>`}`;
+  if(!open) return;
+  if($("#wr")){ const upd=()=>{ const n=words($("#wr").value); $("#wc").textContent=n+" words"+(t.minWords?(n<t.minWords?` · ${t.minWords-n} more to go`:" ✓"):""); }; $("#wr").oninput=upd; upd(); }
+  const rec=typeof speakingBox==="function"&&h.kind==="speaking"?speakingBox($("#spk"),t.questions||[]):null;
+  $("#hf").onsubmit=async e=>{ e.preventDefault(); $("#err").hidden=true;
+    if(t.minWords&&$("#wr")&&$("#wr").value.trim()&&words($("#wr").value)<t.minWords&&!confirm(`Your writing has ${words($("#wr").value)} words; the task asks for ${t.minWords}. Hand it in anyway?`)) return;
+    const fd=new FormData();
+    fd.append("answers",JSON.stringify({answers:(t.questions||[]).map((q,i)=>$("#q"+i)?$("#q"+i).value:""),writing:$("#wr")?$("#wr").value:""}));
+    if($("#file")&&$("#file").files[0]) fd.append("file",$("#file").files[0]);
+    if(rec) rec.append(fd);
+    $("#hs").disabled=true; $("#hs").textContent="Sending…";
+    try{ await apiForm("/my/homework/"+id+"/submit",fd); location.hash=""; }
+    catch(err){ $("#hs").disabled=false; $("#hs").textContent="Hand in"; $("#err").textContent=err.message; $("#err").hidden=false; } };
 }
 
 /* ---------- start ---------- */

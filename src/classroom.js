@@ -3,6 +3,7 @@
    Stage 2: class library, a syllabus per level, each student's course (order, skips, extra classes),
             and the student's syllabus page ("Got it" on first sign-in).
    Stage 3: "taught today" (any date), and the student's Classes list with each class's materials.
+   Stages 4+: homework, files, marking and the inbox live in classroom-work.js (same access rules).
 
    Access rules, checked on every request:
    - Only the Google account whose email hashes to TEACHER_EMAIL_SHA256 is the teacher. Only the teacher sees all students.
@@ -12,6 +13,7 @@
    - The teacher's private notes are never sent to a student.
    No AI is called anywhere. */
 import { verifyGoogle } from "./google.js";
+import { workRoute } from "./classroom-work.js";
 
 const TEACHER_DAYS = 30, STUDENT_DAYS = 60;
 const KEY_WINDOW = 15 * 60e3, KEY_TRIES = 8;
@@ -75,12 +77,12 @@ async function whoIs(req, env) {
 }
 
 /* ---------- the API ---------- */
-export async function classroomApi(req, env, url) {
-  try { return await route(req, env, url); }
+export async function classroomApi(req, env, url, ctx) {
+  try { return await route(req, env, url, ctx); }
   catch (e) { if (e instanceof Bad) return json({ error: e.message }, e.status); throw e; }
 }
 
-async function route(req, env, url) {
+async function route(req, env, url, ctx) {
   const p = url.pathname.slice("/api/class".length), m = req.method;
   if (m !== "GET" && req.headers.get("x-psotek") !== "1") return json({ error: "bad request" }, 400);   // blocks other sites posting here
   const body = async () => { if (m === "GET") return {}; const b = await req.json().catch(() => null); if (!b || typeof b !== "object" || Array.isArray(b)) throw new Bad("bad body"); return b; };
@@ -151,6 +153,10 @@ async function route(req, env, url) {
       return json({ class: { id: x.id, date: x.taught_on, title: x.title, topic: x.topic, content: c } });
     }
   }
+
+  /* --- homework, files, inbox (stage 4+): classroom-work.js checks the role itself --- */
+  const work = await workRoute({ req, env, url, ctx, p, m, who, body, json, Bad, text, list, now, randomId });
+  if (work) return work;
 
   /* --- teacher only from here on --- */
   if (who.role !== "teacher") return json({ error: "teacher only" }, 403);
