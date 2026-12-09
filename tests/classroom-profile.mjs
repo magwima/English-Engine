@@ -54,6 +54,12 @@ r=await call("/my/progress",{ck:a});
 ok(r.s===200&&r.d.progress.classes.taught===0&&r.d.progress.homework.given===0&&r.d.progress.homework.averageScore===null,"progress for a new student is all zero");
 ok((await call("/my/progress",{ck:tck})).s!==200,"progress is a student route");
 
+r=await call("/my/stats",{ck:a});
+ok(r.s===200&&r.d.stats.classes===0&&r.d.stats.wordsLearned===0&&r.d.stats.weeks.length===8,"student stats: own numbers, 8 weeks");
+ok((await call("/stats",{ck:a})).s===403,"student can't read the classroom stats");
+r=await call("/stats",{ck:tck});
+ok(r.s===200&&r.d.stats.students.active>=1&&r.d.stats.weeks.length===8,"teacher sees classroom stats");
+ok((await call("/my/stats",{ck:tck})).s!==200,"teacher has no /my/stats");
 await call(`/students/${A.id}`,{method:"PATCH",ck:tck,body:{status:"archived"}});
 ok((await call("/my/profile",{ck:a})).s===401,"archived student is signed out of the profile");
 console.log(fails?`\n${fails} FAILED`:"\nall passed"); process.exit(fails?1:0);

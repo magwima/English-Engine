@@ -231,6 +231,57 @@ function syllabusPage(first){
     try{ await api("/my/syllabus/seen",{method:"POST",body:"{}"}); syl.seen=true; me.student.syllabusSeen=true; history.replaceState(null,"","#"); studentHome(me); }
     catch(e){ $("#got").disabled=false; $("#err").textContent=e.message; $("#err").hidden=false; } };
 }
+/* ---------- dashboard pieces: pastel course cards, a weekly activity chart and the side panel ---------- */
+const TINTS=["rose","peach","lilac","mint","sky"];
+const LEVELS_I=c=>Math.max(0,["A1","A2","B1","B2","C1","C2"].indexOf(c));
+const tint=i=>TINTS[i%TINTS.length];
+const shortDay=s=>{ const [y,m,d]=String(s).split("-").map(Number); return new Date(y,m-1,d).toLocaleDateString(undefined,{day:"numeric",month:"short"}); };
+const TAGI={short:"✎",long:"✍",speaking:"🎙"};
+function courseCard(c,i,href,{num,meta,tag}={}){
+  const tags=String(c.topic||"").split("·").map(t=>t.trim()).filter(Boolean);
+  return `<a class="ccard t-${tint(i)}${c.archived?" arch":""}" href="${href}">
+    <span class="ctop"><span class="ctag">${esc(tag||tags[0]||c.level||"Class")}</span>${num!==undefined?`<span class="cnum">${esc(String(num).padStart(2,"0"))}</span>`:""}</span>
+    <span class="ctitle">${esc(c.title)}</span>
+    <span class="cfoot">${meta||esc(tags.slice(1).join(" · "))}</span></a>`;
+}
+function activityChart(weeks,label){
+  const max=Math.max(1,...weeks.map(w=>w.classes+w.homework));
+  return `<div class="chart" role="img" aria-label="${esc(label)}">${weeks.map((w,i)=>{ const last=i===weeks.length-1;
+    return `<div class="col${last?" now":""}" title="Week of ${esc(shortDay(w.week))}: ${w.classes} classes, ${w.homework} homework"><div class="stack">
+      <i class="hw" style="height:${100*w.homework/max}%"></i><i class="cl" style="height:${100*w.classes/max}%"></i></div><span>${esc(shortDay(w.week).split(" ").reverse().join(" ").slice(0,6))}</span></div>`; }).join("")}</div>
+    <div class="legend"><span><i class="cl"></i>Classes</span><span><i class="hw"></i>Homework handed in</span></div>`;
+}
+const statRow=(icon,n,label,cls="")=>`<div class="srow ${cls}"><span class="sic">${icon}</span><span class="grow"><b>${n}</b><span>${label}</span></span></div>`;
+/* three areas: the top (heading or profile), the side panel, the rest. On phones the side panel sits between them. */
+const dash=(top,rest,cls="")=>`<div class="dash ${cls}"><div class="dtop">${top}</div><aside class="side" id="side" aria-label="At a glance"><div class="sidecard"><p class="small">Loading…</p></div></aside><div class="drest">${rest}</div></div>`;
+async function teacherSide(){
+  let g; try{ g=(await api("/stats")).stats; }catch(e){ return; }
+  const box=$("#side"); if(!box) return;
+  const total=g.weeks.reduce((n,w)=>n+w.classes,0);
+  box.innerHTML=`<div class="sidecard hello"><img src="/classroom-hedgehog-head.svg" alt="" width="64" height="64"><b>Your classroom</b><span class="small">${g.students.active} active student${g.students.active===1?"":"s"}${g.students.paused?` · ${g.students.paused} on a break`:""}</span></div>
+    <div class="sidecard">${statRow("✓",g.toMark,"homework to mark",g.toMark?"hot":"")}
+      ${statRow("?",g.questions,"students waiting for an answer",g.questions?"hot":"")}
+      ${statRow("★",g.averageScore!==null?g.averageScore+"%":"–","average homework score")}
+      ${statRow("▦",g.library,"classes in your library")}</div>
+    <div class="sidecard"><div class="sidehead"><b>Activity</b><span class="small">last 8 weeks</span></div>
+      <p class="big">${total}<small> classes taught</small></p>${activityChart(g.weeks,"Classes taught and homework handed in, week by week")}</div>
+    <div class="sidecard"><div class="sidehead"><b>Library by level</b></div><div class="lvlbars">${levels.map((l,i)=>{ const n=g.byLevel[l.code]||0, mx=Math.max(1,...Object.values(g.byLevel));
+      return `<a href="#library/${l.code}" class="lb"><span>${l.code}</span><span class="lbt"><i class="t-${tint(i)}" style="width:${Math.max(n?8:0,100*n/mx)}%"></i></span><b>${n}</b></a>`; }).join("")}</div></div>`;
+}
+async function studentSide(){
+  let g; try{ g=(await api("/my/stats")).stats; }catch(e){ return; }
+  const box=$("#side"); if(!box) return;
+  const h=g.homework, cov=h.given?Math.round(100*h.handedIn/h.given):0;
+  box.innerHTML=`<div class="sidecard tiles">
+      <div class="tile t-rose"><b>${g.classes}</b><span>classes attended</span></div>
+      <div class="tile t-mint"><b>${g.wordsLearned}</b><span>words learned</span></div>
+      <div class="tile t-lilac"><b>${h.given?cov+"%":"–"}</b><span>homework covered</span></div>
+      <div class="tile t-peach"><b>${h.averageScore!==null?h.averageScore+"%":"–"}</b><span>average score</span></div></div>
+    <div class="sidecard"><div class="sidehead"><b>Activity</b><span class="small">last 8 weeks</span></div>
+      <p class="big">${h.handedIn}<small> of ${h.given} homework handed in${h.onTime?` · ${h.onTime} on time`:""}</small></p>${activityChart(g.weeks,"Your classes and homework, week by week")}</div>
+    ${g.recentWords.length?`<div class="sidecard"><div class="sidehead"><b>Words you've learned</b><span class="small">newest first</span></div>
+      <div class="words">${g.recentWords.map(w=>`<button type="button" class="word" data-say="${esc(w)}" title="Hear it">${esc(w)}</button>`).join("")}</div></div>`:""}`;
+}
 /* ---------- student: navigation, profile and progress ---------- */
 const ICO={
   home:'<path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/>',
@@ -264,7 +315,7 @@ async function shrinkPhoto(file){
 function studentHome(d){
   const s=d.student;
   const lvl=d.level?`${esc(d.level.code)} · ${esc(d.level.name)}`:"Level coming soon";
-  app.innerHTML=`<section class="prof" aria-label="My profile">
+  app.innerHTML=dash(`<section class="prof" aria-label="My profile">
       <div class="prof-photo" id="pph"></div>
       <div class="prof-body">
         <p class="eyebrow">My profile</p>
@@ -273,8 +324,7 @@ function studentHome(d){
         <div id="ptext"><p class="small">Loading…</p></div>
       </div>
       <span class="sq" aria-hidden="true"></span><span class="vert" aria-hidden="true">Psotek classroom</span>
-    </section>
-    <div class="parts">
+    </section>`,`<div class="parts">
       <details class="part p1" id="pc"><summary><span class="pno"><small>Part.</small>01</span><span class="ptitle"><b>Classes</b><span id="pcs">Your lessons so far</span></span><span class="ring" id="pcr" hidden><b></b></span><span class="chev" aria-hidden="true">⌄</span></summary>
         <div class="pbody"><div class="inner" id="pcb"><p class="small">Loading…</p></div></div></details>
       <details class="part p2" id="ph"><summary><span class="pno"><small>Part.</small>02</span><span class="ptitle"><b>Homework <span class="count" id="phn" hidden></span></b><span id="phs">What to do and how it went</span></span><span class="ring" id="phr" hidden><b></b></span><span class="chev" aria-hidden="true">⌄</span></summary>
@@ -286,8 +336,8 @@ function studentHome(d){
         <textarea id="qbody" rows="3" maxlength="2000"></textarea>
         <div class="row"><button type="submit" id="qsend">Send</button><a href="#questions">My questions</a></div><p class="small" id="qmsg" aria-live="polite"></p></form>
     </div>
-    <h2 class="sect">Inbox</h2><div id="inbox"><p class="small">Loading…</p></div>`;
-  myInbox(); profilePanel(); progressPanels();
+    <h2 class="sect">Inbox</h2><div id="inbox"><p class="small">Loading…</p></div>`);
+  myInbox(); profilePanel(); progressPanels(); studentSide();
   $("#ask").onsubmit=async e=>{ e.preventDefault(); const t=$("#qbody").value.trim(); if(!t){ $("#qmsg").textContent="Write your question first."; return; }
     $("#qsend").disabled=true;
     try{ await api("/my/questions",{method:"POST",body:JSON.stringify({body:t})}); $("#qbody").value=""; $("#qmsg").innerHTML='Sent. Your teacher\'s answer will appear in your inbox. <a href="#questions">See your questions</a>'; }
@@ -343,8 +393,7 @@ async function progressPanels(){
     ${h.given?bar(hp,"Handed in",hp+"%"):""}
     <h4>Your homework</h4><div id="myhw"><p class="small">Loading…</p></div>`;
   myHomeworkList();
-  api("/my/classes").then(r=>{ if(!$("#myc")) return; $("#myc").innerHTML=r.classes.length?`<ul class="list">${r.classes.map(c=>`<li><a href="#c/${esc(c.id)}"><span class="date">${esc(fmtDate(c.date))}</span>
-      <span class="grow"><span class="name">${esc(c.title)}</span><span class="small">${esc(c.topic||"")}</span></span></a></li>`).join("")}</ul>`
+  api("/my/classes").then(r=>{ if(!$("#myc")) return; $("#myc").innerHTML=r.classes.length?`<div class="cgrid sm">${r.classes.map((c,i)=>courseCard(c,i,"#c/"+esc(c.id),{num:r.classes.length-i,tag:shortDay(c.date),meta:esc(c.topic||"")})).join("")}</div>`
       :'<p class="small">Your classes will appear here after each lesson.</p>'; }).catch(e=>{ if($("#myc")) $("#myc").innerHTML=`<p class="err">${esc(e.message)}</p>`; });
 }
 window.addEventListener("hashchange",()=>{ if(me&&me.role==="student") studentRoute(); });
@@ -381,12 +430,12 @@ window.addEventListener("hashchange",route);
 function studentList(){
   const n=st=>students.filter(s=>s.status===st).length;
   const shown=students.filter(s=>s.status===tab);
-  app.innerHTML=nav("Students")+`<h2>Students</h2>
+  app.innerHTML=nav("Students")+dash(`<h1 class="bighead">Your students</h1><p class="lede">Open a student to see their course, homework and progress.</p>`,`
     <div class="tabs" role="group" aria-label="Show">${["active","paused","archived"].map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===tab}">${t[0].toUpperCase()+t.slice(1)} (${n(t)})</button>`).join("")}</div>
-    ${shown.length?`<ul class="list">${shown.map(s=>`<li><a href="#student/${esc(s.id)}"><span class="lvl ${s.level?"":"none"}">${esc(s.level||"–")}</span>
-      <span class="grow"><span class="name">${esc(s.name)}</span><span class="small">${esc([s.job,s.payer==="company"?(s.company||"company pays"):""].filter(Boolean).join(" · ")||(s.email||"personal key"))}</span></span></a></li>`).join("")}</ul>`
+    ${shown.length?`<div class="cgrid sm">${shown.map((s,i)=>courseCard({title:s.name},LEVELS_I(s.level),"#student/"+esc(s.id),{tag:s.level||"No level yet",meta:esc([s.job,s.payer==="company"?(s.company||"company pays"):""].filter(Boolean).join(" · ")||(s.email||"personal key"))})).join("")}</div>`
       :`<p class="small">${tab==="active"?"No students yet. Add your first one.":"Nobody here."}</p>`}
-    <div class="fab"><button type="button" id="add">+ Add student</button></div>`;
+    <div class="fab"><button type="button" id="add">+ Add student</button></div>`,"tside");
+  teacherSide();
   app.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{ tab=b.dataset.t; studentList(); });
   $("#add").onclick=()=>location.hash="new";
 }
@@ -473,15 +522,18 @@ let libLevel=null;
 /* ---------- teacher: class library ---------- */
 async function libraryPage(level){
   libLevel=level||libLevel||"B1";
-  app.innerHTML=nav("Library")+`<h2>Class library</h2>
-    <div class="tabs" role="group" aria-label="Level">${levels.map(l=>`<button type="button" data-l="${l.code}" aria-pressed="${l.code===libLevel}">${l.code}</button>`).join("")}</div>
-    <div id="cls"><p class="small">Loading…</p></div>
-    <div class="fab"><button type="button" id="addc">+ New ${esc(libLevel)} class</button></div>`;
-  app.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{ location.hash="library/"+b.dataset.l; });
+  const lv=levels.find(l=>l.code===libLevel);
+  app.innerHTML=nav("Library")+dash(`<h1 class="bighead">Class library</h1>
+    <p class="lede">${esc(libLevel)}${lv?" · "+esc(lv.name):""}. Open a class to edit it or present it.</p>
+    <div class="chips-row" role="group" aria-label="Level">${levels.map(l=>`<button type="button" class="chipbtn" data-l="${l.code}" aria-pressed="${l.code===libLevel}">${l.code}</button>`).join("")}
+      <button type="button" id="addc" class="chipbtn add">+ New ${esc(libLevel)} class</button></div>`,
+    `<div id="cls"><p class="small">Loading…</p></div>`,"tside");
+  teacherSide();
+  app.querySelectorAll(".chipbtn[data-l]").forEach(b=>b.onclick=()=>{ location.hash="library/"+b.dataset.l; });
   $("#addc").onclick=()=>location.hash="class/new/"+libLevel;
   try{ const d=await api("/classes?level="+libLevel);
-    $("#cls").innerHTML=d.classes.length?`<ul class="list">${d.classes.map((c,i)=>`<li><a href="#present/${esc(c.id)}"><span class="lvl">${c.archived?"–":i+1}</span>
-      <span class="grow"><span class="name">${esc(c.title)}${c.archived?' <span class="pill archived">archived</span>':""}</span><span class="small">${esc(c.topic||"")}</span></span></a></li>`).join("")}</ul>`
+    const meta=c=>[c.vocab?`${c.vocab} words`:"",c.tasks&&c.tasks.length?`${c.tasks.length} homework`:"",c.archived?"archived":""].filter(Boolean).map(t=>`<span class="mpill">${t}</span>`).join("");
+    $("#cls").innerHTML=d.classes.length?`<div class="cgrid">${d.classes.map((c,i)=>courseCard(c,i,"#present/"+esc(c.id),{num:c.archived?"–":i+1,meta:meta(c)})).join("")}</div>`
       :`<p class="small">No ${esc(libLevel)} classes yet.</p>`; }
   catch(e){ $("#cls").innerHTML=`<p class="err">${esc(e.message)}</p>`; }
 }
