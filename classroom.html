@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Psotek Classroom</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1A56E8">
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#FFFCF5;--surface:#fff;--ink:#1B2140;--muted:#5B6280;--line:#E4DFD0;--blue:#1A56E8;--soft:#E3ECFF;--sun:#FFCE32;--err:#C93A22;--ok:#1E7F4F}
+@media (prefers-color-scheme:dark){:root{--bg:#121630;--surface:#1C2142;--ink:#EEF0FA;--muted:#A9B0D0;--line:#323A68;--blue:#7AA2FF;--soft:#25305E;--err:#FF8A70;--ok:#6FD3A0;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px calc(64px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+header img{width:40px;height:40px}
+header h1{font-size:1.3rem;line-height:1.2;margin:0;flex:1}
+h2{font-size:1.15rem;margin:18px 0 8px}
+a{color:var(--blue)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.small{color:var(--muted);font-size:.9rem}
+button,.btn{font:inherit;font-weight:600;border:2px solid var(--blue);background:var(--blue);color:#fff;border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-block}
+button.ghost{background:transparent;color:var(--blue)}
+button.danger{background:transparent;border-color:var(--err);color:var(--err)}
+button.link{background:none;border:0;color:var(--blue);padding:6px 4px;min-height:0}
+button:disabled{opacity:.5;cursor:default}
+input,select,textarea{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;width:100%}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-weight:600;margin:12px 0 4px}
+label .small{font-weight:400}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.err{color:var(--err)}
+.ok{color:var(--ok)}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:6px 0 4px}
+.tabs button{background:transparent;color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:6px 14px;min-height:40px;white-space:nowrap}
+.tabs button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.list{list-style:none;margin:0;padding:0}
+.list li a{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;color:var(--ink);text-decoration:none}
+.lvl{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:42px;border-radius:12px;background:var(--soft);color:var(--blue);font-weight:800}
+.lvl.none{color:var(--muted)}
+.grow{flex:1;min-width:0}
+.grow>span{display:block}
+.name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;border-radius:999px;padding:1px 8px;background:var(--soft);color:var(--blue);margin-left:4px}
+.pill.paused{background:#FFF1C2;color:#7A5A00}
+.pill.archived{background:var(--line);color:var(--muted)}
+.radios{display:flex;gap:16px;flex-wrap:wrap}
+.radios label{font-weight:400;display:flex;gap:6px;align-items:center;margin:4px 0}
+.radios input{width:auto}
+.check{display:flex;gap:8px;align-items:center;font-weight:400}
+.check input{width:auto}
+.key{font:700 1.4rem/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;background:var(--soft);border-radius:12px;padding:12px 14px;margin:10px 0;text-align:center;user-select:all}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+dt{color:var(--muted)}
+dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.fab{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:flex-end}
+.fab button{box-shadow:0 4px 14px rgba(0,0,0,.18)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="favicon.svg" alt=""><h1>Psotek Classroom</h1><button type="button" class="link" id="out" hidden>Sign out</button></header>
+<main id="app"><p class="small">Loading…</p></main>
+<p class="small" style="margin-top:28px"><a href="/">Psotek English</a> · <a href="/privacy">Privacy</a></p>
+</div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const app=$("#app");
+const api=async(p,o={})=>{ const r=await fetch("/api/class"+p,{credentials:"same-origin",...o,headers:{"x-psotek":"1","content-type":"application/json"}});
+  let d={}; try{ d=await r.json(); }catch(e){} if(r.status===401&&p!=="/key-login"&&p!=="/login"){ me=null; signIn(); throw new Error("signed out"); }
+  if(!r.ok) throw new Error(d.error||"Something went wrong"); return d; };
+let me=null, levels=[], students=[], tab="active";
+
+/* ---------- sign in ---------- */
+let cfg=null;
+function signIn(msg){
+  $("#out").hidden=true;
+  app.innerHTML=`<div class="card">
+    <p style="margin-top:0">For Michael Kahuhu's students. Sign in with the Google account your teacher has, or with your personal key.</p>
+    <div class="row" id="gBtn"><span class="small">Loading Google sign-in…</span></div>
+    <label for="key">Personal key</label>
+    <div class="row" style="margin-top:0"><input id="key" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="20" style="max-width:220px"><button type="button" id="keyGo">Sign in</button></div>
+    <p class="err" id="err" ${msg?"":"hidden"}>${esc(msg||"")}</p>
+  </div>
+  <p class="small">Your classroom keeps your name, email, level and the work you do here so your teacher can follow your progress. Only you and your teacher can see it. See the <a href="/privacy">privacy notice</a>.</p>`;
+  const fail=t=>{ $("#err").textContent=t; $("#err").hidden=false; };
+  const go=async(path,body)=>{ $("#err").hidden=true;
+    try{ await api(path,{method:"POST",body:JSON.stringify(body)}); await start(); }
+    catch(e){ fail({"wrong key":"That key didn't work. Check it, or ask your teacher.","not a student":"This Google account isn't in the classroom. Ask your teacher to add it, or use your personal key.","sign-in failed":"Google sign-in didn't work. Try again."}[e.message]||(e.message.startsWith("too many")?"Too many wrong keys. Wait 15 minutes and try again.":"Couldn't sign in. Check your internet and try again.")); } };
+  $("#keyGo").onclick=()=>go("/key-login",{key:$("#key").value});
+  $("#key").addEventListener("keydown",e=>{ if(e.key==="Enter") $("#keyGo").click(); });
+  if(!cfg||!cfg.clientId){ $("#gBtn").innerHTML=""; return; }
+  const draw=()=>{ google.accounts.id.initialize({client_id:cfg.clientId,ux_mode:"popup",auto_select:false,callback:r=>go("/login",{credential:r.credential})});
+    $("#gBtn").innerHTML=""; google.accounts.id.renderButton($("#gBtn"),{theme:"filled_blue",size:"large",shape:"pill",text:"signin_with",width:260}); };
+  if(window.google&&google.accounts) return draw();
+  const sc=document.createElement("script"); sc.src="https://accounts.google.com/gsi/client"; sc.async=true; sc.onload=draw;
+  sc.onerror=()=>{ $("#gBtn").innerHTML='<span class="small">Google sign-in couldn\'t load. Use your key, or reload the page.</span>'; };
+  document.head.appendChild(sc);
+}
+$("#out").onclick=async()=>{ try{ await api("/logout",{method:"POST",body:"{}"}); }catch(e){} location.hash=""; location.reload(); };
+
+/* ---------- student (stage 1: a welcome page) ---------- */
+function studentHome(d){
+  const s=d.student;
+  app.innerHTML=`<div class="card"><h2 style="margin-top:0">Hello, ${esc(s.name)}!</h2>
+    <p>${d.level?`Your level: <b>${esc(d.level.code)}</b> (${esc(d.level.name)}).`:"Your teacher will choose your level soon."}</p>
+    ${s.status==="paused"?'<p class="small">Your lessons are on a break at the moment.</p>':""}
+    <p class="small" style="margin-bottom:0">Your classroom is being prepared. Your course plan, classes, homework and messages will appear here.</p></div>`;
+}
+
+/* ---------- teacher ---------- */
+const lvlName=c=>{ const l=levels.find(x=>x.code===c); return l?`${l.code} · ${l.name}`:"No level yet"; };
+async function loadStudents(){ students=(await api("/students")).students; }
+function route(){
+  if(!me) return; if(me.role!=="teacher") return;
+  const h=location.hash.slice(1);
+  if(h==="new") return studentForm(null);
+  let m=h.match(/^student\/([\w-]+)(\/edit)?$/);
+  if(m){ const s=students.find(x=>x.id===m[1]); if(!s){ location.hash=""; return; } return m[2]?studentForm(s):studentPage(s); }
+  return studentList();
+}
+window.addEventListener("hashchange",route);
+
+function studentList(){
+  const n=st=>students.filter(s=>s.status===st).length;
+  const shown=students.filter(s=>s.status===tab);
+  app.innerHTML=`<h2>Students</h2>
+    <div class="tabs" role="group" aria-label="Show">${["active","paused","archived"].map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===tab}">${t[0].toUpperCase()+t.slice(1)} (${n(t)})</button>`).join("")}</div>
+    ${shown.length?`<ul class="list">${shown.map(s=>`<li><a href="#student/${esc(s.id)}"><span class="lvl ${s.level?"":"none"}">${esc(s.level||"–")}</span>
+      <span class="grow"><span class="name">${esc(s.name)}</span><span class="small">${esc([s.job,s.payer==="company"?(s.company||"company pays"):""].filter(Boolean).join(" · ")||(s.email||"personal key"))}</span></span></a></li>`).join("")}</ul>`
+      :`<p class="small">${tab==="active"?"No students yet. Add your first one.":"Nobody here."}</p>`}
+    <div class="fab"><button type="button" id="add">+ Add student</button></div>`;
+  app.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{ tab=b.dataset.t; studentList(); });
+  $("#add").onclick=()=>location.hash="new";
+}
+
+function studentPage(s,newKey){
+  const row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:"";
+  app.innerHTML=`<p><a href="#">← Students</a></p>
+    <div class="card"><h2 style="margin-top:0">${esc(s.name)}${s.status!=="active"?` <span class="pill ${s.status}">${s.status}</span>`:""}</h2>
+      ${newKey?`<div class="card" style="border-color:var(--blue)"><b>Personal key for ${esc(s.name)}</b><div class="key">${esc(newKey)}</div>
+        <p class="small" style="margin:0">Give this key to the student now. It is shown only this once; if it's lost, make a new one.</p>
+        <div class="row"><button type="button" class="ghost" id="copy">Copy key</button></div></div>`:""}
+      <dl>${row("Level",lvlName(s.level))}${row("Sign-in",[s.email,s.hasKey?"personal key":""].filter(Boolean).join(" + "))}${row("Goal",s.goal)}${row("Job",s.job)}${row("Interests",s.interests)}
+        ${row("Who pays",s.payer==="company"?("Company"+(s.company?": "+s.company:"")):"Self")}${row("Last seen",s.lastSeen?new Date(s.lastSeen).toLocaleDateString():"never")}</dl>
+      ${s.notes?`<h2>Private notes <span class="small">(only you see these)</span></h2><p style="white-space:pre-wrap;margin:0">${esc(s.notes)}</p>`:""}
+      <div class="row"><button type="button" id="edit">Edit</button>
+        ${s.status==="active"?'<button type="button" class="ghost" id="pause">Pause</button>':""}
+        ${s.status==="paused"?'<button type="button" class="ghost" id="resume">Resume</button>':""}
+        ${s.status!=="archived"?'<button type="button" class="ghost" id="key">New personal key</button><button type="button" class="danger" id="arch">Archive</button>':'<button type="button" class="ghost" id="back">Bring back</button>'}</div>
+      <p class="small" id="msg" aria-live="polite"></p></div>`;
+  const msg=t=>{ $("#msg").textContent=t; };
+  const setStatus=async st=>{ try{ const d=await api("/students/"+s.id,{method:"PATCH",body:JSON.stringify({status:st})}); upd(d.student); studentPage(d.student); }catch(e){ msg(e.message); } };
+  $("#edit").onclick=()=>location.hash="student/"+s.id+"/edit";
+  if($("#copy")) $("#copy").onclick=async()=>{ try{ await navigator.clipboard.writeText(newKey); $("#copy").textContent="Copied"; }catch(e){ msg("Select the key and copy it."); } };
+  if($("#pause")) $("#pause").onclick=()=>setStatus("paused");
+  if($("#resume")) $("#resume").onclick=()=>setStatus("active");
+  if($("#back")) $("#back").onclick=()=>setStatus("active");
+  if($("#arch")) $("#arch").onclick=()=>{ if(confirm(`Archive ${s.name}? They are signed out and can't sign in until you bring them back. Nothing is deleted.`)) setStatus("archived"); };
+  if($("#key")) $("#key").onclick=async()=>{ if(s.hasKey&&!confirm("Make a new key? The old key stops working at once.")) return;
+    try{ const d=await api("/students/"+s.id+"/key",{method:"POST",body:"{}"}); s.hasKey=true; upd(s); studentPage(s,d.key); }catch(e){ msg(e.message); } };
+}
+const upd=s=>{ const i=students.findIndex(x=>x.id===s.id); if(i<0) students.push(s); else students[i]=s; };
+
+function studentForm(s){
+  const v=k=>esc(s?s[k]??"":"");
+  app.innerHTML=`<p><a href="${s?"#student/"+esc(s.id):"#"}">← ${s?esc(s.name):"Students"}</a></p>
+  <form class="card" id="f" novalidate><h2 style="margin-top:0">${s?"Edit student":"Add a student"}</h2>
+    <label for="name">Name</label><input id="name" name="name" required maxlength="80" value="${v("name")}" autocomplete="off">
+    <label for="email">Google email <span class="small">(leave empty if they'll use a personal key)</span></label><input id="email" name="email" type="email" maxlength="200" value="${v("email")}" autocomplete="off" autocapitalize="none">
+    ${s?"":`<label class="check"><input type="checkbox" id="issueKey"> Also give a personal key</label>`}
+    <label for="level">Level</label><select id="level" name="level"><option value="">Not decided yet</option>${levels.map(l=>`<option value="${l.code}" ${s&&s.level===l.code?"selected":""}>${l.code} · ${esc(l.name)}</option>`).join("")}</select>
+    <label for="goal">Goal</label><input id="goal" name="goal" maxlength="300" value="${v("goal")}" placeholder="e.g. lead meetings in English">
+    <label for="job">Job</label><input id="job" name="job" maxlength="120" value="${v("job")}">
+    <label for="interests">Interests</label><input id="interests" name="interests" maxlength="300" value="${v("interests")}">
+    <label>Who pays</label><div class="radios"><label><input type="radio" name="payer" value="self" ${!s||s.payer!=="company"?"checked":""}> The student</label><label><input type="radio" name="payer" value="company" ${s&&s.payer==="company"?"checked":""}> A company</label></div>
+    <div id="compWrap" ${s&&s.payer==="company"?"":"hidden"}><label for="company">Company</label><input id="company" name="company" maxlength="120" value="${v("company")}"></div>
+    <label for="notes">Private notes <span class="small">(only you see these)</span></label><textarea id="notes" name="notes" maxlength="4000">${v("notes")}</textarea>
+    <div class="row"><button type="submit" id="save">${s?"Save":"Add student"}</button><a href="${s?"#student/"+esc(s.id):"#"}" class="small">Cancel</a></div>
+    <p class="err" id="err" hidden></p></form>`;
+  const f=$("#f");
+  f.querySelectorAll('input[name=payer]').forEach(r=>r.onchange=()=>{ $("#compWrap").hidden=f.payer.value!=="company"; });
+  f.onsubmit=async e=>{ e.preventDefault(); $("#err").hidden=true;
+    const body={}; ["name","email","level","goal","job","interests","notes"].forEach(k=>body[k]=f[k].value);
+    body.payer=f.payer.value; body.company=body.payer==="company"?f.company.value:"";
+    if(!body.name.trim()){ $("#err").textContent="Please add a name."; $("#err").hidden=false; return; }
+    if(!s) body.issueKey=$("#issueKey").checked;
+    $("#save").disabled=true;
+    try{ const d=s?await api("/students/"+s.id,{method:"PATCH",body:JSON.stringify(body)}):await api("/students",{method:"POST",body:JSON.stringify(body)});
+      upd(d.student); history.replaceState(null,"","#student/"+d.student.id); studentPage(d.student,d.key); }
+    catch(err){ $("#save").disabled=false; $("#err").textContent=err.message; $("#err").hidden=false; } };
+}
+
+/* ---------- start ---------- */
+async function start(){
+  try{ me=await api("/me"); }catch(e){ return; }
+  $("#out").hidden=false;
+  if(me.role==="student") return studentHome(me);
+  levels=(await api("/levels")).levels; await loadStudents(); route();
+}
+(async()=>{
+  try{ cfg=await api("/config"); }catch(e){ cfg={}; }
+  start();
+})();
+</script>
+</body>
+</html>

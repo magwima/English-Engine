@@ -1,0 +1,160 @@
+-- Psotek Classroom: tables in the same D1 database ("psotek"). Every table name starts with cl_
+-- so it never clashes with the old account tables (which the daily cron empties).
+-- Safe to run more than once:  npx wrangler d1 execute psotek --remote --file src/classroom-schema.sql
+-- Times are milliseconds since 1970 (UTC). Dates a person picks (taught on, due on) are 'YYYY-MM-DD' text.
+
+-- Sign-in sessions for the classroom. role = 'teacher' (student_id is NULL) or 'student'.
+CREATE TABLE IF NOT EXISTS cl_sessions (
+  token_hash TEXT PRIMARY KEY,      -- only a hash of the sign-in cookie is stored
+  role TEXT NOT NULL CHECK (role IN ('teacher','student')),
+  student_id TEXT,
+  created INTEGER NOT NULL,
+  expires INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS cl_sessions_student ON cl_sessions(student_id);
+
+-- Wrong personal keys, to slow down guessing (only a hash of the address is kept, for 15 minutes).
+CREATE TABLE IF NOT EXISTS cl_key_fails (
+  ip_hash TEXT NOT NULL,
+  at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS cl_key_fails_ip ON cl_key_fails(ip_hash, at);
+
+-- Levels A1–C2 (fixed list, filled below).
+CREATE TABLE IF NOT EXISTS cl_levels (
+  code TEXT PRIMARY KEY,            -- 'A1' … 'C2'
+  name TEXT NOT NULL,
+  sort INTEGER NOT NULL
+);
+INSERT OR IGNORE INTO cl_levels (code, name, sort) VALUES
+  ('A1','Beginner',1),('A2','Elementary',2),('B1','Intermediate',3),
+  ('B2','Upper intermediate',4),('C1','Advanced',5),('C2','Proficient',6);
+
+-- Students. Only the teacher can add them; there is no self sign-up.
+CREATE TABLE IF NOT EXISTS cl_students (
+  id TEXT PRIMARY KEY,              -- random id
+  name TEXT NOT NULL,
+  email TEXT UNIQUE,                -- lower-case Google email, if the student signs in with Google
+  key_hash TEXT UNIQUE,             -- hash of the personal key, if the teacher issued one
+  level TEXT REFERENCES cl_levels(code),
+  goal TEXT, job TEXT, interests TEXT,
+  payer TEXT NOT NULL DEFAULT 'self' CHECK (payer IN ('self','company')),
+  company TEXT,                     -- who pays, when payer = 'company'
+  notes TEXT,                       -- the teacher's private notes: never sent to the student
+  status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active','paused','archived')),
+  syllabus_seen INTEGER,            -- when the student pressed "Got it" on the syllabus (stage 2)
+  created INTEGER NOT NULL,
+  updated INTEGER NOT NULL,
+  last_seen INTEGER                 -- last sign-in; used for the 6-month inactivity rule
+);
+CREATE INDEX IF NOT EXISTS cl_students_status ON cl_students(status);
+
+-- One syllabus page per level (stage 2).
+CREATE TABLE IF NOT EXISTS cl_syllabus (
+  level TEXT PRIMARY KEY REFERENCES cl_levels(code),
+  intro TEXT,
+  topics TEXT NOT NULL DEFAULT '[]', -- JSON: [{title, summary}]
+  updated INTEGER NOT NULL
+);
+
+-- The class library (stage 2). A class with student_id set is an extra class made for one student only.
+CREATE TABLE IF NOT EXISTS cl_classes (
+  id TEXT PRIMARY KEY,
+  level TEXT REFERENCES cl_levels(code),
+  student_id TEXT REFERENCES cl_students(id),
+  sort INTEGER NOT NULL DEFAULT 0,  -- order within the level's course
+  title TEXT NOT NULL,
+  topic TEXT,
+  content TEXT NOT NULL DEFAULT '{}', -- JSON: warmup, vocab, reading, video, speaking, phrases, wrapup
+  short_task TEXT,                  -- JSON homework (10–15 min)
+  long_task TEXT,                   -- JSON homework (30–45 min)
+  speaking_task TEXT,               -- JSON: 2–3 questions to record
+  archived INTEGER NOT NULL DEFAULT 0,
+  created INTEGER NOT NULL,
+  updated INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS cl_classes_level ON cl_classes(level, sort);
+
+-- Each student's own course: the level's classes in the student's order, with skips.
+CREATE TABLE IF NOT EXISTS cl_course (
+  student_id TEXT NOT NULL REFERENCES cl_students(id),
+  class_id TEXT NOT NULL REFERENCES cl_classes(id),
+  position INTEGER NOT NULL,
+  skipped INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (student_id, class_id)
+);
+
+-- "Taught today" (stage 3).
+CREATE TABLE IF NOT EXISTS cl_taught (
+  id TEXT PRIMARY KEY,
+  student_id TEXT NOT NULL REFERENCES cl_students(id),
+  class_id TEXT NOT NULL REFERENCES cl_classes(id),
+  taught_on TEXT NOT NULL,          -- 'YYYY-MM-DD'
+  created INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS cl_taught_student ON cl_taught(student_id, taught_on);
+
+-- Homework given to one student (stage 4).
+CREATE TABLE IF NOT EXISTS cl_homework (
+  id TEXT PRIMARY KEY,
+  student_id TEXT NOT NULL REFERENCES cl_students(id),
+  class_id TEXT REFERENCES cl_classes(id),
+  kind TEXT NOT NULL CHECK (kind IN ('short','long','speaking')),
+  due_on TEXT,                      -- 'YYYY-MM-DD'
+  status TEXT NOT NULL DEFAULT 'todo' CHECK (status IN ('todo','submitted','marked')),
+  created INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS cl_homework_student ON cl_homework(student_id, status);
+
+-- What the student handed in (stages 4–5). Files and recordings live in R2; only their keys are here.
+CREATE TABLE IF NOT EXISTS cl_submissions (
+  id TEXT PRIMARY KEY,
+  homework_id TEXT NOT NULL REFERENCES cl_homework(id),
+  student_id TEXT NOT NULL REFERENCES cl_students(id),
+  answers TEXT,                     -- JSON online answers
+  file_key TEXT,                    -- R2 key of an upload
+  audio_key TEXT,                   -- R2 key of a voice answer
+  created INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS cl_submissions_hw ON cl_submissions(homework_id);
+
+-- The teacher's marking (stages 4–5).
+CREATE TABLE IF NOT EXISTS cl_feedback (
+  id TEXT PRIMARY KEY,
+  homework_id TEXT NOT NULL REFERENCES cl_homework(id),
+  student_id TEXT NOT NULL REFERENCES cl_students(id),
+  score INTEGER,                    -- 0–100, or NULL when the verdict is used instead
+  verdict TEXT CHECK (verdict IN ('well_done','try_again')),
+  comment TEXT,
+  audio_key TEXT,                   -- R2 key of a voice-note reply
+  created INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS cl_feedback_student ON cl_feedback(student_id);
+
+-- Questions and replies (stage 6). from_teacher = 1 for the teacher's replies.
+CREATE TABLE IF NOT EXISTS cl_messages (
+  id TEXT PRIMARY KEY,
+  student_id TEXT NOT NULL REFERENCES cl_students(id),
+  from_teacher INTEGER NOT NULL DEFAULT 0,
+  reply_to TEXT,
+  body TEXT NOT NULL,
+  created INTEGER NOT NULL,
+  read_at INTEGER
+);
+CREATE INDEX IF NOT EXISTS cl_messages_student ON cl_messages(student_id, created);
+
+-- Notifications (stage 7). who = 'teacher' or a student id.
+CREATE TABLE IF NOT EXISTS cl_notify_settings (
+  who TEXT PRIMARY KEY,
+  settings TEXT NOT NULL DEFAULT '{}', -- JSON: which notification types are on, by email and phone
+  updated INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS cl_push_subs (
+  id TEXT PRIMARY KEY,
+  who TEXT NOT NULL,
+  endpoint TEXT NOT NULL UNIQUE,
+  p256dh TEXT NOT NULL,
+  auth TEXT NOT NULL,
+  created INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS cl_push_subs_who ON cl_push_subs(who);
