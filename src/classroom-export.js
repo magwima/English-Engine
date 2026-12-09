@@ -8,7 +8,7 @@
 import { warsawNow } from "./classroom-calendar.js";
 
 const BACKUP_TABLES = ["cl_levels", "cl_students", "cl_profiles", "cl_syllabus", "cl_classes", "cl_course", "cl_taught", "cl_homework",
-  "cl_submissions", "cl_feedback", "cl_messages", "cl_notify_settings", "cl_class_answers", "cl_lessons", "cl_lesson_requests"];   // not cl_sessions, cl_key_fails, cl_push_subs, cl_cal_feeds (secrets)
+  "cl_submissions", "cl_feedback", "cl_messages", "cl_notify_settings", "cl_class_answers", "cl_lessons", "cl_lesson_requests", "cl_register", "cl_reviews"];   // not cl_sessions, cl_key_fails, cl_push_subs, cl_cal_feeds (secrets)
 
 const cell = v => {
   if (v === null || v === undefined) return "";
