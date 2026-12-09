@@ -18,6 +18,7 @@ import { questionRoute, inboxReplies } from "./classroom-questions.js";
 import { notifyRoute, makeNotify, sendReminders } from "./classroom-notify.js";
 import { reportRoute } from "./classroom-report.js";
 import { profileRoute } from "./classroom-profile.js";
+import { statsRoute } from "./classroom-stats.js";
 import { parseSlides, classSlides, withoutAnswers, findExercise, checkExercise } from "./classroom-slides.js";
 
 const TEACHER_DAYS = 30, STUDENT_DAYS = 60;
@@ -201,6 +202,9 @@ async function route(req, env, url, ctx) {
   /* --- the student's own profile (photo, bio, goals) and progress; the teacher can see a student's profile --- */
   const pr = await profileRoute(x);
   if (pr) return pr;
+  /* --- numbers for the side panels (the student's own, or the whole classroom for the teacher) --- */
+  const st = await statsRoute(x);
+  if (st) return st;
   const work = await workRoute(x);
   if (work) return work;
   /* --- questions to the teacher (stage 6): classroom-questions.js checks the role itself --- */
@@ -407,7 +411,9 @@ async function libraryRoute(p, m, body, env, url) {
     const q = LEVELS.includes(lv)
       ? env.DB.prepare("SELECT * FROM cl_classes WHERE level = ? AND student_id IS NULL ORDER BY archived, sort, created").bind(lv)
       : env.DB.prepare("SELECT * FROM cl_classes WHERE student_id IS NULL ORDER BY level, archived, sort, created");
-    return json({ classes: (await q.all()).results.map(classSummary) });
+    const cardInfo = c => { let v = 0; try { v = (JSON.parse(c.content || "{}").vocab || []).length; } catch {}
+      return { ...classSummary(c), vocab: v, tasks: [["short", c.short_task], ["long", c.long_task], ["speaking", c.speaking_task]].filter(([, t]) => t && t !== "null").map(([k]) => k).filter(Boolean) }; };
+    return json({ classes: (await q.all()).results.map(cardInfo) });
   }
   if (p === "/classes" && m === "POST") {
     const b = await body(), f = classFields(b, true);
