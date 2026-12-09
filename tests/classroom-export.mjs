@@ -42,7 +42,7 @@ const man=await (await fetch(H+"/classroom.webmanifest")).json();
 ok(man.start_url==="/classroom"&&man.display==="standalone"&&man.icons.some(i=>i.purpose==="maskable")&&man.icons.some(i=>i.sizes==="512x512"),"manifest: standalone, 512 icon, maskable icon");
 for(const i of man.icons) ok((await fetch(H+i.src)).headers.get("content-type")==="image/png","icon "+i.src+" is served");
 ok((await fetch(H+"/classroom-apple-touch-icon.png")).status===200,"iPhone icon is served");
-const off=await fetch(H+"/classroom-offline.html"); ok(off.status===200&&(await off.text()).includes("You're offline"),"offline page is served");
+const off=await fetch(H+"/classroom-offline",{redirect:"manual"}); ok(off.status===200&&(await off.text()).includes("You're offline"),"offline page is served");
 const page=await (await fetch(H+"/classroom")).text();
 ok(page.includes('rel="manifest" href="/classroom.webmanifest"')&&page.includes("classroom-apple-touch-icon.png"),"the page links the manifest and the iPhone icon");
 console.log(fails?`${fails} FAILED`:"ALL PASSED");

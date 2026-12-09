@@ -1,7 +1,7 @@
 /* Psotek Classroom service worker: shows phone notifications, opens the right page when one is tapped,
    and shows a small "You're offline" page when the Classroom is opened without internet.
    Nothing else is cached: the Classroom always loads fresh, and no student data is ever stored here. */
-const OFFLINE = "/classroom-offline.html", CACHE = "classroom-offline-v1";
+const OFFLINE = "/classroom-offline", CACHE = "classroom-offline-v1";
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll([OFFLINE, "/classroom-icon-192.png"])).catch(() => {})); });
 self.addEventListener("activate", e => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k.startsWith("classroom-") && k !== CACHE) await caches.delete(k);
