@@ -6,6 +6,9 @@
 <title>Psotek Classroom</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="/classroom.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Classroom">
 <meta name="theme-color" content="#1A56E8">
 <meta name="robots" content="noindex">
 <style>
@@ -101,6 +104,13 @@ audio{width:100%;margin-top:6px}
 .bub{max-width:85%;padding:8px 12px;border-radius:14px;background:#fff;border:1px solid var(--line)}
 .bub.me{align-self:flex-end;background:var(--soft);border-color:transparent}
 .bub .small{margin-top:4px}
+table.nt{width:100%;border-collapse:collapse;margin:8px 0}
+table.nt th{font-size:.8rem;color:var(--muted);text-align:center;padding:4px}
+table.nt td{border-top:1px solid var(--line);padding:8px 4px}
+table.nt td+td{text-align:center;width:64px}
+table.nt input{width:22px;height:22px}
+label.chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px}
+label.chk input{width:22px;height:22px;flex:none;margin-top:2px}
 .spq{border-top:1px solid var(--line);padding:10px 0}
 .rec .row{align-items:center}
 .recdot{width:12px;height:12px;border-radius:50%;background:#D93025;display:inline-block;animation:blink 1s infinite}
@@ -168,6 +178,7 @@ async function studentRoute(){
   if(!syl.seen&&syl.topics.length) return syllabusPage(true);   // first sign-in: the syllabus, with "Got it"
   if(h==="syllabus") return syllabusPage(false);
   if(h==="questions") return myQuestions();
+  if(h==="notify") return notifyPage(false);
   const mc=h.match(/^c\/([\w-]+)$/); if(mc) return studentClass(mc[1]);
   const mh=h.match(/^hw\/([\w-]+)$/); if(mh) return myHomework(mh[1]);
   return studentHome(me);
@@ -192,7 +203,7 @@ function studentHome(d){
   app.innerHTML=`<div class="card"><h2 style="margin-top:0">Hello, ${esc(s.name)}!</h2>
     <p style="margin-bottom:0">${d.level?`Your level: <b>${esc(d.level.code)}</b> (${esc(d.level.name)}).`:"Your teacher will choose your level soon."}</p>
     ${s.status==="paused"?'<p class="small">Your lessons are on a break at the moment.</p>':""}
-    ${syl&&syl.topics.length?'<div class="row"><a class="btn ghostbtn" href="#syllabus">My syllabus</a></div>':""}</div>
+    <div class="row">${syl&&syl.topics.length?'<a class="btn ghostbtn" href="#syllabus">My syllabus</a>':""}<a class="btn ghostbtn" href="#notify">🔔 Notifications</a></div></div>
     <h2>Homework</h2><div id="myhw"><p class="small">Loading…</p></div>
     <form class="card" id="ask"><h2 style="margin-top:0">Ask your teacher</h2>
       <label for="qbody" class="small">A question about a lesson, homework or English. Only your teacher sees it.</label>
@@ -239,6 +250,7 @@ function route(){
   const h=location.hash.slice(1);
   setTimeout(refreshBadges,0);
   if(h==="questions") return questionsPage();
+  if(h==="notify") return notifyPage(true);
   { const q=h.match(/^questions\/([\w-]+)$/); if(q) return questionThread(q[1]); }
   if(h==="new") return studentForm(null);
   let m=h.match(/^library(?:\/(\w\d))?$/); if(m) return libraryPage(m[1]);
@@ -330,7 +342,7 @@ function studentForm(s){
 /* ---------- teacher: navigation ---------- */
 function nav(cur){
   const b=k=>`<span class="badge" data-b="${k}" ${me&&me[k]?"":"hidden"}>${me&&me[k]||""}</span>`;
-  return `<nav class="tnav" aria-label="Sections">${[["","Students"],["marking","Marking",b("toMark")],["questions","Questions",b("questions")],["library","Library"],["syllabus","Syllabus"]].map(([h,t,x])=>`<a href="#${h}" ${cur===t?'aria-current="page"':""}>${t}${x||""}</a>`).join("")}</nav>`;
+  return `<nav class="tnav" aria-label="Sections">${[["","Students"],["marking","Marking",b("toMark")],["questions","Questions",b("questions")],["library","Library"],["syllabus","Syllabus"],["notify","🔔"]].map(([h,t,x])=>`<a href="#${h}" ${cur===t?'aria-current="page"':""}>${t}${x||""}</a>`).join("")}</nav>`;
 }
 const lines=v=>String(v||"").split("\n").map(x=>x.trim()).filter(Boolean);
 const cells=(v,keys)=>lines(v).map(l=>{ const p=l.split("|").map(x=>x.trim()); const o={}; keys.forEach((k,i)=>o[k]=i===keys.length-1?p.slice(i).join(" | "):(p[i]||"")); return o; });
@@ -653,6 +665,44 @@ async function questionThread(sid){
       catch(err){ $("#rs").disabled=false; $("#err").textContent=err.message; $("#err").hidden=false; } };
   };
   draw();
+}
+
+/* ---------- notifications (stage 7): what each person gets, by email and on this phone ---------- */
+const b64key=s=>{ const b=atob(s.replace(/-/g,"+").replace(/_/g,"/")+"===".slice((s.length+3)%4)); return Uint8Array.from(b,c=>c.charCodeAt(0)); };
+const pushable=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)&&!window.MSStream;
+const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+async function currentSub(){ if(!pushable()) return null; const r=await navigator.serviceWorker.getRegistration("/classroom"); return r?await r.pushManager.getSubscription():null; }
+async function notifyPage(teacher){
+  app.innerHTML=(teacher?nav("🔔"):'<p><a href="#">← My page</a></p>')+'<h2>Notifications</h2><div id="nt"><p class="small">Loading…</p></div>';
+  let d; try{ d=await api("/notify"); }catch(e){ $("#nt").innerHTML=`<p class="err">${esc(e.message)}</p>`; return; }
+  let sub=null; try{ sub=await currentSub(); }catch(e){}
+  const s=d.settings, types=Object.entries(d.types);
+  const phone=!d.canPush?'<p class="small">Phone notifications aren\'t switched on for the Classroom yet.</p>'
+    :!pushable()?(isIOS()&&!standalone()?'<p>On iPhone: tap <b>Share</b> → <b>Add to Home Screen</b>, open <b>Classroom</b> from your home screen, then come back here.</p>':'<p class="small">This browser can\'t show notifications. Try Chrome, Edge, Firefox or Safari.</p>')
+    :sub?'<p>✅ On for this device.</p><div class="row"><button type="button" class="ghost" id="ptest">Send me a test</button><button type="button" class="ghost" id="poff">Turn off on this device</button></div>'
+    :`<p class="small">Get a notification on this ${/Mobi/.test(navigator.userAgent)?"phone":"device"}${d.devices?` (on for ${d.devices} other device${d.devices>1?"s":""})`:""}.</p><div class="row"><button type="button" id="pon">Turn on</button></div>`;
+  $("#nt").innerHTML=`<div class="card"><h2 style="margin-top:0">On this device</h2>${phone}<p class="small" id="pmsg" aria-live="polite"></p></div>
+    <form class="card" id="nf"><h2 style="margin-top:0">What to tell ${teacher?"you":"you about"}</h2>
+      ${d.canEmail?"":`<p class="small">${teacher?"Emails aren't set up yet.":"Emails aren't available for your account, so only phone notifications can be used."}</p>`}
+      <table class="nt"><thead><tr><th></th><th>Email</th><th>Phone</th></tr></thead><tbody>
+      ${types.map(([k,l])=>`<tr><td>${esc(l)}</td><td><input type="checkbox" data-ch="email" data-k="${k}" ${s.email[k]?"checked":""} ${d.canEmail?"":"disabled"} aria-label="${esc(l)} by email"></td>
+        <td><input type="checkbox" data-ch="push" data-k="${k}" ${s.push[k]?"checked":""} aria-label="${esc(l)} on the phone"></td></tr>`).join("")}</tbody></table>
+      ${teacher?`<label class="chk"><input type="checkbox" id="es" ${s.emailStudents?"checked":""}> <span><b>Email students</b><br><span class="small">Off until you turn it on. When on, students get the emails they've chosen (new homework, marks, answers, reminders). Phone notifications only reach students who turned them on themselves.</span></span></label>`:""}
+      <div class="row"><button type="submit">Save</button></div><p class="small" id="nmsg" aria-live="polite"></p></form>`;
+  $("#nf").onsubmit=async e=>{ e.preventDefault(); const b={email:{},push:{}};
+    document.querySelectorAll("#nf [data-ch]").forEach(i=>b[i.dataset.ch][i.dataset.k]=i.checked);
+    if(teacher) b.emailStudents=$("#es").checked;
+    try{ await api("/notify",{method:"PUT",body:JSON.stringify(b)}); $("#nmsg").textContent="Saved."; }catch(err){ $("#nmsg").textContent=err.message; } };
+  const pm=t=>$("#pmsg").textContent=t;
+  if($("#pon")) $("#pon").onclick=async()=>{ pm("");
+    try{ const reg=await navigator.serviceWorker.register("/classroom-sw.js",{scope:"/classroom"}); await navigator.serviceWorker.ready;
+      if(await Notification.requestPermission()!=="granted") return pm("Notifications are blocked for this site. Allow them in your browser or phone settings, then try again.");
+      const ps=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64key(d.vapidKey)});
+      await api("/push",{method:"POST",body:JSON.stringify(ps.toJSON())}); notifyPage(teacher); }
+    catch(e){ pm("Couldn't turn them on: "+e.message); } };
+  if($("#poff")) $("#poff").onclick=async()=>{ try{ await api("/push",{method:"DELETE",body:JSON.stringify({endpoint:sub.endpoint})}); await sub.unsubscribe(); notifyPage(teacher); }catch(e){ pm(e.message); } };
+  if($("#ptest")) $("#ptest").onclick=async()=>{ try{ const r=await api("/push/test",{method:"POST",body:"{}"}); pm(r.sent?"Sent. It should arrive in a few seconds.":"Couldn't reach this device. Turn notifications off and on again."); }catch(e){ pm(e.message); } };
 }
 
 /* student: homework list, one homework, inbox */

@@ -124,7 +124,7 @@ async function studentWork(x) {
       env.DB.prepare("INSERT INTO cl_submissions (id, homework_id, student_id, answers, file_key, audio_key, created) VALUES (?,?,?,?,?,?,?)")
         .bind(subId, h.id, sid, JSON.stringify(sub), sub.file ? base + "file" : null, sub.audio.length ? base : null, x.now()),
       env.DB.prepare("UPDATE cl_homework SET status = 'submitted' WHERE id = ?").bind(h.id)]);
-    await x.notify?.("teacher", "submitted", { student: who.student.name, homeworkId: h.id });
+    await x.notify?.("teacher", "submitted", { student: who.student.name, homeworkId: h.id, title: (await classTask(env, h.class_id, h.kind)).title });
     return json({ ok: true, submission: { id: subId, ...sub } }, 201);
   }
   return json({ error: "not found" }, 404);
@@ -213,7 +213,7 @@ async function teacherWork(x) {
       env.DB.prepare("INSERT INTO cl_feedback (id, homework_id, student_id, score, verdict, comment, audio_key, created) VALUES (?,?,?,?,?,?,?,?)")
         .bind(fbId, h.id, h.student_id, score, verdict, comment, audioKey, x.now()),
       env.DB.prepare("UPDATE cl_homework SET status = 'marked' WHERE id = ?").bind(h.id)]);
-    await x.notify?.(h.student_id, "marked", { homeworkId: h.id });
+    await x.notify?.(h.student_id, "marked", { homeworkId: h.id, title: (await classTask(env, h.class_id, h.kind)).title });
     return json({ ok: true, feedback: { id: fbId, score, verdict, comment, hasAudio: !!audioKey } }, 201);
   }
   return json({ error: "not found" }, 404);

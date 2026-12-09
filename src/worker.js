@@ -4,13 +4,15 @@
    their old data (/old-account). After that every /api/* route is gone and the daily cron empties the database. */
 
 import { verifyGoogle } from "./google.js";
-import { classroomApi, classroomCleanup } from "./classroom.js";
+import { classroomApi, classroomCleanup, classroomReminders } from "./classroom.js";
 
 const OLD_DATA_UNTIL = Date.UTC(2026, 11, 3);   // 3 December 2026 00:00 UTC
 const SESSION_DAYS = 1;
 const KEY_WINDOW = 15 * 60e3, KEY_TRIES = 8;
 const normKey = k => { const c = String(k || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); return c.length === 13 && c.startsWith("PSO") ? c.slice(3) : c; };
 const keyHash = async norm => sha256("psotek-key:" + norm);
+
+const REMINDER_CRON = "0 16 * * *";   // 17:00 in Poland in winter, 18:00 in summer (must match wrangler.jsonc)
 
 export default {
   async fetch(req, env, ctx) {
@@ -25,7 +27,8 @@ export default {
     try { return await api(req, env, url); }
     catch (e) { console.error(e); return json({ error: "server" }, 500); }
   },
-  async scheduled(_ev, env) {
+  async scheduled(ev, env, ctx) {
+    if (ev.cron === REMINDER_CRON) return classroomReminders(env, ctx);
     try { await cleanup(env); } catch (e) { console.error("cleanup", e); }   // a failure here must not stop the classroom cleanup
     await classroomCleanup(env);
   }
