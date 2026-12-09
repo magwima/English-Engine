@@ -25,7 +25,10 @@ export default {
     try { return await api(req, env, url); }
     catch (e) { console.error(e); return json({ error: "server" }, 500); }
   },
-  async scheduled(_ev, env) { await cleanup(env); await classroomCleanup(env); }
+  async scheduled(_ev, env) {
+    try { await cleanup(env); } catch (e) { console.error("cleanup", e); }   // a failure here must not stop the classroom cleanup
+    await classroomCleanup(env);
+  }
 };
 
 /* ---------- helpers ---------- */

@@ -1,5 +1,6 @@
 /* Psotek Classroom: the work students do and the teacher's replies to it.
    Stage 4: homework (assign, online answers, uploads, marking queue, feedback, inbox).
+   Stage 5: speaking homework (one recording per question) and the teacher's voice-note feedback.
    Every route checks who is asking: a student only ever reaches their own homework, submissions, files and inbox,
    always looked up by the student id from the session. Files live in R2 (binding FILES), never in the database. */
 
@@ -15,6 +16,17 @@ const FILE_TYPES = {
   "application/vnd.oasis.opendocument.text": "odt",
   "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/heic": "heic", "image/heif": "heif",
 };
+/* Recordings made in the browser (MediaRecorder): Chrome/Android give webm or ogg, iPhone gives mp4. */
+const AUDIO_MAX = 8 * MB;
+const AUDIO_TYPES = ["audio/webm", "audio/ogg", "audio/mp4", "audio/mpeg", "audio/aac", "audio/x-m4a", "audio/wav"];
+const audioType = f => { const t = String(f.type || "").split(";")[0].trim().toLowerCase(); return t === "video/webm" ? "audio/webm" : t === "video/mp4" ? "audio/mp4" : t; };
+function takeAudio(f, Bad, what) {
+  if (!f || typeof f !== "object" || !f.size) return null;
+  const type = audioType(f);
+  if (!AUDIO_TYPES.includes(type)) throw new Bad(`${what}: this kind of recording can't be used`);
+  if (f.size > AUDIO_MAX) throw new Bad(`${what} is too long (max 8 MB, about 8 minutes)`);
+  return type;
+}
 const EXT_TYPES = Object.fromEntries(Object.entries(FILE_TYPES).map(([t, e]) => [e, t]));
 EXT_TYPES.jpeg = "image/jpeg";
 
@@ -40,7 +52,7 @@ async function classTask(env, classId, kind) {
   if (!c) return { title: null, task: null };
   return { title: c.title, task: parse(kind === "short" ? c.short_task : kind === "long" ? c.long_task : c.speaking_task) };
 }
-const subOut = s => s && ({ id: s.id, created: s.created, ...(parse(s.answers) || {}) });   // answers, writing, file {name,type,size}, audio [{q,type}]
+const subOut = s => s && ({ id: s.id, created: s.created, ...(parse(s.answers) || {}) });   // answers, writing, file {name,type,size}, audio [{i,type,size}], audioGone after old recordings are removed
 const fbOut = f => ({ id: f.id, score: f.score, verdict: f.verdict, comment: f.comment, hasAudio: !!f.audio_key, created: f.created });
 
 /* ---------- student ---------- */
@@ -97,7 +109,14 @@ async function studentWork(x) {
       sub.file = { name: safeName(file.name), type, size: file.size };
       puts.push([base + "file", file, type]);
     }
-    if (x.collectAudio) await x.collectAudio(form, h, sub, base, puts);   // stage 5: spoken answers
+    if (h.kind === "speaking") {   // one recording per question: audio0, audio1, …
+      const { task } = await classTask(env, h.class_id, "speaking");
+      const n = (task?.questions || []).length || 1;
+      for (let i = 0; i < Math.min(n, 5); i++) {
+        const f = form.get("audio" + i), type = takeAudio(f, Bad, `recording ${i + 1}`);
+        if (type) { sub.audio.push({ i, type, size: f.size }); puts.push([base + "audio" + i, f, type]); }
+      }
+    } else if ([...form.keys()].some(k => /^audio\d$/.test(k))) throw new Bad("recordings are only for speaking homework");
     if (!answers.length && !writing && !sub.file && !sub.audio.length) throw new Bad("there's nothing to hand in yet");
     if (puts.length && !env.FILES) throw new Bad("file storage isn't set up yet", 503);
     for (const [key, body, type] of puts) await env.FILES.put(key, body.stream ? body.stream() : body, { httpMetadata: { contentType: type } });
@@ -182,8 +201,14 @@ async function teacherWork(x) {
     const comment = x.text(b.comment, 5000, "comment");
     const fbId = x.randomId(12);
     let audioKey = null;
-    if (form && x.collectFeedbackAudio) audioKey = await x.collectFeedbackAudio(form, h, fbId);   // stage 5: voice-note reply
+    let audioPut = null;
+    const vn = form && form.get("audio"), vnType = takeAudio(vn, Bad, "the voice note");
+    if (vnType) { audioKey = `fb/${h.student_id}/${h.id}/${fbId}`; audioPut = [audioKey, vn, vnType]; }
     if (score === null && !verdict && !comment && !audioKey) throw new Bad("add a score, a verdict, a comment or a voice note");
+    if (audioPut) {
+      if (!env.FILES) throw new Bad("file storage isn't set up yet", 503);
+      await env.FILES.put(audioPut[0], audioPut[1].stream(), { httpMetadata: { contentType: audioPut[2] } });
+    }
     await env.DB.batch([
       env.DB.prepare("INSERT INTO cl_feedback (id, homework_id, student_id, score, verdict, comment, audio_key, created) VALUES (?,?,?,?,?,?,?,?)")
         .bind(fbId, h.id, h.student_id, score, verdict, comment, audioKey, x.now()),
@@ -194,7 +219,7 @@ async function teacherWork(x) {
   return json({ error: "not found" }, 404);
 }
 
-/* ---------- files: /files/s/<submissionId>/<file|audio0|audio1|audio2> and /files/f/<feedbackId> ---------- */
+/* ---------- files: /files/s/<submissionId>/<file|audio0…audio4> and /files/f/<feedbackId> ---------- */
 async function serveFile(x) {
   const { p, m, env, who, json } = x;
   if (m !== "GET") return json({ error: "not found" }, 404);
@@ -206,7 +231,7 @@ async function serveFile(x) {
     owner = s.student_id;
     const a = parse(s.answers) || {};
     if (mm[2] === "file" && a.file && s.file_key) { key = s.file_key; type = a.file.type; name = a.file.name; }
-    if (mm[2] !== "file" && s.audio_key) { const i = +mm[2].slice(5), au = (a.audio || [])[i]; if (au) { key = s.audio_key + "audio" + i; type = au.type; name = "answer-" + (i + 1); } }
+    if (mm[2] !== "file" && s.audio_key) { const i = +mm[2].slice(5), au = (a.audio || []).find(u => u.i === i); if (au) { key = s.audio_key + "audio" + i; type = au.type; name = "answer-" + (i + 1); } }
   }
   mm = p.match(/^\/files\/f\/([A-Za-z0-9_-]{8,40})$/);
   if (mm) {
@@ -225,4 +250,27 @@ async function serveFile(x) {
     "content-security-policy": "default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'; sandbox",
     "content-disposition": `${inline ? "inline" : "attachment"}; filename*=UTF-8''${encodeURIComponent(name)}`,
     ...(obj.size ? { "content-length": String(obj.size) } : {}) } });
+}
+
+/* ---------- old recordings (privacy notice: voice recordings are kept 6 months after marking) ----------
+   Runs from the daily cron, but only when the variable DELETE_OLD_RECORDINGS is "on". It is off until the teacher agrees. */
+const KEEP_RECORDINGS = 183 * 24 * 3600 * 1000;
+export async function removeOldRecordings(env, now = Date.now()) {
+  if (env.DELETE_OLD_RECORDINGS !== "on" || !env.FILES) return { off: true };
+  const cutoff = now - KEEP_RECORDINGS;
+  const subs = (await env.DB.prepare(`SELECT s.id, s.audio_key, s.answers FROM cl_submissions s JOIN cl_homework h ON h.id = s.homework_id
+    WHERE s.audio_key IS NOT NULL AND h.status = 'marked'
+      AND (SELECT MAX(created) FROM cl_feedback f WHERE f.homework_id = h.id) < ? LIMIT 100`).bind(cutoff).all()).results;
+  for (const s of subs) {
+    await env.FILES.delete([0, 1, 2, 3, 4].map(i => s.audio_key + "audio" + i));
+    const a = parse(s.answers) || {};
+    a.audio = []; a.audioGone = true;
+    await env.DB.prepare("UPDATE cl_submissions SET audio_key = NULL, answers = ? WHERE id = ?").bind(JSON.stringify(a), s.id).run();
+  }
+  const fbs = (await env.DB.prepare("SELECT id, audio_key FROM cl_feedback WHERE audio_key IS NOT NULL AND created < ? LIMIT 100").bind(cutoff).all()).results;
+  for (const f of fbs) {
+    await env.FILES.delete(f.audio_key);
+    await env.DB.prepare("UPDATE cl_feedback SET audio_key = NULL WHERE id = ?").bind(f.id).run();
+  }
+  return { submissions: subs.length, voiceNotes: fbs.length };
 }

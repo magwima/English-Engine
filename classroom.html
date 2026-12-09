@@ -95,6 +95,10 @@ a.ghostbtn{background:transparent;color:var(--blue)}
 img.upl{max-width:100%;border-radius:10px;display:block;margin-bottom:6px}
 a.inb{display:block;color:var(--ink);text-decoration:none}
 audio{width:100%;margin-top:6px}
+.spq{border-top:1px solid var(--line);padding:10px 0}
+.rec .row{align-items:center}
+.recdot{width:12px;height:12px;border-radius:50%;background:#D93025;display:inline-block;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
 .topics li{margin:8px 0}
 </style>
 </head>
@@ -456,7 +460,8 @@ function subHtml(sub,task){
     ${sub.writing?`<div class="writing">${esc(sub.writing)}</div><div class="small">${words(sub.writing)} words</div>`:""}
     ${sub.file?`<p>${sub.file.type.startsWith("image/")?`<img class="upl" src="/api/class/files/s/${esc(sub.id)}/file" alt="Uploaded photo">`:""}
       <a href="/api/class/files/s/${esc(sub.id)}/file" target="_blank" rel="noopener">📎 ${esc(sub.file.name)}</a> <span class="small">${Math.ceil(sub.file.size/1024)} KB</span></p>`:""}
-    ${(sub.audio||[]).map((a,i)=>`<p><span class="small">${esc(a.q||"Answer "+(i+1))}</span><br><audio controls preload="none" src="/api/class/files/s/${esc(sub.id)}/audio${i}"></audio></p>`).join("")}`;
+    ${(sub.audio||[]).map(a=>`<p><span class="small">${esc(qs[a.i]?(a.i+1)+". "+qs[a.i]:"Answer "+(a.i+1))}</span><br><audio controls preload="none" src="/api/class/files/s/${esc(sub.id)}/audio${a.i}"></audio></p>`).join("")}
+    ${sub.audioGone?'<p class="small">The recordings were deleted 6 months after marking.</p>':""}`;
 }
 function taskHtml(t){
   if(!t) return "";
@@ -517,9 +522,63 @@ async function markPage(id){
   const voice=typeof voiceNoteBox==="function"?voiceNoteBox($("#vn")):null;
   $("#mf").onsubmit=async e=>{ e.preventDefault(); $("#err").hidden=true; $("#ms").disabled=true;
     const mark={score:$("#score").value.trim()===""?null:Number($("#score").value),verdict:$("#mf").v.value||null,comment:$("#cm").value};
-    try{ const fd=new FormData(); fd.append("mark",JSON.stringify(mark)); if(voice&&voice.blob()) fd.append("audio",voice.blob(),"voice-note");
+    if(liveRec){ liveRec(); await new Promise(r=>setTimeout(r,400)); }
+    try{ const fd=new FormData(); fd.append("mark",JSON.stringify(mark)); if(voice&&voice.blob()) fd.append("audio",voice.blob(),voice.blob().name||"voice-note");
       await apiForm("/homework/"+id+"/mark",fd); location.hash="marking"; }
     catch(err){ $("#ms").disabled=false; $("#err").textContent=err.message; $("#err").hidden=false; } };
+}
+
+/* ---------- recording (stage 5): speaking homework and voice-note feedback ----------
+   Uses the phone's microphone through MediaRecorder; nothing is uploaded until "Hand in" / "Send feedback". */
+const REC_TYPES=["audio/webm;codecs=opus","audio/mp4","audio/ogg;codecs=opus","audio/webm","audio/aac"];
+const recExt=t=>/mp4|aac/.test(t)?"m4a":/ogg/.test(t)?"ogg":"webm";
+let liveRec=null;   // the one recording in progress, stopped when the page changes
+addEventListener("hashchange",()=>{ if(liveRec) liveRec(); });
+function recorder(el,maxSec){
+  let blob=null;
+  const canRec=!!(window.MediaRecorder&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+  el.classList.add("rec");
+  const draw=()=>{
+    el.innerHTML=(blob?`<audio controls src="${URL.createObjectURL(blob)}"></audio>`:"")+
+      (canRec?`<div class="row"><button type="button" class="${blob?"ghost":""} go">${blob?"🎙 Record again":"🎙 Record"}</button>${blob?'<button type="button" class="link del">Delete</button>':""}</div>`
+        :`<input type="file" accept="audio/*" capture>`)+'<p class="err" hidden></p>';
+    const err=m=>{ const e=el.querySelector(".err"); e.textContent=m; e.hidden=false; };
+    if(!canRec){ el.querySelector("input").onchange=e=>{ const f=e.target.files[0]; if(!f) return; if(f.size>8*1024*1024){ e.target.value=""; return err("This recording is too long (max 8 MB)."); } blob=f; }; return; }
+    if(el.querySelector(".del")) el.querySelector(".del").onclick=()=>{ blob=null; draw(); };
+    el.querySelector(".go").onclick=async()=>{
+      if(liveRec) liveRec();
+      let stream; try{ stream=await navigator.mediaDevices.getUserMedia({audio:true}); }
+      catch(e){ return err("The microphone isn't available. Allow it for this page in your browser settings, then try again."); }
+      const type=REC_TYPES.find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||"";
+      const mr=new MediaRecorder(stream,type?{mimeType:type,audioBitsPerSecond:48000}:{audioBitsPerSecond:48000}), parts=[];
+      const t0=Date.now(); let tick;
+      const stop=()=>{ if(mr.state!=="inactive") mr.stop(); };
+      liveRec=stop;
+      mr.ondataavailable=e=>{ if(e.data.size) parts.push(e.data); };
+      mr.onstop=()=>{ clearInterval(tick); stream.getTracks().forEach(t=>t.stop()); if(liveRec===stop) liveRec=null;
+        const t=(mr.mimeType||type||"audio/webm").split(";")[0]; blob=new Blob(parts,{type:t}); blob.name="recording."+recExt(t);
+        if(document.body.contains(el)) draw(); };
+      mr.start(1000);
+      el.innerHTML=`<div class="row"><span class="recdot"></span><b class="tm">0:00</b><button type="button" class="stop">■ Stop</button></div><p class="small">Up to ${Math.round(maxSec/60)} minutes.</p>`;
+      el.querySelector(".stop").onclick=stop;
+      tick=setInterval(()=>{ const s=Math.floor((Date.now()-t0)/1000); el.querySelector(".tm").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); if(s>=maxSec) stop(); },250);
+    };
+  };
+  draw();
+  return { blob:()=>blob, busy:()=>!!liveRec };
+}
+function speakingBox(box,questions){
+  const qs=questions.length?questions:["Your answer"];
+  box.innerHTML=`<p class="small">Press <b>Record</b>, answer out loud, then <b>Stop</b>. Listen back and record again if you like.</p>`+
+    qs.map((q,i)=>`<div class="spq"><b>${i+1}. ${esc(q)}</b> ${sayBtn(q)}<div id="rec${i}"></div></div>`).join("");
+  const recs=qs.map((q,i)=>recorder($("#rec"+i),300));
+  return { append(fd){ if(liveRec) liveRec(); recs.forEach((r,i)=>{ const b=r.blob(); if(b) fd.append("audio"+i,b,b.name||"answer-"+(i+1)); }); },
+    count:()=>recs.filter(r=>r.blob()).length, total:qs.length };
+}
+function voiceNoteBox(box){
+  box.innerHTML='<label>Voice note <span class="small">(optional)</span></label><div id="vnr"></div>';
+  const r=recorder($("#vnr"),300);
+  return { blob:()=>r.blob() };
 }
 
 /* student: homework list, one homework, inbox */
@@ -550,7 +609,7 @@ async function myHomework(id){
     <h2 style="margin-bottom:0">${esc(h.title||"")}</h2><p class="small" style="margin-top:2px">${KIND[h.kind]} · due ${esc(fmtDate(h.due))} · ${STATUS[h.status]}</p>
     ${h.feedback.length?`<div class="card"><h2 style="margin-top:0">Feedback</h2>${h.feedback.map(fbHtml).join("")}</div>`:""}
     ${open?`<form class="card" id="hf"><h2 style="margin-top:0">${h.status==="submitted"?"Change your answers":"Your homework"}</h2>${taskHtml(t)}
-      ${(t.questions||[]).map((q,i)=>`<label for="q${i}">${i+1}. ${esc(q)}</label><input id="q${i}" value="${esc(prev[i]||"")}" autocomplete="off">`).join("")}
+      ${(h.kind==="speaking"?[]:t.questions||[]).map((q,i)=>`<label for="q${i}">${i+1}. ${esc(q)}</label><input id="q${i}" value="${esc(prev[i]||"")}" autocomplete="off">`).join("")}
       ${t.writing?`<label for="wr">${esc(t.writing)}${t.minWords?` <span class="small">(at least ${t.minWords} words)</span>`:""}</label><textarea id="wr" rows="10">${esc(sub.writing||"")}</textarea><div class="small" id="wc"></div>`:""}
       <div id="spk"></div>
       ${h.kind!=="speaking"?`<label for="file">Or upload your work <span class="small">(PDF, Word or a photo, up to 10 MB)</span></label>
@@ -564,9 +623,12 @@ async function myHomework(id){
   $("#hf").onsubmit=async e=>{ e.preventDefault(); $("#err").hidden=true;
     if(t.minWords&&$("#wr")&&$("#wr").value.trim()&&words($("#wr").value)<t.minWords&&!confirm(`Your writing has ${words($("#wr").value)} words; the task asks for ${t.minWords}. Hand it in anyway?`)) return;
     const fd=new FormData();
-    fd.append("answers",JSON.stringify({answers:(t.questions||[]).map((q,i)=>$("#q"+i)?$("#q"+i).value:""),writing:$("#wr")?$("#wr").value:""}));
+    fd.append("answers",JSON.stringify({answers:h.kind==="speaking"?[]:(t.questions||[]).map((q,i)=>$("#q"+i)?$("#q"+i).value:""),writing:$("#wr")?$("#wr").value:""}));
     if($("#file")&&$("#file").files[0]) fd.append("file",$("#file").files[0]);
-    if(rec) rec.append(fd);
+    if(rec){ if(liveRec){ liveRec(); await new Promise(r=>setTimeout(r,400)); }
+      if(!rec.count()){ $("#err").textContent="Record at least one answer first."; $("#err").hidden=false; return; }
+      if(rec.count()<rec.total&&!confirm(`You've recorded ${rec.count()} of ${rec.total} answers. Hand in anyway?`)) return;
+      rec.append(fd); }
     $("#hs").disabled=true; $("#hs").textContent="Sending…";
     try{ await apiForm("/my/homework/"+id+"/submit",fd); location.hash=""; }
     catch(err){ $("#hs").disabled=false; $("#hs").textContent="Hand in"; $("#err").textContent=err.message; $("#err").hidden=false; } };
