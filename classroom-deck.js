@@ -112,7 +112,8 @@ function deckShow(slides, ctx) {
 
   const size = () => {
     const box = stage.parentElement, w = box.clientWidth, h = box.clientHeight;
-    const phone = window.innerWidth < 720 && window.innerHeight > window.innerWidth;
+    // phones held sideways are short too: a 16:9 slide there shrinks the text and the answer buttons below a usable size
+    const phone = (window.innerWidth < 720 && window.innerHeight > window.innerWidth) || window.innerHeight < 500;
     stage.classList.toggle("phone", phone);
     if (phone) { stage.style.width = w + "px"; stage.style.height = h + "px"; ctx.base = 17; }
     else { const sw = Math.max(280, Math.min(w, h * 16 / 9)); stage.style.width = sw + "px"; stage.style.height = sw * 9 / 16 + "px"; ctx.base = sw / 1280 * 34; }
@@ -270,8 +271,8 @@ async function studentClass(id) {
   let c; try { c = (await api("/my/classes/" + id)).class; } catch (e) { app.innerHTML = `<p><a href="#">← My page</a></p><p class="err">This class isn't available.</p>`; return; }
   deckShow(c.slides, { mode: "student", key: id, done: c.done || {}, title: c.title, back: "#", backLabel: "My page",
     onAnswer: async (ex, i, answer, dontKnow) => {
-      const r = await fetch("/api/class/my/classes/" + encodeURIComponent(id) + "/answer", { method: "POST", credentials: "same-origin",
-        headers: { "x-psotek": "1", "content-type": "application/json" }, body: JSON.stringify({ ex, i, answer, dontKnow }) });
+      let r; try { r = await fetch("/api/class/my/classes/" + encodeURIComponent(id) + "/answer", { method: "POST", credentials: "same-origin",
+        headers: { "x-psotek": "1", "content-type": "application/json" }, body: JSON.stringify({ ex, i, answer, dontKnow }) }); } catch (e) { throw netErr(e); }
       const d = await r.json().catch(() => ({})); if (r.ok || r.status === 409) return d;
       throw new Error(d.error || "Something went wrong. Please try again."); } });
 }

@@ -72,6 +72,8 @@ legend{font-weight:800;padding:0 6px}
 .course .name{white-space:normal;overflow:visible}
 .course h2,.card>h2:first-child{margin-top:0}
 .course a.name{display:block;text-decoration:none}.course a.name:hover{text-decoration:underline}
+@media (max-width:560px){.course li{flex-wrap:wrap;row-gap:2px}.course li .grow{flex:1 1 calc(100% - 2.4em)}.course li>button[data-up]{margin-left:1.6em}}
+.savebar{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 16px;box-shadow:0 8px 24px -8px rgba(0,0,0,.3)}
 .course li.skipped .name{text-decoration:line-through;color:var(--muted)}
 button.sm{padding:4px 10px;min-height:36px;min-width:36px}
 a.sm{padding:4px 6px}
@@ -138,9 +140,9 @@ b.ok{color:var(--ok)} b.no{color:var(--err)} .anskey{font-size:.85rem;color:var(
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .chips span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:600;font-size:.92rem}
 </style>
-<link rel="stylesheet" href="/classroom-theme.css">
-<link rel="stylesheet" href="/classroom-deck.css?v=2">
-<script src="/classroom-deck.js?v=2"></script>
+<link rel="stylesheet" href="/classroom-theme.css?v=3">
+<link rel="stylesheet" href="/classroom-deck.css?v=3">
+<script src="/classroom-deck.js?v=3"></script>
 </head>
 <body>
 <div class="wrap">
@@ -160,7 +162,8 @@ const canSpeak="speechSynthesis" in window;
 function say(t){ if(!canSpeak) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang="en-GB"; u.rate=.95; speechSynthesis.speak(u); }
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-say]"); if(b) say(b.dataset.say); });
 const sayBtn=t=>canSpeak&&t?` <button type="button" class="say" data-say="${esc(t)}" aria-label="Read aloud">🔊</button>`:"";
-const api=async(p,o={})=>{ const r=await fetch("/api/class"+p,{credentials:"same-origin",...o,headers:{"x-psotek":"1","content-type":"application/json"}});
+const netErr=e=>e instanceof TypeError?new Error("Couldn't reach the classroom. Check your internet connection and try again."):e;
+const api=async(p,o={})=>{ let r; try{ r=await fetch("/api/class"+p,{credentials:"same-origin",...o,headers:{"x-psotek":"1","content-type":"application/json"}}); }catch(e){ throw netErr(e); }
   let d={}; try{ d=await r.json(); }catch(e){} if(r.status===401&&p!=="/key-login"&&p!=="/login"){ me=null; signIn(); throw new Error("signed out"); }
   if(!r.ok) throw new Error(d.error||"Something went wrong"); return d; };
 let me=null, levels=[], students=[], tab="active";
@@ -180,7 +183,7 @@ function signIn(msg){
         <div class="or">or</div>
         <label for="key" class="kl">Personal key</label>
         <div class="keyrow"><input id="key" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="20"><button type="button" id="keyGo">Sign in <span aria-hidden="true">→</span></button></div>
-        <p class="err" id="err" ${msg?"":"hidden"}>${esc(msg||"")}</p>
+        <p class="err" id="err" role="alert" ${msg?"":"hidden"}>${esc(msg||"")}</p>
       </div>
       <p class="fine">Your classroom keeps your name, email, level and the work you do here so your teacher can follow your progress. Only you and your teacher can see it. See the <a href="/privacy">privacy notice</a>.</p>
     </div>
@@ -227,7 +230,7 @@ function syllabusPage(first){
     <div class="card">${first?`<h2 style="margin-top:0">Welcome, ${esc(s.name)}!</h2><p>Here is what we will cover in your ${esc(syl.level.code)} course, topic by topic. You can always see it again from your page.</p>`
       :`<h2 style="margin-top:0">My syllabus · ${esc(syl.level.code)} ${esc(syl.level.name)}</h2>`}
     ${syllabusHtml()}
-    ${first?`<div class="row"><button type="button" id="got">Got it</button></div><p class="err" id="err" hidden></p>`:""}</div>`;
+    ${first?`<div class="row"><button type="button" id="got">Got it</button></div><p class="err" id="err" role="alert" hidden></p>`:""}</div>`;
   if(first) $("#got").onclick=async()=>{ $("#got").disabled=true;
     try{ await api("/my/syllabus/seen",{method:"POST",body:"{}"}); syl.seen=true; me.student.syllabusSeen=true; history.replaceState(null,"","#"); studentHome(me); }
     catch(e){ $("#got").disabled=false; $("#err").textContent=e.message; $("#err").hidden=false; } };
@@ -337,7 +340,7 @@ function studentHome(d){
         <textarea id="qbody" rows="3" maxlength="2000"></textarea>
         <div class="row"><button type="submit" id="qsend">Send</button><a href="#questions">My questions</a></div><p class="small" id="qmsg" aria-live="polite"></p></form>
     </div>
-    <h2 class="sect">Inbox</h2><div id="inbox"><p class="small">Loading…</p></div>`);
+    <h2 class="sect">Inbox</h2><div id="inbox"><p class="small">Loading…</p></div>`,"sside");
   myInbox(); profilePanel(); progressPanels(); studentSide();
   $("#ask").onsubmit=async e=>{ e.preventDefault(); const t=$("#qbody").value.trim(); if(!t){ $("#qmsg").textContent="Write your question first."; return; }
     $("#qsend").disabled=true;
@@ -495,7 +498,7 @@ function studentForm(s){
     <div id="compWrap" ${s&&s.payer==="company"?"":"hidden"}><label for="company">Company</label><input id="company" name="company" maxlength="120" value="${v("company")}"></div>
     <label for="notes">Private notes <span class="small">(only you see these)</span></label><textarea id="notes" name="notes" maxlength="4000">${v("notes")}</textarea>
     <div class="row"><button type="submit" id="save">${s?"Save":"Add student"}</button><a href="${s?"#student/"+esc(s.id):"#"}" class="small">Cancel</a></div>
-    <p class="err" id="err" hidden></p></form>`;
+    <p class="err" id="err" role="alert" hidden></p></form>`;
   const f=$("#f");
   f.querySelectorAll('input[name=payer]').forEach(r=>r.onchange=()=>{ $("#compWrap").hidden=f.payer.value!=="company"; });
   f.onsubmit=async e=>{ e.preventDefault(); $("#err").hidden=true;
@@ -512,7 +515,7 @@ function studentForm(s){
 /* ---------- teacher: navigation ---------- */
 function nav(cur){
   const b=k=>`<span class="badge" data-b="${k}" ${me&&me[k]?"":"hidden"}>${me&&me[k]||""}</span>`;
-  return `<nav class="tnav" aria-label="Sections">${[["","Students"],["marking","Marking",b("toMark")],["questions","Questions",b("questions")],["library","Library"],["syllabus","Syllabus"],["notify","🔔"]].map(([h,t,x])=>`<a href="#${h}" ${cur===t?'aria-current="page"':""}>${t}${x||""}</a>`).join("")}</nav>`;
+  return `<nav class="tnav" aria-label="Sections">${[["","Students"],["marking","Marking",b("toMark")],["questions","Questions",b("questions")],["library","Library"],["syllabus","Syllabus"],["notify","🔔"]].map(([h,t,x])=>`<a href="#${h}" ${cur===t?'aria-current="page"':""}${t==="🔔"?' aria-label="Notifications" title="Notifications"':""}>${t}${x||""}</a>`).join("")}</nav>`;
 }
 const lines=v=>String(v||"").split("\n").map(x=>x.trim()).filter(Boolean);
 const cells=(v,keys)=>lines(v).map(l=>{ const p=l.split("|").map(x=>x.trim()); const o={}; keys.forEach((k,i)=>o[k]=i===keys.length-1?p.slice(i).join(" | "):(p[i]||"")); return o; });
@@ -599,7 +602,7 @@ Students only see answers after they check.</pre></details>
     <fieldset><legend>Speaking homework <span class="small">recorded answers</span></legend>${ta("spq","Questions",unlines(c?.speakingTask?.questions),"one per line, 2–3",3)}</fieldset>
     ${c?`<label class="check"><input type="checkbox" id="arch" ${c.archived?"checked":""}> Archived (hidden from new courses; nothing is deleted)</label>`:""}
     <div class="row"><button type="submit" id="save">${c?"Save":"Add class"}</button><a href="${back}" class="small">Cancel</a></div>
-    <p class="err" id="err" hidden></p></form>`;
+    <p class="err" id="err" role="alert" hidden></p></form>`;
   const v=id=>$("#"+id)?$("#"+id).value:"";
   const keyLines=t=>{ const a=String(t||"").split("\n").map(x=>x.trim()); while(a.length&&!a[a.length-1]) a.pop(); return a; };
   const task=k=>({instructions:v(k+"I"),questions:lines(v(k+"Q")),answers:keyLines(v(k+"A")),writing:v(k+"W"),minWords:v(k+"N").trim()||null});
@@ -655,7 +658,7 @@ async function coursePanel(s){
         <button type="button" class="ghost sm" data-up="${i}" ${i?"":"disabled"} aria-label="Move up">↑</button><button type="button" class="ghost sm" data-dn="${i}" ${i<items.length-1?"":"disabled"} aria-label="Move down">↓</button>
         <button type="button" class="ghost sm" data-sk="${i}">${c.skipped?"Use":"Skip"}</button> <a class="btn sm" href="#present/${esc(c.id)}">▶ Open</a></li>`).join("")}</ol>`
         :`<p class="small">${s.level?`No ${esc(s.level)} classes in the library yet.`:"Choose a level first."}</p>`}
-      <div class="row">${dirty?'<button type="button" id="csave">Save order</button>':""}<button type="button" class="ghost" id="cextra">+ Extra class</button>${s.level?'<button type="button" class="ghost" id="csync">Add new library classes</button>':""}</div>
+      ${dirty?'<div class="row savebar"><span class="grow small">Order changed, not saved yet.</span><button type="button" id="csave">Save order</button></div>':""}<div class="row"><button type="button" class="ghost" id="cextra">+ Extra class</button>${s.level?'<button type="button" class="ghost" id="csync">Add new library classes</button>':""}</div>
       <p class="small" id="cmsg" aria-live="polite"></p>`;
     const mv=(i,j)=>{ [items[i],items[j]]=[items[j],items[i]]; draw(true); };
     box.querySelectorAll("[data-up]").forEach(b=>b.onclick=()=>mv(+b.dataset.up,+b.dataset.up-1));
@@ -678,7 +681,7 @@ async function coursePanel(s){
 }
 
 /* ---------- homework (stage 4) ---------- */
-const apiForm=async(p,fd)=>{ const r=await fetch("/api/class"+p,{method:"POST",credentials:"same-origin",headers:{"x-psotek":"1"},body:fd});
+const apiForm=async(p,fd)=>{ let r; try{ r=await fetch("/api/class"+p,{method:"POST",credentials:"same-origin",headers:{"x-psotek":"1"},body:fd}); }catch(e){ throw netErr(e); }
   let d={}; try{ d=await r.json(); }catch(e){} if(r.status===401){ me=null; signIn(); throw new Error("signed out"); } if(!r.ok) throw new Error(d.error||"Something went wrong"); return d; };
 const KIND={short:"Short homework",long:"Long homework",speaking:"Speaking homework"};
 const STATUS={todo:"To do",submitted:"Handed in",marked:"Marked"};
@@ -760,7 +763,7 @@ async function markPage(id){
       <div class="radios" style="margin-top:8px"><label><input type="radio" name="v" value="" checked> No verdict</label><label><input type="radio" name="v" value="well_done"> Well done</label><label><input type="radio" name="v" value="try_again"> Try again</label></div>
       <label for="cm">Comment</label><textarea id="cm" rows="5"></textarea>
       <div id="vn"></div>
-      <div class="row"><button type="submit" id="ms">Send feedback</button></div><p class="err" id="err" hidden></p></form>`:""}`;
+      <div class="row"><button type="submit" id="ms">Send feedback</button></div><p class="err" id="err" role="alert" hidden></p></form>`:""}`;
   if(!$("#mf")) return;
   const voice=typeof voiceNoteBox==="function"?voiceNoteBox($("#vn")):null;
   $("#mf").onsubmit=async e=>{ e.preventDefault(); $("#err").hidden=true; $("#ms").disabled=true;
@@ -839,7 +842,7 @@ function inboxItemHtml(i){
 async function myQuestions(){
   app.innerHTML='<p><a href="#">← My page</a></p><h2>My questions</h2><div id="th"><p class="small">Loading…</p></div>'+
     `<form class="card" id="ask"><label for="qbody">Ask another question</label><textarea id="qbody" rows="3" maxlength="2000"></textarea>
-     <div class="row"><button type="submit" id="qsend">Send</button></div><p class="err" id="err" hidden></p></form>`;
+     <div class="row"><button type="submit" id="qsend">Send</button></div><p class="err" id="err" role="alert" hidden></p></form>`;
   const load=async()=>{ try{ const r=await api("/my/questions"); $("#th").innerHTML=bubbles(r.messages,false);
       if(r.messages.some(m=>m.fromTeacher&&!m.read)) api("/my/questions/seen",{method:"POST",body:"{}"}).catch(()=>{}); }
     catch(e){ $("#th").innerHTML=`<p class="err">${esc(e.message)}</p>`; } };
@@ -864,7 +867,7 @@ async function questionThread(sid){
   const draw=()=>{ app.innerHTML=`<p><a href="#questions">← Questions</a> · <a href="#student/${esc(r.student.id)}">${esc(r.student.name)}</a></p>
     <h2>${esc(r.student.name)}</h2>${bubbles(r.messages,true)}
     ${r.student.status!=="archived"?`<form class="card" id="rf"><label for="ans">${r.messages.some(m=>!m.fromTeacher)?"Your answer":"Message"}</label><textarea id="ans" rows="4" maxlength="5000"></textarea>
-      <div class="row"><button type="submit" id="rs">Send</button>${waiting.length?'<button type="button" class="ghost" id="seen">Mark as read</button>':""}</div><p class="err" id="err" hidden></p></form>`:""}`;
+      <div class="row"><button type="submit" id="rs">Send</button>${waiting.length?'<button type="button" class="ghost" id="seen">Mark as read</button>':""}</div><p class="err" id="err" role="alert" hidden></p></form>`:""}`;
     if(!$("#rf")) return;
     if($("#seen")) $("#seen").onclick=async()=>{ await api("/students/"+sid+"/questions/seen",{method:"POST",body:"{}"}); waiting.length=0; $("#seen").remove(); refreshBadges(); };
     $("#rf").onsubmit=async e=>{ e.preventDefault(); const t=$("#ans").value.trim(); if(!t) return; $("#rs").disabled=true;
@@ -924,7 +927,7 @@ async function reportPage(sid,from,to){
       <div class="row"><label class="small" style="margin:0">From <input type="date" id="rfrom" value="${from}" style="max-width:170px"></label>
       <label class="small" style="margin:0">To <input type="date" id="rto" value="${to}" style="max-width:170px"></label></div>
       <div class="row"><button type="button" class="ghost" data-m="1">Last month</button><button type="button" class="ghost" data-m="3">3 months</button><button type="button" class="ghost" data-m="12">Year</button></div>
-      <div class="row"><button type="submit">Show</button><button type="button" id="print">🖨 Print / save as PDF</button></div><p class="err" id="err" hidden></p></form>
+      <div class="row"><button type="submit">Show</button><button type="button" id="print">🖨 Print / save as PDF</button></div><p class="err" id="err" role="alert" hidden></p></form>
     <div id="rep"><p class="small">Loading…</p></div>`;
   $("#rf").onsubmit=e=>{ e.preventDefault(); reportPage(sid,$("#rfrom").value,$("#rto").value); };
   document.querySelectorAll("#rf [data-m]").forEach(b=>b.onclick=()=>reportPage(sid,monthsAgo(+b.dataset.m),today()));
@@ -982,20 +985,28 @@ async function myHomework(id){
       ${(h.kind==="speaking"?[]:t.questions||[]).map((q,i)=>`<label for="q${i}">${i+1}. ${esc(q)}</label><input id="q${i}" value="${esc(prev[i]||"")}" autocomplete="off">`).join("")}
       ${t.writing?`<label for="wr">${esc(t.writing)}${t.minWords?` <span class="small">(at least ${t.minWords} words)</span>`:""}</label><textarea id="wr" rows="10">${esc(sub.writing||"")}</textarea><div class="small" id="wc"></div>`:""}
       <div id="spk"></div>
+      <p class="small ok" id="draftmsg" hidden>We kept the answers you typed last time on this device.</p>
       ${h.hasKey&&h.status!=="marked"?'<p class="small">When you hand in, you\'ll see the right answers. After that you can\'t change your answers.</p>':""}
       ${h.kind!=="speaking"?`<p class="row"><a class="btn ghostbtn" href="/api/class/my/homework/${esc(h.id)}/doc" download>📄 Download as Word</a></p>
       <p class="small" style="margin-top:0">Prefer paper or Word? Download it, do it there, then upload it below.</p>
       <label for="file">Or upload your work <span class="small">(PDF, Word or a photo, up to 10 MB)</span></label>
       <input type="file" id="file" accept=".pdf,.doc,.docx,.odt,image/*">`:""}
-      <div class="row"><button type="submit" id="hs">${h.status==="submitted"?"Hand in again":"Hand in"}</button></div><p class="err" id="err" hidden></p>
+      <div class="row"><button type="submit" id="hs">${h.status==="submitted"?"Hand in again":"Hand in"}</button></div><p class="err" id="err" role="alert" hidden></p>
       ${sub.created?`<p class="small">Last handed in ${esc(new Date(sub.created).toLocaleString())}.</p>`:""}</form>`
       :`<div class="card"><h2 style="margin-top:0">What you handed in</h2>${subHtml(h.submission,t,h.check)}</div>`}`;
   if(!open) return;
+  /* keep what the student types on this device until it's handed in: leaving the page, a phone call or an expired sign-in doesn't lose it */
+  const dk="psotek-hw-"+id, fields=()=>[...$("#hf").querySelectorAll("input[id^=q],#wr")];
+  try{ const dr=JSON.parse(localStorage.getItem(dk)||"null"); let used=0;
+    if(dr&&dr.v) fields().forEach(f=>{ const x=dr.v[f.id]; if(typeof x==="string"&&x&&x!==f.value){ f.value=x; used++; } });
+    $("#draftmsg").hidden=!used; }catch(e){}
+  $("#hf").addEventListener("input",e=>{ if(!e.target.matches("input[id^=q],#wr")) return; const v={}; fields().forEach(f=>v[f.id]=f.value); try{ localStorage.setItem(dk,JSON.stringify({v,t:Date.now()})); }catch(err){} });
   if($("#wr")){ const upd=()=>{ const n=words($("#wr").value); $("#wc").textContent=n+" words"+(t.minWords?(n<t.minWords?` · ${t.minWords-n} more to go`:" ✓"):""); }; $("#wr").oninput=upd; upd(); }
   const rec=typeof speakingBox==="function"&&h.kind==="speaking"?speakingBox($("#spk"),t.questions||[]):null;
   $("#hf").onsubmit=async e=>{ e.preventDefault(); $("#err").hidden=true;
     if(t.minWords&&$("#wr")&&$("#wr").value.trim()&&words($("#wr").value)<t.minWords&&!confirm(`Your writing has ${words($("#wr").value)} words; the task asks for ${t.minWords}. Hand it in anyway?`)) return;
-    if(h.hasKey&&!confirm("Hand in now? You'll see the right answers, and you can't change your answers after that.")) return;
+    const blank=h.kind==="speaking"?0:(t.questions||[]).filter((q,i)=>$("#q"+i)&&!$("#q"+i).value.trim()).length;
+    if(h.hasKey&&!confirm((blank?`You haven't answered ${blank} of ${(t.questions||[]).length} questions. `:"")+"Hand in now? You'll see the right answers, and you can't change your answers after that.")) return;
     const fd=new FormData();
     fd.append("answers",JSON.stringify({answers:h.kind==="speaking"?[]:(t.questions||[]).map((q,i)=>$("#q"+i)?$("#q"+i).value:""),writing:$("#wr")?$("#wr").value:""}));
     if($("#file")&&$("#file").files[0]) fd.append("file",$("#file").files[0]);
@@ -1004,7 +1015,7 @@ async function myHomework(id){
       if(rec.count()<rec.total&&!confirm(`You've recorded ${rec.count()} of ${rec.total} answers. Hand in anyway?`)) return;
       rec.append(fd); }
     $("#hs").disabled=true; $("#hs").textContent="Sending…";
-    try{ await apiForm("/my/homework/"+id+"/submit",fd); if(h.hasKey){ myHomework(id); scrollTo(0,0); } else location.hash=""; }
+    try{ await apiForm("/my/homework/"+id+"/submit",fd); try{ localStorage.removeItem(dk); }catch(e){} if(h.hasKey){ myHomework(id); scrollTo(0,0); } else location.hash=""; }
     catch(err){ $("#hs").disabled=false; $("#hs").textContent="Hand in"; $("#err").textContent=err.message; $("#err").hidden=false; } };
 }
 

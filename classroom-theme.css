@@ -1,7 +1,7 @@
 /* Psotek Classroom: the look (warm beige, soft pastel cards, rounded windows).
    Loaded after the page's own styles, so these win. No web fonts and no images except the hedgehog, so it stays fast on phones. */
 :root{
-  --bg:#F6F0E7;--surface:#FFFCF7;--ink:#2B211A;--muted:#7A6B5F;--line:#EADFD1;
+  --bg:#F6F0E7;--surface:#FFFCF7;--ink:#2B211A;--muted:#6A5B4F;--line:#EADFD1;
   --blue:#2B211A;--onp:#FFF8EF;--soft:#F0E6D9;--sun:#F2C36B;--err:#B03E26;--ok:#3B7650;
   --beige:#F1E6D8;--sand:#E8D9C6;
   --rose:#F5D3CC;--peach:#F8DFC3;--lilac:#DED6F3;--mint:#D1EAD9;--sky:#D6E5F2;
@@ -88,6 +88,7 @@ body.is-signin .wrap{max-width:1180px;padding-bottom:calc(32px + env(safe-area-i
 .keyrow{display:flex;gap:8px;background:var(--surface);border-radius:999px;padding:5px;box-shadow:var(--shadow);max-width:400px}
 .keyrow input{border:0;background:transparent;border-radius:999px;padding:10px 14px;font:600 1rem/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;min-width:0}
 .keyrow input:focus{box-shadow:none}
+.keyrow:focus-within{outline:2px solid var(--ink);outline-offset:2px}
 .keyrow button{flex:none;display:inline-flex;align-items:center;gap:8px}
 .kl{margin:0;font-size:.85rem;font-weight:650;color:var(--muted)}
 .fine{font-size:.82rem;color:var(--muted);max-width:44ch;margin:18px 0 0;line-height:1.5}
@@ -119,6 +120,7 @@ body.is-signin .wrap{max-width:1180px;padding-bottom:calc(32px + env(safe-area-i
 .prof-photo .phbtn{position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:center}
 .prof-photo .phbtn label{margin:0;display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:rgba(255,252,247,.92);color:#2B211A;border-radius:999px;padding:8px 14px;font-size:.85rem;font-weight:650;box-shadow:0 4px 14px rgba(0,0,0,.12);backdrop-filter:blur(6px)}
 .prof-photo .phbtn input{position:absolute;width:1px;height:1px;opacity:0}
+.prof-photo .phbtn label:focus-within{outline:2px solid var(--ink);outline-offset:2px}
 .prof-body{min-width:0;display:flex;flex-direction:column}
 .eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
 .prof-name{font-size:clamp(2rem,7vw,3.2rem);line-height:.98;letter-spacing:-.04em;margin:0 0 12px;font-weight:800;overflow-wrap:anywhere}
@@ -275,7 +277,7 @@ body.is-signin .wrap{max-width:1180px;padding-bottom:calc(32px + env(safe-area-i
 .mpill{background:rgba(255,255,255,.55);border-radius:999px;padding:3px 10px;font-size:.74rem;font-weight:700}
 @media (prefers-color-scheme:dark){.mpill{background:rgba(255,255,255,.1)}}
 @media (max-width:1099px){
-  .dash.tside{grid-template-areas:"top" "rest" "side"}
+  .dash.tside,.dash.sside{grid-template-areas:"top" "rest" "side"}
   .dash.tside .sidecard.hello{display:none}
 }
 @media (min-width:1100px){.dash{grid-template-rows:auto 1fr}}
