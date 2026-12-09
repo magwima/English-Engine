@@ -16,6 +16,7 @@ import { verifyGoogle } from "./google.js";
 import { workRoute, removeOldRecordings } from "./classroom-work.js";
 import { questionRoute, inboxReplies } from "./classroom-questions.js";
 import { notifyRoute, makeNotify, sendReminders } from "./classroom-notify.js";
+import { reportRoute } from "./classroom-report.js";
 
 const TEACHER_DAYS = 30, STUDENT_DAYS = 60;
 const KEY_WINDOW = 15 * 60e3, KEY_TRIES = 8;
@@ -170,6 +171,9 @@ async function route(req, env, url, ctx) {
   /* --- questions to the teacher (stage 6): classroom-questions.js checks the role itself --- */
   const q = await questionRoute(x);
   if (q) return q;
+  /* --- progress report (stage 8): teacher only, checked inside --- */
+  const rep = await reportRoute(x);
+  if (rep) return rep;
 
   /* --- teacher only from here on --- */
   if (who.role !== "teacher") return json({ error: "teacher only" }, 403);
