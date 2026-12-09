@@ -21,6 +21,8 @@ import { profileRoute } from "./classroom-profile.js";
 import { statsRoute } from "./classroom-stats.js";
 import { calendarRoute, feedRoute } from "./classroom-calendar.js";
 import { exportRoute } from "./classroom-export.js";
+import { registerRoute } from "./classroom-register.js";
+import { myCourse } from "./classroom-syllabus.js";
 import { parseSlides, classSlides, withoutAnswers, findExercise, exerciseProgress } from "./classroom-slides.js";
 
 const TEACHER_DAYS = 30, STUDENT_DAYS = 60;
@@ -147,7 +149,8 @@ async function route(req, env, url, ctx) {
   if (who.role === "student" && p === "/my/syllabus" && m === "GET") {
     const s = who.student;
     const syl = s.level ? await env.DB.prepare("SELECT y.intro, y.topics, l.code, l.name FROM cl_levels l LEFT JOIN cl_syllabus y ON y.level = l.code WHERE l.code = ?").bind(s.level).first() : null;
-    return json({ level: syl ? { code: syl.code, name: syl.name } : null, intro: syl?.intro || null, topics: syl?.topics ? JSON.parse(syl.topics) : [], seen: !!s.syllabus_seen });
+    return json({ level: syl ? { code: syl.code, name: syl.name } : null, intro: syl?.intro || null, topics: syl?.topics ? JSON.parse(syl.topics) : [], seen: !!s.syllabus_seen,
+      classes: await myCourse(env, s.id) });   // only this student's own course and the classes taught to them
   }
   if (who.role === "student" && p === "/my/syllabus/seen" && m === "POST") {
     if (!who.student.syllabus_seen) await env.DB.prepare("UPDATE cl_students SET syllabus_seen = ? WHERE id = ?").bind(now(), who.student.id).run();
@@ -248,6 +251,9 @@ async function route(req, env, url, ctx) {
   /* --- progress report (stage 8): teacher only, checked inside --- */
   const rep = await reportRoute(x);
   if (rep) return rep;
+  /* --- the register (present, late, absent; homework given and checked) and monthly reviews --- */
+  const rg = await registerRoute(x);
+  if (rg) return rg;
   /* --- the teacher's spreadsheets and backup: teacher only, checked inside --- */
   const ex = await exportRoute(x);
   if (ex) return ex;

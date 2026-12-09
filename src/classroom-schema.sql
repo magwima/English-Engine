@@ -225,3 +225,34 @@ CREATE TABLE IF NOT EXISTS cl_lesson_requests (
 );
 CREATE INDEX IF NOT EXISTS cl_lesson_requests_lesson ON cl_lesson_requests(lesson_id, status);
 CREATE INDEX IF NOT EXISTS cl_lesson_requests_open ON cl_lesson_requests(status, created);
+
+-- The register: one row per student per day the teacher marks (usually a lesson day from cl_lessons).
+-- presence: present, late, absent (no notice), excused (told the teacher in time), or NULL = not marked yet.
+-- hw_given / hw_checked are the teacher's own ticks (homework given in class or on paper; last homework checked together).
+-- Homework given or marked in the Classroom that day counts on its own; it is not copied here.
+CREATE TABLE IF NOT EXISTS cl_register (
+  student_id TEXT NOT NULL REFERENCES cl_students(id),
+  day TEXT NOT NULL,                -- 'YYYY-MM-DD', Polish time
+  lesson_id TEXT,                   -- the calendar lesson it belongs to, if any
+  presence TEXT CHECK (presence IN ('present','late','absent','excused')),
+  hw_given INTEGER NOT NULL DEFAULT 0,
+  hw_checked INTEGER NOT NULL DEFAULT 0,
+  note TEXT,                        -- the teacher's private note for the day: never sent to the student
+  updated INTEGER NOT NULL,
+  PRIMARY KEY (student_id, day)
+);
+CREATE INDEX IF NOT EXISTS cl_register_day ON cl_register(day);
+
+-- The teacher's monthly review of one student. The student sees it only when shared = 1, and never private_note.
+CREATE TABLE IF NOT EXISTS cl_reviews (
+  student_id TEXT NOT NULL REFERENCES cl_students(id),
+  month TEXT NOT NULL,              -- 'YYYY-MM'
+  ratings TEXT NOT NULL DEFAULT '{}', -- JSON: speaking, listening, reading, writing, vocabulary, effort: 1–5
+  went_well TEXT,
+  work_on TEXT,
+  private_note TEXT,
+  shared INTEGER,                   -- when it was shown to the student (NULL = a draft only the teacher sees)
+  created INTEGER NOT NULL,
+  updated INTEGER NOT NULL,
+  PRIMARY KEY (student_id, month)
+);

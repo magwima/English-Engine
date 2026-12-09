@@ -50,7 +50,7 @@ const c=(await call("/classes",{method:"POST",ck:tck,body:{title:"At the shop",l
 const a=await call("/login",{method:"POST",body:{credential:"fake:basia@example.com:B"}});
 const pa=await call("/login",{method:"POST",body:{credential:"fake:pawel@example.com:P"}});
 let r=await call("/notify",{ck:a.ck});
-ok(r.s===200&&r.d.canPush&&r.d.vapidKey&&Object.keys(r.d.types).join()==="assigned,marked,answer,reminder,schedule,lesson"&&r.d.settings.emailStudents===undefined,"student sees her notification settings");
+ok(r.s===200&&r.d.canPush&&r.d.vapidKey&&Object.keys(r.d.types).join()==="assigned,marked,answer,reminder,schedule,lesson,review"&&r.d.settings.emailStudents===undefined,"student sees her notification settings");
 const VAPID=r.d.vapidKey;
 r=await call("/notify",{ck:tck});
 ok(r.d.settings.emailStudents===false&&Object.keys(r.d.types).join()==="submitted,question,lessons,moveRequest","teacher: 'Email students' is off by default");

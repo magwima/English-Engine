@@ -11,7 +11,7 @@ const SITE = "https://psotnyjez.com/classroom";
 import { lessonReminders } from "./classroom-calendar.js";
 export const TYPES = {
   student: { assigned: "New homework", marked: "Homework marked", answer: "Answer to your question", reminder: "Homework due tomorrow",
-    schedule: "Lesson booked, moved or cancelled", lesson: "Lesson tomorrow" },
+    schedule: "Lesson booked, moved or cancelled", lesson: "Lesson tomorrow", review: "Monthly review from your teacher" },
   teacher: { submitted: "Homework handed in", question: "New question from a student", lessons: "Tomorrow's lessons", moveRequest: "A student asks to move a lesson" },
 };
 /* Where phones may send push messages: the browsers' own push services only. */
@@ -111,6 +111,7 @@ async function send(env, who, type, data) {
 }
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt = d => { try { return new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }); } catch { return d; } };
+const monthName = m => { try { return new Date(m + "-15T12:00:00Z").toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }); } catch { return m; } };
 /* Short, plain texts. Only the homework title, never answers, marks or private notes. */
 function message(role, type, d) {
   const t = d.title ? `"${d.title}"` : "your homework";
@@ -124,6 +125,7 @@ function message(role, type, d) {
     schedule: scheduleMsg(d),
     lesson: ["Lesson tomorrow", `${d.count > 1 ? d.count + " lessons tomorrow, the first" : "Your English lesson is tomorrow"} at ${d.time} (Polish time)${d.mode === "in_person" ? ", in person" : ", online"}.`, "/classroom#calendar"],
     moveRequest: [`${d.student || "A student"} asks to move a lesson`, `${d.student || "A student"} asks to move the lesson on ${fmt(d.day)} at ${d.time}. Open the calendar to answer.`, d.lessonId ? `/classroom#lesson/${d.lessonId}` : "/classroom#calendar"],
+    review: ["Your monthly review is ready", `Your teacher wrote your review for ${monthName(d.month)}. Open the Classroom to read it.`, "/classroom#reviews"],
     lessons: [`Tomorrow: ${d.list?.length || 0} lesson${d.list?.length === 1 ? "" : "s"}`, (d.list || []).join(", ") + ".", "/classroom#calendar"],
   }[type];
   const url = SITE.replace(/\/classroom$/, "") + m[2];
