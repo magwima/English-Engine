@@ -317,7 +317,7 @@ function task(v, name) {   // homework: instructions, questions (one per item, _
   return (t.instructions || t.questions.length || t.writing) ? t : null;
 }
 /* The class form. Everything is plain text; lists are arrays. Nothing here is ever sent to an AI. */
-function classFields(b, create) {
+export function classFields(b, create) {
   const f = {};
   if (create || "title" in b) { f.title = text(b.title, 150, "title"); if (!f.title) throw new Bad("title is required"); }
   if (create || "topic" in b) f.topic = text(b.topic, 150, "topic");
@@ -331,7 +331,7 @@ function classFields(b, create) {
       warmup: list(c.warmup, 10, 300, "warm-up question"),
       vocab: rows(c.vocab, 20, ["word", "meaning", "example"], 300, "word"),
       reading: { title: text(c.reading?.title, 150, "reading title"), text: text(c.reading?.text, 8000, "reading") },
-      video: { url: videoUrl(c.video?.url), trueFalse: rows(c.video?.trueFalse, 15, ["statement", "answer"], 300, "true/false"), discussion: list(c.video?.discussion, 10, 300, "video question") },
+      video: { url: videoUrl(c.video?.url), title: text(c.video?.title, 150, "video title"), trueFalse: rows(c.video?.trueFalse, 15, ["statement", "answer"], 300, "true/false"), discussion: list(c.video?.discussion, 10, 300, "video question") },
       speaking: list(c.speaking, 15, 500, "speaking task"),
       phrases: rows(c.phrases, 20, ["phrase", "meaning", "example"], 300, "phrase"),
       wrapup: text(c.wrapup, 1000, "wrap-up"),

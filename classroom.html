@@ -247,7 +247,7 @@ async function studentClass(id){
     ${sec("Warm-up",ul(k.warmup))}
     ${sec("Key vocabulary",k.vocab&&k.vocab.length?`<dl class="vocab">${k.vocab.map(v=>`<dt>${esc(v.word)}${sayBtn(v.word)}</dt><dd>${esc(v.meaning||"")}${v.example?`<br><i>${esc(v.example)}</i>${sayBtn(v.example)}`:""}</dd>`).join("")}</dl>`:"")}
     ${sec(k.reading&&k.reading.title?esc(k.reading.title):"Reading",k.reading&&k.reading.text?`<p style="white-space:pre-wrap">${esc(k.reading.text)}</p>`:"")}
-    ${sec("Video",k.video&&k.video.url?`<p><a class="btn" href="${esc(k.video.url)}" target="_blank" rel="noopener noreferrer">Watch the video</a></p>
+    ${sec("Video",k.video&&k.video.url?`${k.video.title?`<p style="margin-top:0">${esc(k.video.title)}</p>`:""}<p><a class="btn" href="${esc(k.video.url)}" target="_blank" rel="noopener noreferrer">Watch the video</a></p>
       ${k.video.trueFalse&&k.video.trueFalse.length?`<p><b>True or false?</b></p>${ul(k.video.trueFalse.map(t=>t.statement))}`:""}
       ${k.video.discussion&&k.video.discussion.length?`<p><b>Talk about it</b></p>${ul(k.video.discussion)}`:""}`:"")}
     ${sec("Speaking",ul(k.speaking))}
@@ -405,6 +405,7 @@ async function classForm(id,level,forStudent){
     ${inp("rtitle","Reading or case study: title",ct.reading?.title,"","maxlength=150")}
     ${ta("rtext","Reading text",ct.reading?.text,"",8)}
     ${inp("vurl","Video link",ct.video?.url,"https://…",'inputmode="url" autocapitalize="none"')}
+    ${inp("vtitle","Video: title and length",ct.video?.title,"e.g. Matt Walker, Sleep is your superpower (TED, 20 min)","maxlength=150")}
     ${ta("vtf","Video: true or false",uncells(ct.video?.trueFalse,["statement","answer"]),"one per line: statement | T or F",4)}
     ${ta("vdisc","Video: discussion questions",unlines(ct.video?.discussion),"one per line",3)}
     ${ta("speak","Speaking tasks",unlines(ct.speaking),"one per line: debate, argue the opposite, tell your own story…",4)}
@@ -421,7 +422,7 @@ async function classForm(id,level,forStudent){
   $("#cf").onsubmit=async e=>{ e.preventDefault(); $("#err").hidden=true;
     const body={title:v("title"),topic:v("topic"),
       content:{warmup:lines(v("warmup")),vocab:cells(v("vocab"),["word","meaning","example"]),reading:{title:v("rtitle"),text:v("rtext")},
-        video:{url:v("vurl"),trueFalse:cells(v("vtf"),["statement","answer"]),discussion:lines(v("vdisc"))},
+        video:{url:v("vurl"),title:v("vtitle"),trueFalse:cells(v("vtf"),["statement","answer"]),discussion:lines(v("vdisc"))},
         speaking:lines(v("speak")),phrases:cells(v("phr"),["phrase","meaning","example"]),wrapup:v("wrap")},
       shortTask:task("sh"),longTask:task("lo"),speakingTask:{questions:lines(v("spq"))}};
     if(!st) body.level=v("level");
