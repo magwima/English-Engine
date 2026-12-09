@@ -26,6 +26,9 @@
     "TEACHER_EMAIL_SHA256": "ac7628c3f06bda2add24237fe12b47e9ccee8e8daf756620030167fc6678b619",
     // "on" = the daily cron deletes voice recordings and voice notes 6 months after marking (as the privacy notice says). Turned on with the teacher's OK, 9 Dec 2026.
     "DELETE_OLD_RECORDINGS": "on"
+    // Notifications (secrets, set with `npx wrangler secret put NAME`, never written here):
+    // RESEND_API_KEY, MAIL_FROM (e.g. "Psotek Classroom <classroom@psotnyjez.com>"), TEACHER_EMAIL,
+    // VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY. Without them nothing is sent.
   },
   // Pull-request previews (wrangler preview). They use their own empty test database "psotek-preview", never the live one,
   // so nothing done on a preview link touches real student data. No cron runs on previews.
@@ -41,7 +44,8 @@
       { "binding": "FILES", "bucket_name": "psotek-classroom-preview" }
     ]
   },
-  // Once a day: clear old sign-ins. From 3 Dec 2026 it empties the database (all old account data).
-  "triggers": { "crons": ["17 3 * * *"] },
+  // 03:17 UTC daily: clear old sign-ins. From 3 Dec 2026 it empties the database (all old account data).
+  // 16:00 UTC daily: Classroom "homework due tomorrow" reminders (src/worker.js REMINDER_CRON).
+  "triggers": { "crons": ["17 3 * * *", "0 16 * * *"] },
   "observability": { "enabled": false }   // no request logs kept
 }

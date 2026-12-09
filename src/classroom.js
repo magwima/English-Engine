@@ -15,6 +15,7 @@
 import { verifyGoogle } from "./google.js";
 import { workRoute, removeOldRecordings } from "./classroom-work.js";
 import { questionRoute, inboxReplies } from "./classroom-questions.js";
+import { notifyRoute, makeNotify, sendReminders } from "./classroom-notify.js";
 
 const TEACHER_DAYS = 30, STUDENT_DAYS = 60;
 const KEY_WINDOW = 15 * 60e3, KEY_TRIES = 8;
@@ -160,7 +161,10 @@ async function route(req, env, url, ctx) {
   }
 
   /* --- homework, files, inbox (stage 4+): classroom-work.js checks the role itself --- */
-  const x = { req, env, url, ctx, p, m, who, body, json, Bad, text, list, now, randomId, inboxExtra: sid => inboxReplies(env, sid) };
+  const x = { req, env, url, ctx, p, m, who, body, json, Bad, text, list, now, randomId, inboxExtra: sid => inboxReplies(env, sid), notify: makeNotify(env, ctx) };
+  /* --- notification settings and this device's phone notifications (stage 7), both roles --- */
+  const nr = await notifyRoute(x);
+  if (nr) return nr;
   const work = await workRoute(x);
   if (work) return work;
   /* --- questions to the teacher (stage 6): classroom-questions.js checks the role itself --- */
@@ -261,6 +265,9 @@ async function assignCourse(env, studentId, level) {
 }
 
 /* Daily: forget expired sign-ins and old wrong-key records. (No student data is deleted here.) */
+export async function classroomReminders(env, ctx) {   // daily, late afternoon: homework due tomorrow
+  try { await sendReminders(env, ctx); } catch (e) { console.error("reminders", e); }
+}
 export async function classroomCleanup(env) {
   try {
     await env.DB.batch([
