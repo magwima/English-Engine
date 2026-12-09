@@ -21,13 +21,16 @@
     // SHA-256 of the teacher's Google email: that account opens the teacher dashboard.
     "TEACHER_EMAIL_SHA256": "ac7628c3f06bda2add24237fe12b47e9ccee8e8daf756620030167fc6678b619"
   },
-  // Pull-request previews (wrangler preview). They never use the live database: no D1 here yet, so on a preview
-  // the static pages work but /api/class/* answers "server error". No cron runs on previews.
+  // Pull-request previews (wrangler preview). They use their own empty test database "psotek-preview", never the live one,
+  // so nothing done on a preview link touches real student data. No cron runs on previews.
   "previews": {
     "vars": {
       "GOOGLE_CLIENT_ID": "1026571536867-fau75ou0ro0oog5hqj0l7cilnf60f6rp.apps.googleusercontent.com",
       "TEACHER_EMAIL_SHA256": "ac7628c3f06bda2add24237fe12b47e9ccee8e8daf756620030167fc6678b619"
-    }
+    },
+    "d1_databases": [
+      { "binding": "DB", "database_name": "psotek-preview", "database_id": "79b7fa3c-4ae5-4a58-810f-12bc20150809" }
+    ]
   },
   // Once a day: clear old sign-ins. From 3 Dec 2026 it empties the database (all old account data).
   "triggers": { "crons": ["17 3 * * *"] },
