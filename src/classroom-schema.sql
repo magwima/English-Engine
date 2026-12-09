@@ -158,3 +158,13 @@ CREATE TABLE IF NOT EXISTS cl_push_subs (
   created INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS cl_push_subs_who ON cl_push_subs(who);
+
+-- In-class exercises a student has checked (stage 9b: classes as slides). Saved once; after that the answers are shown and it is locked.
+CREATE TABLE IF NOT EXISTS cl_class_answers (
+  taught_id TEXT NOT NULL REFERENCES cl_taught(id),
+  ex_id TEXT NOT NULL,              -- the exercise's id inside the class's slides
+  student_id TEXT NOT NULL REFERENCES cl_students(id),
+  answers TEXT NOT NULL,            -- JSON list, one per item
+  created INTEGER NOT NULL,
+  PRIMARY KEY (taught_id, ex_id)
+);
