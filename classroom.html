@@ -72,6 +72,16 @@ legend{font-weight:800;padding:0 6px}
 button.sm{padding:4px 10px;min-height:36px;min-width:36px}
 a.sm{padding:4px 6px}
 .topics{padding-left:1.4em}
+.next{background:var(--soft);border-radius:12px;padding:10px 12px;margin:4px 0 10px}
+.next b{display:block}
+.taught{display:inline-block;font-size:.82rem;font-weight:700;color:var(--ok);margin-right:8px}
+.taught .link{font-size:.82rem;font-weight:600;padding:0 2px}
+.course .grow>.link{font-size:.88rem;padding:2px 0}
+.date{min-width:62px;font-weight:800;color:var(--blue);font-size:.9rem;line-height:1.2}
+.vocab dt{font-weight:800;margin-top:10px}
+.vocab dd{margin:0 0 4px;color:var(--ink)}
+button.say{background:none;border:0;padding:2px 6px;min-height:0;font-size:1rem;cursor:pointer}
+a.ghostbtn{background:transparent;color:var(--blue)}
 .topics li{margin:8px 0}
 </style>
 </head>
@@ -86,6 +96,13 @@ a.sm{padding:4px 6px}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const app=$("#app");
+const today=()=>{ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const fmtDate=s=>{ const [y,m,d]=String(s).split("-").map(Number); return new Date(y,m-1,d).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}); };
+/* read aloud with the phone's own voice (free, no keys, nothing sent anywhere by this page) */
+const canSpeak="speechSynthesis" in window;
+function say(t){ if(!canSpeak) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang="en-GB"; u.rate=.95; speechSynthesis.speak(u); }
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-say]"); if(b) say(b.dataset.say); });
+const sayBtn=t=>canSpeak&&t?` <button type="button" class="say" data-say="${esc(t)}" aria-label="Read aloud">🔊</button>`:"";
 const api=async(p,o={})=>{ const r=await fetch("/api/class"+p,{credentials:"same-origin",...o,headers:{"x-psotek":"1","content-type":"application/json"}});
   let d={}; try{ d=await r.json(); }catch(e){} if(r.status===401&&p!=="/key-login"&&p!=="/login"){ me=null; signIn(); throw new Error("signed out"); }
   if(!r.ok) throw new Error(d.error||"Something went wrong"); return d; };
@@ -127,6 +144,7 @@ async function studentRoute(){
   const h=location.hash.slice(1);
   if(!syl.seen&&syl.topics.length) return syllabusPage(true);   // first sign-in: the syllabus, with "Got it"
   if(h==="syllabus") return syllabusPage(false);
+  const mc=h.match(/^c\/([\w-]+)$/); if(mc) return studentClass(mc[1]);
   return studentHome(me);
 }
 function syllabusHtml(){
@@ -147,10 +165,30 @@ function syllabusPage(first){
 function studentHome(d){
   const s=d.student;
   app.innerHTML=`<div class="card"><h2 style="margin-top:0">Hello, ${esc(s.name)}!</h2>
-    <p>${d.level?`Your level: <b>${esc(d.level.code)}</b> (${esc(d.level.name)}).`:"Your teacher will choose your level soon."}</p>
+    <p style="margin-bottom:0">${d.level?`Your level: <b>${esc(d.level.code)}</b> (${esc(d.level.name)}).`:"Your teacher will choose your level soon."}</p>
     ${s.status==="paused"?'<p class="small">Your lessons are on a break at the moment.</p>':""}
-    ${syl&&syl.topics.length?'<div class="row"><a class="btn" href="#syllabus">My syllabus</a></div>':""}
-    <p class="small" style="margin-bottom:0">Your classes, homework and messages will appear here.</p></div>`;
+    ${syl&&syl.topics.length?'<div class="row"><a class="btn ghostbtn" href="#syllabus">My syllabus</a></div>':""}</div>
+    <h2>Classes</h2><div id="myc"><p class="small">Loading…</p></div>`;
+  api("/my/classes").then(r=>{ $("#myc").innerHTML=r.classes.length?`<ul class="list">${r.classes.map(c=>`<li><a href="#c/${esc(c.id)}"><span class="date">${esc(fmtDate(c.date))}</span>
+      <span class="grow"><span class="name">${esc(c.title)}</span><span class="small">${esc(c.topic||"")}</span></span></a></li>`).join("")}</ul>`
+      :'<p class="small">Your classes will appear here after each lesson.</p>'; }).catch(e=>{ $("#myc").innerHTML=`<p class="err">${esc(e.message)}</p>`; });
+}
+async function studentClass(id){
+  app.innerHTML='<p class="small">Loading…</p>';
+  let c; try{ c=(await api("/my/classes/"+id)).class; }catch(e){ app.innerHTML=`<p><a href="#">← My page</a></p><p class="err">This class isn't available.</p>`; return; }
+  const k=c.content||{}, sec=(t,b)=>b?`<div class="card"><h2 style="margin-top:0">${t}</h2>${b}</div>`:"";
+  const ul=a=>a&&a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+  app.innerHTML=`<p><a href="#">← My page</a></p>
+    <h2 style="margin-bottom:0">${esc(c.title)}</h2><p class="small" style="margin-top:2px">${esc(fmtDate(c.date))}${c.topic?" · "+esc(c.topic):""}</p>
+    ${sec("Warm-up",ul(k.warmup))}
+    ${sec("Key vocabulary",k.vocab&&k.vocab.length?`<dl class="vocab">${k.vocab.map(v=>`<dt>${esc(v.word)}${sayBtn(v.word)}</dt><dd>${esc(v.meaning||"")}${v.example?`<br><i>${esc(v.example)}</i>${sayBtn(v.example)}`:""}</dd>`).join("")}</dl>`:"")}
+    ${sec(k.reading&&k.reading.title?esc(k.reading.title):"Reading",k.reading&&k.reading.text?`<p style="white-space:pre-wrap">${esc(k.reading.text)}</p>`:"")}
+    ${sec("Video",k.video&&k.video.url?`<p><a class="btn" href="${esc(k.video.url)}" target="_blank" rel="noopener noreferrer">Watch the video</a></p>
+      ${k.video.trueFalse&&k.video.trueFalse.length?`<p><b>True or false?</b></p>${ul(k.video.trueFalse.map(t=>t.statement))}`:""}
+      ${k.video.discussion&&k.video.discussion.length?`<p><b>Talk about it</b></p>${ul(k.video.discussion)}`:""}`:"")}
+    ${sec("Speaking",ul(k.speaking))}
+    ${sec("Useful phrases",k.phrases&&k.phrases.length?`<dl class="vocab">${k.phrases.map(v=>`<dt>${esc(v.phrase)}${sayBtn(v.phrase)}</dt><dd>${esc(v.meaning||"")}${v.example?`<br><i>${esc(v.example)}</i>${sayBtn(v.example)}`:""}</dd>`).join("")}</dl>`:"")}
+    ${sec("Wrap-up",k.wrapup?`<p style="white-space:pre-wrap;margin:0">${esc(k.wrapup)}</p>`:"")}`;
 }
 window.addEventListener("hashchange",()=>{ if(me&&me.role==="student") studentRoute(); });
 
@@ -343,9 +381,14 @@ async function coursePanel(s){
   const box=$("#course"); if(!box) return;
   let items; try{ items=(await api("/students/"+s.id+"/course")).course; }catch(e){ box.innerHTML=`<p class="err">${esc(e.message)}</p>`; return; }
   const draw=dirty=>{
+    const next=items.find(c=>!c.skipped&&!c.taught.length);
     box.innerHTML=`<h2 style="margin-top:0">Course</h2>
+      ${next&&!dirty?`<div class="next"><span class="small">Next class</span><b>${esc(next.title)}</b>
+        <div class="row" style="margin-top:6px"><input type="date" id="tdate" value="${today()}" max="${today()}" aria-label="Date taught" style="max-width:170px"><button type="button" id="tnext">Taught ✓</button></div></div>`:""}
       ${items.length?`<ol class="course">${items.map((c,i)=>`<li class="${c.skipped?"skipped":""}"><span class="grow"><span class="name">${esc(c.title)}</span>
-        <span class="small">${esc([c.extra?"extra class":c.level,c.skipped?"skipped":"",c.archived?"archived":""].filter(Boolean).join(" · "))}</span></span>
+        <span class="small">${esc([c.extra?"extra class":c.level,c.skipped?"skipped":"",c.archived?"archived":""].filter(Boolean).join(" · "))}</span>
+        ${c.taught.map(t=>`<span class="taught">✓ ${esc(fmtDate(t.date))} <button type="button" class="link" data-undo="${esc(t.id)}" aria-label="Undo taught on ${esc(fmtDate(t.date))}">undo</button></span>`).join("")}
+        ${dirty?"":`<button type="button" class="link" data-tk="${i}">Mark taught…</button>`}</span>
         <button type="button" class="ghost sm" data-up="${i}" ${i?"":"disabled"} aria-label="Move up">↑</button><button type="button" class="ghost sm" data-dn="${i}" ${i<items.length-1?"":"disabled"} aria-label="Move down">↓</button>
         <button type="button" class="ghost sm" data-sk="${i}">${c.skipped?"Use":"Skip"}</button> <a class="sm" href="#class/${esc(c.id)}">Edit</a></li>`).join("")}</ol>`
         :`<p class="small">${s.level?`No ${esc(s.level)} classes in the library yet.`:"Choose a level first."}</p>`}
@@ -356,6 +399,13 @@ async function coursePanel(s){
     box.querySelectorAll("[data-dn]").forEach(b=>b.onclick=()=>mv(+b.dataset.dn,+b.dataset.dn+1));
     box.querySelectorAll("[data-sk]").forEach(b=>b.onclick=()=>{ const c=items[+b.dataset.sk]; c.skipped=!c.skipped; draw(true); });
     $("#cextra").onclick=()=>location.hash="extra/"+s.id;
+    const mark=async(c,date)=>{ try{ await api("/students/"+s.id+"/taught",{method:"POST",body:JSON.stringify({classId:c.id,date})}); items=(await api("/students/"+s.id+"/course")).course; draw(false); $("#cmsg").textContent=`Marked "${c.title}" as taught on ${fmtDate(date)}. ${s.name} can see it now.`; }catch(e){ $("#cmsg").textContent=e.message; } };
+    if($("#tnext")) $("#tnext").onclick=()=>mark(next,$("#tdate").value);
+    box.querySelectorAll("[data-tk]").forEach(b=>b.onclick=()=>{ const c=items[+b.dataset.tk];
+      b.outerHTML=`<span class="row" style="margin-top:4px"><input type="date" value="${today()}" max="${today()}" aria-label="Date taught" style="max-width:170px"><button type="button" class="sm">Save</button></span>`;
+      const w=box.querySelectorAll("li")[+b.dataset.tk].querySelector(".row"); w.querySelector("button").onclick=()=>mark(c,w.querySelector("input").value); });
+    box.querySelectorAll("[data-undo]").forEach(b=>b.onclick=async()=>{ if(!confirm("Remove this date? The class disappears from the student's Classes list. The class itself stays in the library.")) return;
+      try{ await api("/taught/"+b.dataset.undo,{method:"DELETE"}); items=(await api("/students/"+s.id+"/course")).course; draw(false); }catch(e){ $("#cmsg").textContent=e.message; } });
     if($("#csync")) $("#csync").onclick=async()=>{ try{ const d=await api("/students/"+s.id+"/course/sync",{method:"POST",body:"{}"}); items=d.course; draw(false); $("#cmsg").textContent=d.added?`Added ${d.added}.`:"Nothing new to add."; }catch(e){ $("#cmsg").textContent=e.message; } };
     if($("#csave")) $("#csave").onclick=async()=>{ try{ items=(await api("/students/"+s.id+"/course",{method:"PUT",body:JSON.stringify({items:items.map(c=>({id:c.id,skipped:c.skipped}))})})).course; draw(false); $("#cmsg").textContent="Saved."; }catch(e){ $("#cmsg").textContent=e.message; } };
   };
