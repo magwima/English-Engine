@@ -311,6 +311,14 @@ function task(v, name) {   // homework: instructions, questions (one per item, _
   if (typeof v !== "object" || Array.isArray(v)) throw new Bad(name + ": not right");
   const t = { instructions: text(v.instructions, 2000, name + " instructions"), questions: list(v.questions, 30, 500, name + " question"),
     writing: text(v.writing, 1000, name + " writing task"), minWords: null };
+  /* answer key: one per question, same order; "" = no fixed answer; "a / b" = either is right. Students see it only after handing in. */
+  if (v.answers !== undefined && v.answers !== null) {
+    if (!Array.isArray(v.answers)) throw new Bad(name + " answers: not a list");
+    if (v.answers.length > 30) throw new Bad(name + " answers: too many (max 30)");
+    const a = v.answers.slice(0, t.questions.length).map((x, i) => text(x ?? "", 300, name + " answer " + (i + 1)) || "");
+    while (a.length && !a[a.length - 1]) a.pop();
+    if (a.length) t.answers = a;
+  }
   if (v.minWords !== undefined && v.minWords !== null && v.minWords !== "") {
     const n = Number(v.minWords); if (!Number.isInteger(n) || n < 1 || n > 2000) throw new Bad(name + ": word count 1–2000"); t.minWords = n;
   }
