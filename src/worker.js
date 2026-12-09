@@ -18,7 +18,7 @@ export default {
     if (url.hostname === "www.psotnyjez.com") return Response.redirect("https://psotnyjez.com" + url.pathname + url.search, 301);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(req);
     if (url.pathname.startsWith("/api/class/")) {   // Psotek Classroom (src/classroom.js): not affected by the old-account shutdown
-      try { return await classroomApi(req, env, url); }
+      try { return await classroomApi(req, env, url, ctx); }
       catch (e) { console.error(e); return json({ error: "server" }, 500); }
     }
     if (now() >= OLD_DATA_UNTIL) return json({ error: "gone" }, 410);
