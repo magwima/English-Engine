@@ -57,6 +57,7 @@ for (const L of levels) {
     se.forEach(e => fail(where, "slides: " + e));
     if (slides.length < 10) fail(where, `only ${slides.length} slides`);
     if (!slides[0]?.dark) fail(where, "the first slide should be dark (style: dark)");
+    slides.forEach(s => s.blocks.forEach(b => { if (b.t === "table" && new Set(b.rows.map(r => r.length)).size > 1) fail(where, `slide "${s.title}": table rows have different numbers of cells`); }));
     const kick = k => slides.some(s => new RegExp(k, "i").test(s.kicker));
     for (const k of ["TODAY", "WARM-UP", "NEW WORDS", "GRAMMAR", "READING", "SPEAKING", "WRAP-UP"]) if (!kick(k)) fail(where, `needs a ${k} slide`);
     const exs = slides.flatMap(s => s.blocks.filter(b => b.t === "ex"));

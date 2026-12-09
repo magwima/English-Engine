@@ -967,3 +967,470 @@ In 60 seconds: describe your ideal neighbourhood. Use at least two participle cl
   longTask: { instructions: "Use at least five participle clauses and six expressions from the class.", writing: "Write a proposal to your city council: one change that would make your city better to live in. Describe the problem, your solution, the benefits and the possible objections.", minWords: 220 },
   speakingTask: { questions: ["Describe how the area where you live has changed in recent years. Is it better or worse?", "Would you support making your city centre car-free? Give reasons for and against."] },
 },
+/* ---------------------------------------------------------------- 9 */
+{
+  title: "The attention economy",
+  topic: "Media, platforms and persuasion · reporting verbs and their patterns",
+  slidesText: `=== The attention economy
+style: dark
+sub: Experts warn that our attention is being sold. Platforms deny manipulating us. Who's right? Media, tech — and reporting exactly what people said.
+
+=== TODAY | By the end of this class, you can…
+1) use reporting verbs with the right pattern: urge someone to…, deny -ing, accuse someone of…
+2) talk about media, technology and attention
+3) summarise and evaluate an argument
+4) discuss your own digital habits honestly
+
+=== WARM-UP | Let's talk
+- How many hours a day do you spend looking at a screen?
+- What's the first thing you do in the morning? And the last thing at night?
+- Have you ever tried a "digital detox"? How did it go?
+
+=== NEW WORDS · 1 OF 2 | Media and attention
+| Expression | Meaning | Example
+|---|
+| attention span | how long you can concentrate | Our attention spans are said to be getting shorter.
+| clickbait | headlines designed only to get clicks | I'm tired of clickbait — the articles never deliver.
+| doomscrolling | endlessly reading bad news online | I spent an hour doomscrolling before bed.
+| an echo chamber | a space where you only hear opinions like yours | Social media can become an echo chamber.
+| go viral | spread very quickly online | Her post went viral overnight.
+| the algorithm | the system deciding what you see | The algorithm seems to know me better than I do.
+| be hooked on | be addicted to | My teenage son is hooked on short videos.
+| switch off | stop paying attention / relax | I find it hard to switch off from work emails.
+
+=== NEW WORDS · 2 OF 2 | Business models
+| Expression | Example
+|---|
+| ad revenue | The platform makes most of its money from ad revenue.
+| user engagement | The aim is to maximise user engagement.
+| a subscription model | Newspapers are moving to a subscription model.
+| targeted ads | Targeted ads use your browsing history.
+| screen time | Parents want tools to limit screen time.
+
+=== EXERCISE 1 | Media vocabulary
+? Choose the best word or phrase.
+1. "You won't BELIEVE what happened next!" is a typical [clickbait/echo chamber] headline. = clickbait
+2. I only follow people who agree with me — I live in an [echo chamber/attention span]. = echo chamber
+3. After the earthquake, I spent hours [doomscrolling/going viral]. = doomscrolling
+4. The video of the dancing grandmother [went viral/switched off] in two days. = went viral
+5. Platforms earn money from [ad revenue/screen time]. = ad revenue
+6. On holiday I find it hard to [switch off/be hooked on] completely. = switch off
+
+=== GRAMMAR · REPORTING VERBS | Pattern matters
+| Pattern | Verbs | Example
+|---|
+| verb + to-infinitive | agree, refuse, offer, promise, threaten, claim | The company refused to comment.
+| verb + object + to-infinitive | urge, warn, advise, encourage, persuade, remind | Experts urged parents to limit screen time.
+| verb + -ing | deny, admit, suggest, recommend | The CEO denied misleading investors.
+| verb + preposition + -ing | apologise for, insist on, object to | She apologised for being late.
+| verb + object + preposition + -ing | accuse someone of, blame someone for, congratulate someone on | Critics accused the platform of spreading lies.
+| verb + that | admit, claim, explain, insist, point out | He pointed out that the data was old.
+> suggest + -ing or that: She suggested taking a break / that we take a break. (not: suggested us to take)
+
+=== EXERCISE 2 | Choose the pattern
+? Choose the correct form.
+1. The minister denied [taking/to take] the money. = taking
+2. Doctors urge parents [to limit/limiting] their children's screen time. = to limit
+3. The journalist accused the company [of hiding/to hide] the data. = of hiding
+4. She suggested [that we take/us to take] a break. = that we take
+5. The firm refused [to comment/commenting] on the report. = to comment
+6. He apologised [for deleting/to delete] the file. = for deleting
+
+=== READING | Who is the product?
+> There is a saying in the technology industry: "If you're not paying for the product, you are the product." Free apps and platforms, critics argue, make their money not by serving users but by selling their attention to advertisers. The longer we scroll, the more ads we see — and the more data is collected about us.
+> Former employees of large tech companies have accused their ex-employers of designing products to be deliberately addictive. Features such as infinite scrolling, autoplay and unpredictable notifications, they claim, borrow techniques from gambling machines: the uncertainty of what comes next keeps us pulling the lever. One former designer admitted having helped to build features that he would not let his own children use.
+> The companies tend to deny deliberately exploiting their users. They point out that they have introduced tools to track screen time, reminders to take a break and options to turn off notifications. They also insist that people find real value in staying connected with friends, discovering new ideas and building businesses online — all of which is true.
+> Researchers, meanwhile, warn us not to oversimplify. The evidence on whether screens damage attention spans or mental health is mixed, and often depends on what people are doing rather than how long they do it. Video-calling a grandparent is not the same as doomscrolling at 2 a.m. Several experts have recommended focusing less on the number of hours and more on a simple question: after using an app, do you feel better or worse?
+
+=== READING · CHECK | True, false or not given?
+? Read the article. Choose the right answer.
+1. Critics say free platforms sell users' attention to advertisers. [True/False/Not given] = True
+2. A former designer admitted building features he wouldn't let his children use. [True/False/Not given] = True
+3. The companies admit that they deliberately exploit users. [True/False/Not given] = False
+4. The evidence on screens and mental health is clear. [True/False/Not given] = False
+5. Most users have turned off their notifications. [True/False/Not given] = Not given
+6. Experts recommend thinking about how an app makes you feel. [True/False/Not given] = True
+
+=== READING · DISCUSS | Your answers
+? Answer in your own words. Then compare with the model answer.
+1. Explain the saying "If you're not paying for the product, you are the product." = Free services make money by selling users' attention and data to advertisers, so the users themselves are what is being sold.
+2. How are some app features similar to gambling machines? = They create uncertainty about what comes next, like a slot machine, which makes people keep scrolling or checking.
+3. Why do researchers warn against oversimplifying? = Because the effect of screens depends on what people do with them, not just how long, and the evidence is mixed.
+4. After using your most-used app, do you usually feel better or worse? Why? = Open answer: for example, better after messaging friends, worse after scrolling the news late at night.
+
+=== EXERCISE 3 | Report it
+? Complete the reported version with the right verb pattern.
+1. "I didn't share your data." — The company denied ___ our data. = sharing
+2. "You should delete the app." — My friend advised me ___ the app. = to delete
+3. "You spread false information!" — They accused him ___ false information. = of spreading
+4. "Sorry I didn't reply sooner." — She apologised ___ sooner. = for not replying
+5. "We won't pay the fine." — The platform refused ___ the fine. = to pay
+
+=== SPEAKING · PRESS CONFERENCE | Report back
+Half the group are tech CEOs, half are journalists. The journalists ask tough questions; the CEOs answer. Afterwards, each journalist reports what was said using at least four reporting verbs.
+
+=== SPEAKING · DEBATE AND STORIES | Over to you
+- Debate: "Social media should be banned for children under 16." Half agree, half disagree.
+- Argue the opposite: defend the algorithm — what good does it do?
+- Tell your own story: a time you were hooked on an app, a game or a series. How did you stop?
+
+=== WRAP-UP | 60 seconds
+In 60 seconds: report a recent argument or discussion you had, using at least four different reporting verbs.`,
+  shortTask: { instructions: "Complete each sentence with the right form of the verb in brackets, or a word from the class.",
+    questions: ["He denied ___ the confidential report. (leak)", "The doctor urged me ___ more exercise. (take)", "They accused the company of ___ customers. (mislead)", "She suggested ___ the meeting until Monday. (postpone)", "The CEO refused ___ the journalists' questions. (answer)", "Her video went ___ and got two million views.", "I only follow people like me — it's a real echo ___.", "Before bed I spend too long ___ the news. (scroll)"],
+    answers: ["leaking", "to take", "misleading", "postponing", "to answer", "viral", "chamber", "scrolling / doomscrolling"] },
+  longTask: { instructions: "Use at least six different reporting verbs with the correct patterns, and five expressions from the class.", writing: "Write a balanced article: \"Are tech platforms responsible for our screen addiction?\" Report the views of critics, companies and researchers, then give your own conclusion.", minWords: 220 },
+  speakingTask: { questions: ["Summarise a debate you've read or heard recently. Use reporting verbs like claim, deny, urge and point out.", "Describe your relationship with your phone. What would you like to change?"] },
+},
+/* ---------------------------------------------------------------- 10 */
+{
+  title: "Risk and reward",
+  topic: "Entrepreneurship, investing and calculated risk · alternatives to if",
+  slidesText: `=== Risk and reward
+style: dark
+sub: Provided that the market grows, we'll double our revenue. Supposing it doesn't? Talking about risk, money and big decisions.
+
+=== TODAY | By the end of this class, you can…
+1) use alternatives to if: provided that, as long as, unless, supposing, otherwise, but for
+2) talk about business, investment and risk
+3) evaluate a business idea and its risks
+4) argue for or against a risky decision
+
+=== WARM-UP | Let's talk
+- Would you describe yourself as a risk-taker?
+- Have you ever thought about starting your own business?
+- What's the riskiest decision you've ever made?
+
+=== NEW WORDS · 1 OF 2 | Risk and business
+| Expression | Meaning | Example
+|---|
+| a calculated risk | a risk taken after careful thought | Opening a second shop was a calculated risk.
+| a start-up | a new, small company | She left her job to launch a start-up.
+| break even | make neither profit nor loss | We expect to break even in the second year.
+| go bust / go under | fail financially | Half of new restaurants go bust in two years.
+| venture capital | money invested in new companies | They raised two million in venture capital.
+| a safe bet | something likely to succeed | Property used to be seen as a safe bet.
+| hedge your bets | reduce risk by having several options | I'm hedging my bets — I've applied to five companies.
+| pay off | be successful in the end | All those late nights finally paid off.
+
+=== NEW WORDS · 2 OF 2 | Money talk
+| Expression | Example
+|---|
+| a return on investment (ROI) | The ROI on the new software is excellent.
+| cash flow | Many small firms fail because of cash-flow problems.
+| a cushion / a safety net | Have six months' salary as a safety net.
+| cut your losses | It's time to cut our losses and close the branch.
+| the stakes are high | With so many jobs involved, the stakes are high.
+
+=== EXERCISE 1 | Risk vocabulary
+? Choose the best word or phrase.
+1. The investment was risky, but it [paid off/went bust] — we tripled our money. = paid off
+2. We're not making a profit yet, but we should [break even/go under] by June. = break even
+3. Don't put all your savings in one company. [Hedge your bets/Break even]. = Hedge your bets
+4. The project kept losing money, so we decided to [cut our losses/pay off]. = cut our losses
+5. Many small businesses fail because of poor [cash flow/safe bet]. = cash flow
+6. Hiring her wasn't a gamble — it was a [calculated risk/venture capital]. = calculated risk
+
+=== GRAMMAR · ALTERNATIVES TO IF | Precise conditions
+| Expression | Meaning | Example
+|---|
+| provided / providing (that), as long as | only if (a strong condition) | You can invest, provided that you understand the risks.
+| unless | if … not | We'll go bust unless sales improve.
+| supposing / suppose, what if | imagine that | Supposing the bank says no, what's plan B?
+| otherwise | if not (this), then | We need funding; otherwise we'll have to close.
+| in case | as a precaution | Keep some cash in case the card doesn't work.
+| but for / if it weren't for / if it hadn't been for | without | But for her loan, we would have closed.
+| should + subject (formal inversion) | if, by chance | Should you need more information, please call.
+> unless is not used for "if not" when the condition is impossible or a regret: If I hadn't met her… (not: Unless I had met her…).
+> in case ≠ if: Take an umbrella in case it rains (before, as a precaution) vs Take an umbrella if it rains.
+
+=== EXERCISE 2 | Choose the right expression
+? Choose the best option.
+1. We'll invest, [provided that/unless] the numbers look good. = provided that
+2. [Unless/Provided] we cut costs, we'll be in trouble by spring. = Unless
+3. [Supposing/Otherwise] the investors pull out — what then? = Supposing
+4. Bring your laptop [in case/unless] the projector doesn't work. = in case
+5. We need a new supplier; [otherwise/as long as] production will stop. = otherwise
+6. [But for/Unless] my parents' help, I couldn't have started the business. = But for
+
+=== READING | The myth of the reckless founder
+> Popular culture loves the image of the entrepreneur as a gambler: the college dropout who bets everything on a crazy idea and wins. The reality, according to a number of studies, is rather less dramatic. Many successful founders turn out to have been surprisingly cautious.
+> In one well-known study of people who started businesses, those who kept their day jobs while launching their companies were significantly less likely to fail than those who quit to go full-time. Far from being a sign of weak commitment, hedging their bets seems to have given them the time and security to make better decisions. Some of the most famous companies of recent decades were started as side projects.
+> That's not to say that successful entrepreneurs avoid risk. Rather, they tend to separate risks into those they can control and those they can't, and to take big risks in one area only provided that they can limit them elsewhere. A founder might take a huge gamble on an untested product, for example, while keeping costs extremely low and living on savings.
+> Psychologists also point out the role of "survivorship bias". We hear endless stories about the dropout who became a billionaire; we rarely hear about the thousands who made the same bet and lost everything. Supposing you only studied lottery winners, you might conclude that buying tickets was an excellent investment.
+> The lesson? Risk-taking matters, but so does knowing exactly how much you can afford to lose.
+
+=== READING · CHECK | True, false or not given?
+? Read the article. Choose the right answer.
+1. Studies show most successful founders were reckless gamblers. [True/False/Not given] = False
+2. Founders who kept their day jobs were less likely to fail. [True/False/Not given] = True
+3. Keeping a day job is a sign of weak commitment, according to the article. [True/False/Not given] = False
+4. Successful entrepreneurs often limit risk in one area to take risks in another. [True/False/Not given] = True
+5. Most famous companies were started by college dropouts. [True/False/Not given] = Not given
+6. Survivorship bias means we mostly hear about the winners. [True/False/Not given] = True
+
+=== READING · DISCUSS | Your answers
+? Answer in your own words. Then compare with the model answer.
+1. Why might keeping a day job help a new business? = It gives the founder money and security, so they don't make desperate decisions and can take time to test the idea.
+2. Explain "survivorship bias" with your own example. = We only notice the success stories, not the failures; for example, we hear about the band that became famous but not the thousands that didn't.
+3. What does the lottery example show? = That if you only look at the winners, you get a completely wrong idea of the real risk.
+4. Would you rather start a business on the side or go all in? Why? = Open answer: for example, on the side, because I have a mortgage and need a stable income.
+
+=== EXERCISE 3 | Rewrite the condition
+? Complete the second sentence so it means the same.
+1. If we don't get funding, we'll close. — ___ we get funding, we'll close. = Unless
+2. You can borrow the car, but only if you return it by six. — You can borrow the car ___ you return it by six. = provided that / providing / as long as
+3. Without her advice, I would have lost everything. — ___ her advice, I would have lost everything. = But for
+4. If you need any help, please contact me. (formal) — ___ you need any help, please contact me. = Should
+5. Save some money. If you don't, you'll have no safety net. — Save some money; ___ you'll have no safety net. = otherwise
+
+=== SPEAKING · DRAGONS' DEN | Pitch or invest?
+Half the group pitch a business idea (2 minutes); the others are investors. Investors ask "Supposing…?" and "What if…?" questions and set conditions: "We'll invest, provided that…". Who gets the money?
+
+=== SPEAKING · DEBATE AND STORIES | Over to you
+- Debate: "Young people should take big risks — they have less to lose." Half agree, half disagree.
+- Argue the opposite: if you're cautious, defend going all in (and vice versa).
+- Tell your own story: a risk you took that paid off — or didn't.
+
+=== WRAP-UP | 60 seconds
+In 60 seconds: describe a risky decision you're considering. Use provided that, unless, supposing and otherwise.`,
+  shortTask: { instructions: "Complete each sentence with one word or expression from the class.",
+    questions: ["We won't make a profit ___ we reduce our costs.", "___ the deal falls through — do we have a plan B?", "Take some cash in ___ the restaurant doesn't take cards.", "You can work from home, ___ long as you answer your phone.", "___ you require further details, please let us know. (formal)", "We expect to break ___ next year.", "After six bad months, they decided to cut their ___.", "All those years of hard work finally paid ___."],
+    answers: ["unless", "Supposing / Suppose", "case", "as", "Should", "even", "losses", "off"] },
+  longTask: { instructions: "Use at least six alternatives to if and six expressions from the class.", writing: "Write a short business proposal for an investor: describe a business idea, the main risks, and the conditions under which it will succeed. Be honest about what could go wrong.", minWords: 220 },
+  speakingTask: { questions: ["Describe the biggest risk you have taken in your life or career. Did it pay off?", "Would you invest your savings in a friend's start-up? Under what conditions?"] },
+},
+/* ---------------------------------------------------------------- 11 */
+{
+  title: "Ethical dilemmas at work",
+  topic: "Grey areas and whistle-blowing · criticising the past with modal perfects",
+  slidesText: `=== Ethical dilemmas at work
+style: dark
+sub: You should have reported it. He needn't have lied. What would you have done? Right, wrong — and the grey areas in between.
+
+=== TODAY | By the end of this class, you can…
+1) criticise past actions: should have, ought to have, shouldn't have
+2) talk about unnecessary past actions: needn't have vs didn't need to
+3) use vocabulary for ethics and integrity at work
+4) discuss difficult dilemmas and defend your view
+
+=== WARM-UP | Let's talk
+- Is it ever OK to lie at work?
+- Have you ever seen something at work that you thought was wrong? What did you do?
+- Is taking a pen home from the office stealing?
+
+=== NEW WORDS · 1 OF 2 | Ethics at work
+| Expression | Meaning | Example
+|---|
+| a grey area | a situation that isn't clearly right or wrong | Using company data for research is a grey area.
+| blow the whistle (on) | report wrongdoing inside an organisation | She blew the whistle on the fraud.
+| a conflict of interest | when personal interests affect professional decisions | Hiring your cousin creates a conflict of interest.
+| turn a blind eye (to) | ignore something you know is wrong | Managers turned a blind eye to the bullying.
+| cut corners | do something cheaply or carelessly | They cut corners on safety to save money.
+| bend the rules | break rules slightly, usually for a good reason | Can we bend the rules just this once?
+| integrity | being honest and having strong principles | He's a man of real integrity.
+| cover up | hide a mistake or crime | The company tried to cover up the leak.
+
+=== NEW WORDS · 2 OF 2 | Consequences
+| Expression | Example
+|---|
+| face the consequences | If you break the law, you face the consequences.
+| a slap on the wrist (a very light punishment) | He only got a slap on the wrist.
+| lose face | His public apology helped him avoid losing face.
+| be held accountable | Directors must be held accountable.
+| a clear conscience | I left the company with a clear conscience.
+
+=== EXERCISE 1 | Ethics vocabulary
+? Choose the best word or phrase.
+1. An engineer [blew the whistle/cut corners] on the unsafe design. = blew the whistle
+2. The manager knew about the problem but [turned a blind eye/held accountable]. = turned a blind eye
+3. Judging your own partner's work is a clear [conflict of interest/grey area]. = conflict of interest
+4. The builders [cut corners/bent the rules] and used cheaper materials — now the roof leaks. = cut corners
+5. He only got [a slap on the wrist/a clear conscience] for stealing millions. = a slap on the wrist
+6. The firm tried to [cover up/blow the whistle] the data breach for months. = cover up
+
+=== GRAMMAR · MODAL PERFECTS | Criticising and judging the past
+| Structure | Meaning | Example
+|---|
+| should / ought to have + pp | it was the right thing, but you didn't do it | You should have told your manager.
+| shouldn't have + pp | it was wrong, but you did it | He shouldn't have signed without reading.
+| needn't have + pp | you did it, but it wasn't necessary | You needn't have bought wine — we had plenty.
+| didn't need to + infinitive | it wasn't necessary (usually you didn't do it) | I didn't need to go in, so I worked from home.
+| could have + pp | a possible action you didn't take | You could have asked for help.
+| would have + pp | what you imagine you'd have done | In your place, I would have resigned.
+
+=== EXERCISE 2 | Choose the modal
+? Choose the correct form.
+1. She knew about the fraud. She [should have reported/needn't have reported] it. = should have reported
+2. I [needn't have printed/shouldn't have printed] the slides — the client had a copy already. = needn't have printed
+3. He [shouldn't have shared/should have shared] the client's data on social media. = shouldn't have shared
+4. It was a holiday, so I [didn't need to/needn't have] set an alarm. I slept until ten. = didn't need to
+5. You [could have warned/should warn] me about the inspection! = could have warned
+6. In her position, I [would have resigned/should resign] immediately. = would have resigned
+
+=== READING | Three dilemmas
+> Dilemma 1: The generous client. Marta, a buyer for a supermarket chain, receives an expensive watch from a supplier "as a thank-you for our long partnership". The company has a rule that gifts worth more than fifty euros must be declared. Marta is sure it won't affect her decisions, and declaring it would embarrass the supplier, whom she likes. She keeps it and says nothing.
+> Dilemma 2: The friend's mistake. Tomasz discovers that a close colleague — and friend — has made an error in a financial report that slightly overstates the department's results. The error is small and probably won't be noticed. Reporting it would almost certainly cost his friend her bonus. Tomasz tells her privately, but she refuses to correct it. He decides not to take it further.
+> Dilemma 3: The safety test. An engineer, Daniel, is under pressure to approve a product before a big launch. One safety test has given borderline results. His manager says repeating the test would delay the launch by a month and cost the company a major contract. "It passed — just," the manager says. "Sign it." Daniel signs.
+> None of these people are villains. Each made a decision under pressure, with conflicting loyalties. That is precisely what makes ethical problems at work so difficult: they rarely look like crimes at the time. They look like small favours, loyalty to a friend, a reasonable compromise. It is often only afterwards — sometimes years afterwards — that people ask what they should have done.
+
+=== READING · CHECK | True, false or not given?
+? Read the dilemmas. Choose the right answer.
+1. Marta's company allows all gifts from suppliers. [True/False/Not given] = False
+2. Marta declared the watch. [True/False/Not given] = False
+3. Tomasz spoke to his friend about the error. [True/False/Not given] = True
+4. Tomasz's friend corrected the report. [True/False/Not given] = False
+5. The product in Dilemma 3 later caused an accident. [True/False/Not given] = Not given
+6. The writer describes all three people as villains. [True/False/Not given] = False
+
+=== READING · DISCUSS | Your answers
+? Answer in your own words. Then compare with the model answer.
+1. What should Marta have done, in your opinion? = Open answer: for example, she should have declared the watch, or politely returned it, as the company rule requires.
+2. Was Tomasz right not to take it further? What could he have done? = Open answer: for example, he could have reported it to his manager or insisted that his friend correct it first.
+3. What makes Dilemma 3 more serious than the other two? = Because people's safety could be at risk, not just money or rules.
+4. Why do ethical problems "rarely look like crimes at the time"? = Because they appear as small favours, loyalty or reasonable compromises, so people don't see them as serious until later.
+
+=== EXERCISE 3 | Judge the past
+? Complete the sentence with a modal perfect.
+1. It was wrong of him to read her emails. — He ___ her emails. = shouldn't have read
+2. It was a mistake not to check the figures. — We ___ the figures. = should have checked / ought to have checked
+3. I took a taxi, but the office was only five minutes away. — I ___ a taxi. = needn't have taken
+4. Why didn't you ask me? I was free! — You ___ me. = could have asked
+5. In his place, I'd have refused to sign. — In his place, I ___ to sign. = would have refused
+
+=== SPEAKING · ETHICS PANEL | What would you have done?
+In groups, take one dilemma each. Decide: what should the person have done? What would you have done? Then present your verdict to the class, using modal perfects.
+
+=== SPEAKING · DEBATE AND STORIES | Over to you
+- Debate: "Whistle-blowers are heroes, not traitors." Half agree, half disagree.
+- Argue the opposite: defend Daniel's decision to sign.
+- Tell your own story: a time you had to choose between loyalty and honesty.
+
+=== WRAP-UP | 60 seconds
+In 60 seconds: one thing you should have done differently this year, one thing you needn't have worried about, and one thing you could have done better.`,
+  shortTask: { instructions: "Complete each sentence with a modal perfect (should have / shouldn't have / needn't have / could have + past participle) or a word from the class.",
+    questions: ["You ___ me — I would have helped! (tell)", "I ___ so much food; only half the guests came. (cook)", "He ___ the contract without reading it. (sign)", "They ___ the safety rules. Someone could have died. (follow)", "She blew the ___ on the illegal payments.", "The manager turned a blind ___ to the problem.", "Accepting gifts from suppliers can create a conflict of ___.", "To save money, the builders cut ___."],
+    answers: ["could have told / should have told", "needn't have cooked", "shouldn't have signed", "should have followed", "whistle", "eye", "interest", "corners"] },
+  longTask: { instructions: "Use at least five modal perfects and six expressions from the class.", writing: "Choose one of the three dilemmas from the class. Write an essay: what should the person have done, what are the arguments on both sides, and what would you have done?", minWords: 220 },
+  speakingTask: { questions: ["Describe a difficult decision someone made at your workplace (no names). What should they have done?", "Is it ever acceptable to bend the rules at work? Give an example."] },
+},
+/* ---------------------------------------------------------------- 12 */
+{
+  title: "Language, identity and you",
+  topic: "How language shapes how we think and how others see us · nominalisation and formal register · course review",
+  slidesText: `=== Language, identity and you
+style: dark
+sub: Do you feel like a different person in English? How language shapes identity — and how to sound truly professional in writing.
+
+=== TODAY | By the end of this class, you can…
+1) use nominalisation to write in a formal, academic or professional style
+2) switch register: from conversational to formal and back
+3) discuss language, accents and identity
+4) review the key structures of the C1 course
+
+=== WARM-UP | Let's talk
+- Do you feel like a different person when you speak English?
+- What do people assume about you from your accent?
+- Which words in your language have no good translation in English?
+
+=== NEW WORDS · 1 OF 2 | Language and identity
+| Expression | Meaning | Example
+|---|
+| a native-like accent | sounding like a native speaker | A native-like accent isn't necessary for success.
+| code-switch | change between languages or styles | Bilingual families code-switch all the time.
+| lingua franca | a common language between people with different first languages | English is the lingua franca of business.
+| be lost in translation | lose meaning when translated | The joke got lost in translation.
+| a mother tongue | your first language | Her mother tongue is Romanian.
+| sense of self | your feeling of who you are | Moving abroad changed my sense of self.
+| fit in / stand out | be accepted / be noticeable | I wanted to fit in, so I changed my accent.
+| articulate | able to express ideas clearly | She's very articulate in three languages.
+
+=== NEW WORDS · 2 OF 2 | Register
+| Conversational | Formal
+|---|
+| find out | discover / ascertain
+| get better | improve
+| put off | postpone
+| look into | investigate
+| come up with | devise / propose
+| a lot of | a considerable amount of / numerous
+| because of | owing to / due to
+
+=== EXERCISE 1 | Formal or conversational?
+? Choose the more formal option for a report.
+1. We need to [look into/investigate] the causes of the delay. = investigate
+2. The meeting has been [put off/postponed] until further notice. = postponed
+3. The team [came up with/devised] a new strategy. = devised
+4. Sales have [improved/got better] considerably. = improved
+5. [Owing to/Because of] the strike, flights were cancelled. = Owing to
+6. [Numerous/A lot of] studies have confirmed this effect. = Numerous
+
+=== GRAMMAR · NOMINALISATION | Turning actions into things
+| Verb-based (spoken) | Noun-based (formal written)
+|---|
+| The company expanded quickly, which surprised analysts. | The company's rapid expansion surprised analysts.
+| Because prices rose, people bought less. | The rise in prices led to a fall in consumption.
+| We analysed the data and found that… | Analysis of the data revealed that…
+| If staff are trained properly, they make fewer mistakes. | Proper training reduces errors.
+> Nominalisation makes text more concise, objective and formal. Use it in reports, proposals and academic writing.
+> But don't overdo it! Too many nouns make text heavy and hard to read. In emails and speech, verbs are usually clearer.
+
+=== EXERCISE 2 | Find the noun
+? Choose the noun form for formal writing.
+1. The prices increased. → a sharp [increase/increasing] in prices = increase
+2. The project failed. → the [failure/failing] of the project = failure
+3. They decided to close. → the [decision/deciding] to close = decision
+4. The staff are satisfied. → staff [satisfaction/satisfying] = satisfaction
+5. We need to reduce costs. → a [reduction/reducing] in costs = reduction
+6. The government responded slowly. → the government's slow [response/responding] = response
+
+=== READING | Who are you in English?
+> Many people who speak a second language well report a curious experience: they feel like a slightly different person in it. In English they might feel more direct, more confident or more playful; in their mother tongue, more emotional or more polite. Some bilinguals even say that their personality "changes" when they switch.
+> Research offers some support for this. In several studies, bilingual participants described themselves differently, and even scored differently on personality questionnaires, depending on the language in which they were tested. Psychologists suggest that this is not because language rewires the brain, but because each language is linked to the culture, memories and relationships in which we learned it. Switching language means switching context.
+> Accent is another sensitive area. Many advanced learners spend years trying to sound "native", often out of fear of being judged. Yet for most professional purposes, intelligibility matters far more than accent. In international business, where English is used as a lingua franca, the clearest speakers are often non-native ones, precisely because they avoid idioms and speak at a measured pace. Native speakers, by contrast, are sometimes the hardest to understand.
+> Perhaps the most liberating idea for advanced learners is this: the goal is not to become someone else, but to become yourself in another language — articulate, precise and recognisably you, with an accent that tells people something about where you come from.
+
+=== READING · CHECK | True, false or not given?
+? Read the article. Choose the right answer.
+1. Some bilinguals feel their personality changes with language. [True/False/Not given] = True
+2. Research shows that language physically rewires the brain. [True/False/Not given] = False
+3. For most professional purposes, accent matters more than being clear. [True/False/Not given] = False
+4. Non-native speakers are often easier to understand in international business. [True/False/Not given] = True
+5. Most learners stop trying to improve their accent after age 30. [True/False/Not given] = Not given
+6. The writer thinks learners should try to become someone else in English. [True/False/Not given] = False
+
+=== READING · DISCUSS | Your answers
+? Answer in your own words. Then compare with the model answer.
+1. Why might people feel different in another language, according to psychologists? = Because each language is connected to the culture, memories and relationships in which they learned it, so switching language changes the context.
+2. Why are native speakers sometimes harder to understand in international meetings? = Because they often use idioms and speak quickly, while non-native speakers tend to speak more clearly and simply.
+3. What does "become yourself in another language" mean? = To express your own personality and ideas clearly in English, without trying to imitate a native speaker.
+4. Do you feel like a different person in English? In what way? = Open answer: for example, more direct and less formal than in my own language.
+
+=== EXERCISE 3 | C1 course review
+? Choose the correct form. Everything is from this course!
+1. She isn't answering. She [must have left/must leave] already. = must have left
+2. What I need [is/are] a few more days. = is
+3. I wish I [had studied/studied] harder at university. = had studied
+4. The CEO is said [to have resigned/to resign] last night. = to have resigned
+5. Never [have I seen/I have seen] such chaos. = have I seen
+6. [Having read/Reading] the report, she called the director. = Having read
+7. They accused him [of lying/to lie]. = of lying
+8. You [needn't have brought/didn't need bring] food — we had plenty. = needn't have brought
+
+=== SPEAKING · REGISTER SWITCH | Same message, two styles
+Your teacher gives you a situation (a delay, a complaint, a change of plan). Say it twice: once to a friend, once in a formal report or announcement. The group judges which version works better and why.
+
+=== SPEAKING · LOOK BACK | Your English then and now
+- Debate: "Everyone in the world should learn English as a lingua franca." Half agree, half disagree.
+- Tell your own story: a moment in this course when you felt truly fluent.
+- What will you do to keep improving after C1? Make a plan for the next six months.
+
+=== WRAP-UP | 60 seconds
+In 60 seconds: describe who you are in English — and who you want to be in English a year from now.`,
+  shortTask: { instructions: "Write the noun form of the word in brackets, or a word from the class.",
+    questions: ["There has been a sharp ___ in prices this year. (rise)", "The ___ of the new system took six months. (implement)", "Staff ___ has improved since the changes. (satisfy)", "The ___ to close the factory shocked everyone. (decide)", "English is often used as a lingua ___ in business.", "The joke was completely lost in ___.", "Many bilingual people ___-switch between languages.", "The meeting has been ___ until next week. (formal for put off)"],
+    answers: ["rise / increase", "implementation", "satisfaction", "decision", "franca", "translation", "code", "postponed"] },
+  longTask: { instructions: "Write in a formal register. Use nominalisation where it helps, and at least five structures from the C1 course (deduction, cleft sentences, inversion, participle clauses, reporting verbs…).", writing: "Write a formal report or essay: \"English as a global language: advantages and disadvantages for non-native speakers.\" Include your own experience as a learner.", minWords: 250 },
+  speakingTask: { questions: ["Do you feel like a different person when you speak English? Give examples.", "What has been the most useful thing you've learned in this course? How will you keep improving?", "Explain one change at your workplace twice: first to a friend, then as a formal announcement."] },
+},
+];
