@@ -24,21 +24,22 @@ await call("/syllabus/B2",{method:"PUT",ck:tck,body:{intro:"Teacher's own B2 int
 seed();
 
 let lib=(await call("/classes?level=B1",{ck:tck})).d.classes;
-ok(lib.length===13&&lib[0].id===own.d.class.id,"12 B1 classes added after the teacher's own class");
-ok(lib.slice(1).map(c=>c.title).join("|")===b1.classes.map(c=>c.title).join("|"),"B1 classes are in course order");
-ok((await call("/classes?level=B2",{ck:tck})).d.classes.length===12,"12 B2 classes");
+ok(lib.length===15&&lib[0].id===own.d.class.id,"12 B1 classes + 2 slide classes added after the teacher's own class");
+ok(lib.slice(1,13).map(c=>c.title).join("|")===b1.classes.map(c=>c.title).join("|")&&lib[13].id==="lib-b1-t1","B1 classes are in course order, slide classes last");
+ok((await call("/classes?level=B2",{ck:tck})).d.classes.length===13,"13 B2 classes");
+ok((await call("/classes?level=A2",{ck:tck})).d.classes.length===3,"3 A2 slide classes");
 
 // every class reads back exactly as written
 let same=true;
 for (const L of [b1,b2]) for (const [i,c] of L.classes.entries()) {
   const id=`lib-${L.level.toLowerCase()}-${String(i+1).padStart(2,"0")}`;
   const r=(await call("/classes/"+id,{ck:tck})).d.class;
-  if(!r||r.title!==c.title||r.level!==L.level||r.content.vocab.length!==c.vocab.length||r.content.reading.text!==c.reading.text.trim()
+  if(!r||r.title!==c.title||r.level!==L.level||r.content.vocab.length!==c.vocab.length||r.content.reading.text!==c.reading.text.trim()||r.content.goals.length!==4||r.content.readingQuestions.length<2||!r.content.readingQuestions[0].answer||r.shortTask.answers.length!==c.shortTask.questions.length
     ||r.content.video.url!==c.video.url||r.content.video.title!==c.video.title||r.content.video.trueFalse[0].answer!==c.video.trueFalse[0][1]
-    ||r.shortTask.questions.length!==c.shortTask.questions.length||r.longTask.minWords!==c.longTask.minWords||r.speakingTask.questions.length!==c.speakingTask.questions.length)
+    ||r.shortTask.questions.length!==c.shortTask.questions.length||r.longTask.minWords!==c.longTask.minWords||r.longTask.questions.length!==0||r.speakingTask.questions.length!==c.speakingTask.questions.length)
     { same=false; console.log("  mismatch:",id); }
 }
-ok(same,"all 24 classes read back complete (content, video title, homework)");
+ok(same,"all 24 classes read back complete (goals, reading questions, video title, homework with answer keys)");
 
 // saving a class unchanged through the editor's API keeps it valid
 const one=(await call("/classes/lib-b2-06",{ck:tck})).d.class;
@@ -52,18 +53,18 @@ ok(sy2.intro==="Teacher's own B2 intro","existing B2 syllabus not overwritten");
 
 // the current B1 student got the classes, after what they already had
 let co=(await call("/students/"+st.d.student.id+"/course",{ck:tck})).d.course;
-ok(co.length===13&&co[0].id===own.d.class.id&&co[1].id==="lib-b1-01"&&co[12].id==="lib-b1-12","current B1 student's course gets the 12 classes in order");
+ok(co.length===15&&co[0].id===own.d.class.id&&co[1].id==="lib-b1-01"&&co[12].id==="lib-b1-12"&&co[14].id==="lib-b1-t2","current B1 student's course gets the 14 classes in order");
 
 // running the seed again changes nothing, and never overwrites the teacher's edits
 await call("/classes/lib-b1-03",{method:"PATCH",ck:tck,body:{title:"Sleep (my version)"}});
 seed();
-ok((await call("/classes?level=B1",{ck:tck})).d.classes.length===13,"second run adds no duplicates");
+ok((await call("/classes?level=B1",{ck:tck})).d.classes.length===15,"second run adds no duplicates");
 ok((await call("/classes/lib-b1-03",{ck:tck})).d.class.title==="Sleep (my version)","second run keeps the teacher's edit");
-ok((await call("/students/"+st.d.student.id+"/course",{ck:tck})).d.course.length===13,"second run doesn't add course entries twice");
+ok((await call("/students/"+st.d.student.id+"/course",{ck:tck})).d.course.length===15,"second run doesn't add course entries twice");
 
 // a new B1 student gets the whole course
 const st2=await call("/students",{method:"POST",ck:tck,body:{name:"Later B1",email:"later-b1@example.com",level:"B1"}});
-ok((await call("/students/"+st2.d.student.id+"/course",{ck:tck})).d.course.length===13,"a new B1 student gets the course");
+ok((await call("/students/"+st2.d.student.id+"/course",{ck:tck})).d.course.length===15,"a new B1 student gets the course");
 
 // the student sees the video title (and never the true/false answers) on a taught class
 const tg=await call("/students/"+st.d.student.id+"/taught",{method:"POST",ck:tck,body:{classId:"lib-b1-01",date:new Date().toISOString().slice(0,10)}});

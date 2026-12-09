@@ -17,6 +17,7 @@ import { workRoute, removeOldRecordings } from "./classroom-work.js";
 import { questionRoute, inboxReplies } from "./classroom-questions.js";
 import { notifyRoute, makeNotify, sendReminders } from "./classroom-notify.js";
 import { reportRoute } from "./classroom-report.js";
+import { parseSlides, classSlides, withoutAnswers, findExercise, checkExercise } from "./classroom-slides.js";
 
 const TEACHER_DAYS = 30, STUDENT_DAYS = 60;
 const KEY_WINDOW = 15 * 60e3, KEY_TRIES = 8;
@@ -46,6 +47,7 @@ function newKey() {   // 12 characters, about 60 bits, shown as ABCD-EFGH-JKLM
 }
 const isTeacherEmail = async (email, env) => !!env.TEACHER_EMAIL_SHA256 && (await sha256hex(normEmail(email))) === env.TEACHER_EMAIL_SHA256;
 
+const parse = v => { try { return JSON.parse(v || "null"); } catch { return null; } };
 class Bad extends Error { constructor(msg, status = 400) { super(msg); this.status = status; } }
 const text = (v, max, name) => {
   if (v === undefined || v === null) return null;
@@ -152,12 +154,41 @@ async function route(req, env, url, ctx) {
   if (who.role === "student" && m === "GET") {
     const mc = p.match(/^\/my\/classes\/([A-Za-z0-9_-]{8,40})$/);
     if (mc) {
-      const x = await env.DB.prepare(`SELECT t.id, t.taught_on, c.title, c.topic, c.content FROM cl_taught t JOIN cl_classes c ON c.id = t.class_id
+      const x = await env.DB.prepare(`SELECT t.id, t.taught_on, c.title, c.topic, c.content, c.short_task, c.long_task, c.speaking_task FROM cl_taught t JOIN cl_classes c ON c.id = t.class_id
         WHERE t.id = ? AND t.student_id = ?`).bind(mc[1], who.student.id).first();
       if (!x) return json({ error: "not found" }, 404);   // someone else's, or not taught: the same answer either way
       const c = JSON.parse(x.content || "{}");
+      const slides = classSlides(c, x.title, x.topic, { shortTask: parse(x.short_task), longTask: parse(x.long_task), speakingTask: parse(x.speaking_task) });
+      const done = {};   // exercises this student has already checked: their answers, and now the key
+      for (const r of (await env.DB.prepare("SELECT ex_id, answers FROM cl_class_answers WHERE taught_id = ?").bind(x.id).all()).results) {
+        const ex = findExercise(slides, r.ex_id); if (!ex) continue;
+        const answers = JSON.parse(r.answers || "[]"); done[r.ex_id] = { answers, ...checkExercise(ex, answers) };
+      }
       if (c.video?.trueFalse) c.video.trueFalse = c.video.trueFalse.map(t => ({ statement: t.statement }));   // statements only, so it works as revision
-      return json({ class: { id: x.id, date: x.taught_on, title: x.title, topic: x.topic, content: c } });
+      delete c.readingQuestions; delete c.slidesText;   // these hold answers
+      return json({ class: { id: x.id, date: x.taught_on, title: x.title, topic: x.topic, content: c, slides: withoutAnswers(slides), done } });
+    }
+  }
+  /* --- an in-class exercise: the student confirms, the answers are checked and saved, and only then shown. No second try. --- */
+  if (who.role === "student" && m === "POST") {
+    const mc = p.match(/^\/my\/classes\/([A-Za-z0-9_-]{8,40})\/check$/);
+    if (mc) {
+      const x = await env.DB.prepare(`SELECT t.id, c.title, c.topic, c.content, c.short_task, c.long_task, c.speaking_task FROM cl_taught t JOIN cl_classes c ON c.id = t.class_id
+        WHERE t.id = ? AND t.student_id = ?`).bind(mc[1], who.student.id).first();
+      if (!x) return json({ error: "not found" }, 404);
+      const b = await body();
+      const slides = classSlides(JSON.parse(x.content || "{}"), x.title, x.topic, { shortTask: parse(x.short_task), longTask: parse(x.long_task), speakingTask: parse(x.speaking_task) });
+      const ex = findExercise(slides, String(b.ex || ""));
+      if (!ex) throw new Bad("no such exercise", 404);
+      const old = await env.DB.prepare("SELECT answers FROM cl_class_answers WHERE taught_id = ? AND ex_id = ?").bind(x.id, ex.id).first();
+      if (old) { const answers = JSON.parse(old.answers || "[]"); return json({ already: true, answers, ...checkExercise(ex, answers) }, 409); }
+      if (b.answers !== undefined && !Array.isArray(b.answers)) throw new Bad("answers: not a list");
+      if ((b.answers || []).length > ex.items.length) throw new Bad("answers: too many");
+      const answers = ex.items.map((_, i) => text((b.answers || [])[i] ?? "", 2000, "answer " + (i + 1)) || "");
+      if (!answers.some(Boolean)) throw new Bad("answer at least one question first");
+      await env.DB.prepare("INSERT INTO cl_class_answers (taught_id, ex_id, student_id, answers, created) VALUES (?,?,?,?,?)")
+        .bind(x.id, ex.id, who.student.id, JSON.stringify(answers), now()).run();
+      return json({ answers, ...checkExercise(ex, answers) }, 201);
     }
   }
 
@@ -325,6 +356,13 @@ function task(v, name) {   // homework: instructions, questions (one per item, _
   return (t.instructions || t.questions.length || t.writing) ? t : null;
 }
 /* The class form. Everything is plain text; lists are arrays. Nothing here is ever sent to an AI. */
+function slidesText(v) {   // the class's own slides, in the text format (classroom-slides.js); checked here so mistakes show when saving
+  const t = text(v, 60000, "slides"); if (!t) return null;
+  const { slides, errors } = parseSlides(t);
+  if (errors.length) throw new Bad("slides: " + errors.slice(0, 3).join("; "));
+  if (!slides.length) return null;
+  return t;
+}
 export function classFields(b, create) {
   const f = {};
   if (create || "title" in b) { f.title = text(b.title, 150, "title"); if (!f.title) throw new Bad("title is required"); }
@@ -343,6 +381,9 @@ export function classFields(b, create) {
       speaking: list(c.speaking, 15, 500, "speaking task"),
       phrases: rows(c.phrases, 20, ["phrase", "meaning", "example"], 300, "phrase"),
       wrapup: text(c.wrapup, 1000, "wrap-up"),
+      goals: list(c.goals, 6, 300, "goal"),
+      readingQuestions: rows(c.readingQuestions, 10, ["question", "answer"], 500, "reading question"),
+      slidesText: slidesText(c.slidesText),
     });
   }
   if (create || "shortTask" in b) f.short_task = JSON.stringify(task(b.shortTask, "short homework"));
@@ -351,7 +392,9 @@ export function classFields(b, create) {
   return f;
 }
 const classSummary = c => ({ id: c.id, level: c.level, studentId: c.student_id, sort: c.sort, title: c.title, topic: c.topic, archived: !!c.archived, updated: c.updated });
-const classFull = c => ({ ...classSummary(c), content: JSON.parse(c.content || "{}"), shortTask: JSON.parse(c.short_task || "null"), longTask: JSON.parse(c.long_task || "null"), speakingTask: JSON.parse(c.speaking_task || "null") });
+const classFull = c => { const o = { ...classSummary(c), content: JSON.parse(c.content || "{}"), shortTask: JSON.parse(c.short_task || "null"), longTask: JSON.parse(c.long_task || "null"), speakingTask: JSON.parse(c.speaking_task || "null") };
+  o.slides = classSlides(o.content, o.title, o.topic, o);   // the teacher's view: answers included, for presenting
+  return o; };
 
 async function libraryRoute(p, m, body, env, url) {
   /* --- class library --- */
@@ -457,7 +500,7 @@ async function libraryRoute(p, m, body, env, url) {
   }
   mm = p.match(new RegExp(`^/taught/(${ID_RE})$`));
   if (mm && m === "DELETE") {   // undo a "taught" ticked by mistake (the class itself and the course stay)
-    const r = await env.DB.prepare("DELETE FROM cl_taught WHERE id = ?").bind(mm[1]).run();
+    const [, r] = await env.DB.batch([env.DB.prepare("DELETE FROM cl_class_answers WHERE taught_id = ?").bind(mm[1]), env.DB.prepare("DELETE FROM cl_taught WHERE id = ?").bind(mm[1])]);
     return r.meta.changes ? json({ ok: true }) : json({ error: "not found" }, 404);
   }
   return json({ error: "not found" }, 404);
