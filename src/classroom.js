@@ -1,5 +1,7 @@
 /* Psotek Classroom: the server side of /classroom (all routes under /api/class/).
    Stage 1: teacher sign-in, students (add, edit, pause, archive, personal keys) and level assignment.
+   Stage 2: class library, a syllabus per level, each student's course (order, skips, extra classes),
+            and the student's syllabus page ("Got it" on first sign-in).
 
    Access rules, checked on every request:
    - Only the Google account whose email hashes to TEACHER_EMAIL_SHA256 is the teacher. Only the teacher sees all students.
@@ -120,6 +122,17 @@ async function route(req, env, url) {
     return json({ role: "student", student: forStudent(who.student), level: lv });
   }
 
+  /* --- the student's own syllabus (stage 2). Always the student's own level, taken from the session. --- */
+  if (who.role === "student" && p === "/my/syllabus" && m === "GET") {
+    const s = who.student;
+    const syl = s.level ? await env.DB.prepare("SELECT y.intro, y.topics, l.code, l.name FROM cl_levels l LEFT JOIN cl_syllabus y ON y.level = l.code WHERE l.code = ?").bind(s.level).first() : null;
+    return json({ level: syl ? { code: syl.code, name: syl.name } : null, intro: syl?.intro || null, topics: syl?.topics ? JSON.parse(syl.topics) : [], seen: !!s.syllabus_seen });
+  }
+  if (who.role === "student" && p === "/my/syllabus/seen" && m === "POST") {
+    if (!who.student.syllabus_seen) await env.DB.prepare("UPDATE cl_students SET syllabus_seen = ? WHERE id = ?").bind(now(), who.student.id).run();
+    return json({ ok: true });
+  }
+
   /* --- teacher only from here on --- */
   if (who.role !== "teacher") return json({ error: "teacher only" }, 403);
   return teacherRoute(p, m, body, env, url);
@@ -187,7 +200,7 @@ async function teacherRoute(p, m, body, env, url) {
       return json({ key: key.shown });
     }
   }
-  return json({ error: "not found" }, 404);
+  return libraryRoute(p, m, body, env, url);
 }
 
 /* Validates the student form. On create, name is required. Only the fields sent are returned. */
@@ -220,4 +233,152 @@ export async function classroomCleanup(env) {
       env.DB.prepare("DELETE FROM cl_sessions WHERE expires < ?").bind(now()),
       env.DB.prepare("DELETE FROM cl_key_fails WHERE at < ?").bind(now() - KEY_WINDOW)]);
   } catch (e) { console.error("classroom cleanup", e); }   // e.g. before the classroom tables exist
+}
+
+/* ======================= Stage 2: class library, syllabus, courses (teacher only) ======================= */
+
+const ID_RE = "[A-Za-z0-9_-]{8,40}";
+const list = (v, max, maxLen, name) => {   // an array of short texts
+  if (v === undefined || v === null) return [];
+  if (!Array.isArray(v)) throw new Bad(name + ": not a list");
+  if (v.length > max) throw new Bad(name + ": too many (max " + max + ")");
+  return v.map((x, i) => text(x, maxLen, name + " " + (i + 1))).filter(Boolean);
+};
+const rows = (v, max, keys, maxLen, name) => {   // an array of small objects with the given text fields
+  if (v === undefined || v === null) return [];
+  if (!Array.isArray(v)) throw new Bad(name + ": not a list");
+  if (v.length > max) throw new Bad(name + ": too many (max " + max + ")");
+  return v.map((x, i) => {
+    if (!x || typeof x !== "object") throw new Bad(name + " " + (i + 1) + ": not right");
+    const o = {}; for (const k of keys) o[k] = text(x[k], maxLen, name + " " + (i + 1) + " " + k);
+    return o;
+  }).filter(o => o[keys[0]]);
+};
+function videoUrl(v) {
+  const u = text(v, 300, "video link"); if (!u) return null;
+  let x; try { x = new URL(u); } catch { throw new Bad("video link doesn't look right"); }
+  if (x.protocol !== "https:") throw new Bad("video link must start with https://");
+  return x.href;
+}
+function task(v, name) {   // homework: instructions, questions (one per item, ___ marks a gap) and an optional writing task
+  if (v === undefined || v === null) return null;
+  if (typeof v !== "object" || Array.isArray(v)) throw new Bad(name + ": not right");
+  const t = { instructions: text(v.instructions, 2000, name + " instructions"), questions: list(v.questions, 30, 500, name + " question"),
+    writing: text(v.writing, 1000, name + " writing task"), minWords: null };
+  if (v.minWords !== undefined && v.minWords !== null && v.minWords !== "") {
+    const n = Number(v.minWords); if (!Number.isInteger(n) || n < 1 || n > 2000) throw new Bad(name + ": word count 1–2000"); t.minWords = n;
+  }
+  return (t.instructions || t.questions.length || t.writing) ? t : null;
+}
+/* The class form. Everything is plain text; lists are arrays. Nothing here is ever sent to an AI. */
+function classFields(b, create) {
+  const f = {};
+  if (create || "title" in b) { f.title = text(b.title, 150, "title"); if (!f.title) throw new Bad("title is required"); }
+  if (create || "topic" in b) f.topic = text(b.topic, 150, "topic");
+  if (create || "level" in b) { const l = b.level ? String(b.level).toUpperCase() : null; if (l && !LEVELS.includes(l)) throw new Bad("level: A1–C2"); f.level = l; }
+  if ("sort" in b) { const n = Number(b.sort); if (!Number.isInteger(n) || n < 0 || n > 9999) throw new Bad("order: a whole number"); f.sort = n; }
+  if ("archived" in b) f.archived = b.archived ? 1 : 0;
+  if (create || "content" in b) {
+    const c = b.content || {};
+    if (typeof c !== "object" || Array.isArray(c)) throw new Bad("content: not right");
+    f.content = JSON.stringify({
+      warmup: list(c.warmup, 10, 300, "warm-up question"),
+      vocab: rows(c.vocab, 20, ["word", "meaning", "example"], 300, "word"),
+      reading: { title: text(c.reading?.title, 150, "reading title"), text: text(c.reading?.text, 8000, "reading") },
+      video: { url: videoUrl(c.video?.url), trueFalse: rows(c.video?.trueFalse, 15, ["statement", "answer"], 300, "true/false"), discussion: list(c.video?.discussion, 10, 300, "video question") },
+      speaking: list(c.speaking, 15, 500, "speaking task"),
+      phrases: rows(c.phrases, 20, ["phrase", "meaning", "example"], 300, "phrase"),
+      wrapup: text(c.wrapup, 1000, "wrap-up"),
+    });
+  }
+  if (create || "shortTask" in b) f.short_task = JSON.stringify(task(b.shortTask, "short homework"));
+  if (create || "longTask" in b) f.long_task = JSON.stringify(task(b.longTask, "long homework"));
+  if (create || "speakingTask" in b) { const q = list(b.speakingTask?.questions, 5, 500, "speaking homework question"); f.speaking_task = JSON.stringify(q.length ? { questions: q } : null); }
+  return f;
+}
+const classSummary = c => ({ id: c.id, level: c.level, studentId: c.student_id, sort: c.sort, title: c.title, topic: c.topic, archived: !!c.archived, updated: c.updated });
+const classFull = c => ({ ...classSummary(c), content: JSON.parse(c.content || "{}"), shortTask: JSON.parse(c.short_task || "null"), longTask: JSON.parse(c.long_task || "null"), speakingTask: JSON.parse(c.speaking_task || "null") });
+
+async function libraryRoute(p, m, body, env, url) {
+  /* --- class library --- */
+  if (p === "/classes" && m === "GET") {
+    const lv = url.searchParams.get("level");
+    const q = LEVELS.includes(lv)
+      ? env.DB.prepare("SELECT * FROM cl_classes WHERE level = ? AND student_id IS NULL ORDER BY archived, sort, created").bind(lv)
+      : env.DB.prepare("SELECT * FROM cl_classes WHERE student_id IS NULL ORDER BY level, archived, sort, created");
+    return json({ classes: (await q.all()).results.map(classSummary) });
+  }
+  if (p === "/classes" && m === "POST") {
+    const b = await body(), f = classFields(b, true);
+    let studentId = null;
+    if (b.studentId) {   // an extra class made for one student only
+      const st = await env.DB.prepare("SELECT id, level FROM cl_students WHERE id = ?").bind(String(b.studentId)).first();
+      if (!st) throw new Bad("no such student", 404);
+      studentId = st.id; if (!f.level) f.level = st.level;
+    } else if (!f.level) throw new Bad("choose a level");
+    if (f.sort === undefined) {
+      const top = await env.DB.prepare("SELECT COALESCE(MAX(sort), 0) s FROM cl_classes WHERE level IS ? AND student_id IS NULL").bind(f.level).first();
+      f.sort = studentId ? 0 : top.s + 1;
+    }
+    const id = randomId(12), t = now();
+    await env.DB.prepare(`INSERT INTO cl_classes (id, level, student_id, sort, title, topic, content, short_task, long_task, speaking_task, archived, created, updated)
+      VALUES (?,?,?,?,?,?,?,?,?,?,0,?,?)`).bind(id, f.level, studentId, f.sort, f.title, f.topic, f.content, f.short_task, f.long_task, f.speaking_task, t, t).run();
+    /* add it to the course of the student it's for, or of every current student at that level */
+    const targets = studentId ? [{ id: studentId }]
+      : (await env.DB.prepare("SELECT id FROM cl_students WHERE level = ? AND status != 'archived'").bind(f.level).all()).results;
+    if (targets.length) await env.DB.batch(targets.map(s => env.DB.prepare(
+      "INSERT OR IGNORE INTO cl_course (student_id, class_id, position) VALUES (?, ?, (SELECT COALESCE(MAX(position), 0) + 1 FROM cl_course WHERE student_id = ?))").bind(s.id, id, s.id)));
+    return json({ class: classFull(await env.DB.prepare("SELECT * FROM cl_classes WHERE id = ?").bind(id).first()) }, 201);
+  }
+  let mm = p.match(new RegExp(`^/classes/(${ID_RE})$`));
+  if (mm) {
+    const c = await env.DB.prepare("SELECT * FROM cl_classes WHERE id = ?").bind(mm[1]).first();
+    if (!c) return json({ error: "no such class" }, 404);
+    if (m === "GET") return json({ class: classFull(c) });
+    if (m === "PATCH") {   // edit, reorder (sort) or archive. Archived classes stay in courses where they were taught; nothing is deleted.
+      const b = await body(), f = classFields(b, false);
+      if ("level" in f && c.student_id) delete f.level;
+      const keys = Object.keys(f); if (!keys.length) return json({ class: classFull(c) });
+      await env.DB.prepare(`UPDATE cl_classes SET ${keys.map(k => k + " = ?").join(", ")}, updated = ? WHERE id = ?`).bind(...keys.map(k => f[k]), now(), c.id).run();
+      return json({ class: classFull(await env.DB.prepare("SELECT * FROM cl_classes WHERE id = ?").bind(c.id).first()) });
+    }
+  }
+
+  /* --- syllabus per level --- */
+  mm = p.match(/^\/syllabus\/(A1|A2|B1|B2|C1|C2)$/);
+  if (mm) {
+    if (m === "GET") {
+      const y = await env.DB.prepare("SELECT * FROM cl_syllabus WHERE level = ?").bind(mm[1]).first();
+      return json({ level: mm[1], intro: y?.intro || null, topics: y ? JSON.parse(y.topics) : [], updated: y?.updated || null });
+    }
+    if (m === "PUT") {
+      const b = await body();
+      const intro = text(b.intro, 3000, "introduction"), topics = rows(b.topics, 40, ["title", "summary"], 500, "topic");
+      await env.DB.prepare("INSERT INTO cl_syllabus (level, intro, topics, updated) VALUES (?,?,?,?) ON CONFLICT(level) DO UPDATE SET intro = excluded.intro, topics = excluded.topics, updated = excluded.updated")
+        .bind(mm[1], intro, JSON.stringify(topics), now()).run();
+      return json({ level: mm[1], intro, topics });
+    }
+  }
+
+  /* --- one student's course --- */
+  mm = p.match(new RegExp(`^/students/(${ID_RE})/course(/sync)?$`));
+  if (mm) {
+    const st = await env.DB.prepare("SELECT id, level FROM cl_students WHERE id = ?").bind(mm[1]).first();
+    if (!st) return json({ error: "no such student" }, 404);
+    const course = async () => (await env.DB.prepare(`SELECT c.id, c.title, c.topic, c.level, c.student_id, c.archived, k.position, k.skipped
+      FROM cl_course k JOIN cl_classes c ON c.id = k.class_id WHERE k.student_id = ? ORDER BY k.position`).bind(st.id).all()).results
+      .map(r => ({ id: r.id, title: r.title, topic: r.topic, level: r.level, extra: !!r.student_id, archived: !!r.archived, skipped: !!r.skipped }));
+    if (!mm[2] && m === "GET") return json({ course: await course() });
+    if (mm[2] && m === "POST") { const added = st.level ? await assignCourse(env, st.id, st.level) : 0; return json({ added, course: await course() }); }
+    if (!mm[2] && m === "PUT") {   // new order and skips: the list must hold exactly the classes already in the course
+      const b = await body();
+      if (!Array.isArray(b.items) || b.items.length > 500) throw new Bad("items: a list");
+      const have = new Set((await env.DB.prepare("SELECT class_id FROM cl_course WHERE student_id = ?").bind(st.id).all()).results.map(r => r.class_id));
+      const ids = b.items.map(i => String(i?.id || ""));
+      if (ids.length !== have.size || new Set(ids).size !== ids.length || !ids.every(id => have.has(id))) throw new Bad("the course changed, reload and try again", 409);
+      if (ids.length) await env.DB.batch(b.items.map((it, i) => env.DB.prepare("UPDATE cl_course SET position = ?, skipped = ? WHERE student_id = ? AND class_id = ?").bind(i + 1, it.skipped ? 1 : 0, st.id, String(it.id))));
+      return json({ course: await course() });
+    }
+  }
+  return json({ error: "not found" }, 404);
 }
