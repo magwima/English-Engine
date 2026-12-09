@@ -172,8 +172,9 @@ export function autoSlides(c, title, topic, tasks = {}) {
   if (others.length) S.push({ kicker: "SPEAKING", title: "Over to you", sub: "", blocks: [{ t: "list", numbered: true, items: others }] });
   if (ct.phrases?.length) S.push({ kicker: "USEFUL LANGUAGE", title: "Phrases and idioms", sub: "", blocks: [{ t: "table", say: true, head: ["Phrase", "Meaning", "Example"], rows: ct.phrases.map(v => [v.phrase, v.meaning || "", v.example || ""]) }] });
   if (ct.wrapup) S.push({ kicker: "WRAP-UP", title: "Your 60-second answer", sub: "", blocks: [{ t: "box", text: ct.wrapup }] });
-  const hw = [tasks.shortTask && "Short homework (10–15 min)" + (tasks.shortTask.instructions ? ": " + tasks.shortTask.instructions : ""),
-    tasks.longTask && "Long homework (30–45 min)" + (tasks.longTask.writing ? ": " + tasks.longTask.writing : tasks.longTask.instructions ? ": " + tasks.longTask.instructions : ""),
+  // Only what kind of homework there is: the tasks themselves reach the student when the teacher gives the homework.
+  const hw = [tasks.shortTask && "Short homework (10–15 min): practise today's words.",
+    tasks.longTask && "Long homework (30–45 min)" + (tasks.longTask.writing ? ": a piece of writing." : "."),
     tasks.speakingTask?.questions?.length && "Speaking homework: record your answers to " + tasks.speakingTask.questions.length + " questions."].filter(Boolean);
   if (hw.length) S.push({ kicker: "HOMEWORK", title: "Before next class", sub: "Your teacher gives you the homework in the Classroom.", blocks: [{ t: "list", items: hw }] });
   return S;
@@ -202,4 +203,15 @@ export function checkExercise(ex, given) {
   });
   const marked = results.filter(r => r !== null);
   return { key, results, right: marked.filter(Boolean).length, total: marked.length };
+}
+/* One question at a time: answers[i] is null until the student answers question i (or says "don't know", saved as "").
+   Only answered questions get their result and key. complete = every question answered. */
+export function exerciseProgress(ex, answers) {
+  const a = ex.items.map((_, i) => (answers || [])[i] ?? null);
+  const full = checkExercise(ex, a.map(x => x ?? ""));
+  const results = full.results.map((r, i) => a[i] === null ? null : r);
+  const marked = results.filter(r => r !== null);
+  return { answers: a, key: full.key.map((k, i) => a[i] === null ? null : k), results,
+    right: marked.filter(Boolean).length, total: ex.items.filter((it, i) => full.results[i] !== null).length,
+    answered: a.filter(x => x !== null).length, complete: a.every(x => x !== null) };
 }

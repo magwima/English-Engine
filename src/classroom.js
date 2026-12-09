@@ -19,7 +19,7 @@ import { notifyRoute, makeNotify, sendReminders } from "./classroom-notify.js";
 import { reportRoute } from "./classroom-report.js";
 import { profileRoute } from "./classroom-profile.js";
 import { statsRoute } from "./classroom-stats.js";
-import { parseSlides, classSlides, withoutAnswers, findExercise, checkExercise } from "./classroom-slides.js";
+import { parseSlides, classSlides, withoutAnswers, findExercise, exerciseProgress } from "./classroom-slides.js";
 
 const TEACHER_DAYS = 30, STUDENT_DAYS = 60;
 const KEY_WINDOW = 15 * 60e3, KEY_TRIES = 8;
@@ -161,10 +161,10 @@ async function route(req, env, url, ctx) {
       if (!x) return json({ error: "not found" }, 404);   // someone else's, or not taught: the same answer either way
       const c = JSON.parse(x.content || "{}");
       const slides = classSlides(c, x.title, x.topic, { shortTask: parse(x.short_task), longTask: parse(x.long_task), speakingTask: parse(x.speaking_task) });
-      const done = {};   // exercises this student has already checked: their answers, and now the key
+      const done = {};   // exercises this student has started: their answers, and the key for the questions already answered
       for (const r of (await env.DB.prepare("SELECT ex_id, answers FROM cl_class_answers WHERE taught_id = ?").bind(x.id).all()).results) {
         const ex = findExercise(slides, r.ex_id); if (!ex) continue;
-        const answers = JSON.parse(r.answers || "[]"); done[r.ex_id] = { answers, ...checkExercise(ex, answers) };
+        done[r.ex_id] = exerciseProgress(ex, JSON.parse(r.answers || "[]"));
       }
       if (c.video?.trueFalse) c.video.trueFalse = c.video.trueFalse.map(t => ({ statement: t.statement }));   // statements only, so it works as revision
       delete c.readingQuestions; delete c.slidesText;   // these hold answers
@@ -183,14 +183,39 @@ async function route(req, env, url, ctx) {
       const ex = findExercise(slides, String(b.ex || ""));
       if (!ex) throw new Bad("no such exercise", 404);
       const old = await env.DB.prepare("SELECT answers FROM cl_class_answers WHERE taught_id = ? AND ex_id = ?").bind(x.id, ex.id).first();
-      if (old) { const answers = JSON.parse(old.answers || "[]"); return json({ already: true, answers, ...checkExercise(ex, answers) }, 409); }
+      if (old) { const answers = JSON.parse(old.answers || "[]"); return json({ already: true, ...exerciseProgress(ex, answers) }, 409); }
       if (b.answers !== undefined && !Array.isArray(b.answers)) throw new Bad("answers: not a list");
       if ((b.answers || []).length > ex.items.length) throw new Bad("answers: too many");
       const answers = ex.items.map((_, i) => text((b.answers || [])[i] ?? "", 2000, "answer " + (i + 1)) || "");
       if (!answers.some(Boolean)) throw new Bad("answer at least one question first");
       await env.DB.prepare("INSERT INTO cl_class_answers (taught_id, ex_id, student_id, answers, created) VALUES (?,?,?,?,?)")
         .bind(x.id, ex.id, who.student.id, JSON.stringify(answers), now()).run();
-      return json({ answers, ...checkExercise(ex, answers) }, 201);
+      return json(exerciseProgress(ex, answers), 201);
+    }
+    /* --- one question at a time (the quiz screen): the answer is saved first, then the student sees if it was right.
+       An answered question can't be changed. "Don't know" saves an empty answer and shows the key. --- */
+    const mq = p.match(/^\/my\/classes\/([A-Za-z0-9_-]{8,40})\/answer$/);
+    if (mq) {
+      const x = await env.DB.prepare(`SELECT t.id, c.title, c.topic, c.content, c.short_task, c.long_task, c.speaking_task FROM cl_taught t JOIN cl_classes c ON c.id = t.class_id
+        WHERE t.id = ? AND t.student_id = ?`).bind(mq[1], who.student.id).first();
+      if (!x) return json({ error: "not found" }, 404);
+      const b = await body();
+      const slides = classSlides(JSON.parse(x.content || "{}"), x.title, x.topic, { shortTask: parse(x.short_task), longTask: parse(x.long_task), speakingTask: parse(x.speaking_task) });
+      const ex = findExercise(slides, String(b.ex || ""));
+      if (!ex) throw new Bad("no such exercise", 404);
+      const i = b.i;
+      if (!Number.isInteger(i) || i < 0 || i >= ex.items.length) throw new Bad("no such question");
+      const answer = b.dontKnow ? "" : text(b.answer ?? "", 2000, "answer") || "";
+      if (!answer && !b.dontKnow) throw new Bad("answer the question first");
+      await env.DB.prepare("INSERT OR IGNORE INTO cl_class_answers (taught_id, ex_id, student_id, answers, created) VALUES (?,?,?,?,?)")
+        .bind(x.id, ex.id, who.student.id, JSON.stringify(ex.items.map(() => null)), now()).run();
+      const path = "$[" + i + "]";   // only fills a question that is still empty, so two quick taps can't change an answer
+      const u = await env.DB.prepare("UPDATE cl_class_answers SET answers = json_set(answers, ?, ?) WHERE taught_id = ? AND ex_id = ? AND json_type(answers, ?) = 'null'")
+        .bind(path, answer, x.id, ex.id, path).run();
+      const row = await env.DB.prepare("SELECT answers FROM cl_class_answers WHERE taught_id = ? AND ex_id = ?").bind(x.id, ex.id).first();
+      const pr = exerciseProgress(ex, JSON.parse(row.answers || "[]"));
+      const out = { ...pr, i, answer: pr.answers[i], correct: pr.results[i], keyAnswer: pr.key[i] };   // right/total = the score so far
+      return json(u.meta.changes ? out : { already: true, ...out }, u.meta.changes ? 201 : 409);
     }
   }
 

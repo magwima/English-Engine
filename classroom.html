@@ -71,6 +71,7 @@ legend{font-weight:800;padding:0 6px}
 .course li::before{content:counter(c);min-width:1.6em;color:var(--muted);font-weight:700}
 .course .name{white-space:normal;overflow:visible}
 .course h2,.card>h2:first-child{margin-top:0}
+.course a.name{display:block;text-decoration:none}.course a.name:hover{text-decoration:underline}
 .course li.skipped .name{text-decoration:line-through;color:var(--muted)}
 button.sm{padding:4px 10px;min-height:36px;min-width:36px}
 a.sm{padding:4px 6px}
@@ -134,56 +135,12 @@ b.ok{color:var(--ok)} b.no{color:var(--err)} .anskey{font-size:.85rem;color:var(
 .recdot{width:12px;height:12px;border-radius:50%;background:#D93025;display:inline-block;animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.25}}
 .topics li{margin:8px 0}
-/* ---------- classes as slides ---------- */
-.deckbar{display:flex;align-items:center;gap:8px;margin:4px 0 8px}
-.deckbar .grow{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.slide{--sl-bg:#FBF8F1;--sl-card:#fff;--sl-ink:#183A37;--sl-gold:#9A6B12;background:var(--sl-bg);color:#1B2140;border:1px solid var(--line);border-radius:18px;padding:20px 18px 22px;min-height:min(62vh,560px)}
-@media (prefers-color-scheme:dark){.slide{--sl-bg:#1C2142;--sl-card:#252B52;--sl-ink:#CFE6DF;--sl-gold:#E6B655;color:var(--ink)}}
-.slide .kicker{font:800 .72rem/1.2 system-ui,sans-serif;letter-spacing:.12em;color:var(--sl-gold);margin:0 0 6px;text-transform:uppercase}
-.slide h2{font:700 1.55rem/1.2 Georgia,"Times New Roman",serif;color:var(--sl-ink);margin:0 0 6px}
-.slide .sub{color:var(--muted);margin:0 0 12px}
-.slide.dark{background:#183A37;color:#F4EFE3;border-color:#183A37;display:flex;flex-direction:column;justify-content:center}
-.slide.dark h2{color:#fff;font-size:2.1rem}.slide.dark .sub{color:#D9E5E1}
-.slide p{margin:10px 0;white-space:pre-wrap}
-.slide ol,.slide ul{padding-left:1.4em;margin:10px 0}.slide li{margin:6px 0}
-.slide ol.let{list-style:lower-alpha}
-.slide .box{background:var(--sl-card);border-left:4px solid var(--sl-gold);border-radius:10px;padding:12px 14px;margin:12px 0;white-space:pre-wrap}
-.slide.dark .box{background:rgba(255,255,255,.08)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.chips span{background:var(--sl-card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:600;font-size:.92rem}
-.slide.dark .chips span{background:rgba(255,255,255,.1);border-color:transparent;color:#fff}
-.stable{width:100%;border-collapse:collapse;margin:10px 0;font-size:.95rem}
-.stable th{text-align:left;background:color-mix(in srgb,var(--sl-gold) 16%,transparent);padding:6px 8px}
-.stable td{border-top:1px solid var(--line);padding:7px 8px;vertical-align:top}
-.stable td:first-child{font-weight:700}
-@media (max-width:640px){.stable thead{display:none}.stable tr{display:block;background:var(--sl-card);border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:6px 10px}
-  .stable td{display:block;border:0;padding:2px 0}.stable td:nth-child(3){font-style:italic;color:var(--muted)}}
-.ex{background:var(--sl-card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
-.ex .ins{font-weight:700;margin:0 0 8px}
-.ex .item{padding:10px 0;border-top:1px solid var(--line)}.ex .item:first-of-type{border-top:0}
-.ex .q{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
-.ex .n{color:var(--muted);font-weight:700;min-width:1.4em}
-.ex input.gap{display:inline-block;width:auto;min-width:7ch;max-width:100%;padding:4px 8px;border:0;border-bottom:3px solid var(--sl-gold);border-radius:6px 6px 0 0;background:color-mix(in srgb,var(--sl-gold) 8%,transparent);font-weight:600}
-.ex .blank{display:inline-block;min-width:5ch;border-bottom:3px solid var(--sl-gold);text-align:center;font-weight:700;padding:0 4px}
-.ex .opts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0 1.9em}
-.ex .opt{background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:6px 14px;min-height:40px;font-weight:600}
-.ex .opt:disabled{opacity:1;cursor:default}
-.ex .opt[aria-pressed="true"]{border-color:var(--blue);background:var(--soft);color:var(--blue)}
-.ex .opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
-.ex .opt.wrong{border-color:var(--err);background:color-mix(in srgb,var(--err) 12%,transparent);color:var(--err)}
-.ex textarea{min-height:64px;margin:6px 0 0}
-.ex .res{margin:6px 0 0 1.9em;font-size:.92rem}
-.ex input.gap.right{border-color:var(--ok);color:var(--ok)}.ex input.gap.wrong{border-color:var(--err);color:var(--err);text-decoration:line-through}
-.ex .model{background:color-mix(in srgb,var(--ok) 10%,transparent);border-radius:8px;padding:6px 10px;margin:6px 0 0 1.9em;font-size:.95rem}
-.ex .score{font-weight:800;margin:10px 0 0}
-.confirm{background:#FFF6D6;color:#5A4300;border-radius:10px;padding:10px 12px;margin:10px 0 0}
-.decknav{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:10px;background:var(--bg);padding:6px 0}
-.decknav .count{color:var(--muted);font-weight:700}
-.present .wrap{max-width:none}
-.present .slide{min-height:calc(100vh - 140px);font-size:1.25rem;padding:36px 48px}
-.present .slide h2{font-size:2.3rem}.present .slide.dark h2{font-size:3rem}
+.chips span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:600;font-size:.92rem}
 </style>
 <link rel="stylesheet" href="/classroom-theme.css">
+<link rel="stylesheet" href="/classroom-deck.css?v=2">
+<script src="/classroom-deck.js?v=2"></script>
 </head>
 <body>
 <div class="wrap">
@@ -440,103 +397,6 @@ async function progressPanels(){
   api("/my/classes").then(r=>{ if(!$("#myc")) return; $("#myc").innerHTML=r.classes.length?`<div class="cgrid sm">${r.classes.map((c,i)=>courseCard(c,i,"#c/"+esc(c.id),{num:r.classes.length-i,tag:shortDay(c.date),meta:esc(c.topic||"")})).join("")}</div>`
       :'<p class="small">Your classes will appear here after each lesson.</p>'; }).catch(e=>{ if($("#myc")) $("#myc").innerHTML=`<p class="err">${esc(e.message)}</p>`; });
 }
-/* ---------- classes as slides (student view and the teacher's "Present") ---------- */
-const fmt=t=>esc(t).replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>");
-function blockHtml(b,ctx){
-  if(b.t==="p") return `<p>${fmt(b.text)}</p>`;
-  if(b.t==="box") return `<div class="box">${fmt(b.text)}</div>`;
-  if(b.t==="list") return `<${b.numbered||b.letters?"ol":"ul"}${b.letters?' class="let"':""}>${b.items.map(x=>`<li>${fmt(x)}</li>`).join("")}</${b.numbered||b.letters?"ol":"ul"}>`;
-  if(b.t==="words") return `<div class="chips">${b.items.map(x=>`<span>${fmt(x)}</span>`).join("")}</div>`;
-  if(b.t==="video") return `${b.title?`<p>${fmt(b.title)}</p>`:""}<p><a class="btn" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">▶ Watch the video</a></p>`;
-  if(b.t==="table") return `<table class="stable">${b.head?`<thead><tr>${b.head.map(h=>`<th>${fmt(h)}</th>`).join("")}</tr></thead>`:""}<tbody>${b.rows.map(r=>`<tr>${r.map((c,i)=>`<td>${fmt(c)}${b.say&&c&&(i===0||i===2)?sayBtn(c):""}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-  if(b.t==="ex") return exHtml(b,ctx);
-  return "";
-}
-function exHtml(b,ctx){
-  const done=ctx.done[b.id], teacher=ctx.mode==="teacher", show=teacher?ctx.showAll||ctx.shown.has(b.id):!!done;
-  const draft=ctx.drafts[b.id]||(done?done.answers:[]), key=teacher?b.items.map(it=>it.a??""):(done?done.key:[]);
-  const items=b.items.map((it,i)=>{
-    const val=teacher?(show?key[i]:""):(draft[i]||""), res=done?done.results[i]:null;
-    const cls=!teacher&&done&&res!==null?(res?" right":" wrong"):"";
-    let q;
-    if(it.gap) q=fmt(it.q).replace("___",`<input class="gap${cls}" data-ex="${esc(b.id)}" data-i="${i}" value="${esc(val)}" size="${Math.min(28,Math.max(8,String(val).length+2))}" aria-label="Answer ${i+1}" autocapitalize="none" autocomplete="off" ${show||teacher?"disabled":""}>`);
-    else if(it.opts) q=fmt(it.q).replace("___",`<span class="blank">${esc(val)||"&nbsp;"}</span>`);
-    else q=fmt(it.q);
-    let out=`<div class="item"><div class="q"><span class="n">${i+1}</span><span class="grow">${q}</span></div>`;
-    if(it.opts) out+=`<div class="opts">${it.opts.map(o=>{ const mine=norm1(val)===norm1(o), ans=show&&key[i]&&key[i].split("/").map(norm1).includes(norm1(o));
-      const c=show?(ans?" right":(!teacher&&mine?" wrong":"")):""; return `<button type="button" class="opt${c}" data-ex="${esc(b.id)}" data-i="${i}" data-o="${esc(o)}" aria-pressed="${!show&&mine}" ${show||teacher?"disabled":""}>${esc(o)}</button>`; }).join("")}</div>`;
-    else if(!it.gap) out+=teacher?"":`<textarea data-ex="${esc(b.id)}" data-i="${i}" rows="2" ${show?"disabled":""} aria-label="Answer ${i+1}">${esc(val)}</textarea>`;
-    if(show&&key[i]){ if(!it.gap&&!it.opts) out+=`<div class="model"><b>${teacher?"Answer":"Model answer"}:</b> ${fmt(key[i])}</div>`;
-      else if(!teacher&&res===false) out+=`<div class="res ok">✓ ${esc(key[i])}</div>`; }
-    return out+"</div>";
-  }).join("");
-  let foot="";
-  if(teacher) foot=`<div class="row"><button type="button" class="ghost" data-show="${esc(b.id)}">${show?"Hide answers":"Show answers"}</button></div>`;
-  else if(done) foot=done.total?`<p class="score">${done.right} / ${done.total} correct</p>`:`<p class="score small">Checked. Compare your answers with the model answers.</p>`;
-  else foot=`<div class="row"><button type="button" data-check="${esc(b.id)}">Check my answers</button></div><div data-confirm="${esc(b.id)}" hidden></div>`;
-  return `<div class="ex" data-exbox="${esc(b.id)}">${b.instructions?`<p class="ins">${fmt(b.instructions)}</p>`:""}${items}${foot}</div>`;
-}
-const norm1=x=>String(x??"").toLowerCase().replace(/[‘’]/g,"'").replace(/\s+/g," ").trim().replace(/[.,!?;:]+$/,"");
-function deck(el,slides,ctx){
-  ctx.drafts=ctx.drafts||{}; ctx.shown=ctx.shown||new Set(); ctx.done=ctx.done||{};
-  const store=ctx.storeKey?"psotek-deck-"+ctx.storeKey:null;
-  try{ if(store) Object.assign(ctx.drafts,JSON.parse(localStorage.getItem(store)||"{}")); }catch{}
-  const save=()=>{ try{ if(store) localStorage.setItem(store,JSON.stringify(ctx.drafts)); }catch{} };
-  let i=Math.min(Number(sessionStorage.getItem((store||"deck")+"-at"))||0,slides.length-1);
-  const draw=()=>{
-    const s=slides[i];
-    sessionStorage.setItem((store||"deck")+"-at",i);
-    el.innerHTML=`<section class="slide${s.dark?" dark":""}" aria-roledescription="slide" aria-label="Slide ${i+1} of ${slides.length}">
-      ${s.kicker?`<p class="kicker">${esc(s.kicker)}</p>`:""}<h2>${fmt(s.title)}</h2>${s.sub?`<p class="sub">${fmt(s.sub)}</p>`:""}
-      ${s.blocks.map(b=>blockHtml(b,ctx)).join("")}</section>
-      <nav class="decknav"><button type="button" class="ghost" id="dprev" ${i?"":"disabled"} aria-label="Previous slide">←</button>
-      <span class="count">${i+1} / ${slides.length}</span>
-      <button type="button" id="dnext" ${i<slides.length-1?"":"disabled"} aria-label="Next slide">→</button></nav>`;
-    $("#dprev").onclick=()=>go(-1); $("#dnext").onclick=()=>go(1);
-    el.querySelectorAll("input.gap,textarea[data-ex]").forEach(x=>x.oninput=()=>{ (ctx.drafts[x.dataset.ex]=ctx.drafts[x.dataset.ex]||[])[x.dataset.i]=x.value; save(); });
-    el.querySelectorAll(".opt[data-o]").forEach(x=>x.onclick=()=>{ const d=(ctx.drafts[x.dataset.ex]=ctx.drafts[x.dataset.ex]||[]); d[x.dataset.i]=d[x.dataset.i]===x.dataset.o?"":x.dataset.o; save(); draw(); });
-    el.querySelectorAll("[data-show]").forEach(x=>x.onclick=()=>{ const id=x.dataset.show; ctx.shown.has(id)?ctx.shown.delete(id):ctx.shown.add(id); draw(); });
-    el.querySelectorAll("[data-check]").forEach(x=>x.onclick=()=>{
-      const id=x.dataset.check, box=el.querySelector(`[data-confirm="${CSS.escape(id)}"]`), d=ctx.drafts[id]||[];
-      const ex=s.blocks.find(b=>b.id===id), empty=ex.items.filter((_,k)=>!String(d[k]||"").trim()).length;
-      box.hidden=false; box.innerHTML=`<div class="confirm">${empty?`You haven't answered ${empty} of ${ex.items.length}. `:""}Once you check, you'll see the answers and can't change yours. Check now?
-        <div class="row"><button type="button" id="cyes">Yes, check</button><button type="button" class="ghost" id="cno">Not yet</button></div></div>`;
-      box.querySelector("#cno").onclick=()=>{ box.hidden=true; };
-      box.querySelector("#cyes").onclick=async()=>{ box.querySelector("#cyes").disabled=true;
-        try{ const r=await ctx.onCheck(id,ex.items.map((_,k)=>d[k]||"")); ctx.done[id]=r; delete ctx.drafts[id]; save(); draw(); }
-        catch(e){ box.innerHTML=`<p class="err">${esc(e.message)}</p>`; } };
-    });
-  };
-  const go=d=>{ const n=i+d; if(n<0||n>=slides.length) return; i=n; draw(); el.scrollIntoView({block:"start"}); };
-  draw();
-  deckGo=go;
-  el.ontouchstart=e=>{ el._x0=e.touches[0].clientX; };
-  el.ontouchend=e=>{ if(el._x0==null||/INPUT|TEXTAREA/.test(e.target.tagName)) return; const dx=e.changedTouches[0].clientX-el._x0; el._x0=null; if(Math.abs(dx)>70) go(dx<0?1:-1); };
-}
-let deckGo=null;
-document.addEventListener("keydown",e=>{ if(!deckGo||!document.querySelector(".slide")) return;
-  if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"")) return;
-  if(e.key==="ArrowRight"||e.key==="PageDown") deckGo(1); if(e.key==="ArrowLeft"||e.key==="PageUp") deckGo(-1); });
-async function studentClass(id){
-  app.innerHTML='<p class="small">Loading…</p>';
-  let c; try{ c=(await api("/my/classes/"+id)).class; }catch(e){ app.innerHTML=`<p><a href="#">← My page</a></p><p class="err">This class isn't available.</p>`; return; }
-  app.innerHTML=`<div class="deckbar"><a href="#">← My page</a><span class="grow small">${esc(fmtDate(c.date))}</span></div><div id="deck"></div>`;
-  deck($("#deck"),c.slides,{mode:"student",done:c.done||{},storeKey:id,
-    onCheck:async(ex,answers)=>{ const r=await fetch("/api/class/my/classes/"+encodeURIComponent(id)+"/check",{method:"POST",credentials:"same-origin",headers:{"x-psotek":"1","content-type":"application/json"},body:JSON.stringify({ex,answers})});
-      const d=await r.json().catch(()=>({})); if(r.ok||r.status===409) return d; throw new Error(d.error||"Something went wrong. Please try again."); }});
-}
-async function presentClass(id){
-  let c; try{ c=(await api("/classes/"+id)).class; }catch(e){ app.innerHTML=`<p class="err">${esc(e.message)}</p>`; return; }
-  document.body.classList.add("present");
-  const ctx={mode:"teacher",showAll:false};
-  app.innerHTML=`<div class="deckbar"><a href="#class/${esc(c.id)}">← Edit</a><span class="grow">${esc(c.title)}</span>
-    <button type="button" class="ghost" id="pans">Show all answers</button><button type="button" class="ghost" id="pfull">Full screen</button></div><div id="deck"></div>`;
-  $("#pfull").onclick=()=>{ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.(); };
-  sessionStorage.removeItem("deck-at");
-  const d=$("#deck"); deck(d,c.slides,ctx);
-  $("#pans").onclick=()=>{ ctx.showAll=!ctx.showAll; $("#pans").textContent=ctx.showAll?"Hide answers":"Show all answers"; deck(d,c.slides,ctx); };
-}
-window.addEventListener("hashchange",()=>{ if(!location.hash.startsWith("#present/")) document.body.classList.remove("present"); });
 window.addEventListener("hashchange",()=>{ if(me&&me.role==="student") studentRoute(); });
 
 /* ---------- teacher ---------- */
@@ -674,7 +534,7 @@ async function libraryPage(level){
   $("#addc").onclick=()=>location.hash="class/new/"+libLevel;
   try{ const d=await api("/classes?level="+libLevel);
     const meta=c=>[c.vocab?`${c.vocab} words`:"",c.tasks&&c.tasks.length?`${c.tasks.length} homework`:"",c.archived?"archived":""].filter(Boolean).map(t=>`<span class="mpill">${t}</span>`).join("");
-    $("#cls").innerHTML=d.classes.length?`<div class="cgrid">${d.classes.map((c,i)=>courseCard(c,i,"#class/"+esc(c.id),{num:c.archived?"–":i+1,meta:meta(c)})).join("")}</div>`
+    $("#cls").innerHTML=d.classes.length?`<div class="cgrid">${d.classes.map((c,i)=>courseCard(c,i,"#present/"+esc(c.id),{num:c.archived?"–":i+1,meta:meta(c)})).join("")}</div>`
       :`<p class="small">No ${esc(libLevel)} classes yet.</p>`; }
   catch(e){ $("#cls").innerHTML=`<p class="err">${esc(e.message)}</p>`; }
 }
@@ -689,7 +549,7 @@ async function classForm(id,level,forStudent){
   const hw=(k,t,label,mins)=>`<fieldset><legend>${label} <span class="small">${mins}</span></legend>
     ${ta(k+"I","Instructions",t?.instructions,"",2)}${ta(k+"Q","Questions",unlines(t?.questions),"one per line; write ___ for a gap",4)}${ta(k+"A","Answers",(t?.answers||[]).join("\n"),"one per line, same order as the questions; empty line = open question; a / b if either is right. Students see them only after handing in",4)}
     ${ta(k+"W","Writing task",t?.writing,"optional",2)}${inp(k+"N","Minimum words",t?.minWords,"optional",'inputmode="numeric"')}</fieldset>`;
-  app.innerHTML=`<div class="row" style="margin-top:0;justify-content:space-between"><a href="${back}">← ${st?esc(st.name):"Library"}</a>${c?`<a class="btn" href="#present/${esc(c.id)}">▶ Present</a>`:""}</div>
+  app.innerHTML=`<div class="row" style="margin-top:0;justify-content:space-between"><a href="${c?"#present/"+esc(c.id):back}">← ${c?"Back to the slides":st?esc(st.name):"Library"}</a>${c?`<span class="row" style="margin:0;gap:8px"><button type="button" class="ghost" id="cppt">⤓ PowerPoint</button><a class="btn" href="#present/${esc(c.id)}">▶ Present</a></span>`:""}</div>
   <form class="card" id="cf" novalidate><h2 style="margin-top:0">${c?"Edit class":st?`Extra class for ${esc(st.name)}`:`New ${esc(level)} class`}</h2>
     ${inp("title","Title",c?.title,"","maxlength=150 required")}${inp("topic","Topic",c?.topic,"","maxlength=150")}
     ${st?"":`<label for="level">Level</label><select id="level">${levels.map(l=>`<option value="${l.code}" ${(c?c.level:level)===l.code?"selected":""}>${l.code} · ${esc(l.name)}</option>`).join("")}</select>
@@ -743,6 +603,7 @@ Students only see answers after they check.</pre></details>
   const v=id=>$("#"+id)?$("#"+id).value:"";
   const keyLines=t=>{ const a=String(t||"").split("\n").map(x=>x.trim()); while(a.length&&!a[a.length-1]) a.pop(); return a; };
   const task=k=>({instructions:v(k+"I"),questions:lines(v(k+"Q")),answers:keyLines(v(k+"A")),writing:v(k+"W"),minWords:v(k+"N").trim()||null});
+  if($("#cppt")) $("#cppt").onclick=()=>downloadPptx(c,$("#cppt"));
   $("#cf").onsubmit=async e=>{ e.preventDefault(); $("#err").hidden=true;
     const body={title:v("title"),topic:v("topic"),
       content:{warmup:lines(v("warmup")),vocab:cells(v("vocab"),["word","meaning","example"]),reading:{title:v("rtitle"),text:v("rtext")},
@@ -757,7 +618,7 @@ Students only see answers after they check.</pre></details>
     if(!body.title.trim()){ $("#err").textContent="Please add a title."; $("#err").hidden=false; return; }
     $("#save").disabled=true;
     try{ const d=c?await api("/classes/"+c.id,{method:"PATCH",body:JSON.stringify(body)}):await api("/classes",{method:"POST",body:JSON.stringify(body)});
-      location.hash=st?"student/"+st.id:"library/"+d.class.level; }
+      location.hash="present/"+d.class.id; }
     catch(err){ $("#save").disabled=false; $("#err").textContent=err.message; $("#err").hidden=false; } };
 }
 
@@ -787,12 +648,12 @@ async function coursePanel(s){
     box.innerHTML=`<h2 style="margin-top:0">Course</h2>
       ${next&&!dirty?`<div class="next"><span class="small">Next class</span><b>${esc(next.title)}</b>
         <div class="row" style="margin-top:6px"><input type="date" id="tdate" value="${today()}" max="${today()}" aria-label="Date taught" style="max-width:170px"><button type="button" id="tnext">Taught ✓</button></div></div>`:""}
-      ${items.length?`<ol class="course">${items.map((c,i)=>`<li class="${c.skipped?"skipped":""}"><span class="grow"><span class="name">${esc(c.title)}</span>
+      ${items.length?`<ol class="course">${items.map((c,i)=>`<li class="${c.skipped?"skipped":""}"><span class="grow"><a class="name" href="#present/${esc(c.id)}">${esc(c.title)}</a>
         <span class="small">${esc([c.extra?"extra class":c.level,c.skipped?"skipped":"",c.archived?"archived":""].filter(Boolean).join(" · "))}</span>
         ${c.taught.map(t=>`<span class="taught">✓ ${esc(fmtDate(t.date))} <button type="button" class="link" data-undo="${esc(t.id)}" aria-label="Undo taught on ${esc(fmtDate(t.date))}">undo</button></span>`).join("")}
         ${dirty?"":`<button type="button" class="link" data-tk="${i}">Mark taught…</button>`}</span>
         <button type="button" class="ghost sm" data-up="${i}" ${i?"":"disabled"} aria-label="Move up">↑</button><button type="button" class="ghost sm" data-dn="${i}" ${i<items.length-1?"":"disabled"} aria-label="Move down">↓</button>
-        <button type="button" class="ghost sm" data-sk="${i}">${c.skipped?"Use":"Skip"}</button> <a class="sm" href="#class/${esc(c.id)}">Edit</a></li>`).join("")}</ol>`
+        <button type="button" class="ghost sm" data-sk="${i}">${c.skipped?"Use":"Skip"}</button> <a class="btn sm" href="#present/${esc(c.id)}">▶ Open</a></li>`).join("")}</ol>`
         :`<p class="small">${s.level?`No ${esc(s.level)} classes in the library yet.`:"Choose a level first."}</p>`}
       <div class="row">${dirty?'<button type="button" id="csave">Save order</button>':""}<button type="button" class="ghost" id="cextra">+ Extra class</button>${s.level?'<button type="button" class="ghost" id="csync">Add new library classes</button>':""}</div>
       <p class="small" id="cmsg" aria-live="polite"></p>`;
