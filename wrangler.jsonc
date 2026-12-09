@@ -21,6 +21,14 @@
     // SHA-256 of the teacher's Google email: that account opens the teacher dashboard.
     "TEACHER_EMAIL_SHA256": "ac7628c3f06bda2add24237fe12b47e9ccee8e8daf756620030167fc6678b619"
   },
+  // Pull-request previews (wrangler preview). They never use the live database: no D1 here yet, so on a preview
+  // the static pages work but /api/class/* answers "server error". No cron runs on previews.
+  "previews": {
+    "vars": {
+      "GOOGLE_CLIENT_ID": "1026571536867-fau75ou0ro0oog5hqj0l7cilnf60f6rp.apps.googleusercontent.com",
+      "TEACHER_EMAIL_SHA256": "ac7628c3f06bda2add24237fe12b47e9ccee8e8daf756620030167fc6678b619"
+    }
+  },
   // Once a day: clear old sign-ins. From 3 Dec 2026 it empties the database (all old account data).
   "triggers": { "crons": ["17 3 * * *"] },
   "observability": { "enabled": false }   // no request logs kept
