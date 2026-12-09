@@ -111,6 +111,23 @@ table.nt td+td{text-align:center;width:64px}
 table.nt input{width:22px;height:22px}
 label.chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px}
 label.chk input{width:22px;height:22px;flex:none;margin-top:2px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px}
+.stat b{display:block;font-size:1.5rem;line-height:1.1}
+.stat span{font-size:.82rem;color:var(--muted)}
+.report h3{margin:18px 0 6px}
+ol.rc{padding-left:22px;margin:0} ol.rc li{margin:4px 0}
+table.rt{border-collapse:collapse;margin:6px 0} table.rt.full{width:100%}
+table.rt th{font-size:.8rem;color:var(--muted);text-align:left;padding:4px 8px 4px 0}
+table.rt td{border-top:1px solid var(--line);padding:6px 8px 6px 0;vertical-align:top}
+.rcm{white-space:pre-wrap;margin-top:2px}
+.printonly{display:none;white-space:pre-wrap}
+@media print{
+  header .link,#out,.tnav,.noprint,.wrap>p.small{display:none!important}
+  body{background:#fff;color:#000;font-size:12pt} .wrap{max-width:none;padding:0}
+  .stat{border-color:#bbb} #tc{display:none} .printonly{display:block}
+  a{color:#000;text-decoration:none}
+}
 .spq{border-top:1px solid var(--line);padding:10px 0}
 .rec .row{align-items:center}
 .recdot{width:12px;height:12px;border-radius:50%;background:#D93025;display:inline-block;animation:blink 1s infinite}
@@ -251,6 +268,7 @@ function route(){
   setTimeout(refreshBadges,0);
   if(h==="questions") return questionsPage();
   if(h==="notify") return notifyPage(true);
+  { const r=h.match(/^report\/([\w-]+)$/); if(r) return reportPage(r[1]); }
   { const q=h.match(/^questions\/([\w-]+)$/); if(q) return questionThread(q[1]); }
   if(h==="new") return studentForm(null);
   let m=h.match(/^library(?:\/(\w\d))?$/); if(m) return libraryPage(m[1]);
@@ -289,7 +307,7 @@ function studentPage(s,newKey){
       <dl>${row("Level",lvlName(s.level))}${row("Sign-in",[s.email,s.hasKey?"personal key":""].filter(Boolean).join(" + "))}${row("Goal",s.goal)}${row("Job",s.job)}${row("Interests",s.interests)}
         ${row("Who pays",s.payer==="company"?("Company"+(s.company?": "+s.company:"")):"Self")}${row("Last seen",s.lastSeen?new Date(s.lastSeen).toLocaleDateString():"never")}</dl>
       ${s.notes?`<h2>Private notes <span class="small">(only you see these)</span></h2><p style="white-space:pre-wrap;margin:0">${esc(s.notes)}</p>`:""}
-      <div class="row"><button type="button" id="edit">Edit</button><a class="btn ghostbtn" href="#questions/${esc(s.id)}">Messages</a>
+      <div class="row"><button type="button" id="edit">Edit</button><a class="btn ghostbtn" href="#questions/${esc(s.id)}">Messages</a><a class="btn ghostbtn" href="#report/${esc(s.id)}">Progress report</a>
         ${s.status==="active"?'<button type="button" class="ghost" id="pause">Pause</button>':""}
         ${s.status==="paused"?'<button type="button" class="ghost" id="resume">Resume</button>':""}
         ${s.status!=="archived"?'<button type="button" class="ghost" id="key">New personal key</button><button type="button" class="danger" id="arch">Archive</button>':'<button type="button" class="ghost" id="back">Bring back</button>'}</div>
@@ -703,6 +721,43 @@ async function notifyPage(teacher){
     catch(e){ pm("Couldn't turn them on: "+e.message); } };
   if($("#poff")) $("#poff").onclick=async()=>{ try{ await api("/push",{method:"DELETE",body:JSON.stringify({endpoint:sub.endpoint})}); await sub.unsubscribe(); notifyPage(teacher); }catch(e){ pm(e.message); } };
   if($("#ptest")) $("#ptest").onclick=async()=>{ try{ const r=await api("/push/test",{method:"POST",body:"{}"}); pm(r.sent?"Sent. It should arrive in a few seconds.":"Couldn't reach this device. Turn notifications off and on again."); }catch(e){ pm(e.message); } };
+}
+
+/* ---------- progress report (stage 8): one student, chosen dates, printable ---------- */
+const monthsAgo=n=>{ const d=new Date(); d.setMonth(d.getMonth()-n); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+async function reportPage(sid,from,to){
+  const s=students.find(x=>x.id===sid); if(!s){ location.hash=""; return; }
+  from=from||monthsAgo(3); to=to||today();
+  app.innerHTML=`<p class="noprint"><a href="#student/${esc(sid)}">← ${esc(s.name)}</a></p>
+    <form class="card noprint" id="rf"><h2 style="margin-top:0">Progress report</h2>
+      <div class="row"><label class="small" style="margin:0">From <input type="date" id="rfrom" value="${from}" style="max-width:170px"></label>
+      <label class="small" style="margin:0">To <input type="date" id="rto" value="${to}" style="max-width:170px"></label></div>
+      <div class="row"><button type="button" class="ghost" data-m="1">Last month</button><button type="button" class="ghost" data-m="3">3 months</button><button type="button" class="ghost" data-m="12">Year</button></div>
+      <div class="row"><button type="submit">Show</button><button type="button" id="print">🖨 Print / save as PDF</button></div><p class="err" id="err" hidden></p></form>
+    <div id="rep"><p class="small">Loading…</p></div>`;
+  $("#rf").onsubmit=e=>{ e.preventDefault(); reportPage(sid,$("#rfrom").value,$("#rto").value); };
+  document.querySelectorAll("#rf [data-m]").forEach(b=>b.onclick=()=>reportPage(sid,monthsAgo(+b.dataset.m),today()));
+  $("#print").onclick=()=>print();
+  let r; try{ r=(await api(`/students/${sid}/report?from=${from}&to=${to}`)).report; }catch(e){ $("#rep").innerHTML=`<p class="err">${esc(e.message)}</p>`; return; }
+  const pct=(a,b)=>b?Math.round(100*a/b)+"%":"–";
+  const hw=r.homework, st=r.student;
+  const stat=(n,l)=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`;
+  const kindRow=(l,k)=>k.given?`<tr><td>${l}</td><td>${k.given}</td><td>${k.handedIn}</td><td>${k.onTime}</td></tr>`:"";
+  $("#rep").innerHTML=`<article class="report">
+    <header class="rh"><div><div class="small">Psotek Classroom · Progress report</div><h2 style="margin:2px 0">${esc(st.name)}</h2>
+      <div class="small">${esc(fmtDate(r.from))} – ${esc(fmtDate(r.to))}${st.level?` · Level ${esc(st.level)}${st.levelName?` (${esc(st.levelName)})`:""}`:""}${st.company?` · ${esc(st.company)}`:""}</div>
+      ${st.goal?`<div class="small">Goal: ${esc(st.goal)}</div>`:""}</div></header>
+    <div class="stats">${stat(r.classes.length,"classes")}${stat(hw.given?`${hw.handedIn}/${hw.given}`:"–","homework handed in")}${stat(pct(hw.onTime,hw.given),"on time")}${stat(hw.averageScore!==null?hw.averageScore:"–","average score"+(hw.scored?` (of ${hw.scored})`:""))}${stat(r.speaking.given?`${r.speaking.handedIn}/${r.speaking.given}`:"–","speaking tasks done")}</div>
+    <h3>Classes</h3>${r.classes.length?`<ol class="rc">${r.classes.map(c=>`<li><span class="date">${esc(fmtDate(c.date))}</span> ${esc(c.title)}${c.topic?` <span class="small">· ${esc(c.topic)}</span>`:""}</li>`).join("")}</ol>`:'<p class="small">No classes in these dates.</p>'}
+    <h3>Homework</h3>${hw.given?`<table class="rt"><thead><tr><th></th><th>Given</th><th>Handed in</th><th>On time</th></tr></thead><tbody>
+      ${kindRow("Written",r.written)}${kindRow("Speaking",r.speaking)}</tbody></table>${hw.missed?`<p class="small">${hw.missed} not handed in after the due date.</p>`:""}
+      <table class="rt full"><thead><tr><th>Due</th><th>Homework</th><th>Score</th><th></th></tr></thead><tbody>${r.items.map(i=>`<tr><td>${esc(fmtDate(i.due))}</td>
+        <td>${esc(i.title||"")} <span class="small">${KIND[i.kind].replace(" homework","")}</span>${i.comment?`<div class="small rcm">“${esc(i.comment)}”</div>`:""}</td>
+        <td>${i.score!==null&&i.score!==undefined?esc(i.score):"–"}</td><td class="small">${i.missed?"not handed in":i.late?"late":i.handedIn?(i.verdict==="try_again"?"try again":"✓"):"to do"}</td></tr>`).join("")}</tbody></table>`
+      :'<p class="small">No homework due in these dates.</p>'}
+    <h3 id="tch" class="noprint">Teacher's comment</h3><textarea id="tc" rows="4" placeholder="Optional: write a few words for this report. It's only printed, not saved."></textarea><div id="tcp" class="printonly"></div>
+    <p class="small">Made ${esc(fmtDate(r.made))} from the Classroom's records.</p></article>`;
+  $("#tc").oninput=()=>{ $("#tcp").textContent=$("#tc").value; $("#tch").classList.toggle("noprint",!$("#tc").value.trim()); };
 }
 
 /* student: homework list, one homework, inbox */
