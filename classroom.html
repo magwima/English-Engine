@@ -145,8 +145,8 @@ b.ok{color:var(--ok)} b.no{color:var(--err)} .anskey{font-size:.85rem;color:var(
 <link rel="stylesheet" href="/classroom-theme.css?v=3">
 <link rel="stylesheet" href="/classroom-deck.css?v=3">
 <script src="/classroom-deck.js?v=3"></script>
-<link rel="stylesheet" href="/classroom-cal.css?v=2">
-<script src="/classroom-cal.js?v=1"></script>
+<link rel="stylesheet" href="/classroom-cal.css?v=3">
+<script src="/classroom-cal.js?v=2"></script>
 </head>
 <body>
 <div class="wrap">
@@ -526,7 +526,7 @@ function studentForm(s){
 /* ---------- teacher: navigation ---------- */
 function nav(cur){
   const b=k=>`<span class="badge" data-b="${k}" ${me&&me[k]?"":"hidden"}>${me&&me[k]||""}</span>`;
-  return `<nav class="tnav" aria-label="Sections">${[["","Students"],["calendar","Calendar"],["marking","Marking",b("toMark")],["questions","Questions",b("questions")],["library","Library"],["syllabus","Syllabus"],["data","Data"],["notify","🔔"]].map(([h,t,x])=>`<a href="#${h}" ${cur===t?'aria-current="page"':""}${t==="🔔"?' aria-label="Notifications" title="Notifications"':""}>${t}${x||""}</a>`).join("")}</nav>`;
+  return `<nav class="tnav" aria-label="Sections">${[["","Students"],["calendar","Calendar",b("moves")],["marking","Marking",b("toMark")],["questions","Questions",b("questions")],["library","Library"],["syllabus","Syllabus"],["data","Data"],["notify","🔔"]].map(([h,t,x])=>`<a href="#${h}" ${cur===t?'aria-current="page"':""}${t==="🔔"?' aria-label="Notifications" title="Notifications"':""}>${t}${x||""}</a>`).join("")}</nav>`;
 }
 const lines=v=>String(v||"").split("\n").map(x=>x.trim()).filter(Boolean);
 const cells=(v,keys)=>lines(v).map(l=>{ const p=l.split("|").map(x=>x.trim()); const o={}; keys.forEach((k,i)=>o[k]=i===keys.length-1?p.slice(i).join(" | "):(p[i]||"")); return o; });

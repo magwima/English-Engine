@@ -19,7 +19,7 @@ import { notifyRoute, makeNotify, sendReminders } from "./classroom-notify.js";
 import { reportRoute } from "./classroom-report.js";
 import { profileRoute } from "./classroom-profile.js";
 import { statsRoute } from "./classroom-stats.js";
-import { calendarRoute } from "./classroom-calendar.js";
+import { calendarRoute, feedRoute } from "./classroom-calendar.js";
 import { exportRoute } from "./classroom-export.js";
 import { parseSlides, classSlides, withoutAnswers, findExercise, exerciseProgress } from "./classroom-slides.js";
 
@@ -120,6 +120,10 @@ async function route(req, env, url, ctx) {
     return startSession(env, "student", st);
   }
 
+  /* --- a student's private calendar link (calendar apps can't sign in; the link's secret is the key) --- */
+  const feed = await feedRoute(env, p, m);
+  if (feed) return feed;
+
   /* --- signed in --- */
   const who = await whoIs(req, env);
   if (!who) return json({ error: "signed out" }, 401, { "set-cookie": sessionCookie("", 0) });
@@ -131,8 +135,9 @@ async function route(req, env, url, ctx) {
   if (p === "/me" && m === "GET") {
     if (who.role === "teacher") {   // with counts for the tabs: questions waiting and homework to mark
       const c = await env.DB.prepare(`SELECT (SELECT COUNT(DISTINCT student_id) FROM cl_messages WHERE from_teacher = 0 AND read_at IS NULL) q,
-        (SELECT COUNT(*) FROM cl_homework WHERE status = 'submitted') h`).first();
-      return json({ role: "teacher", questions: c?.q || 0, toMark: c?.h || 0 });
+        (SELECT COUNT(*) FROM cl_homework WHERE status = 'submitted') h,
+        (SELECT COUNT(*) FROM cl_lesson_requests q JOIN cl_students s ON s.id = q.student_id WHERE q.status = 'open' AND s.status != 'archived') r`).first();
+      return json({ role: "teacher", questions: c?.q || 0, toMark: c?.h || 0, moves: c?.r || 0 });
     }
     const lv = who.student.level ? await env.DB.prepare("SELECT code, name FROM cl_levels WHERE code = ?").bind(who.student.level).first() : null;
     return json({ role: "student", student: forStudent(who.student), level: lv });

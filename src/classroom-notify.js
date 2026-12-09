@@ -12,7 +12,7 @@ import { lessonReminders } from "./classroom-calendar.js";
 export const TYPES = {
   student: { assigned: "New homework", marked: "Homework marked", answer: "Answer to your question", reminder: "Homework due tomorrow",
     schedule: "Lesson booked, moved or cancelled", lesson: "Lesson tomorrow" },
-  teacher: { submitted: "Homework handed in", question: "New question from a student", lessons: "Tomorrow's lessons" },
+  teacher: { submitted: "Homework handed in", question: "New question from a student", lessons: "Tomorrow's lessons", moveRequest: "A student asks to move a lesson" },
 };
 /* Where phones may send push messages: the browsers' own push services only. */
 const PUSH_HOSTS = [/^fcm\.googleapis\.com$/, /^updates\.push\.services\.mozilla\.com$/, /^[a-z0-9.-]+\.push\.services\.mozilla\.com$/,
@@ -123,6 +123,7 @@ function message(role, type, d) {
     question: [`${d.student || "A student"} asked a question`, "Open the Classroom to answer.", d.studentId ? `/classroom#questions/${d.studentId}` : "/classroom#questions"],
     schedule: scheduleMsg(d),
     lesson: ["Lesson tomorrow", `${d.count > 1 ? d.count + " lessons tomorrow, the first" : "Your English lesson is tomorrow"} at ${d.time} (Polish time)${d.mode === "in_person" ? ", in person" : ", online"}.`, "/classroom#calendar"],
+    moveRequest: [`${d.student || "A student"} asks to move a lesson`, `${d.student || "A student"} asks to move the lesson on ${fmt(d.day)} at ${d.time}. Open the calendar to answer.`, d.lessonId ? `/classroom#lesson/${d.lessonId}` : "/classroom#calendar"],
     lessons: [`Tomorrow: ${d.list?.length || 0} lesson${d.list?.length === 1 ? "" : "s"}`, (d.list || []).join(", ") + ".", "/classroom#calendar"],
   }[type];
   const url = SITE.replace(/\/classroom$/, "") + m[2];
@@ -141,6 +142,7 @@ function scheduleMsg(d) {   // booked, moved, updated or cancelled; the note is 
     moved: ["Lesson moved", `Your lesson is now ${when}${many}.${note}`],
     updated: ["Lesson details changed", `Your lesson on ${when} has new details. Open the calendar to see them.${note}`],
     cancelled: ["Lesson cancelled", `Your lesson on ${when}${many} is cancelled.${note}`],
+    declined: ["Your lesson stays as it is", `Your teacher can't move the lesson on ${when}.${note}`],
   }[d.change] || ["Your calendar changed", "Open the Classroom to see it."];
   return [m[0], m[1], "/classroom#calendar"];
 }

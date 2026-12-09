@@ -27,16 +27,27 @@ function calGoogleLink(l){   // opens Google Calendar with the lesson filled in,
 }
 
 /* ---------- one lesson, as the student sees it ---------- */
+const calSeen={};   // lessons on screen, by id (for "Ask to move")
+function calRequestHtml(l){
+  const q=l.request; if(!q) return "";
+  if(q.status==="open") return `<div class="evreq"><b>You asked to move this lesson.</b> Waiting for your teacher.${q.wantDay?` You suggested ${esc(calShort(q.wantDay))}${q.wantTime?" "+esc(q.wantTime):""}.`:""}
+    <button type="button" class="link" data-mvx="${esc(l.id)}">Take it back</button></div>`;
+  if(q.status==="declined"&&l.status==="scheduled") return `<div class="evreq no">Your teacher can't move this lesson.${q.answer?` <span class="evnote">${esc(q.answer)}</span>`:""}</div>`;
+  return "";
+}
 function calLessonHtml(l,full){
-  const off=l.status==="cancelled";
+  const off=l.status==="cancelled"; calSeen[l.id]=l;
+  const future=l.start>Date.now(), canAsk=full&&!off&&future&&!(l.request&&l.request.status==="open");
   return `<div class="ev lesson${off?" off":""}">
     <div class="evt"><b>${esc(l.time)}–${esc(calEnd(l.time,l.minutes))}</b>${calYourTime(l)} <span>English lesson · ${MODE_TXT[l.mode]||""}</span>${off?' <span class="pill paused">Cancelled</span>':""}</div>
     ${l.movedFrom&&!off?`<div class="small">Moved from ${esc(calShort(l.movedFrom.slice(0,10)))} ${esc(l.movedFrom.slice(11))}</div>`:""}
     ${l.note?`<div class="small evnote">${esc(l.note)}</div>`:""}
     ${!off&&l.place&&!calIsLink(l.place)?`<div class="small">📍 ${esc(l.place)}</div>`:""}
+    ${calRequestHtml(l)}
     ${full&&!off?`<div class="row evact">${calIsLink(l.place)?`<a class="btn sm" href="${esc(l.place)}" target="_blank" rel="noopener">Join the lesson</a>`:""}
       <a class="btn ghostbtn sm" href="/api/class/my/lessons/${esc(l.id)}.ics" download>＋ Add to my calendar</a>
-      <a class="small" href="${esc(calGoogleLink(l))}" target="_blank" rel="noopener">Google Calendar</a></div>`:""}</div>`;
+      <a class="small" href="${esc(calGoogleLink(l))}" target="_blank" rel="noopener">Google Calendar</a>
+      ${canAsk?`<button type="button" class="link small" data-mv="${esc(l.id)}">Ask to move it</button>`:""}</div><div class="mvbox"></div>`:""}</div>`;
 }
 /* The "next lesson" box on the student's page and on top of the calendar. */
 function calNextHtml(n){
@@ -48,6 +59,48 @@ async function studentNextLesson(){
   const t=calToday(); let d; try{ d=await api(`/my/calendar?from=${t}&to=${t}`); }catch(e){ return; }
   const side=$("#side"); if(!side||$("#side .nextl")) return;
   side.insertAdjacentHTML("afterbegin",calNextHtml(d.next));
+}
+
+/* "Ask to move it": a short form under the lesson; the teacher gets a notification and answers from the calendar */
+document.addEventListener("click",async e=>{
+  const ask=e.target.closest("[data-mv]"), back=e.target.closest("[data-mvx]");
+  if(!ask&&!back) return;
+  if(back){ try{ await api("/my/lessons/"+back.dataset.mvx+"/move-request",{method:"DELETE"}); studentRoute(); }catch(x){ alert(x.message); } return; }
+  const l=calSeen[ask.dataset.mv]; if(!l) return;
+  document.querySelectorAll(".mvbox").forEach(b=>b.innerHTML="");
+  const ev=ask.closest(".ev"), box=ev&&ev.querySelector(".mvbox"); if(!box) return;
+  box.innerHTML=`<form class="mvf"><label for="mvm">Message for your teacher</label><textarea id="mvm" rows="2" maxlength="500" placeholder="e.g. I have a business trip that day. Could we do Thursday instead?"></textarea>
+    <div class="two"><div><label for="mvd">New day <span class="small">(optional)</span></label><input type="date" id="mvd" min="${calToday()}"></div>
+      <div><label for="mvt">Time <span class="small">(Polish time)</span></label><input type="time" id="mvt" step="300" value="${esc(l.time)}"></div></div>
+    <div class="row"><button type="submit" class="sm">Send</button><button type="button" class="ghost sm" id="mvc">Cancel</button></div><p class="err" id="mve" role="alert" hidden></p></form>`;
+  $("#mvm").focus();
+  $("#mvc").onclick=()=>{ box.innerHTML=""; };
+  box.querySelector("form").onsubmit=async ev=>{ ev.preventDefault();
+    const b={message:$("#mvm").value,day:$("#mvd").value||null,time:$("#mvd").value?$("#mvt").value:null};
+    try{ await api("/my/lessons/"+l.id+"/move-request",{method:"POST",body:JSON.stringify(b)}); studentRoute(); }
+    catch(x){ $("#mve").textContent=x.message==="write a message or choose a new time"?"Write a message or choose a new day.":x.message; $("#mve").hidden=false; } };
+});
+/* the private calendar link: subscribe once, moved lessons update by themselves */
+async function calFeedPanel(){
+  const box=$("#calfeed"); if(!box) return;
+  let f; try{ f=await api("/my/calendar/feed"); }catch(e){ return; }
+  const draw=(link)=>{
+    if(link){ const g="https://calendar.google.com/calendar/r?cid="+encodeURIComponent(link.webcal);
+      box.innerHTML=`<h3 style="margin-top:0">Your calendar link</h3><p class="small">Add it once. When your teacher books, moves or cancels a lesson, your phone's calendar updates by itself (it can take a few hours).</p>
+        <div class="dl"><a class="btn" href="${esc(link.webcal)}">＋ iPhone, iPad or Mac calendar</a><a class="btn ghostbtn" href="${esc(g)}" target="_blank" rel="noopener">＋ Google Calendar</a><button type="button" class="ghost" id="cfc">Copy link</button></div>
+        <p class="small">Keep this link to yourself: anyone who has it can see your lesson times. You can make a new one at any time.</p><p class="small" id="cfm" aria-live="polite"></p>`;
+      $("#cfc").onclick=async()=>{ try{ await navigator.clipboard.writeText(link.url); $("#cfm").textContent="Copied."; }catch(e){ $("#cfm").textContent=link.url; } };
+      return; }
+    box.innerHTML=f.on?`<h3 style="margin-top:0">Your calendar link is on</h3><p class="small">${f.lastUsed?`Your calendar app last checked it on ${esc(new Date(f.lastUsed).toLocaleDateString())}.`:"Your calendar app hasn't checked it yet."} If you've lost it or shared it by mistake, make a new one (the old one stops working).</p>
+        <div class="row"><button type="button" class="ghost" id="cfn">Make a new link</button><button type="button" class="link" id="cfo">Turn it off</button></div>`
+      :`<h3 style="margin-top:0">Keep your calendar up to date</h3><p class="small">Get a private link to add to your phone's calendar once. Lessons that are booked, moved or cancelled then update by themselves.</p>
+        <div class="row"><button type="button" id="cfn">Get my calendar link</button></div>`;
+    $("#cfn").onclick=async()=>{ if(f.on&&!confirm("Make a new link? The old one stops working, so remove it from your calendar app.")) return;
+      try{ const r=await api("/my/calendar/feed",{method:"POST",body:"{}"}); f.on=true; draw(r); }catch(e){ alert(e.message); } };
+    if($("#cfo")) $("#cfo").onclick=async()=>{ if(!confirm("Turn the link off? Your calendar app stops getting your lessons.")) return;
+      try{ await api("/my/calendar/feed",{method:"DELETE"}); f.on=false; draw(); }catch(e){ alert(e.message); } };
+  };
+  draw();
 }
 
 /* ---------- student: month or week calendar ---------- */
@@ -70,8 +123,9 @@ async function studentCalendar(h){
     <div id="calg"><p class="small">Loading…</p></div>
     <div id="cald" aria-live="polite"></div>
     <div class="legend callegend"><span><i class="k-lesson"></i>Lesson</span><span><i class="k-hw"></i>Homework due</span><span><i class="k-taught"></i>Class taught</span></div>
-    <p class="row"><a class="btn ghostbtn" href="/api/class/my/calendar.ics" download>＋ Add all my lessons to my calendar</a></p>
-    <p class="small">All times are Polish time (Europe/Warsaw). If your teacher moves a lesson, add it to your calendar again.</p>`;
+    <div class="card" id="calfeed"></div>
+    <p class="small">All times are Polish time (Europe/Warsaw). Or <a href="/api/class/my/calendar.ics" download>download all your lessons once</a> (.ics file; moved lessons won't update).</p>`;
+  calFeedPanel();
   app.querySelectorAll(".calbar .tabs button").forEach(b=>b.onclick=()=>{ calView=b.dataset.v; try{ localStorage.setItem("psotek-calview",calView); }catch(e){}
     location.hash=calView==="week"?"calendar/week/"+calMonday(t):"calendar/"+t.slice(0,7); });
   let d; try{ d=await api(`/my/calendar?from=${from}&to=${to}`); }catch(e){ $("#calg").innerHTML=`<p class="err">${esc(e.message)}</p>`; return; }
@@ -117,12 +171,14 @@ async function teacherCalendar(week){
   const live=d.lessons.filter(l=>l.status==="scheduled"), mins=live.reduce((n,l)=>n+l.minutes,0);
   $("#wsum").textContent=live.length?`${live.length} lesson${live.length>1?"s":""} this week · ${Math.round(mins/6)/10} hours · ${new Set(live.map(l=>l.studentId)).size} student${new Set(live.map(l=>l.studentId)).size>1?"s":""}`:"No lessons booked this week.";
   const taught=new Set(d.taught.map(x=>x.studentId+"|"+x.day));
+  if(d.requests.length) $("#wsum").insertAdjacentHTML("beforebegin",`<div class="card reqs"><h2 style="margin-top:0">Asked to move <span class="badge">${d.requests.length}</span></h2><ul class="list">${d.requests.map(q=>`<li><a href="#lesson/${esc(q.lessonId)}"><span class="grow"><span class="name">${esc(q.student)} · ${esc(calShort(q.day))} ${esc(q.time)}</span>
+    <span class="small">${q.wantDay?`Suggests ${esc(calShort(q.wantDay))}${q.wantTime?" "+esc(q.wantTime):""}. `:""}${esc(q.message)}</span></span></a></li>`).join("")}</ul></div>`);
   $("#wk").innerHTML=`<div class="week">${Array.from({length:7},(_,i)=>{ const day=calAdd(from,i), ls=d.lessons.filter(l=>l.day===day), hw=d.homeworkDue[day]||0;
     return `<section class="wday${day===d.today?" today":""}${ls.length?"":" empty"}"><h3><span>${esc(calFmt(day,{weekday:"short"}))}</span> <b>${+day.slice(8)}</b></h3>
       ${ls.map(l=>{ const done=taught.has(l.studentId+"|"+l.day), past=l.day<d.today;
         return `<a class="tl t-${tint(LEVELS_I(l.level))}${l.status==="cancelled"?" off":""}" href="#lesson/${esc(l.id)}">
           <b>${esc(l.time)}</b><span class="tln">${esc(l.student)}</span>
-          <span class="small">${l.minutes} min · ${MODE_TXT[l.mode]}${l.status==="cancelled"?" · cancelled":""}${done?" · ✓ taught":past&&l.status==="scheduled"?" · not marked":""}</span></a>`; }).join("")}
+          <span class="small">${l.minutes} min · ${MODE_TXT[l.mode]}${l.status==="cancelled"?" · cancelled":""}${done?" · ✓ taught":past&&l.status==="scheduled"?" · not marked":""}</span>${l.request&&l.request.status==="open"?'<span class="tlq">↻ asks to move</span>':""}</a>`; }).join("")}
       ${hw?`<span class="small hwd">📝 ${hw} homework due</span>`:""}
       ${ls.length?"":'<span class="small none">—</span>'}</section>`; }).join("")}</div>`;
 }
@@ -155,8 +211,19 @@ async function lessonForm(id,sid){
       ${l&&l.status==="scheduled"?'<button type="button" class="ghost" id="lcancel">Cancel lesson…</button>':""}
       ${l&&l.status==="cancelled"?'<button type="button" class="ghost" id="lrestore">Undo cancel</button>':""}
       ${l?'<button type="button" class="link" id="lrm">Remove (booked by mistake)</button>':""}</div>
-    ${l&&st?`<p class="small"><a href="#student/${esc(st.id)}">Open ${esc(st.name)}'s page</a> to mark the class as taught.</p>`:""}
+    ${l&&st?`<p class="small"><a href="#student/${esc(st.id)}">Open ${esc(st.name)}'s page</a></p>`:""}
     <p class="err" id="lerr" role="alert" hidden></p><div id="lwarn"></div></form>`;
+  if(l&&st) $("#lf").insertAdjacentHTML("beforebegin",'<div class="card" id="ltaught" hidden style="margin-bottom:12px"></div>');
+  if(l&&l.request&&l.request.status==="open"){ const q=l.request;
+    $("#lf h2").insertAdjacentHTML("afterend",`<div class="next warn" id="lreq"><b>${esc(st?st.name:"The student")} asks to move this lesson.</b>
+      ${q.message?`<p style="margin:6px 0;white-space:pre-wrap">“${esc(q.message)}”</p>`:""}${q.wantDay?`<p class="small" style="margin:4px 0">Suggests: <b>${esc(calLong(q.wantDay))}${q.wantTime?" at "+esc(q.wantTime):""}</b></p>`:""}
+      <div class="row">${q.wantDay?'<button type="button" class="sm" id="quse">Use this time</button>':""}<button type="button" class="ghost sm" id="qno">Say no…</button></div></div>`);
+    if($("#quse")) $("#quse").onclick=()=>{ $("#lday").value=q.wantDay; if(q.wantTime) $("#ltime").value=q.wantTime; const one=document.querySelector("input[name=lscope][value=one]"); if(one) one.checked=true;
+      $("#lnote").value=""; $("#lsave").textContent="Move the lesson"; $("#lsave").scrollIntoView({block:"center"}); $("#lsave").focus(); };
+    $("#qno").onclick=async()=>{ const note=prompt("Say no to moving this lesson. A note for the student (optional):",""); if(note===null) return;
+      try{ await api("/lessons/"+l.id+"/decline",{method:"POST",body:JSON.stringify({note})}); lessonForm(l.id); }catch(x){ $("#lerr").textContent=x.message; $("#lerr").hidden=false; } };
+  }
+  if(l&&st&&l.status==="scheduled"&&l.day<=calToday()) lessonTaught(l,st);
   const err=t=>{ $("#lerr").textContent=t; $("#lerr").hidden=!t; };
   const modeEl=()=>document.querySelector("input[name=lmode]:checked").value;
   document.querySelectorAll("input[name=lmode]").forEach(r=>r.onchange=()=>{ const on=modeEl()==="online";
@@ -188,13 +255,32 @@ async function lessonForm(id,sid){
     if(!confirm(`Remove ${many?"this and the following lessons":"this lesson"} completely? Use this only for a booking made by mistake. To call off a real lesson, use "Cancel lesson" so the student sees it.`)) return;
     try{ await api("/lessons/"+l.id+"?scope="+scope(),{method:"DELETE"}); location.hash="calendar/"+calMonday(l.day); }catch(x){ err(x.message); } };
 }
+/* teacher: after a lesson, one tap marks the class taught (the next one in the course is chosen) and offers homework */
+async function lessonTaught(l,st){
+  const box=$("#ltaught"); if(!box) return;
+  let items; try{ items=(await api("/students/"+st.id+"/course")).course; }catch(e){ return; }
+  if(!$("#ltaught")) return;
+  const done=items.filter(c=>c.taught.some(t=>t.date===l.day));
+  box.hidden=false;
+  if(done.length){ box.innerHTML=`<h2 style="margin-top:0">Taught</h2><p>✓ ${done.map(c=>`<a href="#present/${esc(c.id)}">${esc(c.title)}</a>`).join(", ")} on ${esc(calShort(l.day))}.</p>`; return; }
+  const open=items.filter(c=>!c.skipped&&!c.taught.length), rest=items.filter(c=>!open.includes(c));
+  if(!items.length){ box.innerHTML=`<h2 style="margin-top:0">Taught</h2><p class="small">${esc(st.name)} has no classes in their course yet.</p>`; return; }
+  box.innerHTML=`<h2 style="margin-top:0">How did it go?</h2><p class="small" style="margin-top:0">Mark the class you taught in this lesson. ${esc(st.name)} sees it in their Classes, and you can give homework straight away.</p>
+    <label for="ltc">Class</label><select id="ltc">${open.map(c=>`<option value="${esc(c.id)}">${esc(c.title)}</option>`).join("")}${rest.length?`<optgroup label="Already taught or skipped">${rest.map(c=>`<option value="${esc(c.id)}">${esc(c.title)}</option>`).join("")}</optgroup>`:""}</select>
+    <div class="row"><button type="button" id="ltgo">Taught ✓</button></div><p class="small" id="ltm" aria-live="polite"></p>`;
+  $("#ltgo").onclick=async()=>{ const id=$("#ltc").value, c=items.find(x=>x.id===id); $("#ltgo").disabled=true;
+    try{ await api("/students/"+st.id+"/taught",{method:"POST",body:JSON.stringify({classId:id,date:l.day})});
+      box.innerHTML=`<h2 style="margin-top:0">Taught</h2><p>✓ <b>${esc(c.title)}</b> on ${esc(calShort(l.day))}. ${esc(st.name)} can see it now.</p><p class="small" id="ltm" aria-live="polite"></p>`;
+      hwPanel(box,st,id,c.title,extra=>{ if($("#ltm")) $("#ltm").textContent=extra||""; }); }
+    catch(e){ $("#ltgo").disabled=false; $("#ltm").textContent=e.message; } };
+}
 /* teacher: the lessons box on a student's page */
 async function studentLessonsPanel(s){
   const box=$("#slessons"); if(!box) return;
   let r; try{ r=(await api("/students/"+s.id+"/lessons")).lessons; }catch(e){ box.innerHTML=`<p class="err">${esc(e.message)}</p>`; return; }
   const t=calToday(), up=r.filter(l=>l.day>=t), past=r.filter(l=>l.day<t).reverse().slice(0,3);
   const li=l=>`<li><a href="#lesson/${esc(l.id)}"><span class="grow"><span class="name">${esc(calShort(l.day))} · ${esc(l.time)}</span>
-    <span class="small">${l.minutes} min · ${MODE_TXT[l.mode]}${l.series?" · weekly":""}${l.status==="cancelled"?" · cancelled":""}</span></span></a></li>`;
+    <span class="small">${l.minutes} min · ${MODE_TXT[l.mode]}${l.series?" · weekly":""}${l.status==="cancelled"?" · cancelled":""}${l.request&&l.request.status==="open"?" · ↻ asks to move":""}</span></span></a></li>`;
   box.innerHTML=`<h2 style="margin-top:0">Lessons</h2>
     ${up.length?`<ul class="list">${up.slice(0,6).map(li).join("")}</ul>${up.length>6?`<p class="small">and ${up.length-6} more in the <a href="#calendar">calendar</a></p>`:""}`:'<p class="small">No lessons booked.</p>'}
     ${past.length?`<details><summary class="small">Recent lessons</summary><ul class="list">${past.map(li).join("")}</ul></details>`:""}

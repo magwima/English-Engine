@@ -200,3 +200,28 @@ CREATE TABLE IF NOT EXISTS cl_lessons (
 CREATE INDEX IF NOT EXISTS cl_lessons_day ON cl_lessons(day, time);
 CREATE INDEX IF NOT EXISTS cl_lessons_student ON cl_lessons(student_id, day);
 CREATE INDEX IF NOT EXISTS cl_lessons_series ON cl_lessons(series_id);
+
+-- A private calendar link per student (subscribe once in the phone's calendar app; moved lessons update by themselves).
+-- Only a hash of the link's secret is kept. Making a new link stops the old one.
+CREATE TABLE IF NOT EXISTS cl_cal_feeds (
+  student_id TEXT PRIMARY KEY REFERENCES cl_students(id),
+  token_hash TEXT NOT NULL UNIQUE,
+  created INTEGER NOT NULL,
+  last_used INTEGER
+);
+
+-- A student asking to move a lesson. status: open, done (the teacher moved or cancelled it), declined.
+CREATE TABLE IF NOT EXISTS cl_lesson_requests (
+  id TEXT PRIMARY KEY,
+  lesson_id TEXT NOT NULL REFERENCES cl_lessons(id),
+  student_id TEXT NOT NULL REFERENCES cl_students(id),
+  message TEXT,
+  want_day TEXT,                    -- the day and time the student suggests (optional), Polish time
+  want_time TEXT,
+  status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open','done','declined')),
+  answer TEXT,                      -- the teacher's note when declining
+  created INTEGER NOT NULL,
+  answered INTEGER
+);
+CREATE INDEX IF NOT EXISTS cl_lesson_requests_lesson ON cl_lesson_requests(lesson_id, status);
+CREATE INDEX IF NOT EXISTS cl_lesson_requests_open ON cl_lesson_requests(status, created);

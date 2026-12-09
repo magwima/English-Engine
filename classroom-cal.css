@@ -95,3 +95,14 @@ a.ev:hover{background:var(--soft)}
 /* teacher: Data page */
 .dl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .dl .btn{text-decoration:none}
+
+/* asking to move a lesson; the teacher's list of requests */
+.evreq{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--peach);color:var(--peach-ink);font-size:.9rem}
+.evreq.no{background:var(--soft);color:var(--ink)}
+.evreq .link{font-size:.9rem;color:inherit;padding:0 4px;min-height:0}
+.mvf{margin-top:10px}
+.mvf textarea{width:100%;box-sizing:border-box}
+.ev button.link.small{padding:0;min-height:0;font-size:.86rem}
+.tlq{font-size:.72rem;font-weight:700;margin-top:2px}
+.reqs{margin:0 0 12px;border-left:4px solid #E0892B}
+.reqs h2 .badge{vertical-align:middle}
