@@ -52,6 +52,21 @@ async function classTask(env, classId, kind) {
   if (!c) return { title: null, task: null };
   return { title: c.title, task: parse(kind === "short" ? c.short_task : kind === "long" ? c.long_task : c.speaking_task) };
 }
+/* ---------- answer key (stage 4b): checked and shown only after the student hands in ---------- */
+const norm = x => String(x ?? "").toLowerCase().replace(/[\u2018\u2019\u02bc`]/g, "'").replace(/[\u201c\u201d]/g, '"')
+  .replace(/[\u2013\u2014]/g, "-").replace(/\s+/g, " ").trim().replace(/[.,!?;:]+$/, "").trim();
+export function checkAnswers(task, given) {   // -> { key, results: [true|false|null], right, total } or null when the task has no key
+  const key = task?.answers;
+  if (!Array.isArray(key) || !key.some(Boolean)) return null;
+  const results = key.map((k, i) => {
+    if (!k) return null;   // open question: the teacher reads it
+    const alts = k.split("/").map(norm).filter(Boolean);
+    return alts.includes(norm((given || [])[i]));
+  });
+  const marked = results.filter(r => r !== null);
+  return { key, results, right: marked.filter(Boolean).length, total: marked.length };
+}
+const withoutKey = t => { if (!t || !t.answers) return t; const { answers, ...rest } = t; return rest; };
 const subOut = s => s && ({ id: s.id, created: s.created, ...(parse(s.answers) || {}) });   // answers, writing, file {name,type,size}, audio [{i,type,size}], audioGone after old recordings are removed
 const fbOut = f => ({ id: f.id, score: f.score, verdict: f.verdict, comment: f.comment, hasAudio: !!f.audio_key, created: f.created });
 
@@ -77,6 +92,14 @@ async function studentWork(x) {
     return json({ inbox: items });
   }
 
+  const md = p.match(/^\/my\/homework\/([A-Za-z0-9_-]{8,40})\/doc$/);
+  if (md && m === "GET") {   // the same homework as a Word file, without answers
+    const h = await env.DB.prepare("SELECT * FROM cl_homework WHERE id = ? AND student_id = ?").bind(md[1], sid).first();
+    if (!h) return json({ error: "not found" }, 404);
+    const { title, task } = await classTask(env, h.class_id, h.kind);
+    if (!task || h.kind === "speaking") return json({ error: "not found" }, 404);
+    return docResponse(homeworkDocx({ title, kind: h.kind, due: h.due_on, task, student: who.student.name }), title);
+  }
   const mm = p.match(/^\/my\/homework\/([A-Za-z0-9_-]{8,40})(\/submit)?$/);
   if (!mm) return json({ error: "not found" }, 404);
   const h = await env.DB.prepare("SELECT * FROM cl_homework WHERE id = ? AND student_id = ?").bind(mm[1], sid).first();
@@ -86,16 +109,25 @@ async function studentWork(x) {
     const { title, task } = await classTask(env, h.class_id, h.kind);
     const sub = await env.DB.prepare("SELECT * FROM cl_submissions WHERE homework_id = ? ORDER BY created DESC LIMIT 1").bind(h.id).first();
     const fb = (await env.DB.prepare("SELECT * FROM cl_feedback WHERE homework_id = ? ORDER BY created DESC").bind(h.id).all()).results;
-    return json({ homework: { id: h.id, kind: h.kind, due: h.due_on, status: h.status, title, task, submission: subOut(sub), feedback: fb.map(fbOut) } });
+    const so = subOut(sub);
+    const check = so ? checkAnswers(task, so.answers) : null;   // the answers only once something has been handed in
+    return json({ homework: { id: h.id, kind: h.kind, due: h.due_on, status: h.status, title, task: withoutKey(task), hasKey: !!(task?.answers),
+      submission: so, check, locked: isLocked(h, task, sub, fb[0]), feedback: fb.map(fbOut) } });
   }
 
   if (mm[2] && m === "POST") {
     const last = await env.DB.prepare("SELECT verdict FROM cl_feedback WHERE homework_id = ? ORDER BY created DESC LIMIT 1").bind(h.id).first();
     if (h.status === "marked" && last?.verdict !== "try_again") throw new Bad("this homework is already marked");
+    const { task: theTask } = await classTask(env, h.class_id, h.kind);
+    if (h.status === "submitted" && theTask?.answers) throw new Bad("you've already handed this in and seen the answers");
     if (who.student.status !== "active") throw new Bad("your lessons are paused, so homework can't be handed in now");
     let form; try { form = await x.req.formData(); } catch { throw new Bad("bad form"); }
     const raw = parse(form.get("answers")) || {};
-    const answers = x.list(raw.answers, 30, 1000, "answer");
+    /* answers keep their places (a blank answer stays blank), so answer 3 always belongs to question 3 */
+    if (raw.answers !== undefined && !Array.isArray(raw.answers)) throw new Bad("answers: not a list");
+    if ((raw.answers || []).length > 30) throw new Bad("answers: too many (max 30)");
+    const answers = (raw.answers || []).map((a, i) => x.text(a ?? "", 1000, "answer " + (i + 1)) || "");
+    while (answers.length && !answers[answers.length - 1]) answers.pop();
     const writing = x.text(raw.writing, 20000, "writing");
     const sub = { answers, writing, file: null, audio: [] };
     const subId = x.randomId(12), base = `sub/${sid}/${h.id}/${subId}/`;
@@ -117,7 +149,7 @@ async function studentWork(x) {
         if (type) { sub.audio.push({ i, type, size: f.size }); puts.push([base + "audio" + i, f, type]); }
       }
     } else if ([...form.keys()].some(k => /^audio\d$/.test(k))) throw new Bad("recordings are only for speaking homework");
-    if (!answers.length && !writing && !sub.file && !sub.audio.length) throw new Bad("there's nothing to hand in yet");
+    if (!answers.some(Boolean) && !writing && !sub.file && !sub.audio.length) throw new Bad("there's nothing to hand in yet");
     if (puts.length && !env.FILES) throw new Bad("file storage isn't set up yet", 503);
     for (const [key, body, type] of puts) await env.FILES.put(key, body.stream ? body.stream() : body, { httpMetadata: { contentType: type } });
     await env.DB.batch([
@@ -125,9 +157,15 @@ async function studentWork(x) {
         .bind(subId, h.id, sid, JSON.stringify(sub), sub.file ? base + "file" : null, sub.audio.length ? base : null, x.now()),
       env.DB.prepare("UPDATE cl_homework SET status = 'submitted' WHERE id = ?").bind(h.id)]);
     await x.notify?.("teacher", "submitted", { student: who.student.name, homeworkId: h.id, title: (await classTask(env, h.class_id, h.kind)).title });
-    return json({ ok: true, submission: { id: subId, ...sub } }, 201);
+    return json({ ok: true, submission: { id: subId, ...sub }, check: checkAnswers(theTask, sub.answers) }, 201);
   }
   return json({ error: "not found" }, 404);
+}
+
+/* Handed in and the answers have been shown: no more changes, unless the teacher's latest word is "try again". */
+function isLocked(h, task, sub, lastFb) {
+  if (h.status === "marked") return lastFb?.verdict !== "try_again";
+  return h.status === "submitted" && !!task?.answers;
 }
 
 /* ---------- teacher ---------- */
@@ -179,7 +217,7 @@ async function teacherWork(x) {
     const subs = (await env.DB.prepare("SELECT * FROM cl_submissions WHERE homework_id = ? ORDER BY created DESC").bind(h.id).all()).results;
     const fb = (await env.DB.prepare("SELECT * FROM cl_feedback WHERE homework_id = ? ORDER BY created DESC").bind(h.id).all()).results;
     return json({ homework: { id: h.id, kind: h.kind, due: h.due_on, status: h.status, student: h.student, studentId: h.student_id, title, task,
-      submissions: subs.map(subOut), feedback: fb.map(fbOut) } });
+      submissions: subs.map(s => { const o = subOut(s); return { ...o, check: checkAnswers(task, o.answers) }; }), feedback: fb.map(fbOut) } });
   }
   if (!mm[2] && m === "DELETE") {   // take back homework given by mistake: only while nothing was handed in
     const n = await env.DB.prepare("SELECT COUNT(*) n FROM cl_submissions WHERE homework_id = ?").bind(h.id).first();
@@ -273,4 +311,66 @@ export async function removeOldRecordings(env, now = Date.now()) {
     await env.DB.prepare("UPDATE cl_feedback SET audio_key = NULL WHERE id = ?").bind(f.id).run();
   }
   return { submissions: subs.length, voiceNotes: fbs.length };
+}
+
+/* ---------- homework as a Word file (.docx), built here with no library: a small zip of three XML files ---------- */
+const KIND_NAME = { short: "Short homework", long: "Long homework", speaking: "Speaking homework" };
+const xmlEsc = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]))
+  .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "");
+const run = (t, o = {}) => `<w:r><w:rPr>${o.b ? "<w:b/>" : ""}${o.sz ? `<w:sz w:val="${o.sz}"/>` : ""}${o.c ? `<w:color w:val="${o.c}"/>` : ""}</w:rPr><w:t xml:space="preserve">${xmlEsc(t)}</w:t></w:r>`;
+const para = (runs, o = {}) => `<w:p><w:pPr><w:spacing w:after="${o.after ?? 120}" w:line="${o.line ?? 300}" w:lineRule="auto"/>${o.ind ? `<w:ind w:left="${o.ind}" w:hanging="${o.hang ?? 0}"/>` : ""}</w:pPr>${runs}</w:p>`;
+const lines = (n, ind = 0) => Array.from({ length: n }, () => para(run("_".repeat(ind ? 58 : 62), { c: "999999" }), { ind, after: 60 })).join("");
+export function homeworkDocx({ title, kind, due, task, student }) {
+  const fmt = d => { try { return new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); } catch { return d; } };
+  let b = para(run("Psotek Classroom", { c: "1A56E8", b: true, sz: 20 }), { after: 40 })
+    + para(run(title || "Homework", { b: true, sz: 36 }), { after: 40 })
+    + para(run(`${KIND_NAME[kind] || "Homework"}${due ? " · due " + fmt(due) : ""}`, { c: "5B6280", sz: 22 }), { after: 200 })
+    + para(run("Name: ", { b: true }) + run(student || "______________________") + run("      Date: ", { b: true }) + run("______________"), { after: 240 });
+  if (task.instructions) for (const l of String(task.instructions).split("\n")) b += para(run(l));
+  (task.questions || []).forEach((q, i) => {
+    const gap = q.includes("___");
+    const text = q.replace(/_{3,}/g, "____________");
+    b += para(run(`${i + 1}. `, { b: true }) + run(text), { ind: 360, hang: 360, after: gap ? 160 : 60 });
+    if (!gap) b += lines(2, 360);
+  });
+  if (task.writing) {
+    b += para(run("Writing", { b: true, sz: 26 }), { after: 80 }) + para(run(task.writing));
+    if (task.minWords) b += para(run(`At least ${task.minWords} words.`, { c: "5B6280" }));
+    b += lines(Math.min(40, Math.max(12, Math.ceil((task.minWords || 120) / 10))));
+  }
+  b += para(run("When you've finished, take a photo or save this file and upload it on the homework page in the Classroom.", { c: "5B6280", sz: 20 }), { after: 0 });
+  const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${b}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Calibri"/><w:sz w:val="24"/><w:lang w:val="en-GB"/></w:rPr></w:rPrDefault></w:docDefaults></w:styles>`;
+  return zip([
+    ["[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>`],
+    ["_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`],
+    ["word/_rels/document.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+    ["word/document.xml", doc],
+    ["word/styles.xml", styles],
+  ]);
+}
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = b => { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+function zip(files) {   // "stored" (uncompressed) zip: small files, and every Word, Pages and Google Docs app opens it
+  const te = new TextEncoder(), parts = [], central = [];
+  let off = 0;
+  const u16 = n => [n & 255, (n >>> 8) & 255], u32 = n => [n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255];
+  for (const [name, text] of files) {
+    const nm = te.encode(name), data = te.encode(text), crc = crc32(data);
+    const common = [...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(data.length), ...u32(data.length), ...u16(nm.length), ...u16(0)];
+    const local = new Uint8Array([...u32(0x04034b50), ...common]);
+    parts.push(local, nm, data);
+    central.push(new Uint8Array([...u32(0x02014b50), ...u16(20), ...common, ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(off)]), nm);
+    off += local.length + nm.length + data.length;
+  }
+  const cdSize = central.reduce((n, x) => n + x.length, 0);
+  const end = new Uint8Array([...u32(0x06054b50), ...u16(0), ...u16(0), ...u16(files.length), ...u16(files.length), ...u32(cdSize), ...u32(off), ...u16(0)]);
+  const all = [...parts, ...central, end], out = new Uint8Array(all.reduce((n, x) => n + x.length, 0));
+  let i = 0; for (const x of all) { out.set(x, i); i += x.length; }
+  return out;
+}
+function docResponse(bytes, title) {
+  const name = (String(title || "homework").replace(/[^\p{L}\p{N} -]/gu, "").trim().slice(0, 60) || "homework") + ".docx";
+  return new Response(bytes, { headers: { "content-type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "content-disposition": `attachment; filename="homework.docx"; filename*=UTF-8''${encodeURIComponent(name)}`, "cache-control": "private, no-store", "x-content-type-options": "nosniff" } });
 }

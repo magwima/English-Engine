@@ -128,6 +128,7 @@ table.rt td{border-top:1px solid var(--line);padding:6px 8px 6px 0;vertical-alig
   .stat{border-color:#bbb} #tc{display:none} .printonly{display:block}
   a{color:#000;text-decoration:none}
 }
+b.ok{color:var(--ok)} b.no{color:var(--err)} .anskey{font-size:.85rem;color:var(--muted)} p.chk{font-size:1.1rem;margin:6px 0}
 .spq{border-top:1px solid var(--line);padding:10px 0}
 .rec .row{align-items:center}
 .recdot{width:12px;height:12px;border-radius:50%;background:#D93025;display:inline-block;animation:blink 1s infinite}
@@ -392,7 +393,7 @@ async function classForm(id,level,forStudent){
   const ta=(id,label,val,hint,rows)=>`<label for="${id}">${label}${hint?` <span class="small">(${hint})</span>`:""}</label><textarea id="${id}" rows="${rows||4}">${esc(val||"")}</textarea>`;
   const inp=(id,label,val,hint,extra)=>`<label for="${id}">${label}${hint?` <span class="small">(${hint})</span>`:""}</label><input id="${id}" value="${esc(val??"")}" ${extra||""}>`;
   const hw=(k,t,label,mins)=>`<fieldset><legend>${label} <span class="small">${mins}</span></legend>
-    ${ta(k+"I","Instructions",t?.instructions,"",2)}${ta(k+"Q","Questions",unlines(t?.questions),"one per line; write ___ for a gap",4)}
+    ${ta(k+"I","Instructions",t?.instructions,"",2)}${ta(k+"Q","Questions",unlines(t?.questions),"one per line; write ___ for a gap",4)}${ta(k+"A","Answers",(t?.answers||[]).join("\n"),"one per line, same order as the questions; empty line = open question; a / b if either is right. Students see them only after handing in",4)}
     ${ta(k+"W","Writing task",t?.writing,"optional",2)}${inp(k+"N","Minimum words",t?.minWords,"optional",'inputmode="numeric"')}</fieldset>`;
   app.innerHTML=`<p><a href="${back}">← ${st?esc(st.name):"Library"}</a></p>
   <form class="card" id="cf" novalidate><h2 style="margin-top:0">${c?"Edit class":st?`Extra class for ${esc(st.name)}`:`New ${esc(level)} class`}</h2>
@@ -418,7 +419,8 @@ async function classForm(id,level,forStudent){
     <div class="row"><button type="submit" id="save">${c?"Save":"Add class"}</button><a href="${back}" class="small">Cancel</a></div>
     <p class="err" id="err" hidden></p></form>`;
   const v=id=>$("#"+id)?$("#"+id).value:"";
-  const task=k=>({instructions:v(k+"I"),questions:lines(v(k+"Q")),writing:v(k+"W"),minWords:v(k+"N").trim()||null});
+  const keyLines=t=>{ const a=String(t||"").split("\n").map(x=>x.trim()); while(a.length&&!a[a.length-1]) a.pop(); return a; };
+  const task=k=>({instructions:v(k+"I"),questions:lines(v(k+"Q")),answers:keyLines(v(k+"A")),writing:v(k+"W"),minWords:v(k+"N").trim()||null});
   $("#cf").onsubmit=async e=>{ e.preventDefault(); $("#err").hidden=true;
     const body={title:v("title"),topic:v("topic"),
       content:{warmup:lines(v("warmup")),vocab:cells(v("vocab"),["word","meaning","example"]),reading:{title:v("rtitle"),text:v("rtext")},
@@ -505,11 +507,15 @@ function fbHtml(f){
     ${f.comment?`<p style="white-space:pre-wrap;margin:6px 0 0">${esc(f.comment)}</p>`:""}
     ${f.hasAudio?`<audio controls preload="none" src="/api/class/files/f/${esc(f.id)}"></audio>`:""}</div>`;
 }
-function subHtml(sub,task){
+function subHtml(sub,task,check){
   if(!sub) return '<p class="small">Nothing handed in yet.</p>';
-  const qs=(task&&task.questions)||[];
+  const qs=(task&&task.questions)||[]; check=check||sub.check;
+  const n=Math.max((sub.answers||[]).length,check?check.key.length:0);
+  const ans=i=>{ const a=(sub.answers||[])[i]||"", r=check?check.results[i]:null, k=check?check.key[i]:"";
+    return `<li>${qs[i]?`<span class="small">${esc(qs[i])}</span><br>`:""}<b class="${r===true?"ok":r===false?"no":""}">${a?esc(a):'<span class="small">(no answer)</span>'}</b>${r===true?" ✓":r===false?` ✗ <span class="anskey">Answer: ${esc(k.split("/").map(x=>x.trim()).join(" or "))}</span>`:""}</li>`; };
   return `<div class="small">Handed in ${esc(new Date(sub.created).toLocaleString())}</div>
-    ${(sub.answers||[]).length?`<ol class="answers">${sub.answers.map((a,i)=>`<li>${qs[i]?`<span class="small">${esc(qs[i])}</span><br>`:""}<b>${esc(a)}</b></li>`).join("")}</ol>`:""}
+    ${check?`<p class="chk"><b>${check.right} of ${check.total}</b> correct</p>`:""}
+    ${n?`<ol class="answers">${Array.from({length:n},(_,i)=>ans(i)).join("")}</ol>`:""}
     ${sub.writing?`<div class="writing">${esc(sub.writing)}</div><div class="small">${words(sub.writing)} words</div>`:""}
     ${sub.file?`<p>${sub.file.type.startsWith("image/")?`<img class="upl" src="/api/class/files/s/${esc(sub.id)}/file" alt="Uploaded photo">`:""}
       <a href="/api/class/files/s/${esc(sub.id)}/file" target="_blank" rel="noopener">📎 ${esc(sub.file.name)}</a> <span class="small">${Math.ceil(sub.file.size/1024)} KB</span></p>`:""}
@@ -561,7 +567,7 @@ async function markPage(id){
   app.innerHTML=`<p><a href="#marking">← Marking</a> · <a href="#student/${esc(h.studentId)}">${esc(h.student)}</a></p>
     <h2 style="margin-bottom:0">${esc(h.student)}: ${esc(h.title||"")}</h2><p class="small" style="margin-top:2px">${KIND[h.kind]} · due ${esc(fmtDate(h.due))} · ${STATUS[h.status]}</p>
     <div class="card"><h2 style="margin-top:0">The task</h2>${taskHtml(t)}${t.writing?`<p><b>Writing:</b> ${esc(t.writing)}${t.minWords?` <span class="small">(at least ${t.minWords} words)</span>`:""}</p>`:""}
-      ${(t.questions||[]).length&&!(h.submissions[0]&&h.submissions[0].answers&&h.submissions[0].answers.length)?`<ol>${t.questions.map(q=>`<li>${esc(q)}</li>`).join("")}</ol>`:""}</div>
+      ${(t.questions||[]).length&&!(h.submissions[0]&&h.submissions[0].answers&&h.submissions[0].answers.length)?`<ol>${t.questions.map((q,i)=>`<li>${esc(q)}${t.answers&&t.answers[i]?` <span class="anskey">${esc(t.answers[i])}</span>`:""}</li>`).join("")}</ol>`:""}</div>
     <div class="card"><h2 style="margin-top:0">Handed in</h2>${subHtml(h.submissions[0],t)}
       ${h.submissions.length>1?`<details><summary class="small">Earlier versions (${h.submissions.length-1})</summary>${h.submissions.slice(1).map(s=>subHtml(s,t)).join("<hr>")}</details>`:""}</div>
     ${h.feedback.length?`<div class="card"><h2 style="margin-top:0">Your feedback so far</h2>${h.feedback.map(fbHtml).join("")}</div>`:""}
@@ -783,7 +789,7 @@ async function myHomework(id){
   app.innerHTML='<p class="small">Loading…</p>';
   let h; try{ h=(await api("/my/homework/"+id)).homework; }catch(e){ app.innerHTML=`<p><a href="#">← My page</a></p><p class="err">This homework isn't available.</p>`; return; }
   const t=h.task||{}, sub=h.submission||{}, last=h.feedback[0];
-  const open=h.status!=="marked"||(last&&last.verdict==="try_again");
+  const open=!h.locked;
   const prev=(sub.answers||[]);
   app.innerHTML=`<p><a href="#">← My page</a></p>
     <h2 style="margin-bottom:0">${esc(h.title||"")}</h2><p class="small" style="margin-top:2px">${KIND[h.kind]} · due ${esc(fmtDate(h.due))} · ${STATUS[h.status]}</p>
@@ -792,16 +798,20 @@ async function myHomework(id){
       ${(h.kind==="speaking"?[]:t.questions||[]).map((q,i)=>`<label for="q${i}">${i+1}. ${esc(q)}</label><input id="q${i}" value="${esc(prev[i]||"")}" autocomplete="off">`).join("")}
       ${t.writing?`<label for="wr">${esc(t.writing)}${t.minWords?` <span class="small">(at least ${t.minWords} words)</span>`:""}</label><textarea id="wr" rows="10">${esc(sub.writing||"")}</textarea><div class="small" id="wc"></div>`:""}
       <div id="spk"></div>
-      ${h.kind!=="speaking"?`<label for="file">Or upload your work <span class="small">(PDF, Word or a photo, up to 10 MB)</span></label>
+      ${h.hasKey&&h.status!=="marked"?'<p class="small">When you hand in, you\'ll see the right answers. After that you can\'t change your answers.</p>':""}
+      ${h.kind!=="speaking"?`<p class="row"><a class="btn ghostbtn" href="/api/class/my/homework/${esc(h.id)}/doc" download>📄 Download as Word</a></p>
+      <p class="small" style="margin-top:0">Prefer paper or Word? Download it, do it there, then upload it below.</p>
+      <label for="file">Or upload your work <span class="small">(PDF, Word or a photo, up to 10 MB)</span></label>
       <input type="file" id="file" accept=".pdf,.doc,.docx,.odt,image/*">`:""}
       <div class="row"><button type="submit" id="hs">${h.status==="submitted"?"Hand in again":"Hand in"}</button></div><p class="err" id="err" hidden></p>
       ${sub.created?`<p class="small">Last handed in ${esc(new Date(sub.created).toLocaleString())}.</p>`:""}</form>`
-      :`<div class="card"><h2 style="margin-top:0">What you handed in</h2>${subHtml(h.submission,t)}</div>`}`;
+      :`<div class="card"><h2 style="margin-top:0">What you handed in</h2>${subHtml(h.submission,t,h.check)}</div>`}`;
   if(!open) return;
   if($("#wr")){ const upd=()=>{ const n=words($("#wr").value); $("#wc").textContent=n+" words"+(t.minWords?(n<t.minWords?` · ${t.minWords-n} more to go`:" ✓"):""); }; $("#wr").oninput=upd; upd(); }
   const rec=typeof speakingBox==="function"&&h.kind==="speaking"?speakingBox($("#spk"),t.questions||[]):null;
   $("#hf").onsubmit=async e=>{ e.preventDefault(); $("#err").hidden=true;
     if(t.minWords&&$("#wr")&&$("#wr").value.trim()&&words($("#wr").value)<t.minWords&&!confirm(`Your writing has ${words($("#wr").value)} words; the task asks for ${t.minWords}. Hand it in anyway?`)) return;
+    if(h.hasKey&&!confirm("Hand in now? You'll see the right answers, and you can't change your answers after that.")) return;
     const fd=new FormData();
     fd.append("answers",JSON.stringify({answers:h.kind==="speaking"?[]:(t.questions||[]).map((q,i)=>$("#q"+i)?$("#q"+i).value:""),writing:$("#wr")?$("#wr").value:""}));
     if($("#file")&&$("#file").files[0]) fd.append("file",$("#file").files[0]);
@@ -810,7 +820,7 @@ async function myHomework(id){
       if(rec.count()<rec.total&&!confirm(`You've recorded ${rec.count()} of ${rec.total} answers. Hand in anyway?`)) return;
       rec.append(fd); }
     $("#hs").disabled=true; $("#hs").textContent="Sending…";
-    try{ await apiForm("/my/homework/"+id+"/submit",fd); location.hash=""; }
+    try{ await apiForm("/my/homework/"+id+"/submit",fd); if(h.hasKey){ myHomework(id); scrollTo(0,0); } else location.hash=""; }
     catch(err){ $("#hs").disabled=false; $("#hs").textContent="Hand in"; $("#err").textContent=err.message; $("#err").hidden=false; } };
 }
 
