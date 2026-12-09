@@ -13,7 +13,7 @@
    - The teacher's private notes are never sent to a student.
    No AI is called anywhere. */
 import { verifyGoogle } from "./google.js";
-import { workRoute } from "./classroom-work.js";
+import { workRoute, removeOldRecordings } from "./classroom-work.js";
 
 const TEACHER_DAYS = 30, STUDENT_DAYS = 60;
 const KEY_WINDOW = 15 * 60e3, KEY_TRIES = 8;
@@ -258,6 +258,7 @@ export async function classroomCleanup(env) {
       env.DB.prepare("DELETE FROM cl_sessions WHERE expires < ?").bind(now()),
       env.DB.prepare("DELETE FROM cl_key_fails WHERE at < ?").bind(now() - KEY_WINDOW)]);
   } catch (e) { console.error("classroom cleanup", e); }   // e.g. before the classroom tables exist
+  try { await removeOldRecordings(env); } catch (e) { console.error("old recordings", e); }
 }
 
 /* ======================= Stage 2: class library, syllabus, courses (teacher only) ======================= */
