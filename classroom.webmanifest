@@ -1,21 +1,20 @@
 {
+  "id": "/classroom",
   "name": "Psotek Classroom",
   "short_name": "Classroom",
+  "description": "Your English lessons, homework and calendar.",
+  "lang": "en",
   "start_url": "/classroom",
   "scope": "/classroom",
   "display": "standalone",
-  "background_color": "#F1E6D8",
+  "background_color": "#F6F0E7",
   "theme_color": "#F1E6D8",
   "icons": [
-    {
-      "src": "/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    { "src": "/classroom-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/classroom-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/classroom-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Calendar", "short_name": "Calendar", "url": "/classroom#calendar", "icons": [{ "src": "/classroom-icon-192.png", "sizes": "192x192" }] }
   ]
 }

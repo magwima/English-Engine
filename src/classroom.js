@@ -20,6 +20,7 @@ import { reportRoute } from "./classroom-report.js";
 import { profileRoute } from "./classroom-profile.js";
 import { statsRoute } from "./classroom-stats.js";
 import { calendarRoute } from "./classroom-calendar.js";
+import { exportRoute } from "./classroom-export.js";
 import { parseSlides, classSlides, withoutAnswers, findExercise, exerciseProgress } from "./classroom-slides.js";
 
 const TEACHER_DAYS = 30, STUDENT_DAYS = 60;
@@ -242,6 +243,9 @@ async function route(req, env, url, ctx) {
   /* --- progress report (stage 8): teacher only, checked inside --- */
   const rep = await reportRoute(x);
   if (rep) return rep;
+  /* --- the teacher's spreadsheets and backup: teacher only, checked inside --- */
+  const ex = await exportRoute(x);
+  if (ex) return ex;
 
   /* --- teacher only from here on --- */
   if (who.role !== "teacher") return json({ error: "teacher only" }, 403);
