@@ -100,9 +100,11 @@ sub: She must have been nervous. He can't have read the email. How we read peopl
 5. The lights are off. They [can't be/might not be] home — or maybe they're asleep. = might not be
 6. She knew about the merger before us. Someone [must have told/can't have told] her. = must have told
 
-=== READING | Seven seconds or less?
+=== READING · 1 OF 2 | Seven seconds or less?
 > You walk into a meeting room. Before you have said a word, the people around the table have already decided whether you are trustworthy, competent and likeable. Psychologists who study "thin slicing" — our ability to draw conclusions from tiny fragments of behaviour — suggest that these judgements can be formed in a fraction of a second, and that they are surprisingly hard to change.
 > In one well-known series of experiments, students watched silent ten-second clips of university lecturers they had never met and rated them on qualities such as warmth and confidence. Their ratings closely matched the end-of-term evaluations given by students who had spent months in those lecturers' classes. The researchers concluded that the strangers must have been picking up on something real: posture, facial expression, the energy of a gesture.
+
+=== READING · 2 OF 2 | Seven seconds or less?
 > But a fast judgement is not necessarily an accurate one. The same mechanism that helps us read a room also feeds bias. We tend to rate tall people as more authoritative, attractive people as more intelligent, and people with familiar accents as more credible. A recruiter who decides in the first minute that a candidate "isn't the right fit" may simply have been reacting to a nervous handshake — or to someone who reminded them of an ex-colleague they disliked.
 > Some organisations now try to slow these judgements down. Structured interviews, in which every candidate answers the same questions and is scored against the same criteria, consistently predict job performance better than the classic informal chat. "Your gut is a great alarm system," one HR director told us, "but it's a terrible decision-maker."
 > So what should you do the next time you meet someone? Notice your first impression — and then treat it as a hypothesis, not a verdict.
@@ -220,9 +222,11 @@ sub: What really convinces people isn't the data. It's the story. How to persuad
 5. It [wasn't/didn't] the design that failed — it was the marketing. = wasn't
 6. The reason I'm calling [is that/is because of] I need your advice. = is that
 
-=== READING | Why facts don't change minds
+=== READING · 1 OF 2 | Why facts don't change minds
 > For decades, communication experts assumed that people were persuaded by evidence. Give them the facts, the theory went, and they would reach the right conclusion. What decades of research have actually shown is something far less flattering: once we hold a belief, new facts often bounce straight off it.
 > One reason is what psychologists call "motivated reasoning". We do not process information like neutral judges; we process it like lawyers defending a client. Evidence that supports our view is accepted quickly. Evidence that challenges it is examined, doubted and, if possible, dismissed. In some studies, presenting people with corrections to a false belief even made them hold that belief more firmly.
+
+=== READING · 2 OF 2 | Why facts don't change minds
 > So what does work? Skilled persuaders tend to start not with their own argument but with the other person's values. A manager trying to introduce a four-day week, for instance, will get further with a cost-focused finance director by talking about reduced staff turnover than by talking about wellbeing. It is not the facts that change, but the frame.
 > Stories matter too. A single, vivid case — one patient, one customer, one family — is consistently more persuasive than a statistic about thousands. Charities have known this for years: appeals featuring one named child raise more money than those featuring numbers.
 > None of this means that evidence is useless. What it means is that evidence needs a way in. And the way in is almost always respect: people are far more willing to change their minds when changing them doesn't feel like losing.
@@ -341,9 +345,11 @@ sub: If I hadn't taken that job, I wouldn't be here now. Talking about choices, 
 5. If he were more patient, he [wouldn't have lost/wouldn't lose] his temper yesterday. = wouldn't have lost
 6. I'd rather you [didn't mention/don't mention] this to the team yet. = didn't mention
 
-=== READING | The regrets that stay with us
+=== READING · 1 OF 2 | The regrets that stay with us
 > When researchers ask people what they regret most, a striking pattern emerges. In the short term, people regret actions — the angry email, the bad investment, the thing they shouldn't have said. But looking back over a whole life, the regrets that linger are overwhelmingly about inaction: the course they never took, the person they never called, the business they never started.
 > Psychologists offer several explanations. Actions have consequences that we can see and learn from; we apologise, we repair the damage, we tell ourselves a story about what it taught us. Inaction, on the other hand, leaves an open question. If I had taken that job in Berlin, who would I be now? Because the alternative never happened, our imagination is free to make it perfect.
+
+=== READING · 2 OF 2 | The regrets that stay with us
 > A large international survey of regrets found that most fall into a handful of categories. People wish they had been bolder, that they had built stronger relationships, that they had been more careful with money and health, and that they had acted in line with their values when it mattered. Interestingly, these categories were remarkably similar across countries and cultures.
 > Is regret simply painful, then? Not necessarily. Researchers argue that regret, handled well, is one of our most useful emotions. It points directly at what we value. The trick is to move from "If only…" to "Next time…": to treat a regret not as a verdict on who we are but as information about who we want to become.
 
@@ -457,9 +463,11 @@ sub: The company is rumoured to be in talks. The CEO is believed to have resigne
 5. There [are expected/is expected] to be delays on the motorway. = are expected
 6. The suspect is reported [to have fled/to flee] the country last night. = to have fled
 
-=== READING | The rumour that sank a bank
+=== READING · 1 OF 2 | The rumour that sank a bank
 > On a quiet Tuesday morning, a single message began to circulate in a messaging group for local business owners. A regional bank, it claimed, was about to collapse; customers were advised to withdraw their savings "before it's too late". The message was unsigned. It was later found to have originated from an account that had been created only two days earlier.
 > By lunchtime, queues had formed outside three branches. By the evening, the bank was reported to have lost a significant share of its deposits. Journalists who contacted the bank were told that it was "financially sound", but the statement was widely dismissed as exactly what a failing bank would say. Within a week, the regulator had stepped in — not because the bank had been in trouble, but because the rumour itself had created the very crisis it described.
+
+=== READING · 2 OF 2 | The rumour that sank a bank
 > Episodes like this are thought to be becoming more common. False claims are believed to travel significantly faster online than accurate ones, largely because they tend to be more surprising and more emotional. Correcting them is notoriously difficult: a denial has to be repeated many times to reach the same audience as the original rumour, and some people take the denial itself as proof that something is being hidden.
 > Communications experts advise organisations to respond quickly, to be specific, and — crucially — to avoid repeating the false claim in their headline. "Saying 'We are NOT going bankrupt'," one consultant pointed out, "still puts the word bankrupt in everybody's head."
 
@@ -571,9 +579,11 @@ sub: By 2035, AI will have changed most jobs. What will you be doing? Careers, s
 5. [Will you be using/Will you have used] the meeting room this afternoon? = Will you be using
 6. This time tomorrow, we'll [be flying/have flown] over the Atlantic. = be flying
 
-=== READING | The jobs that don't exist yet
+=== READING · 1 OF 2 | The jobs that don't exist yet
 > In 2010, almost nobody had heard of a "social media manager", a "data scientist" or a "user-experience researcher". Today these are established careers with their own degrees and salary surveys. It's a useful reminder that predictions about the future of work tend to focus on the jobs that will disappear, and to underestimate the jobs that will appear.
 > That is not to say that change will be painless. Most economists expect that, within the next decade, a large proportion of tasks in office jobs — drafting, summarising, scheduling, basic analysis — will have been automated or at least heavily assisted by software. The question is not so much which jobs will vanish as which parts of each job will. An accountant in 2035 will probably still be called an accountant, but she will be spending far less time on data entry and far more on advising clients.
+
+=== READING · 2 OF 2 | The jobs that don't exist yet
 > This shift puts a premium on what are sometimes, misleadingly, called "soft skills": judgement, negotiation, persuasion, the ability to explain complex things simply. These are not soft at all; they are among the hardest things for software to replicate and for people to learn.
 > The other big change may be in the shape of careers. The idea of one profession for forty years is already looking old-fashioned. Many people now entering the workforce will have changed careers several times before they retire, and some will be doing several jobs at once. For employers, this means investing in continuous training. For employees, it means accepting that, in one form or another, they will be learning for the rest of their working lives.
 
@@ -688,9 +698,11 @@ sub: Never before had the team faced such a crisis. Not only did she stay calm �
 5. Under no circumstances [should you/you should] leave the building. = should you
 6. Little [did he know/he knew] that his boss was listening. = did he know
 
-=== READING | Thirty-six hours
+=== READING · 1 OF 2 | Thirty-six hours
 > At 4.17 on a Saturday morning, the operations director of a mid-sized logistics company received a phone call that every manager dreads. A ransomware attack had locked every computer in the business. Trucks could not be dispatched, warehouses could not see their orders, and customers — supermarkets that needed fresh food on their shelves by Monday — were already asking questions.
 > What happened over the next thirty-six hours is now used as a case study in leadership training. Rather than disappearing into crisis meetings, the director set up in the main warehouse, where everyone could see her. She was brutally honest with staff: "I don't know how long this will take. Here's what I do know." Within two hours, teams were printing orders from old paper backups and dispatching trucks with handwritten route sheets.
+
+=== READING · 2 OF 2 | Thirty-six hours
 > Not only did she keep the business moving, but she also refused to hide the problem from customers. Each one received a personal call explaining what had happened and what the company was doing. Several later said that the honesty had strengthened, not damaged, their trust.
 > Only later did the full picture emerge. The company had had a contingency plan for exactly this kind of attack, but it had never been tested. "Rarely have I been so grateful for paper," the director joked afterwards. But the lesson she draws is serious: "In a crisis, people don't need a leader who has all the answers. They need one who is visible, who tells the truth, and who makes the next decision."
 
@@ -804,9 +816,11 @@ sub: "That's too expensive" becomes "We were hoping for something a little more 
 5. [I'm afraid we can't agree to that./We refuse.] = I'm afraid we can't agree to that.
 6. [Wouldn't it make sense to wait?/We must wait.] = Wouldn't it make sense to wait?
 
-=== READING | Separate the people from the problem
+=== READING · 1 OF 2 | Separate the people from the problem
 > Most people imagine negotiation as a contest: two sides, each trying to get as much as possible while giving away as little as possible. Experts call this "positional bargaining", and it has a predictable result. Each side digs in, concessions feel like defeats, and even when a deal is reached, the relationship is often damaged.
 > An influential alternative, developed by negotiation researchers in the 1980s and now taught in business schools around the world, starts from a different place. Instead of arguing about positions ("I want 20%"), negotiators are encouraged to explore interests ("Why do you want 20%? What are you worried about?"). Two companies arguing about price might discover that what the supplier really needs is a predictable order volume, and what the buyer really needs is flexibility in delivery dates. Once these interests are on the table, creative solutions become possible.
+
+=== READING · 2 OF 2 | Separate the people from the problem
 > Language plays a crucial role. Diplomatic phrasing — "I wonder if there's another way to look at this" rather than "You're wrong" — is not about being weak. It keeps the other side listening. Negotiators who feel attacked stop thinking creatively and start defending themselves.
 > The most skilled negotiators also know their BATNA — their "best alternative to a negotiated agreement". If you know exactly what you'll do if the talks fail, you can walk away calmly from a bad deal. Paradoxically, it is often the person who is most ready to leave the table who gets the best result.
 
@@ -921,9 +935,11 @@ sub: Built for cars, our cities are being redesigned for people. Having seen the
 5. The new tram line, [opened/opening] last year, has cut journey times by half. = opened
 6. [Having finished/Finishing] the survey, the council published its plan. = Having finished
 
-=== READING | The 15-minute city
+=== READING · 1 OF 2 | The 15-minute city
 > Imagine being able to reach everything you need — your workplace, a school, a doctor, a supermarket, a park — within a fifteen-minute walk or bike ride from home. That is the idea behind the "15-minute city", a concept popularised by a French-Colombian urbanist and adopted, in various forms, by cities from Paris to Melbourne.
 > Supporters point to a long list of benefits. Freed from long commutes, residents gain hours every week. Streets designed for walking and cycling are quieter, safer and less polluted. Local shops, relying on people who live nearby rather than drivers passing through, often do better. And, having more reasons to be out on the street, neighbours tend to know each other.
+
+=== READING · 2 OF 2 | The 15-minute city
 > The idea has also generated fierce opposition. Some critics worry that it will be used as an excuse to restrict car use, particularly for people living on the edge of cities, where public transport is poor. Others argue that it ignores the realities of the job market: few people can choose a job simply because it is close to home. And in some cities, plans to introduce traffic filters were met with protests, fuelled partly by online claims that residents would be "locked in" their districts — claims that planners strongly deny.
 > Perhaps the most serious concern is gentrification. Neighbourhoods transformed into attractive, walkable "villages" often become more expensive, pushing out the very people the changes were meant to help. Having learned from early projects, some cities now combine street improvements with protections for tenants and new affordable housing. Whether the 15-minute city becomes a model for the century or a passing trend may depend on exactly this balance.
 
@@ -1036,9 +1052,11 @@ sub: Experts warn that our attention is being sold. Platforms deny manipulating 
 5. The firm refused [to comment/commenting] on the report. = to comment
 6. He apologised [for deleting/to delete] the file. = for deleting
 
-=== READING | Who is the product?
+=== READING · 1 OF 2 | Who is the product?
 > There is a saying in the technology industry: "If you're not paying for the product, you are the product." Free apps and platforms, critics argue, make their money not by serving users but by selling their attention to advertisers. The longer we scroll, the more ads we see — and the more data is collected about us.
 > Former employees of large tech companies have accused their ex-employers of designing products to be deliberately addictive. Features such as infinite scrolling, autoplay and unpredictable notifications, they claim, borrow techniques from gambling machines: the uncertainty of what comes next keeps us pulling the lever. One former designer admitted having helped to build features that he would not let his own children use.
+
+=== READING · 2 OF 2 | Who is the product?
 > The companies tend to deny deliberately exploiting their users. They point out that they have introduced tools to track screen time, reminders to take a break and options to turn off notifications. They also insist that people find real value in staying connected with friends, discovering new ideas and building businesses online — all of which is true.
 > Researchers, meanwhile, warn us not to oversimplify. The evidence on whether screens damage attention spans or mental health is mixed, and often depends on what people are doing rather than how long they do it. Video-calling a grandparent is not the same as doomscrolling at 2 a.m. Several experts have recommended focusing less on the number of hours and more on a simple question: after using an app, do you feel better or worse?
 
@@ -1153,9 +1171,11 @@ sub: Provided that the market grows, we'll double our revenue. Supposing it does
 5. We need a new supplier; [otherwise/as long as] production will stop. = otherwise
 6. [But for/Unless] my parents' help, I couldn't have started the business. = But for
 
-=== READING | The myth of the reckless founder
+=== READING · 1 OF 2 | The myth of the reckless founder
 > Popular culture loves the image of the entrepreneur as a gambler: the college dropout who bets everything on a crazy idea and wins. The reality, according to a number of studies, is rather less dramatic. Many successful founders turn out to have been surprisingly cautious.
 > In one well-known study of people who started businesses, those who kept their day jobs while launching their companies were significantly less likely to fail than those who quit to go full-time. Far from being a sign of weak commitment, hedging their bets seems to have given them the time and security to make better decisions. Some of the most famous companies of recent decades were started as side projects.
+
+=== READING · 2 OF 2 | The myth of the reckless founder
 > That's not to say that successful entrepreneurs avoid risk. Rather, they tend to separate risks into those they can control and those they can't, and to take big risks in one area only provided that they can limit them elsewhere. A founder might take a huge gamble on an untested product, for example, while keeping costs extremely low and living on savings.
 > Psychologists also point out the role of "survivorship bias". We hear endless stories about the dropout who became a billionaire; we rarely hear about the thousands who made the same bet and lost everything. Supposing you only studied lottery winners, you might conclude that buying tickets was an excellent investment.
 > The lesson? Risk-taking matters, but so does knowing exactly how much you can afford to lose.
@@ -1268,9 +1288,11 @@ sub: You should have reported it. He needn't have lied. What would you have done
 5. You [could have warned/should warn] me about the inspection! = could have warned
 6. In her position, I [would have resigned/should resign] immediately. = would have resigned
 
-=== READING | Three dilemmas
+=== READING · 1 OF 2 | Three dilemmas
 > Dilemma 1: The generous client. Marta, a buyer for a supermarket chain, receives an expensive watch from a supplier "as a thank-you for our long partnership". The company has a rule that gifts worth more than fifty euros must be declared. Marta is sure it won't affect her decisions, and declaring it would embarrass the supplier, whom she likes. She keeps it and says nothing.
 > Dilemma 2: The friend's mistake. Tomasz discovers that a close colleague — and friend — has made an error in a financial report that slightly overstates the department's results. The error is small and probably won't be noticed. Reporting it would almost certainly cost his friend her bonus. Tomasz tells her privately, but she refuses to correct it. He decides not to take it further.
+
+=== READING · 2 OF 2 | Three dilemmas
 > Dilemma 3: The safety test. An engineer, Daniel, is under pressure to approve a product before a big launch. One safety test has given borderline results. His manager says repeating the test would delay the launch by a month and cost the company a major contract. "It passed — just," the manager says. "Sign it." Daniel signs.
 > None of these people are villains. Each made a decision under pressure, with conflicting loyalties. That is precisely what makes ethical problems at work so difficult: they rarely look like crimes at the time. They look like small favours, loyalty to a friend, a reasonable compromise. It is often only afterwards — sometimes years afterwards — that people ask what they should have done.
 
@@ -1384,9 +1406,11 @@ sub: Do you feel like a different person in English? How language shapes identit
 5. We need to reduce costs. → a [reduction/reducing] in costs = reduction
 6. The government responded slowly. → the government's slow [response/responding] = response
 
-=== READING | Who are you in English?
+=== READING · 1 OF 2 | Who are you in English?
 > Many people who speak a second language well report a curious experience: they feel like a slightly different person in it. In English they might feel more direct, more confident or more playful; in their mother tongue, more emotional or more polite. Some bilinguals even say that their personality "changes" when they switch.
 > Research offers some support for this. In several studies, bilingual participants described themselves differently, and even scored differently on personality questionnaires, depending on the language in which they were tested. Psychologists suggest that this is not because language rewires the brain, but because each language is linked to the culture, memories and relationships in which we learned it. Switching language means switching context.
+
+=== READING · 2 OF 2 | Who are you in English?
 > Accent is another sensitive area. Many advanced learners spend years trying to sound "native", often out of fear of being judged. Yet for most professional purposes, intelligibility matters far more than accent. In international business, where English is used as a lingua franca, the clearest speakers are often non-native ones, precisely because they avoid idioms and speak at a measured pace. Native speakers, by contrast, are sometimes the hardest to understand.
 > Perhaps the most liberating idea for advanced learners is this: the goal is not to become someone else, but to become yourself in another language — articulate, precise and recognisably you, with an accent that tells people something about where you come from.
 

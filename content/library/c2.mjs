@@ -102,9 +102,11 @@ sub: Slim or skinny? Thrifty or stingy? Utterly or very? At C2 the right word is
 5. The early forecasts were [wildly/deeply] inaccurate. = wildly
 6. The signature was [barely/highly] legible. = barely
 
-=== READING | The tyranny of "very"
+=== READING · 1 OF 2 | The tyranny of "very"
 > Every editor has a pet hate, and for many it is the word "very". It is not that the word is wrong; it is that it is so often a sign of a missing word. A "very big" house might be vast, sprawling or imposing — each of which tells the reader something different. A "very sad" person might be desolate, heartbroken or simply downcast. Reaching for "very" is often the moment a writer stops thinking.
 > The same applies to tone. Two job references may contain identical facts and still send opposite messages. "She is determined and speaks her mind" and "She is stubborn and blunt" describe the same behaviour; the difference lies entirely in connotation. Skilled writers — and skilled readers — are acutely aware of this. Diplomats, lawyers and copywriters are paid, in part, to choose between words that a dictionary would call synonyms.
+
+=== READING · 2 OF 2 | The tyranny of "very"
 > For advanced learners of English, this is the final frontier. Grammar can be studied; vocabulary lists can be memorised. But knowing that one is "painfully aware" rather than "hurtfully aware", or that a proposal can be "highly controversial" but not "deeply controversial", comes largely from exposure: reading widely, listening carefully, and noticing which words keep company with which.
 > None of this means that plain language is bad. On the contrary, the best writing is usually simple. But simplicity is not the same as vagueness. The aim is not to use rare words; it is to use exact ones.
 
@@ -220,9 +222,11 @@ sub: "That's an interesting idea" may mean "That's a terrible idea." Understatem
 5. She said she'd finish by five, and she [did/finished it]. = did
 6. Would you like to join us? — I'd love [to/it]. = to
 
-=== READING | The art of not saying it
+=== READING · 1 OF 2 | The art of not saying it
 > A visitor to Britain, so the old joke goes, needs a translation guide not for the language but for the meanings. When a colleague says "I hear what you say", she means "I disagree and do not wish to discuss it further." When a manager says "Very interesting", he may well mean "That is nonsense." Such phrases are so familiar to some native speakers that they no longer notice them; to everyone else, they can be baffling.
 > Linguists describe cultures as sitting on a scale from "low-context" to "high-context". In low-context communication, the message is in the words: what is said is what is meant. In high-context communication, much of the meaning lies in what is left unsaid — in the relationship, the tone, the timing, the silence. Neither is superior; each has its own rules and its own ways of being polite or rude.
+
+=== READING · 2 OF 2 | The art of not saying it
 > Understatement occupies an interesting position. To an outsider, describing a disastrous project as "not our finest hour" may sound evasive. To an insider, it signals both honesty and composure: everyone knows it was a disaster; saying so loudly would be undignified. Irony works similarly. It requires the listener to recognise the gap between the words and reality, and so it creates a small bond between those who get it — and excludes those who don't.
 > For international teams, the lesson is not that everyone should adopt one style. It is that people should become fluent in noticing which style is in use, and, when the stakes are high, check. "Just so I'm clear — are you saying no?" may feel blunt. It is far less damaging than a misunderstanding.
 
@@ -334,9 +338,11 @@ sub: She was to become the youngest director in the company's history. He was on
 5. We [were going to/would] buy a house, but prices went up. = were going to
 6. The train [was supposed to/was to have] arrive at nine — it came at eleven. = was supposed to
 
-=== READING | Two letters
+=== READING · 1 OF 2 | Two letters
 > In the spring of 1983, a young engineer named Irena Kowal received two letters on the same day. The first offered her a position at a research institute in her home city — a respected, secure post that her parents had long hoped she would take. The second, from a small firm in Rotterdam she had written to almost on a whim, offered her a six-month contract working on flood barriers.
 > She was on the point of accepting the first when her professor, an elderly man not known for sentimental advice, asked her a single question: "Which one will you be telling stories about in forty years?" She left for Rotterdam two weeks later.
+
+=== READING · 2 OF 2 | Two letters
 > The six-month contract was to become a career of almost four decades. Kowal would go on to lead teams designing coastal defences in three continents, and the methods she developed were to influence a generation of engineers. Her plan had been modest: she was going to save some money, improve her English and return home within a year. She was to have started at the institute the following autumn; the post was kept open for her for months.
 > Asked late in her career whether she had any regrets, she laughed. "Of course. There's a version of me who stayed, who probably had a perfectly happy life. I think about her sometimes. But it was not until I was much older that I understood my professor's question. He wasn't asking which job was better. He was asking which life I wanted to have lived."
 > (Irena Kowal is a fictional character.)
@@ -451,9 +457,11 @@ sub: Having been peer-reviewed, the study was widely reported. Then it was found
 5. We had the results [checked/to check] by an independent expert. = checked
 6. The complaint is [being looked into/looking into] by our legal team. = being looked into
 
-=== READING | The study that wasn't
+=== READING · 1 OF 2 | The study that wasn't
 > In the late 1990s, a small study was published that claimed to have found a link between a common childhood vaccine and a serious developmental condition. It involved just twelve children. The findings were widely reported, and vaccination rates in several countries fell sharply in the years that followed.
 > Over the next decade, the claim was examined in large studies involving hundreds of thousands of children. No link was found. Then it emerged that the original research had been seriously flawed and that the lead author had undisclosed conflicts of interest. The paper was eventually retracted by the journal, and the author was struck off the medical register. By then, however, the damage had been done: the myth had spread far beyond the reach of any correction, and outbreaks of diseases that had been almost eliminated were reported again.
+
+=== READING · 2 OF 2 | The study that wasn't
 > The case is now taught as a lesson in how science can be misused — but also in how it corrects itself. Science is not a collection of facts handed down from authority; it is a method for reducing error over time. Individual studies are often wrong. What makes a finding reliable is that it has been replicated, scrutinised and survived attempts to disprove it.
 > For the public, the lesson is uncomfortable. Being sceptical is healthy; being sceptical of everything is not. A single dramatic study, however widely reported, should carry less weight than a consensus built on many. The question to ask is not "Is there a study that says this?" — there almost always is — but "What does the overall body of evidence say?"
 
@@ -566,9 +574,11 @@ sub: Funny as it may seem, humour is serious business. Why jokes don't translate
 5. In the corner [sat an old man/an old man sat it]. = sat an old man
 6. [Funny as/Funny though as] it sounds, it's true. = Funny as
 
-=== READING | Lost in translation
+=== READING · 1 OF 2 | Lost in translation
 > Of all the things that do not survive translation, humour may be the most fragile. A joke that brings a room to tears in one language can be met with polite confusion in another. Puns are the most obvious casualty — a joke that depends on one word having two meanings rarely finds an equivalent — but they are far from the only one.
 > Much humour depends on shared knowledge: of politicians, of television programmes, of the small absurdities of daily life in a particular place. A joke about a notoriously unreliable train line only works if you have stood on its platform. Other humour depends on shared rules about what is and isn't said. Self-deprecation, for instance, is a staple of humour in some cultures; in others, a speaker who mocks himself may simply be seen as lacking confidence.
+
+=== READING · 2 OF 2 | Lost in translation
 > Researchers who study humour suggest that, at its core, much of it involves a "benign violation": something that breaks a rule or expectation, but in a way that feels safe. The violation must be noticeable; the safety must be felt. What counts as a violation, and what counts as safe, varies enormously between cultures, generations and even offices. Hence the comedian who is beloved in one country and considered offensive in another.
 > For speakers of a second language, humour is often the last skill to arrive. Strange as it may seem, being able to make a native speaker laugh is a more reliable sign of fluency than any exam result. And try as we might, we cannot fully force it. It comes from listening — to what people find funny, when they laugh, and, just as importantly, when they don't.
 
@@ -689,9 +699,11 @@ sub: Were it not for our memories, we would not know who we are. Yet memory is f
 5. [Should you/If you should to] need anything, please ask. = Should you
 6. He repeated the number [lest he forget/lest he forgets] it. = lest he forget
 
-=== READING | The unreliable witness
+=== READING · 1 OF 2 | The unreliable witness
 > We tend to imagine memory as a recording: an accurate copy of events that we can replay at will. Decades of research suggest that it is nothing of the kind. Each time we recall a memory, we reconstruct it, and in doing so we can change it — adding details, merging events, filling gaps with what seems plausible.
 > In a series of classic experiments, participants watched film of a car accident and were then asked how fast the cars were going when they "hit" or "smashed into" each other. Those who heard "smashed" gave higher estimates of speed. A week later, they were also more likely to remember seeing broken glass — although there had been none. A single word had altered what they believed they had seen.
+
+=== READING · 2 OF 2 | The unreliable witness
 > Other researchers have gone further, showing that it is possible to implant entirely false memories. In some studies, a significant minority of participants came to "remember" childhood events — such as being lost in a shopping centre — that had never happened, after being told about them by family members. Many described these invented events in vivid detail and with complete confidence.
 > The implications are serious, particularly for the courts. Eyewitness testimony is extremely persuasive to juries, yet mistaken identification has been a factor in many wrongful convictions that were later overturned by DNA evidence. Researchers now recommend that witnesses be interviewed as soon as possible, that leading questions be avoided, and that confidence never be treated as proof of accuracy. Were it not for this research, many more innocent people might still be in prison.
 
@@ -803,9 +815,11 @@ sub: We will not hesitate, we will not waver, and we will not fail. How great sp
 5. We will either win together or [lose together/together we lose]. = lose together
 6. It's not about who you know, but [what you know/your knowledge]. = what you know
 
-=== READING | The anatomy of a great speech
+=== READING · 1 OF 2 | The anatomy of a great speech
 > Some of the most quoted speeches in history are remarkably short. Their power rarely lies in new information; audiences often know the facts already. It lies in structure, rhythm and the precise moment at which a speaker turns a situation into a story.
 > Classical rhetoric identified three means of persuasion. Ethos is the speaker's credibility: why should we listen to you? Pathos is the emotional appeal: why should we care? Logos is the argument itself: why is it true? The greatest speeches weave all three together. A leader who has only logos sounds like a spreadsheet; one who has only pathos sounds like a demagogue.
+
+=== READING · 2 OF 2 | The anatomy of a great speech
 > The techniques are surprisingly consistent across centuries. Speakers group ideas in threes, because three feels complete. They use antithesis to make choices sound stark and simple: not this, but that. They repeat key phrases until they become refrains, giving listeners something to hold on to. And they end not with a summary but with an image or a call to action.
 > Such techniques are, of course, morally neutral. The same devices that have inspired movements for freedom have also been used to stir hatred. This is precisely why learning to recognise rhetoric matters. A listener who can see how a speech is built is far harder to manipulate than one who simply feels its effect. The aim is not to become immune to great speeches, but to be moved by them with our eyes open.
 
@@ -849,3 +863,599 @@ In 60 seconds: translate a piece of corporate or political spin you've heard int
   longTask: { instructions: "Use the rule of three, parallelism, antithesis, a rhetorical question and an ending call to action.", writing: "Write a speech (to be given at a conference, a wedding, a company event or a protest) on a topic you care about. Then add a short paragraph analysing the devices you used.", minWords: 280 },
   speakingTask: { questions: ["Deliver the opening 60 seconds of a speech on a cause you care about.", "Analyse a famous speech or advert: which rhetorical devices make it work?"] },
 },
+/* ---------------------------------------------------------------- 8 */
+{
+  title: "Living with uncertainty",
+  topic: "Probability, prediction and risk · expressions of likelihood",
+  slidesText: `=== Living with uncertainty
+style: dark
+sub: The project is bound to be delayed. In all likelihood, prices will rise. There's a slim chance we'll be wrong. Talking precisely about what might happen.
+
+=== TODAY | By the end of this class, you can…
+1) express degrees of probability precisely: bound to, in all likelihood, there's a slim chance…
+2) talk about forecasting, risk and uncertainty
+3) evaluate predictions and the people who make them
+4) make a careful forecast about your own field
+
+=== WARM-UP | Let's talk
+- How good are you at predicting things — elections, sports results, prices?
+- Do you check the weather forecast? Do you trust it?
+- Is it better to be confidently wrong or cautiously right?
+
+=== NEW WORDS · 1 OF 2 | Uncertainty and forecasting
+| Expression | Meaning | Example
+|---|
+| a forecast / to forecast | a prediction based on data | The forecast is for slow growth.
+| a margin of error | the range in which a figure may be wrong | The poll has a margin of error of 3%.
+| a worst-case scenario | the worst possible outcome | In the worst-case scenario, we lose the contract.
+| a long shot | something unlikely to succeed | It's a long shot, but it's worth applying.
+| odds-on / the odds are | very likely / it's likely that | She's odds-on to get the job.
+| unforeseen | not expected | Unforeseen costs doubled the budget.
+| a black swan | a rare, unpredictable event with a huge impact | The pandemic was a classic black swan.
+| hedge (against) | protect against risk | Gold is often seen as a hedge against inflation.
+
+=== NEW WORDS · 2 OF 2 | The scale of likelihood
+| How likely? | Expressions
+|---|
+| certain | bound to, sure to, certain to, there's no doubt that
+| very likely | in all likelihood, there's every chance that, odds-on, it's highly probable that
+| possible | may well, could well, there's a fair chance that
+| unlikely | there's a slim / remote chance that, it's doubtful whether, I doubt…
+| impossible | there's no chance that, not a hope (informal)
+> may well / could well = quite likely (stronger than may): The meeting may well run late.
+
+=== EXERCISE 1 | Uncertainty vocabulary
+? Choose the best word or phrase.
+1. Winning the lottery is a [long shot/forecast], but people keep trying. = long shot
+2. The poll says 52%, with a [margin of error/black swan] of 3%. = margin of error
+3. Nobody predicted the crash — it was a true [black swan/worst-case scenario]. = black swan
+4. [Unforeseen/Odds-on] problems delayed the launch by six months. = Unforeseen
+5. Let's plan for the [worst-case scenario/long shot] — what if we lose both clients? = worst-case scenario
+6. Many investors buy gold as a [hedge/forecast] against inflation. = hedge
+
+=== GRAMMAR · EXPRESSIONS OF LIKELIHOOD | Patterns
+| Expression | Pattern | Example
+|---|
+| bound / sure / certain / likely / unlikely | subject + be + adj + to-infinitive | Prices are bound to rise. · She's unlikely to accept.
+| there's every / a slim / a good chance | that + clause | There's every chance that we'll finish early.
+| in all likelihood / in all probability | adverbial, + clause | In all likelihood, the vote will be close.
+| may well / could well / might well | modal + well + infinitive | The meeting may well be cancelled.
+| it's doubtful whether / I doubt (that) | + clause | It's doubtful whether the plan will work.
+| the chances / odds are (that) | + clause | The odds are that he'll be late again.
+> Not: It is bound that… — use: It is bound to… / Something is bound to…
+> "probable" in the pattern: It is probable that… (not: He is probable to…)
+
+=== EXERCISE 2 | Choose the right pattern
+? Choose the correct form.
+1. The train is [bound to/bound that it will] be late. = bound to
+2. There's [every chance/every chances] that she'll win. = every chance
+3. It's [doubtful whether/doubtful to] the deal will survive. = doubtful whether
+4. [In all likelihood/In all likely], the meeting will be postponed. = In all likelihood
+5. Inflation [may well/may good] rise again next year. = may well
+6. She's [likely/probable] to be promoted. = likely
+
+=== READING · 1 OF 2 | Foxes and hedgehogs
+> For several decades, a political scientist asked hundreds of experts — economists, analysts, academics — to make thousands of specific, testable predictions about the future. Would a currency collapse within five years? Would a leader stay in power? Would a war break out? Then he waited, and checked.
+> The results were humbling. On average, the experts barely outperformed simple rules such as "assume nothing will change". Many did worse. And, strikingly, the most famous experts — those most often on television — tended to be among the least accurate. Confidence and accuracy, it seemed, were not merely unrelated; they were sometimes inversely related.
+
+=== READING · 2 OF 2 | Foxes and hedgehogs
+> Borrowing an old image, the researcher divided forecasters into "hedgehogs" and "foxes". Hedgehogs know one big thing: they have a single theory of how the world works and apply it to everything. They make bold, quotable predictions. Foxes know many small things: they draw on several perspectives, think in probabilities, and change their minds when the evidence changes. Foxes made consistently better forecasts — but their careful, qualified answers ("there's a fair chance, but…") rarely made headlines.
+> Later research went further. Ordinary volunteers, trained to think in precise probabilities, to update their estimates frequently, and to work in teams, managed to outperform professional analysts with access to classified information. The lesson is not that the future is unknowable. It is that the people best at predicting it are those most willing to admit how much they don't know.
+
+=== READING · CHECK | True, false or not given?
+? Read the article. Choose the right answer.
+1. The experts made predictions that could be checked. [True/False/Not given] = True
+2. On average, the experts were far more accurate than simple rules. [True/False/Not given] = False
+3. The most famous experts were among the least accurate. [True/False/Not given] = True
+4. Hedgehogs think in probabilities and change their minds easily. [True/False/Not given] = False
+5. Most of the volunteers had university degrees. [True/False/Not given] = Not given
+6. Trained volunteers beat some professional analysts. [True/False/Not given] = True
+
+=== READING · DISCUSS | Your answers
+? Answer in your own words. Then compare with the model answer.
+1. What is the difference between a "hedgehog" and a "fox"? = A hedgehog applies one big theory to everything and makes bold predictions; a fox uses many perspectives, thinks in probabilities and updates their views.
+2. Why might the most famous experts be the least accurate? = Because the media prefer confident, bold predictions, and confident people are often less careful and less willing to change their minds.
+3. Why don't foxes' predictions make headlines? = Because careful, qualified answers with probabilities are less dramatic and less quotable.
+4. Are you more of a fox or a hedgehog? Give an example. = Open answer: for example, a fox at work because I look at data from different sources, but a hedgehog about football.
+
+=== EXERCISE 3 | Rewrite with a likelihood expression
+? Complete the second sentence so it means the same.
+1. It's almost certain that prices will rise. — Prices are ___ rise. = bound to / sure to / certain to
+2. It's very unlikely that they'll agree. — There's only a ___ chance that they'll agree. = slim / remote
+3. It's quite possible that the meeting will run late. — The meeting may ___ run late. = well
+4. Probably, the election will be close. — In all ___, the election will be close. = likelihood / probability
+5. I'm not sure that the plan will work. — It's ___ whether the plan will work. = doubtful
+
+=== SPEAKING · SUPERFORECASTERS | Put a number on it
+Your teacher asks five questions about the next 12 months (prices, sport, technology, your company…). Give each a probability (e.g. 70%) and justify it with likelihood expressions. Write them down — and check next year!
+
+=== SPEAKING · DEBATE AND STORIES | Over to you
+- Debate: "Experts' predictions are mostly useless." Half agree, half disagree.
+- Argue the opposite: if you're cautious, defend bold, confident predictions.
+- Tell your own story: a prediction you made that turned out completely wrong.
+
+=== WRAP-UP | 60 seconds
+In 60 seconds: forecast three things in your industry over the next five years, each with a different degree of likelihood.`,
+  shortTask: { instructions: "Complete each sentence with one word.",
+    questions: ["With all this traffic, we're ___ to be late.", "There's every ___ that the project will finish early.", "In all ___, the price will go up again.", "It's ___ whether the new law will make a difference.", "The meeting may ___ go on until seven.", "Getting tickets now is a long ___, but let's try.", "The poll has a margin of ___ of two percent.", "Let's plan for the worst-case ___."],
+    answers: ["bound / sure / certain / likely", "chance", "likelihood / probability", "doubtful", "well", "shot", "error", "scenario"] },
+  longTask: { instructions: "Use at least eight different expressions of likelihood, from certain to impossible.", writing: "Write a forecast report: \"My industry (or my city) in 2035.\" Make at least six predictions with clear degrees of probability, and explain the main uncertainties.", minWords: 280 },
+  speakingTask: { questions: ["Make three predictions about your own life in the next five years, each with a different degree of certainty.", "Describe a time when an unforeseen event changed your plans. How did you adapt?"] },
+},
+/* ---------------------------------------------------------------- 9 */
+{
+  title: "What is art worth?",
+  topic: "Value, taste and the art market · advanced relative clauses",
+  slidesText: `=== What is art worth?
+style: dark
+sub: A banana taped to a wall, most of which was eaten, sold for a fortune. Taste, value and the art market — and relative clauses at C2 level.
+
+=== TODAY | By the end of this class, you can…
+1) use advanced relative clauses: whereby, much of which, by which time, in which case
+2) talk about art, taste and value
+3) give a nuanced opinion about a work of art
+4) write a short critical review
+
+=== WARM-UP | Let's talk
+- What's the last exhibition, concert or film you really loved?
+- Have you ever looked at modern art and thought "I could do that"?
+- Would you spend a month's salary on a painting?
+
+=== NEW WORDS · 1 OF 2 | Talking about art
+| Expression | Meaning | Example
+|---|
+| thought-provoking | making you think deeply | It's a thought-provoking installation.
+| derivative | copying other work, not original | His later paintings feel rather derivative.
+| evocative | bringing strong images or feelings to mind | The photos are hauntingly evocative.
+| pretentious | trying to seem more important than it is | The catalogue text was utterly pretentious.
+| a masterpiece | an outstanding work | It's widely considered his masterpiece.
+| understated | subtle, not showy | Her style is elegant and understated.
+| polarising | causing strong, opposite opinions | It's one of the most polarising works of the decade.
+| an acquired taste | something you learn to like | Abstract jazz is an acquired taste.
+
+=== NEW WORDS · 2 OF 2 | The art market
+| Expression | Example
+|---|
+| fetch (a price) | The painting fetched twelve million at auction.
+| a collector | Private collectors drive up prices.
+| provenance (the history of ownership) | The provenance of the sculpture is disputed.
+| a forgery | The museum discovered that the drawing was a forgery.
+| priceless (too valuable to price) | The museum's collection is priceless.
+| worthless | Without provenance, it's practically worthless.
+
+=== EXERCISE 1 | Art vocabulary
+? Choose the best word.
+1. The film made me think for days — truly [thought-provoking/derivative]. = thought-provoking
+2. It's just a copy of earlier artists' styles — very [derivative/evocative]. = derivative
+3. People either love or hate it. It's very [polarising/understated]. = polarising
+4. The smell of the sea in the poem is beautifully [evocative/pretentious]. = evocative
+5. The sketch [fetched/provenanced] two million at auction. = fetched
+6. Experts proved the "Rembrandt" was a [forgery/masterpiece]. = forgery
+
+=== GRAMMAR · ADVANCED RELATIVE CLAUSES | Precise and elegant links
+| Structure | Example
+|---|
+| quantifier + of which / whom | He owns ten paintings, most of which are fakes. · The artists, few of whom were paid, protested.
+| preposition + which / whom (formal) | The gallery in which it hangs is tiny. · The collector to whom it was sold remains anonymous.
+| whereby (= by which) | a system whereby artists receive a share of resale profits
+| by which time / at which point | The auction ends at six, by which time the price will have doubled.
+| in which case | The work may be a forgery, in which case it is worthless.
+| which (about the whole clause) | The painting was stolen, which shocked the art world.
+| whose (for things too) | a sculpture whose value has tripled
+> Non-defining clauses take commas and never use "that": The painting, which was stolen in 1990, …
+
+=== EXERCISE 2 | Choose the relative form
+? Choose the correct form.
+1. She bought six prints, two of [which/them] were signed. = which
+2. The collector to [whom/who] the painting was sold remains anonymous. = whom
+3. They introduced a scheme [whereby/wherein that] artists receive royalties. = whereby
+4. The price may fall, in [which case/which time] we'll buy. = which case
+5. The museum, [which/that] opened in 1920, is closing. = which
+6. It's an artist [whose/who's] work I've always admired. = whose
+
+=== READING · 1 OF 2 | The value of nothing
+> In 2019, a work consisting of a single banana taped to a wall was exhibited at an art fair and sold — in several editions — for sums that most people would consider a good annual salary. During the fair, another artist peeled the banana off the wall and ate it, at which point the gallery calmly replaced it with a new one. The buyers, it turned out, had not bought a banana at all. They had bought a certificate of authenticity, whereby the owner is entitled to replace the fruit whenever it decays.
+> To many observers, the episode confirmed everything they suspected about contemporary art: that it is a game played by the very rich, much of which has little to do with skill or beauty. To others, it was exactly the point. The work, they argued, was a commentary on value itself — on how a cheap, perishable object becomes expensive simply because a respected artist, gallery and market agree that it is.
+
+=== READING · 2 OF 2 | The value of nothing
+> This tension is far older than the banana. A century earlier, an artist submitted a mass-produced urinal, signed with a false name, to an exhibition, provoking outrage and a debate that has never quite ended. What makes something art? The skill of the maker? The intention? The context in which it is shown? Or simply the fact that someone is willing to pay for it?
+> Economists point out that the art market is unusual in ways that make prices hard to interpret. Each work is unique, information is unevenly distributed, and a small number of buyers can push prices to extraordinary heights, at which point the price itself becomes part of the work's fame. None of this settles the question of value. It merely reminds us that price and worth, in art as elsewhere, are not the same thing.
+
+=== READING · CHECK | True, false or not given?
+? Read the article. Choose the right answer.
+1. The banana work was sold in more than one edition. [True/False/Not given] = True
+2. The gallery was furious when the banana was eaten. [True/False/Not given] = False
+3. Buyers received a certificate allowing them to replace the banana. [True/False/Not given] = True
+4. Everyone agreed the work was meaningless. [True/False/Not given] = False
+5. The artist who ate the banana was arrested. [True/False/Not given] = Not given
+6. The writer says price and worth are the same in art. [True/False/Not given] = False
+
+=== READING · DISCUSS | Your answers
+? Answer in your own words. Then compare with the model answer.
+1. What exactly did the buyers pay for? = Not the banana itself, but a certificate proving authenticity and giving them the right to replace the fruit.
+2. How did supporters defend the work? = They said it was a comment on how value is created: a cheap object becomes valuable because the art world agrees it is.
+3. Why is the art market described as "unusual"? = Every work is unique, buyers and sellers don't have the same information, and a few rich buyers can push prices extremely high.
+4. Which of the four questions about "what makes something art" do you find most convincing? Why? = Open answer: for example, intention, because art is something made to make people think or feel.
+
+=== EXERCISE 3 | Combine with a relative clause
+? Complete the sentence with a relative structure.
+1. He has five cars. Most of them are vintage. — He has five cars, most ___ are vintage. = of which
+2. The painting was sold to a collector. Nobody knows her name. — The collector to ___ the painting was sold is unknown. = whom
+3. The show ends in May. By then, half a million people will have seen it. — The show ends in May, by ___ time half a million people will have seen it. = which
+4. It may rain. If so, the concert will move indoors. — It may rain, in which ___ the concert will move indoors. = case
+5. The sculpture's value has tripled. — It's a sculpture ___ value has tripled. = whose
+
+=== SPEAKING · ART CRITICS | Defend or demolish
+Your teacher shows three artworks (classical, modern and very contemporary). Choose one and give a 90-second critique: describe it, interpret it, judge it. Use at least two advanced relative clauses and four art adjectives.
+
+=== SPEAKING · DEBATE AND STORIES | Over to you
+- Debate: "Public money should not be spent on contemporary art." Half agree, half disagree.
+- Argue the opposite: defend the banana!
+- Tell your own story: a work of art, music or film that changed how you see something.
+
+=== WRAP-UP | 60 seconds
+In 60 seconds: describe the most beautiful thing you've seen this year — and why it was worth seeing.`,
+  shortTask: { instructions: "Complete each sentence with one word.",
+    questions: ["The gallery owns 40 paintings, half of ___ are in storage.", "The artist to ___ the prize was awarded refused to accept it.", "They created a system ___ young artists get free studios.", "The work may be a forgery, in which ___ it's worthless.", "The museum, ___ was built in 1890, is being renovated.", "The sketch ___ three million at auction.", "Many critics found the exhibition rather ___ — it copied older artists.", "Its ___ is uncertain: nobody knows who owned it before 1950."],
+    answers: ["which", "whom", "whereby", "case", "which", "fetched", "derivative", "provenance"] },
+  longTask: { instructions: "Use at least five advanced relative structures and eight expressions from the class.", writing: "Write a critical review of an exhibition, film, concert, book or building you have seen recently. Describe, interpret and evaluate it, and say whether it is worth people's time and money.", minWords: 280 },
+  speakingTask: { questions: ["Describe a work of art (a painting, a building, a song, a film) that means a lot to you. Why does it matter?", "Is a work of art worth what someone pays for it? Give your view with examples."] },
+},
+/* ---------------------------------------------------------------- 10 */
+{
+  title: "Global challenges",
+  topic: "Climate, cooperation and responsibility · concession and contrast",
+  slidesText: `=== Global challenges
+style: dark
+sub: Progress has been made, albeit slowly. Be that as it may, time is running out. How to argue with nuance about the world's biggest problems.
+
+=== TODAY | By the end of this class, you can…
+1) use advanced concession and contrast: albeit, notwithstanding, be that as it may, while, whereas, even so
+2) talk about climate, cooperation and responsibility
+3) build a balanced argument that acknowledges the other side
+4) debate a global issue with precision and respect
+
+=== WARM-UP | Let's talk
+- Which global problem worries you the most?
+- What have you changed in your own life because of climate change — if anything?
+- Who should pay for solving global problems: governments, companies or individuals?
+
+=== NEW WORDS · 1 OF 2 | Climate and sustainability
+| Expression | Meaning | Example
+|---|
+| emissions | gases released into the air | Transport accounts for a large share of emissions.
+| net zero | balancing emissions produced and removed | The company aims to reach net zero by 2040.
+| a carbon footprint | the emissions caused by a person or activity | Flying is the biggest part of my carbon footprint.
+| renewable energy | energy from sun, wind, water | Renewable energy is now cheaper than coal in many places.
+| greenwashing | pretending to be greener than you are | The "eco" label was pure greenwashing.
+| a tipping point | a point after which change can't be stopped | Scientists warn about ecological tipping points.
+| mitigate / adapt | reduce the causes / adjust to the effects | We need to both mitigate and adapt.
+| a collective action problem | when everyone benefits from others acting, but not themselves | Climate change is the ultimate collective action problem.
+
+=== NEW WORDS · 2 OF 2 | Responsibility
+| Expression | Example
+|---|
+| shoulder the burden | Rich countries should shoulder more of the burden.
+| pass the buck | Governments and companies keep passing the buck.
+| lead the way | Some cities are leading the way on clean transport.
+| lip service | They pay lip service to sustainability but change nothing.
+| a drop in the ocean | My recycling is a drop in the ocean.
+
+=== EXERCISE 1 | Global issues vocabulary
+? Choose the best word or phrase.
+1. Calling a plastic bottle "eco" because the cap is recycled is pure [greenwashing/net zero]. = greenwashing
+2. Building sea walls is a way to [adapt/mitigate] to rising sea levels. = adapt
+3. Everyone wants clean air, but nobody wants to pay first: a [collective action problem/tipping point]. = collective action problem
+4. The government talks about the environment but does nothing — it's just [lip service/a drop in the ocean]. = lip service
+5. Companies blame governments, governments blame consumers — everyone [passes the buck/leads the way]. = passes the buck
+6. Copenhagen is [leading the way/shouldering the burden] with cycling infrastructure. = leading the way
+
+=== GRAMMAR · CONCESSION AND CONTRAST | Nuanced arguments
+| Expression | Pattern | Example
+|---|
+| albeit | + adjective / adverb / noun phrase | Progress has been made, albeit slowly.
+| notwithstanding | + noun (before or after) | Notwithstanding the costs, the project went ahead. · The costs notwithstanding, …
+| be that as it may / even so / that said | at the start of a sentence | It's expensive. Be that as it may, we have no choice.
+| while / whereas | + clause (contrast) | While some countries are cutting emissions, others are increasing them.
+| despite / in spite of | + noun or -ing | Despite having signed the agreement, they missed the targets.
+| for all + noun | despite all | For all its promises, the summit achieved little.
+| admittedly / granted | conceding a point | Admittedly, the technology isn't ready yet.
+> Structure of a balanced argument: concede (Admittedly…), then counter (Even so…).
+
+=== EXERCISE 2 | Choose the linker
+? Choose the correct option.
+1. The plan worked, [albeit/although] slowly. = albeit
+2. [Despite/Although] the cost, the city built the tram line. = Despite
+3. It's a small step. [Be that as it may/Albeit], it's a step in the right direction. = Be that as it may
+4. [For all/Despite of] its promises, the company hasn't changed. = For all
+5. [Whereas/Despite] wind power is cheap, nuclear is reliable. = Whereas
+6. The new law, its critics [notwithstanding/albeit], passed easily. = notwithstanding
+
+=== READING · 1 OF 2 | The tragedy of the commons — revisited
+> In a famous essay from the 1960s, an ecologist described a pasture open to all herders. Each herder, acting rationally, adds more animals, because he gains the full benefit of each extra cow while the cost of overgrazing is shared by everyone. The result, he argued, is inevitable: the pasture is destroyed. He called this "the tragedy of the commons", and it has since become the standard way of explaining why the world struggles to protect shared resources, from fisheries to the atmosphere.
+> The argument is powerful, albeit incomplete. Later research, which won one economist a Nobel Prize, studied real communities around the world that had managed shared resources — forests, irrigation systems, fishing grounds — sustainably for centuries. The tragedy, she showed, is not inevitable. Where users can communicate, set their own rules, monitor one another and punish cheating, commons can thrive.
+
+=== READING · 2 OF 2 | The tragedy of the commons — revisited
+> The difficulty with climate change is that it stretches these conditions to breaking point. The "community" is eight billion people; the effects of one country's emissions fall on others, often decades later; and there is no global authority able to enforce rules. Be that as it may, progress has been made. Renewable energy has become dramatically cheaper, and many countries have set legally binding targets.
+> Critics argue that such progress, real though it is, remains far too slow, and that pledges are often little more than lip service. Supporters reply that the alternative — waiting for perfect global agreement — would be worse. Both may be right. The lesson of the commons is not that cooperation is impossible, but that it must be built, patiently and locally, from the bottom up as well as from the top down.
+
+=== READING · CHECK | True, false or not given?
+? Read the article. Choose the right answer.
+1. In the original essay, overgrazing costs are shared by everyone. [True/False/Not given] = True
+2. Later research showed the tragedy of the commons is inevitable. [True/False/Not given] = False
+3. Some communities managed shared resources for centuries. [True/False/Not given] = True
+4. There is a global authority that enforces climate rules. [True/False/Not given] = False
+5. Most countries are on track to meet their targets. [True/False/Not given] = Not given
+6. The writer thinks cooperation must be built both locally and globally. [True/False/Not given] = True
+
+=== READING · DISCUSS | Your answers
+? Answer in your own words. Then compare with the model answer.
+1. Explain the "tragedy of the commons" in your own words. = When a resource is shared, each person gains by using more of it while the damage is shared, so everyone overuses it until it's destroyed.
+2. Under what conditions can shared resources be managed well? = When users can communicate, make their own rules, watch each other and punish people who cheat.
+3. Why is climate change especially hard to solve? = The group is huge, the effects fall on other countries and future generations, and nobody can enforce global rules.
+4. "Both may be right." Explain what the writer means. = Progress really is too slow, but waiting for a perfect global deal would be even worse, so both critics and supporters have a point.
+
+=== EXERCISE 3 | Rewrite the sentence
+? Complete the second sentence so it means the same.
+1. The plan worked, although it was slow. — The plan worked, ___ slowly. = albeit
+2. Although it made many promises, the summit achieved little. — For ___ its promises, the summit achieved little. = all
+3. In spite of the protests, the mine was opened. — The protests ___, the mine was opened. = notwithstanding
+4. That's true, but we still need to act. — Be that as it ___, we still need to act. = may
+5. Although they signed the deal, they ignored it. — Despite ___ the deal, they ignored it. = signing / having signed
+
+=== SPEAKING · SUMMIT | Negotiate the future
+Each person represents a country, a company or an NGO. Agree on one concrete climate measure. Concede points, then counter them: Admittedly… Even so… Be that as it may…
+
+=== SPEAKING · DEBATE AND STORIES | Over to you
+- Debate: "Individual actions are a drop in the ocean — only governments can solve climate change." Half agree, half disagree.
+- Argue the opposite: defend flying for holidays.
+- Tell your own story: a change you made (or refused to make) for environmental reasons.
+
+=== WRAP-UP | 60 seconds
+In 60 seconds: give a balanced view of a global problem: one concession, one counter-argument, one conclusion.`,
+  shortTask: { instructions: "Complete each sentence with one word.",
+    questions: ["Progress has been made, ___ slowly.", "For ___ its efforts, the company still pollutes.", "The costs ___, the project will go ahead.", "Be that as it ___, we must act now.", "___ some regions get wetter, others get drier.", "The company aims to reach net ___ by 2040.", "Their \"green\" campaign was pure ___.", "They pay ___ service to the environment but change nothing."],
+    answers: ["albeit", "all", "notwithstanding", "may", "While / Whereas", "zero", "greenwashing", "lip"] },
+  longTask: { instructions: "Use at least six expressions of concession and contrast, and build a balanced argument (concede, counter, conclude).", writing: "Write a discursive essay: \"Who should bear the cost of fighting climate change: governments, companies or individuals?\"", minWords: 300 },
+  speakingTask: { questions: ["Which global challenge worries you the most? Give a balanced view: acknowledge the other side before your conclusion.", "Is your country doing enough about climate change? Use at least three expressions of concession."] },
+},
+/* ---------------------------------------------------------------- 11 */
+{
+  title: "The good life",
+  topic: "Happiness, meaning and philosophy · verb patterns that change meaning",
+  slidesText: `=== The good life
+style: dark
+sub: Remember to stop and think — or stop to remember what you're thinking? What makes a good life, and the small grammar changes that change everything.
+
+=== TODAY | By the end of this class, you can…
+1) use verbs whose meaning changes with -ing or to-infinitive: stop, remember, forget, regret, go on, try, mean
+2) talk about happiness, wellbeing and meaning
+3) discuss different philosophies of the good life
+4) reflect on your own priorities in a nuanced way
+
+=== WARM-UP | Let's talk
+- What does a "good life" mean to you?
+- Are you happier now than you were ten years ago?
+- Can money buy happiness? Be honest!
+
+=== NEW WORDS · 1 OF 2 | Happiness and meaning
+| Expression | Meaning | Example
+|---|
+| wellbeing | being healthy and happy | Employers are investing in staff wellbeing.
+| fulfilment | satisfaction from achieving something meaningful | She finds real fulfilment in teaching.
+| contentment | a calm, quiet happiness | There's a deep contentment in simple routines.
+| fleeting | lasting only a short time | The pleasure of shopping is fleeting.
+| the rat race | the stressful competition of modern working life | He left the rat race to grow vegetables.
+| a sense of purpose | feeling your life has a direction | Volunteering gave him a sense of purpose.
+| count your blessings | appreciate what you have | When I feel low, I try to count my blessings.
+| keep up with the Joneses | compete with neighbours over possessions | We're not trying to keep up with the Joneses.
+
+=== NEW WORDS · 2 OF 2 | Philosophies of life
+| Idea | Short description
+|---|
+| hedonism | the good life is the pursuit of pleasure
+| stoicism | focus only on what you can control; accept the rest calmly
+| eudaimonia | flourishing: living according to your best qualities
+| minimalism | owning less to live more
+| the hedonic treadmill | we quickly get used to good things and want more
+
+=== EXERCISE 1 | Happiness vocabulary
+? Choose the best word or phrase.
+1. The joy of a new phone is [fleeting/fulfilment] — after a week, it's just a phone. = fleeting
+2. He quit his banking job to escape [the rat race/contentment]. = the rat race
+3. Volunteering at the shelter gave her a real [sense of purpose/hedonic treadmill]. = sense of purpose
+4. "Focus only on what you can control" is the heart of [stoicism/hedonism]. = stoicism
+5. We got a bigger house, then wanted an even bigger one — the [hedonic treadmill/rat race]. = hedonic treadmill
+6. Buying a new car just because the neighbours did is [keeping up with the Joneses/counting your blessings]. = keeping up with the Joneses
+
+=== GRAMMAR · VERB PATTERNS THAT CHANGE MEANING | -ing or to?
+| Verb | + -ing | + to-infinitive
+|---|
+| stop | end an action: I stopped checking my phone. | pause to do something else: I stopped to check my phone.
+| remember / forget | a past memory: I remember meeting her. | a task: Remember to call her.
+| regret | sorry about the past: I regret saying that. | formal bad news: We regret to inform you…
+| go on | continue the same thing: She went on talking. | move to something new: She went on to become CEO.
+| try | experiment: Try meditating — it might help. | make an effort: I tried to meditate, but I couldn't.
+| mean | involve: Success means working long hours. | intend: I didn't mean to upset you.
+
+=== EXERCISE 2 | -ing or to?
+? Choose the correct form.
+1. I'll never forget [seeing/to see] the Northern Lights for the first time. = seeing
+2. Please remember [to lock/locking] the door when you leave. = to lock
+3. We regret [to inform/informing] you that your application was unsuccessful. = to inform
+4. After the presentation, he went on [to answer/answering] questions — it was the next part of the event. = to answer
+5. Can't sleep? Try [drinking/to drink] camomile tea. = drinking
+6. Taking this job would mean [moving/to move] to another city. = moving
+
+=== READING · 1 OF 2 | The two kinds of happiness
+> Philosophers have argued about happiness for well over two thousand years, and in recent decades psychologists have joined them. One of the most useful distinctions to emerge is between two kinds of wellbeing. The first, often called "hedonic", is about pleasure and comfort: feeling good, avoiding pain. The second, "eudaimonic", is about meaning: living according to one's values, growing, contributing to something larger than oneself.
+> The two do not always go together. Raising young children, for example, tends to score poorly on moment-to-moment pleasure — sleepless nights, endless negotiation over shoes — and yet parents often rate it among the most meaningful parts of their lives. Conversely, a day spent on the sofa watching series may be pleasant without being remotely fulfilling.
+
+=== READING · 2 OF 2 | The two kinds of happiness
+> Research on the "hedonic treadmill" helps to explain why chasing pleasure alone rarely works. People who win the lottery, or receive a large pay rise, typically return surprisingly quickly to their previous level of happiness. We adapt. What once delighted us becomes normal, and we stop noticing it. Meaningful activities, by contrast, seem more resistant to adaptation: the satisfaction of mastering a skill or helping someone tends to last.
+> None of this means that pleasure is unimportant. A life without enjoyment would be grim, however meaningful. The ancient philosophers who wrote most wisely about the good life tended to recommend a balance: enjoy what is pleasant, but don't build a life on it; pursue what matters, even when it is hard. Stopping to notice small pleasures, and remembering to ask whether our days add up to something, may be as close to a formula as we are likely to get.
+
+=== READING · CHECK | True, false or not given?
+? Read the article. Choose the right answer.
+1. Psychologists started studying happiness before philosophers. [True/False/Not given] = False
+2. Eudaimonic wellbeing is about meaning and values. [True/False/Not given] = True
+3. Raising children usually scores high on moment-to-moment pleasure. [True/False/Not given] = False
+4. Lottery winners stay much happier for the rest of their lives. [True/False/Not given] = False
+5. Meaningful activities seem more resistant to adaptation. [True/False/Not given] = True
+6. Most people prefer meaning to pleasure. [True/False/Not given] = Not given
+
+=== READING · DISCUSS | Your answers
+? Answer in your own words. Then compare with the model answer.
+1. What is the difference between hedonic and eudaimonic wellbeing? = Hedonic wellbeing is about pleasure and comfort; eudaimonic wellbeing is about meaning, values and personal growth.
+2. Why is raising children used as an example? = Because it's often tiring and unpleasant day to day, yet people find it deeply meaningful, so it shows the two kinds of happiness can differ.
+3. Explain the hedonic treadmill with your own example. = We get used to good things quickly; for example, a new car feels exciting for a month, then it's just normal and we want something else.
+4. What gives your life the most meaning right now? = Open answer: for example, my family, helping colleagues grow, or a creative hobby.
+
+=== EXERCISE 3 | Complete with -ing or to
+? Write the verb in brackets in the correct form.
+1. I stopped ___ sugar last year, and I feel great. (eat) = eating
+2. On the way home, we stopped ___ some flowers. (buy) = to buy
+3. I don't remember ___ that — are you sure I said it? (say) = saying
+4. She started as an intern and went on ___ the company. (run) = to run
+5. Sorry, I didn't mean ___ you. (interrupt) = to interrupt
+
+=== SPEAKING · PHILOSOPHERS' CAFÉ | What is the good life?
+In groups, each person defends one philosophy: hedonism, stoicism, eudaimonia or minimalism. Use at least two verbs from the grammar table. Then vote: which philosophy would you actually live by?
+
+=== SPEAKING · DEBATE AND STORIES | Over to you
+- Debate: "Meaning matters more than happiness." Half agree, half disagree.
+- Argue the opposite: defend the rat race — what does ambition give us?
+- Tell your own story: a moment you stopped to appreciate something and remember it years later.
+
+=== WRAP-UP | 60 seconds
+In 60 seconds: something you should stop doing, something you'll try doing, and something you must remember to do this month.`,
+  shortTask: { instructions: "Write the verb in brackets in the correct form (-ing or to-infinitive), or a word from the class.",
+    questions: ["I'll never forget ___ my daughter for the first time. (hold)", "Don't forget ___ the tickets! (bring)", "We regret ___ you that the flight is cancelled. (inform)", "If you can't sleep, try ___ your phone off an hour earlier. (switch)", "He stopped ___ to a friend on the street. (talk — he paused his walk)", "The pleasure of shopping is ___ — it doesn't last.", "Teaching gives her a deep sense of ___.", "When I feel down, I try to count my ___."],
+    answers: ["holding", "to bring", "to inform", "switching", "to talk", "fleeting", "purpose / fulfilment", "blessings"] },
+  longTask: { instructions: "Use at least six verbs from the grammar table (both patterns) and eight expressions from the class.", writing: "Write a personal essay: \"What I have learned about happiness.\" Refer to at least one philosophy or idea from the class, and to your own experience.", minWords: 300 },
+  speakingTask: { questions: ["What does a good life mean to you? Has your answer changed over the years?", "Describe something you stopped doing, or started doing, that made you happier."] },
+},
+/* ---------------------------------------------------------------- 12 */
+{
+  title: "The pursuit of mastery",
+  topic: "Expertise, practice and talent · concision and style editing · course review",
+  slidesText: `=== The pursuit of mastery
+style: dark
+sub: Talent gets you started. Practice keeps you going. Feedback makes you great. What mastery really takes — and how to edit your English to perfection.
+
+=== TODAY | By the end of this class, you can…
+1) edit your writing for concision: cut redundancy, choose strong verbs, avoid wordiness
+2) talk about talent, practice and expertise
+3) review the key structures of the C2 course
+4) plan your own path to mastery in English and in your field
+
+=== WARM-UP | Let's talk
+- What are you really good at? How did you get good at it?
+- Do you believe in natural talent?
+- What does "mastering English" mean to you now?
+
+=== NEW WORDS · 1 OF 2 | Expertise and practice
+| Expression | Meaning | Example
+|---|
+| deliberate practice | focused practice on weaknesses, with feedback | Deliberate practice is harder than just repeating.
+| a natural / a prodigy | someone with obvious talent / an exceptionally talented child | She's a natural on stage. · He was a chess prodigy.
+| hone (a skill) | improve carefully over time | She spent years honing her writing.
+| hit a plateau | stop improving | Most learners hit a plateau at B2.
+| second nature | something you do without thinking | After a while, driving becomes second nature.
+| a steep learning curve | a lot to learn quickly | The first year was a steep learning curve.
+| the comfort zone | where you feel safe and don't grow | Growth happens outside your comfort zone.
+| a jack of all trades | someone who can do many things, none perfectly | Jack of all trades, master of none.
+
+=== NEW WORDS · 2 OF 2 | Concise style
+| Wordy | Concise
+|---|
+| due to the fact that | because
+| in the event that | if
+| at this point in time | now
+| make a decision | decide
+| conduct an investigation into | investigate
+| in spite of the fact that | although
+| each and every | every
+| completely unanimous | unanimous
+
+=== EXERCISE 1 | Expertise vocabulary
+? Choose the best word or phrase.
+1. After two years of fast progress, I [hit a plateau/honed a skill] — nothing seemed to improve. = hit a plateau
+2. Practising only what you're already good at isn't [deliberate practice/second nature]. = deliberate practice
+3. She played Mozart at four — a real [prodigy/plateau]. = prodigy
+4. Using the new software is now [second nature/a steep learning curve] — I don't even think about it. = second nature
+5. To grow, you have to leave your [comfort zone/learning curve]. = comfort zone
+6. He spent a decade [honing/plateauing] his craft as a carpenter. = honing
+
+=== GRAMMAR · CONCISION | Edit like a professional
+| Problem | Before | After
+|---|
+| redundancy | We returned back to the original plan. | We returned to the original plan.
+| weak verb + noun | We carried out an analysis of the data. | We analysed the data.
+| empty openings | It is important to note that sales fell. | Sales fell.
+| unnecessary passive | Mistakes were made by the team. | The team made mistakes.
+| piled-up qualifiers | It seems quite possible that it might perhaps fail. | It may fail.
+| wordy phrases | in order to, for the purpose of | to
+> Concise ≠ short at all costs. Keep what adds meaning, nuance or rhythm; cut what doesn't.
+
+=== EXERCISE 2 | Choose the concise version
+? Choose the better, more concise sentence.
+1. [We decided to postpone the launch./We made the decision to postpone the launch.] = We decided to postpone the launch.
+2. [The results were analysed by the team./The team analysed the results.] = The team analysed the results.
+3. [Call me if you need help./In the event that you need help, call me.] = Call me if you need help.
+4. [The vote was unanimous./The vote was completely unanimous.] = The vote was unanimous.
+5. [Now we need to act./At this point in time we need to act.] = Now we need to act.
+6. [Sales fell sharply./It should be noted that sales fell sharply.] = Sales fell sharply.
+
+=== READING · 1 OF 2 | The myth of ten thousand hours
+> A popular idea holds that anyone can become world-class at anything with ten thousand hours of practice. The figure comes from research on violinists at a music academy, in which the best performers had, by the age of twenty, accumulated on average around ten thousand hours of solitary practice. The idea spread through bestselling books and countless motivational talks, and in the process lost most of its nuance.
+> The researcher behind the original study spent much of his later career correcting the popular version. Ten thousand was an average, not a threshold; some experts needed far fewer hours, others far more. More importantly, the hours had to be a particular kind of practice: "deliberate practice", designed to target specific weaknesses, usually with a teacher, and with immediate feedback. Playing the pieces you already know, however many times, does not count. Nor does simply doing your job for twenty years.
+
+=== READING · 2 OF 2 | The myth of ten thousand hours
+> Later research has added further complications. Practice explains a large share of the difference between performers in some fields, such as music and chess, and a much smaller share in others. Genetics, the age at which one starts, the quality of teaching and simple opportunity all play a role. Talent, it turns out, is not a myth — but neither is it destiny.
+> What the research does show, consistently, is that improvement at a high level is uncomfortable. It means working at the edge of one's ability, making mistakes in front of others and seeking out criticism. Most people, having reached a level that is "good enough", stop doing this, and plateau. The few who keep going are not always the most gifted. They are the ones who have learned to tolerate, and even enjoy, the discomfort of getting better.
+
+=== READING · CHECK | True, false or not given?
+? Read the article. Choose the right answer.
+1. The original research studied violinists. [True/False/Not given] = True
+2. Ten thousand hours was a minimum that everyone needed. [True/False/Not given] = False
+3. Doing your job for many years counts as deliberate practice. [True/False/Not given] = False
+4. Practice explains the same share of skill in every field. [True/False/Not given] = False
+5. The researcher wrote a bestselling book himself. [True/False/Not given] = Not given
+6. The writer says the most gifted people always reach the top. [True/False/Not given] = False
+
+=== READING · DISCUSS | Your answers
+? Answer in your own words. Then compare with the model answer.
+1. What went wrong when the ten-thousand-hour idea became popular? = It lost its nuance: an average became a rule, and the need for a special kind of practice was forgotten.
+2. What makes practice "deliberate"? = It targets specific weaknesses, usually with a teacher, and gives immediate feedback; it isn't just repeating what you can already do.
+3. Why do most people plateau? = Because once they're "good enough", they stop working at the edge of their ability and avoid the discomfort of mistakes and criticism.
+4. What would deliberate practice of English look like for you now? = Open answer: for example, recording myself, getting detailed feedback on one weak area, and rewriting texts until they're precise.
+
+=== EXERCISE 3 | C2 course review
+? Choose the correct form. Everything is from this course!
+1. I'm [deeply/highly] grateful for your help. = deeply
+2. Will it rain? — I hope [not/no]. = not
+3. The bridge was to [have opened/open] in 2020, but it was delayed. = have opened
+4. Strange [as/like] it may seem, I've never been to Paris. = as
+5. It's essential that he [be/is] informed. = be
+6. Prices are bound [to rise/rising]. = to rise
+7. Progress was made, [albeit/despite] slowly. = albeit
+8. I'll never forget [meeting/to meet] you. = meeting
+
+=== SPEAKING · EDITORS | Cut it in half
+Your teacher gives you a wordy paragraph (a real-style email or report). In pairs, cut it to half the length without losing any meaning. Compare versions: whose is clearest?
+
+=== SPEAKING · LOOK BACK | Your path to mastery
+- Debate: "Talent matters more than practice." Half agree, half disagree.
+- Tell your own story: a skill you mastered — what did it really take?
+- What will deliberate practice of English look like for you after this course? Make a plan for the next year.
+
+=== WRAP-UP | 60 seconds
+In 60 seconds: what does mastery of English mean to you — and what is your next step?`,
+  shortTask: { instructions: "Replace the wordy phrase with one word, or complete with a word from the class.",
+    questions: ["due to the fact that → ___", "in the event that → ___", "at this point in time → ___", "make a decision → ___", "After two years of progress, I hit a ___.", "She spent years ___ her skills as a translator.", "Growth happens outside your comfort ___.", "Typing became second ___ after a few months."],
+    answers: ["because", "if", "now", "decide", "plateau", "honing", "zone", "nature"] },
+  longTask: { instructions: "Write concisely: no redundancy, strong verbs, no empty openings. Use at least six structures from the C2 course.", writing: "Write a reflective essay: \"What mastery means to me.\" Discuss talent, practice and feedback, using your own experience of learning English or another skill. Then edit your first draft to 80% of its length.", minWords: 300 },
+  speakingTask: { questions: ["Describe a skill you have mastered. What did it take?", "What has been the most valuable part of this course for you? How will you keep improving?", "Give a 60-second talk on \"talent or practice?\" — clearly and concisely."] },
+},
+];
