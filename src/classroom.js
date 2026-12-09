@@ -14,6 +14,7 @@
    No AI is called anywhere. */
 import { verifyGoogle } from "./google.js";
 import { workRoute, removeOldRecordings } from "./classroom-work.js";
+import { questionRoute, inboxReplies } from "./classroom-questions.js";
 
 const TEACHER_DAYS = 30, STUDENT_DAYS = 60;
 const KEY_WINDOW = 15 * 60e3, KEY_TRIES = 8;
@@ -120,7 +121,11 @@ async function route(req, env, url, ctx) {
     return json({ ok: true }, 200, { "set-cookie": sessionCookie("", 0) });
   }
   if (p === "/me" && m === "GET") {
-    if (who.role === "teacher") return json({ role: "teacher" });
+    if (who.role === "teacher") {   // with counts for the tabs: questions waiting and homework to mark
+      const c = await env.DB.prepare(`SELECT (SELECT COUNT(DISTINCT student_id) FROM cl_messages WHERE from_teacher = 0 AND read_at IS NULL) q,
+        (SELECT COUNT(*) FROM cl_homework WHERE status = 'submitted') h`).first();
+      return json({ role: "teacher", questions: c?.q || 0, toMark: c?.h || 0 });
+    }
     const lv = who.student.level ? await env.DB.prepare("SELECT code, name FROM cl_levels WHERE code = ?").bind(who.student.level).first() : null;
     return json({ role: "student", student: forStudent(who.student), level: lv });
   }
@@ -155,8 +160,12 @@ async function route(req, env, url, ctx) {
   }
 
   /* --- homework, files, inbox (stage 4+): classroom-work.js checks the role itself --- */
-  const work = await workRoute({ req, env, url, ctx, p, m, who, body, json, Bad, text, list, now, randomId });
+  const x = { req, env, url, ctx, p, m, who, body, json, Bad, text, list, now, randomId, inboxExtra: sid => inboxReplies(env, sid) };
+  const work = await workRoute(x);
   if (work) return work;
+  /* --- questions to the teacher (stage 6): classroom-questions.js checks the role itself --- */
+  const q = await questionRoute(x);
+  if (q) return q;
 
   /* --- teacher only from here on --- */
   if (who.role !== "teacher") return json({ error: "teacher only" }, 403);

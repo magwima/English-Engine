@@ -95,6 +95,12 @@ a.ghostbtn{background:transparent;color:var(--blue)}
 img.upl{max-width:100%;border-radius:10px;display:block;margin-bottom:6px}
 a.inb{display:block;color:var(--ink);text-decoration:none}
 audio{width:100%;margin-top:6px}
+.badge{display:inline-block;min-width:18px;margin-left:5px;padding:0 5px;border-radius:999px;background:#D93025;color:#fff;font-size:.72rem;line-height:18px;text-align:center}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#D93025;vertical-align:middle}
+.chat{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.bub{max-width:85%;padding:8px 12px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.bub.me{align-self:flex-end;background:var(--soft);border-color:transparent}
+.bub .small{margin-top:4px}
 .spq{border-top:1px solid var(--line);padding:10px 0}
 .rec .row{align-items:center}
 .recdot{width:12px;height:12px;border-radius:50%;background:#D93025;display:inline-block;animation:blink 1s infinite}
@@ -161,6 +167,7 @@ async function studentRoute(){
   const h=location.hash.slice(1);
   if(!syl.seen&&syl.topics.length) return syllabusPage(true);   // first sign-in: the syllabus, with "Got it"
   if(h==="syllabus") return syllabusPage(false);
+  if(h==="questions") return myQuestions();
   const mc=h.match(/^c\/([\w-]+)$/); if(mc) return studentClass(mc[1]);
   const mh=h.match(/^hw\/([\w-]+)$/); if(mh) return myHomework(mh[1]);
   return studentHome(me);
@@ -187,9 +194,17 @@ function studentHome(d){
     ${s.status==="paused"?'<p class="small">Your lessons are on a break at the moment.</p>':""}
     ${syl&&syl.topics.length?'<div class="row"><a class="btn ghostbtn" href="#syllabus">My syllabus</a></div>':""}</div>
     <h2>Homework</h2><div id="myhw"><p class="small">Loading…</p></div>
+    <form class="card" id="ask"><h2 style="margin-top:0">Ask your teacher</h2>
+      <label for="qbody" class="small">A question about a lesson, homework or English. Only your teacher sees it.</label>
+      <textarea id="qbody" rows="3" maxlength="2000"></textarea>
+      <div class="row"><button type="submit" id="qsend">Send</button><a href="#questions">My questions</a></div><p class="small" id="qmsg" aria-live="polite"></p></form>
     <h2>Inbox</h2><div id="inbox"><p class="small">Loading…</p></div>
     <h2>Classes</h2><div id="myc"><p class="small">Loading…</p></div>`;
   myHomeworkList(); myInbox();
+  $("#ask").onsubmit=async e=>{ e.preventDefault(); const t=$("#qbody").value.trim(); if(!t){ $("#qmsg").textContent="Write your question first."; return; }
+    $("#qsend").disabled=true;
+    try{ await api("/my/questions",{method:"POST",body:JSON.stringify({body:t})}); $("#qbody").value=""; $("#qmsg").innerHTML='Sent. Your teacher\'s answer will appear in your inbox. <a href="#questions">See your questions</a>'; }
+    catch(err){ $("#qmsg").textContent=err.message; } $("#qsend").disabled=false; };
   api("/my/classes").then(r=>{ $("#myc").innerHTML=r.classes.length?`<ul class="list">${r.classes.map(c=>`<li><a href="#c/${esc(c.id)}"><span class="date">${esc(fmtDate(c.date))}</span>
       <span class="grow"><span class="name">${esc(c.title)}</span><span class="small">${esc(c.topic||"")}</span></span></a></li>`).join("")}</ul>`
       :'<p class="small">Your classes will appear here after each lesson.</p>'; }).catch(e=>{ $("#myc").innerHTML=`<p class="err">${esc(e.message)}</p>`; });
@@ -216,9 +231,15 @@ window.addEventListener("hashchange",()=>{ if(me&&me.role==="student") studentRo
 /* ---------- teacher ---------- */
 const lvlName=c=>{ const l=levels.find(x=>x.code===c); return l?`${l.code} · ${l.name}`:"No level yet"; };
 async function loadStudents(){ students=(await api("/students")).students; }
+function refreshBadges(){   // waiting questions and homework to mark, on the tabs
+  api("/me").then(d=>{ if(d.role!=="teacher") return; me=d; document.querySelectorAll("[data-b]").forEach(e=>{ const n=d[e.dataset.b]||0; e.textContent=n; e.hidden=!n; }); }).catch(()=>{});
+}
 function route(){
   if(!me) return; if(me.role!=="teacher") return;
   const h=location.hash.slice(1);
+  setTimeout(refreshBadges,0);
+  if(h==="questions") return questionsPage();
+  { const q=h.match(/^questions\/([\w-]+)$/); if(q) return questionThread(q[1]); }
   if(h==="new") return studentForm(null);
   let m=h.match(/^library(?:\/(\w\d))?$/); if(m) return libraryPage(m[1]);
   m=h.match(/^syllabus(?:\/(\w\d))?$/); if(m) return syllabusEditor(m[1]);
@@ -256,7 +277,7 @@ function studentPage(s,newKey){
       <dl>${row("Level",lvlName(s.level))}${row("Sign-in",[s.email,s.hasKey?"personal key":""].filter(Boolean).join(" + "))}${row("Goal",s.goal)}${row("Job",s.job)}${row("Interests",s.interests)}
         ${row("Who pays",s.payer==="company"?("Company"+(s.company?": "+s.company:"")):"Self")}${row("Last seen",s.lastSeen?new Date(s.lastSeen).toLocaleDateString():"never")}</dl>
       ${s.notes?`<h2>Private notes <span class="small">(only you see these)</span></h2><p style="white-space:pre-wrap;margin:0">${esc(s.notes)}</p>`:""}
-      <div class="row"><button type="button" id="edit">Edit</button>
+      <div class="row"><button type="button" id="edit">Edit</button><a class="btn ghostbtn" href="#questions/${esc(s.id)}">Messages</a>
         ${s.status==="active"?'<button type="button" class="ghost" id="pause">Pause</button>':""}
         ${s.status==="paused"?'<button type="button" class="ghost" id="resume">Resume</button>':""}
         ${s.status!=="archived"?'<button type="button" class="ghost" id="key">New personal key</button><button type="button" class="danger" id="arch">Archive</button>':'<button type="button" class="ghost" id="back">Bring back</button>'}</div>
@@ -308,7 +329,8 @@ function studentForm(s){
 
 /* ---------- teacher: navigation ---------- */
 function nav(cur){
-  return `<nav class="tnav" aria-label="Sections">${[["","Students"],["marking","Marking"],["library","Library"],["syllabus","Syllabus"]].map(([h,t])=>`<a href="#${h}" ${cur===t?'aria-current="page"':""}>${t}</a>`).join("")}</nav>`;
+  const b=k=>`<span class="badge" data-b="${k}" ${me&&me[k]?"":"hidden"}>${me&&me[k]||""}</span>`;
+  return `<nav class="tnav" aria-label="Sections">${[["","Students"],["marking","Marking",b("toMark")],["questions","Questions",b("questions")],["library","Library"],["syllabus","Syllabus"]].map(([h,t,x])=>`<a href="#${h}" ${cur===t?'aria-current="page"':""}>${t}${x||""}</a>`).join("")}</nav>`;
 }
 const lines=v=>String(v||"").split("\n").map(x=>x.trim()).filter(Boolean);
 const cells=(v,keys)=>lines(v).map(l=>{ const p=l.split("|").map(x=>x.trim()); const o={}; keys.forEach((k,i)=>o[k]=i===keys.length-1?p.slice(i).join(" | "):(p[i]||"")); return o; });
@@ -581,6 +603,58 @@ function voiceNoteBox(box){
   return { blob:()=>r.blob() };
 }
 
+/* ---------- questions (stage 6) ---------- */
+function bubbles(msgs,mine){   // oldest first, like a chat; mine = which side is "you"
+  return msgs.length?`<div class="chat">${msgs.slice().reverse().map(m=>`<div class="bub ${m.fromTeacher===mine?"me":"them"}">
+    <div style="white-space:pre-wrap">${esc(m.body)}</div><div class="small">${m.fromTeacher?(mine?"You":"Your teacher"):(mine?"Student":"You")} · ${esc(new Date(m.created).toLocaleString([], {dateStyle:"medium",timeStyle:"short"}))}</div></div>`).join("")}</div>`
+    :'<p class="small">No messages yet.</p>';
+}
+function inboxItemHtml(i){
+  if(i.type!=="answer") return "";
+  return `<a class="card inb" href="#questions"><b>${i.unread?'<span class="dot" aria-label="new"></span> ':""}Answer from your teacher</b>
+    ${i.question?`<p class="small" style="margin:6px 0 0">You asked: “${esc(i.question)}”</p>`:""}
+    <div class="fb"><div class="small">${esc(new Date(i.created).toLocaleDateString())}</div><p style="white-space:pre-wrap;margin:6px 0 0">${esc(i.body)}</p></div></a>`;
+}
+async function myQuestions(){
+  app.innerHTML='<p><a href="#">← My page</a></p><h2>My questions</h2><div id="th"><p class="small">Loading…</p></div>'+
+    `<form class="card" id="ask"><label for="qbody">Ask another question</label><textarea id="qbody" rows="3" maxlength="2000"></textarea>
+     <div class="row"><button type="submit" id="qsend">Send</button></div><p class="err" id="err" hidden></p></form>`;
+  const load=async()=>{ try{ const r=await api("/my/questions"); $("#th").innerHTML=bubbles(r.messages,false);
+      if(r.messages.some(m=>m.fromTeacher&&!m.read)) api("/my/questions/seen",{method:"POST",body:"{}"}).catch(()=>{}); }
+    catch(e){ $("#th").innerHTML=`<p class="err">${esc(e.message)}</p>`; } };
+  $("#ask").onsubmit=async e=>{ e.preventDefault(); $("#err").hidden=true; const t=$("#qbody").value.trim(); if(!t) return;
+    $("#qsend").disabled=true;
+    try{ await api("/my/questions",{method:"POST",body:JSON.stringify({body:t})}); $("#qbody").value=""; await load(); }
+    catch(err){ $("#err").textContent=err.message; $("#err").hidden=false; } $("#qsend").disabled=false; };
+  load();
+}
+async function questionsPage(){
+  app.innerHTML=nav("Questions")+'<h2>Questions</h2><div id="qs"><p class="small">Loading…</p></div>';
+  try{ const r=(await api("/questions")).conversations;
+    $("#qs").innerHTML=r.length?`<ul class="list">${r.map(c=>`<li><a href="#questions/${esc(c.studentId)}"><span class="grow"><span class="name">${c.unread?'<span class="dot" aria-label="waiting"></span> ':""}${esc(c.name)}</span>
+      <span class="small">${c.lastFromTeacher?"You: ":""}${esc(c.lastBody)}</span></span><span class="small">${esc(new Date(c.last).toLocaleDateString())}</span></a></li>`).join("")}</ul>`
+      :'<p class="small">No questions yet. Students can ask from their page.</p>'; }
+  catch(e){ $("#qs").innerHTML=`<p class="err">${esc(e.message)}</p>`; }
+}
+async function questionThread(sid){
+  app.innerHTML='<p class="small">Loading…</p>';
+  let r; try{ r=await api("/students/"+sid+"/questions"); }catch(e){ app.innerHTML=`<p class="err">${esc(e.message)}</p>`; return; }
+  const waiting=r.messages.filter(m=>!m.fromTeacher&&!m.read);
+  const draw=()=>{ app.innerHTML=`<p><a href="#questions">← Questions</a> · <a href="#student/${esc(r.student.id)}">${esc(r.student.name)}</a></p>
+    <h2>${esc(r.student.name)}</h2>${bubbles(r.messages,true)}
+    ${r.student.status!=="archived"?`<form class="card" id="rf"><label for="ans">${r.messages.some(m=>!m.fromTeacher)?"Your answer":"Message"}</label><textarea id="ans" rows="4" maxlength="5000"></textarea>
+      <div class="row"><button type="submit" id="rs">Send</button>${waiting.length?'<button type="button" class="ghost" id="seen">Mark as read</button>':""}</div><p class="err" id="err" hidden></p></form>`:""}`;
+    if(!$("#rf")) return;
+    if($("#seen")) $("#seen").onclick=async()=>{ await api("/students/"+sid+"/questions/seen",{method:"POST",body:"{}"}); waiting.length=0; $("#seen").remove(); refreshBadges(); };
+    $("#rf").onsubmit=async e=>{ e.preventDefault(); const t=$("#ans").value.trim(); if(!t) return; $("#rs").disabled=true;
+      const lastQ=r.messages.find(m=>!m.fromTeacher);
+      try{ await api("/students/"+sid+"/questions",{method:"POST",body:JSON.stringify({body:t,replyTo:lastQ?lastQ.id:null})});
+        r=await api("/students/"+sid+"/questions"); waiting.length=0; draw(); refreshBadges(); }
+      catch(err){ $("#rs").disabled=false; $("#err").textContent=err.message; $("#err").hidden=false; } };
+  };
+  draw();
+}
+
 /* student: homework list, one homework, inbox */
 async function myHomeworkList(){
   const box=$("#myhw"); if(!box) return;
@@ -596,7 +670,7 @@ async function myInbox(){
     box.innerHTML=r.length?r.slice(0,20).map(i=>i.type==="feedback"
       ?`<a class="card inb" href="#hw/${esc(i.homeworkId)}"><b>Feedback: ${esc(i.title||"")}</b> <span class="small">${KIND[i.kind]}</span>${fbHtml(i)}</a>`
       :(typeof inboxItemHtml==="function"?inboxItemHtml(i):"")).join("")
-      :'<p class="small">Your teacher\'s feedback will appear here.</p>'; }
+      :'<p class="small">Your teacher\'s feedback and answers will appear here.</p>'; }
   catch(e){ box.innerHTML=`<p class="err">${esc(e.message)}</p>`; }
 }
 async function myHomework(id){
