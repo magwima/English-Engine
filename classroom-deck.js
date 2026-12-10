@@ -249,6 +249,23 @@ function deckShow(slides, ctx) {
   $("#sprev").onclick = () => go(-1); $("#snext").onclick = () => go(1);
   $("#sgrid").onclick = () => { grid = !grid; $("#sgrid").setAttribute("aria-pressed", String(grid)); draw(); };
   $("#sfull").onclick = () => { document.fullscreenElement ? document.exitFullscreen() : show.requestFullscreen?.(); };
+  /* full screen: the control bar slides down out of the way after a moment, and comes back when the mouse
+     goes near the bottom (or the bottom of the screen is touched); it stays while the mouse or keyboard is on it */
+  const bar = show.querySelector(".shownav"); let hideT = 0;
+  const onBar = () => bar.matches(":hover") || bar.contains(document.activeElement) && document.activeElement !== document.body;
+  const hideSoon = () => { clearTimeout(hideT); hideT = setTimeout(() => { if (show.classList.contains("fs") && !bar.matches(":hover")) show.classList.add("navhid"); }, 2200); };
+  const peek = () => { show.classList.remove("navhid"); hideSoon(); };
+  const onFs = () => {
+    if (!document.body.contains(show)) { document.removeEventListener("fullscreenchange", onFs); return; }
+    const fs = document.fullscreenElement === show; show.classList.toggle("fs", fs);
+    if (fs) peek(); else { clearTimeout(hideT); show.classList.remove("navhid"); }
+  };
+  document.addEventListener("fullscreenchange", onFs);
+  show.addEventListener("mousemove", e => { if (!show.classList.contains("fs")) return;
+    if (e.clientY > innerHeight - 110) peek(); else if (!show.classList.contains("navhid") && !onBar()) hideSoon(); });
+  show.addEventListener("touchstart", e => { if (show.classList.contains("fs") && e.touches[0].clientY > innerHeight * .8) peek(); }, { passive: true });
+  bar.addEventListener("mouseleave", () => { if (show.classList.contains("fs")) hideSoon(); });
+  bar.addEventListener("focusin", () => { if (show.classList.contains("fs")) { clearTimeout(hideT); show.classList.remove("navhid"); } });
   if ($("#sppt")) $("#sppt").onclick = () => ctx.onPptx($("#sppt"));
   document.onkeydown = e => {
     if (!document.querySelector(".show")) { document.onkeydown = null; return; }
