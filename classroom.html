@@ -149,6 +149,8 @@ b.ok{color:var(--ok)} b.no{color:var(--err)} .anskey{font-size:.85rem;color:var(
 <script src="/classroom-cal.js?v=3"></script>
 <link rel="stylesheet" href="/classroom-syl.css?v=1">
 <script src="/classroom-syl.js?v=1"></script>
+<link rel="stylesheet" href="/classroom-reading.css?v=1">
+<script src="/classroom-reading.js?v=1"></script>
 <link rel="stylesheet" href="/classroom-register.css?v=1">
 <script src="/classroom-register.js?v=1"></script>
 </head>
@@ -226,6 +228,8 @@ async function studentRoute(){
   if(h==="reviews") return myReviews();
   if(h==="notify") return notifyPage(false);
   if(h==="calendar"||h.startsWith("calendar/")) return studentCalendar(h);
+  if(h==="reading") return readingPage();
+  { const ms=h.match(/^story\/([\w-]+)$/); if(ms) return storyPage(ms[1]); }
   const mc=h.match(/^c\/([\w-]+)$/); if(mc) return studentClass(mc[1]);
   const mh=h.match(/^hw\/([\w-]+)$/); if(mh) return myHomework(mh[1]);
   return studentHome(me);
@@ -288,6 +292,7 @@ const ICO={
   syllabus:'<path d="M5 4.5h9.5L19 9v10.5H5z"/><path d="M14.5 4.5V9H19M8.5 13h7M8.5 16.5h5"/>',
   questions:'<path d="M5 5h14v10H10l-4 4v-4H5z"/><path d="M9.5 9h5M9.5 12h3"/>',
   notify:'<path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5z"/><path d="M10 20.5h4"/>',
+  reading:'<path d="M12 6.5C10 5 7 4.6 4 5.2v13c3-.6 6-.2 8 1.3 2-1.5 5-1.9 8-1.3v-13c-3-.6-6-.2-8 1.3z"/><path d="M12 6.5v13"/>',
   calendar:'<rect x="4.5" y="5.5" width="15" height="14" rx="2"/><path d="M4.5 10h15M8.5 3.5v4M15.5 3.5v4"/><path d="M8 13.5h2M11 13.5h2M14 13.5h2M8 16.5h2M11 16.5h2"/>'
 };
 const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
@@ -295,8 +300,8 @@ function studentNav(on){
   let n=$("#snav");
   if(!on){ if(n) n.remove(); return; }
   if(!n){ n=document.createElement("nav"); n.id="snav"; n.className="snav"; n.setAttribute("aria-label","My classroom"); document.body.appendChild(n); }
-  const h=location.hash.slice(1), cur=h==="syllabus"||h==="questions"||h==="notify"?h:h.startsWith("calendar")?"calendar":(h===""?"home":"");
-  n.innerHTML=[["home","","Home"],["calendar","calendar","Calendar"],["syllabus","syllabus","Syllabus"],["questions","questions","Questions"],["notify","notify","Alerts"]]
+  const h=location.hash.slice(1), cur=h==="syllabus"||h==="questions"||h==="notify"?h:h.startsWith("calendar")?"calendar":h==="reading"||h.startsWith("story/")?"reading":(h===""?"home":"");
+  n.innerHTML=[["home","","Home"],["calendar","calendar","Calendar"],["syllabus","syllabus","Syllabus"],["reading","reading","Reading"],["questions","questions","Questions"],["notify","notify","Alerts"]]
     .filter(([k])=>k!=="syllabus"||(syl&&(syl.topics.length||(syl.classes||[]).length)))
     .map(([k,href,t])=>`<a href="#${href}" ${cur===k?'aria-current="page"':""}>${icon(k)}<span>${t}</span></a>`).join("");
 }
@@ -428,6 +433,11 @@ function route(){
   m=h.match(/^present\/([\w-]+)$/); if(m) return presentClass(m[1]);
   m=h.match(/^class\/([\w-]+)$/); if(m) return classForm(m[1]);
   if(h==="marking") return queuePage();
+  m=h.match(/^reading(?:\/(\w\d))?$/); if(m) return teacherReading(m[1]);
+  m=h.match(/^listen\/([\w-]+)$/); if(m) return listenPage(m[1]);
+  m=h.match(/^storyedit\/new\/(\w\d)$/); if(m) return storyEdit(null,m[1],null);
+  m=h.match(/^storyedit\/new\/s\/([\w-]+)$/); if(m) return storyEdit(null,null,m[1]);
+  m=h.match(/^storyedit\/([\w-]+)$/); if(m) return storyEdit(m[1]);
   m=h.match(/^mark\/([\w-]+)$/); if(m) return markPage(m[1]);
   m=h.match(/^extra\/([\w-]+)$/); if(m){ const s=students.find(x=>x.id===m[1]); if(s) return classForm(null,null,s); }
   m=h.match(/^student\/([\w-]+)(\/edit)?$/);
@@ -468,8 +478,9 @@ function studentPage(s,newKey){
     ${s.status!=="archived"?'<div class="card" id="sreg"><p class="small">Loading register…</p></div>':""}
     <div class="card" id="slessons"><p class="small">Loading lessons…</p></div>
     ${s.status!=="archived"?'<div class="card" id="course"><p class="small">Loading course…</p></div>':""}
-    <div class="card" id="shw"><p class="small">Loading homework…</p></div>`;
-  coursePanel(s); studentHwPanel(s); teacherProfile(s); studentLessonsPanel(s); studentRegisterPanel(s);
+    <div class="card" id="shw"><p class="small">Loading homework…</p></div>
+    <div class="card" id="srd"><p class="small">Loading reading…</p></div>`;
+  coursePanel(s); studentHwPanel(s); studentReadingPanel(s); teacherProfile(s); studentLessonsPanel(s); studentRegisterPanel(s);
   const msg=t=>{ $("#msg").textContent=t; };
   const setStatus=async st=>{ try{ const d=await api("/students/"+s.id,{method:"PATCH",body:JSON.stringify({status:st})}); upd(d.student); studentPage(d.student); }catch(e){ msg(e.message); } };
   $("#edit").onclick=()=>location.hash="student/"+s.id+"/edit";
@@ -522,7 +533,7 @@ function studentForm(s){
 /* ---------- teacher: navigation ---------- */
 function nav(cur){
   const b=k=>`<span class="badge" data-b="${k}" ${me&&me[k]?"":"hidden"}>${me&&me[k]||""}</span>`;
-  return `<nav class="tnav" aria-label="Sections">${[["","Students"],["calendar","Calendar",b("moves")],["register","Register"],["marking","Marking",b("toMark")],["questions","Questions",b("questions")],["library","Library"],["syllabus","Syllabus"],["data","Data"],["notify","🔔"]].map(([h,t,x])=>`<a href="#${h}" ${cur===t?'aria-current="page"':""}${t==="🔔"?' aria-label="Notifications" title="Notifications"':""}>${t}${x||""}</a>`).join("")}</nav>`;
+  return `<nav class="tnav" aria-label="Sections">${[["","Students"],["calendar","Calendar",b("moves")],["register","Register"],["marking","Marking",b("toMark")],["reading","Reading",b("toListen")],["questions","Questions",b("questions")],["library","Library"],["syllabus","Syllabus"],["data","Data"],["notify","🔔"]].map(([h,t,x])=>`<a href="#${h}" ${cur===t?'aria-current="page"':""}${t==="🔔"?' aria-label="Notifications" title="Notifications"':""}>${t}${x||""}</a>`).join("")}</nav>`;
 }
 const lines=v=>String(v||"").split("\n").map(x=>x.trim()).filter(Boolean);
 const cells=(v,keys)=>lines(v).map(l=>{ const p=l.split("|").map(x=>x.trim()); const o={}; keys.forEach((k,i)=>o[k]=i===keys.length-1?p.slice(i).join(" | "):(p[i]||"")); return o; });
@@ -740,11 +751,32 @@ async function hwPanel(box,s,classId,title,done){
 async function studentHwPanel(s){
   const box=$("#shw"); if(!box) return;
   let r; try{ r=(await api("/students/"+s.id+"/homework")).homework; }catch(e){ box.innerHTML=`<p class="err">${esc(e.message)}</p>`; return; }
-  box.innerHTML=`<h2 style="margin-top:0">Homework</h2>${r.length?`<ul class="hwl">${r.map(h=>`<li><span class="grow"><span class="name">${esc(h.title||"")}</span>
+  box.innerHTML=`<div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Homework</h2><button type="button" class="ghost sm" id="hwnew">+ Give homework</button></div><div id="hwform"></div>${r.length?`<ul class="hwl">${r.map(h=>`<li><span class="grow"><span class="name">${esc(h.title||"")}</span>
     <span class="small">${KIND[h.kind]} · due ${esc(fmtDate(h.due))}</span></span><span class="st ${h.status}">${STATUS[h.status]}</span>
-    ${h.status==="todo"?`<button type="button" class="link" data-rm="${esc(h.id)}">take back</button>`:`<a href="#mark/${esc(h.id)}">${h.status==="submitted"?"Mark":"Open"}</a>`}</li>`).join("")}</ul>`:'<p class="small">No homework given yet.</p>'}`;
-  box.querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{ if(!confirm("Take back this homework? The student won't see it any more.")) return;
-    try{ await api("/homework/"+b.dataset.rm,{method:"DELETE"}); studentHwPanel(s); }catch(e){ alert(e.message); } });
+    ${h.status==="todo"?"":`<a href="#mark/${esc(h.id)}">${h.status==="submitted"?"Mark":"Open"}</a>`}<button type="button" class="link" data-rm="${esc(h.id)}" data-st="${esc(h.status)}">${h.status==="todo"?"take back":"remove"}</button></li>`).join("")}</ul>`:'<p class="small">No homework given yet.</p>'}`;
+  box.querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{
+    const done=b.dataset.st!=="todo";
+    if(!confirm(done?"Remove this homework? The student has handed it in: this also deletes the answers, recordings and your feedback. It can't be undone.":"Take back this homework? The student won't see it any more.")) return;
+    try{ await api("/homework/"+b.dataset.rm+(done?"?all=1":""),{method:"DELETE"}); studentHwPanel(s); }catch(e){ alert(e.message); } });
+  $("#hwnew").onclick=()=>giveHomeworkForm(s);
+}
+/* Give homework from any class in the student's course, at any time (not only right after "taught"). */
+async function giveHomeworkForm(s){
+  const f=$("#hwform"); if(!f) return; if(f.innerHTML){ f.innerHTML=""; return; }
+  f.innerHTML='<p class="small">Loading…</p>';
+  let course; try{ course=(await api("/students/"+s.id+"/course")).course.filter(c=>(c.homework||[]).length&&!c.archived); }catch(e){ f.innerHTML=`<p class="err">${esc(e.message)}</p>`; return; }
+  if(!course.length){ f.innerHTML='<p class="small">None of this student\'s classes has homework written yet.</p>'; return; }
+  course.sort((a,b)=>(b.taught.length?b.taught[b.taught.length-1].date:"")>(a.taught.length?a.taught[a.taught.length-1].date:"")?1:-1);
+  f.innerHTML=`<div class="next"><label for="hwc">Class</label><select id="hwc">${course.map(c=>`<option value="${esc(c.id)}">${esc(c.title)}${c.extra?" (for "+esc(s.name.split(" ")[0])+")":""}${c.taught.length?" · taught "+esc(fmtDate(c.taught[c.taught.length-1].date)):""}</option>`).join("")}</select>
+    <div class="radios" id="hwk"></div>
+    <div class="row"><label class="small" style="margin:0">Due <input type="date" id="hwd" value="${plusDays(7)}" min="${today()}" style="max-width:170px"></label></div>
+    <div class="row"><button type="button" id="hwgo">Give homework</button><button type="button" class="ghost" id="hwx">Cancel</button></div><p class="err" id="hwe" hidden></p></div>`;
+  const kinds=()=>{ const c=course.find(x=>x.id===$("#hwc").value); $("#hwk").innerHTML=c.homework.map(k=>`<label><input type="checkbox" value="${k}" checked> ${KIND[k]}</label>`).join(""); };
+  kinds(); $("#hwc").onchange=kinds; $("#hwx").onclick=()=>{ f.innerHTML=""; };
+  $("#hwgo").onclick=async()=>{ const ks=[...f.querySelectorAll("#hwk input:checked")].map(i=>i.value);
+    if(!ks.length){ $("#hwe").textContent="Tick at least one."; $("#hwe").hidden=false; return; }
+    try{ await api("/students/"+s.id+"/homework",{method:"POST",body:JSON.stringify({classId:$("#hwc").value,kinds:ks,due:$("#hwd").value})}); studentHwPanel(s); }
+    catch(e){ $("#hwe").textContent=e.message; $("#hwe").hidden=false; } };
 }
 async function queuePage(){
   app.innerHTML=nav("Marking")+`<h2>Marking</h2><div id="q"><p class="small">Loading…</p></div>`;
@@ -889,7 +921,9 @@ async function questionThread(sid){
 /* ---------- notifications (stage 7): what each person gets, by email and on this phone ---------- */
 const b64key=s=>{ const b=atob(s.replace(/-/g,"+").replace(/_/g,"/")+"===".slice((s.length+3)%4)); return Uint8Array.from(b,c=>c.charCodeAt(0)); };
 const pushable=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
-const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)&&!window.MSStream;
+// iPadOS 13+ says "Macintosh" like a Mac, but a Mac has no touch screen
+const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const isMacSafari=()=>!isIOS()&&/Macintosh/.test(navigator.userAgent)&&/Safari/.test(navigator.userAgent)&&!/Chrome|Chromium|Edg|Firefox|OPR/.test(navigator.userAgent);
 const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 async function currentSub(){ if(!pushable()) return null; const r=await navigator.serviceWorker.getRegistration("/classroom"); return r?await r.pushManager.getSubscription():null; }
 async function notifyPage(teacher){
@@ -898,7 +932,7 @@ async function notifyPage(teacher){
   let sub=null; try{ sub=await currentSub(); }catch(e){}
   const s=d.settings, types=Object.entries(d.types);
   const phone=!d.canPush?'<p class="small">Phone notifications aren\'t switched on for the Classroom yet.</p>'
-    :!pushable()?(isIOS()&&!standalone()?'<p>On iPhone: tap <b>Share</b> → <b>Add to Home Screen</b>, open <b>Classroom</b> from your home screen, then come back here.</p>':'<p class="small">This browser can\'t show notifications. Try Chrome, Edge, Firefox or Safari.</p>')
+    :!pushable()?(isIOS()&&!standalone()?`<p>On ${/iPad/.test(navigator.userAgent)||navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent)?"iPad":"iPhone"}, notifications only work when the Classroom is on your home screen.</p><p>${installSteps()}</p>`:'<p class="small">This browser can\'t show notifications. Try Chrome, Edge, Firefox or Safari.</p>')
     :sub?'<p>✅ On for this device.</p><div class="row"><button type="button" class="ghost" id="ptest">Send me a test</button><button type="button" class="ghost" id="poff">Turn off on this device</button></div>'
     :`<p class="small">Get a notification on this ${/Mobi/.test(navigator.userAgent)?"phone":"device"}${d.devices?` (on for ${d.devices} other device${d.devices>1?"s":""})`:""}.</p><div class="row"><button type="button" id="pon">Turn on</button></div>`;
   $("#nt").innerHTML=`<div class="card"><h2 style="margin-top:0">On this device</h2>${phone}<p class="small" id="pmsg" aria-live="polite"></p></div>
@@ -1048,14 +1082,29 @@ let installEv=null;
 window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); installEv=e; const h=$("#a2hs"); if(h) showInstallHint(); });
 window.addEventListener("appinstalled",()=>{ installEv=null; const h=$("#a2hs"); if(h) h.remove(); });
 function installDismissed(){ try{ const t=+localStorage.getItem("psotek-a2hs")||0; return Date.now()-t<30*864e5; }catch(e){ return false; } }
+/* Apple has no "Install" button for websites (Safari never fires beforeinstallprompt), so on Apple devices we show the steps.
+   iPhone/iPad: Safari (and, since iOS 16.4, Chrome, Edge and Firefox) can Add to Home Screen from the Share menu; on iOS 26 the
+   Share button can be inside the ••• menu. A home-screen app keeps its own sign-in, so the student signs in once more there.
+   Mac: Safari 17+ has File → Add to Dock. */
+const SHARE_ICO='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Share" role="img" style="vertical-align:-3px"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v9h14v-9h-1"/></svg>';
+function installSteps(){
+  const ua=navigator.userAgent;
+  if(isIOS()){
+    const other=/CriOS|EdgiOS|FxiOS/.test(ua);
+    return (other?`Tap ${SHARE_ICO} <b>Share</b> (next to the address bar, or in the menu)`
+        :`Tap ${SHARE_ICO} <b>Share</b> (on newer iPhones and iPads it's inside the <b>•••</b> menu next to the address bar)`)
+      +`, then <b>Add to Home Screen</b>${other?"":" (keep <b>Open as Web App</b> on)"} and tap <b>Add</b>. Open <b>Classroom</b> from your home screen and sign in once more.`
+      +(other?" If you can't see <b>Add to Home Screen</b>, open this page in <b>Safari</b>.":"");
+  }
+  if(isMacSafari()) return "In Safari, choose <b>File</b> → <b>Add to Dock</b>, then click <b>Add</b>. The Classroom opens like an app from your Dock.";
+  return "";
+}
 function showInstallHint(){
   const box=$("#a2hs"); if(!box||standalone()||installDismissed()) return;
-  const ios=isIOS(), safari=ios&&/Safari/.test(navigator.userAgent)&&!/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
-  if(!installEv&&!ios) return;
-  const share='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Share" role="img" style="vertical-align:-3px"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v9h14v-9h-1"/></svg>';
-  box.innerHTML=`<div class="a2hs"><img src="/classroom-icon-192.png" alt="" width="52" height="52"><div class="grow"><b>Put the Classroom on your home screen</b>
-      <p class="small">${installEv?"It opens like an app, and you can get lesson and homework reminders.":safari?`Tap ${share} <b>Share</b>, then <b>Add to Home Screen</b>. Open it from there to get lesson and homework reminders on your iPhone.`
-        :"Open this page in <b>Safari</b>, tap <b>Share</b>, then <b>Add to Home Screen</b>. Then you can get reminders on your iPhone."}</p>
+  const steps=installSteps();
+  if(!installEv&&!steps) return;
+  box.innerHTML=`<div class="a2hs"><img src="/classroom-icon-192.png" alt="" width="52" height="52"><div class="grow"><b>${isMacSafari()?"Put the Classroom in your Dock":"Put the Classroom on your home screen"}</b>
+      <p class="small">${installEv?"It opens like an app, and you can get lesson and homework reminders.":steps+(isIOS()?" Then you can get lesson and homework reminders.":"")}</p>
       ${installEv?'<button type="button" id="a2go" class="sm">Install</button>':""}</div>
     <button type="button" class="link a2x" id="a2x" aria-label="Not now">✕</button></div>`;
   $("#a2x").onclick=()=>{ try{ localStorage.setItem("psotek-a2hs",Date.now()); }catch(e){} box.innerHTML=""; };

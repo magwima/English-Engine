@@ -422,7 +422,7 @@ words: Reading · Vocabulary · Grammar · Listening · Speaking
 3) choose the right intensifier: **very cold** but **absolutely freezing**
 4) tell the story of a decision that changed your life
 
-=== WARM-UP · IN PAIRS | Would you rather…?
+=== WARM-UP | Would you rather…?
 - …live abroad or stay in your country?
 - …have a high-paying job or a job you love?
 - …follow your head or your heart?

@@ -23,6 +23,7 @@ import { calendarRoute, feedRoute } from "./classroom-calendar.js";
 import { exportRoute } from "./classroom-export.js";
 import { registerRoute } from "./classroom-register.js";
 import { myCourse } from "./classroom-syllabus.js";
+import { readingRoute, removeOldRetellings } from "./classroom-reading.js";
 import { parseSlides, classSlides, withoutAnswers, findExercise, exerciseProgress } from "./classroom-slides.js";
 
 const TEACHER_DAYS = 30, STUDENT_DAYS = 60;
@@ -138,8 +139,9 @@ async function route(req, env, url, ctx) {
     if (who.role === "teacher") {   // with counts for the tabs: questions waiting and homework to mark
       const c = await env.DB.prepare(`SELECT (SELECT COUNT(DISTINCT student_id) FROM cl_messages WHERE from_teacher = 0 AND read_at IS NULL) q,
         (SELECT COUNT(*) FROM cl_homework WHERE status = 'submitted') h,
+        (SELECT COUNT(*) FROM cl_retells WHERE fb_at IS NULL) l,
         (SELECT COUNT(*) FROM cl_lesson_requests q JOIN cl_students s ON s.id = q.student_id WHERE q.status = 'open' AND s.status != 'archived') r`).first();
-      return json({ role: "teacher", questions: c?.q || 0, toMark: c?.h || 0, moves: c?.r || 0 });
+      return json({ role: "teacher", questions: c?.q || 0, toMark: c?.h || 0, toListen: c?.l || 0, moves: c?.r || 0 });
     }
     const lv = who.student.level ? await env.DB.prepare("SELECT code, name FROM cl_levels WHERE code = ?").bind(who.student.level).first() : null;
     return json({ role: "student", student: forStudent(who.student), level: lv });
@@ -243,6 +245,9 @@ async function route(req, env, url, ctx) {
   /* --- the lesson calendar: the student's own lessons, or booking and moving lessons for the teacher --- */
   const cal = await calendarRoute(x);
   if (cal) return cal;
+  /* --- reading: stories, retellings and the teacher's corrections (before workRoute, which answers every other /files/ path) --- */
+  const rd = await readingRoute(x);
+  if (rd) return rd;
   const work = await workRoute(x);
   if (work) return work;
   /* --- questions to the teacher (stage 6): classroom-questions.js checks the role itself --- */
@@ -362,6 +367,7 @@ export async function classroomCleanup(env) {
       env.DB.prepare("DELETE FROM cl_key_fails WHERE at < ?").bind(now() - KEY_WINDOW)]);
   } catch (e) { console.error("classroom cleanup", e); }   // e.g. before the classroom tables exist
   try { await removeOldRecordings(env); } catch (e) { console.error("old recordings", e); }
+  try { await removeOldRetellings(env); } catch (e) { console.error("old retellings", e); }
 }
 
 /* ======================= Stage 2: class library, syllabus, courses (teacher only) ======================= */
@@ -517,9 +523,11 @@ async function libraryRoute(p, m, body, env, url) {
     const st = await env.DB.prepare("SELECT id, level FROM cl_students WHERE id = ?").bind(mm[1]).first();
     if (!st) return json({ error: "no such student" }, 404);
     const course = async () => (await env.DB.prepare(`SELECT c.id, c.title, c.topic, c.level, c.student_id, c.archived, k.position, k.skipped,
+      (c.short_task IS NOT NULL AND c.short_task != 'null') hs, (c.long_task IS NOT NULL AND c.long_task != 'null') hl, (c.speaking_task IS NOT NULL AND c.speaking_task != 'null') hp,
       (SELECT json_group_array(json_object('id', t.id, 'date', t.taught_on)) FROM (SELECT id, taught_on FROM cl_taught WHERE student_id = k.student_id AND class_id = c.id ORDER BY taught_on) t) taught
       FROM cl_course k JOIN cl_classes c ON c.id = k.class_id WHERE k.student_id = ? ORDER BY k.position`).bind(st.id).all()).results
-      .map(r => ({ id: r.id, title: r.title, topic: r.topic, level: r.level, extra: !!r.student_id, archived: !!r.archived, skipped: !!r.skipped, taught: JSON.parse(r.taught || "[]") }));
+      .map(r => ({ id: r.id, title: r.title, topic: r.topic, level: r.level, extra: !!r.student_id, archived: !!r.archived, skipped: !!r.skipped, taught: JSON.parse(r.taught || "[]"),
+        homework: [r.hs && "short", r.hl && "long", r.hp && "speaking"].filter(Boolean) }));
     if (!mm[2] && m === "GET") return json({ course: await course() });
     if (mm[2] && m === "POST") { const added = st.level ? await assignCourse(env, st.id, st.level) : 0; return json({ added, course: await course() }); }
     if (!mm[2] && m === "PUT") {   // new order and skips: the list must hold exactly the classes already in the course

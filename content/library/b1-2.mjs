@@ -125,7 +125,7 @@ sub: Could you tell me why my order hasn't arrived? How to ask politely, complai
 5. Why is the flight delayed? → Could you tell me why the flight ___ delayed? = is
 
 === SPEAKING · ROLE-PLAY | At the service desk
-Student A is a customer with a problem (a faulty phone, a late delivery, a wrong bill). Student B works in customer service. A: use at least three indirect questions. B: listen, say sorry and offer a solution. Then swap.
+You are a customer with a problem (a faulty phone, a late delivery, a wrong bill). Your teacher works in customer service. Use at least three indirect questions. Then swap: you listen, say sorry and offer a solution.
 
 === SPEAKING · DISCUSS | Over to you
 - Debate: "The customer is always right." Agree or disagree?
@@ -234,7 +234,7 @@ sub: I've worked in sales for six years. I've been learning Python since January
 5. He ___ (be) in charge of the team for two years. = 's been / has been
 
 === SPEAKING · ROLE-PLAY | The interview
-Student A is the interviewer; student B is the candidate for a job they would really like. Use the five typical questions. B: use the present perfect at least four times. Then swap and give each other feedback.
+Your teacher is the interviewer; you are the candidate for a job you would really like. Your teacher uses the five typical questions. Use the present perfect at least four times. Then your teacher gives you feedback.
 
 === SPEAKING · DISCUSS | Over to you
 - Debate: "A good CV is more important than a good interview." Agree or disagree?
@@ -341,7 +341,7 @@ sub: About a third of all food is never eaten. Where does it go — and who is r
 5. Unsold bread ___ (give) to a shelter every evening. = is given
 
 === SPEAKING · PROCESS | From farm to bin
-In pairs, describe the journey of one product (a banana, a coffee, a loaf of bread) from the farm to your table — or to the bin. Use the passive at least five times: It is grown… it is picked… it was sold…
+Describe the journey of one product (a banana, a coffee, a loaf of bread) from the farm to your table — or to the bin. Use the passive at least five times: It is grown… it is picked… it was sold…
 
 === SPEAKING · DISCUSS | Over to you
 - Debate: "Supermarkets should be forced to donate all unsold food." Agree or disagree?
@@ -448,7 +448,7 @@ sub: If I were the boss, I'd ban meetings on Fridays. What would you change? Ima
 5. If I ___ (can) work from anywhere, I'd live by the sea. = could
 
 === SPEAKING · THE BOSS FOR A DAY | Your three changes
-You are the boss of your company (or school) for one year. Choose three changes and explain them: "If I were the boss, I'd… because…". The group asks: "What would happen if…?"
+You are the boss of your company (or school) for one year. Choose three changes and explain them: "If I were the boss, I'd… because…". Your teacher asks: "What would happen if…?"
 
 === SPEAKING · DISCUSS | Over to you
 - Debate: "If employees chose their own hours, companies would be more productive." Agree or disagree?
@@ -557,8 +557,8 @@ sub: She said she was leaving. He told me it was a secret. How to pass on messag
 4. "We have finished the report." → They said they ___ finished the report. = had
 5. "What time is the meeting?" → He asked what time the meeting ___. = was
 
-=== SPEAKING · CHAIN | Pass it on
-Your teacher whispers a message to one student. Each person reports it to the next: "She said that…". The last person says it to the group. How much has changed?
+=== SPEAKING · MESSAGES | Pass it on
+Your teacher reads you three short messages from "colleagues" (once only!). Report each one: "She said that…", "He told me to…", "They asked if…". Then your teacher shows the messages. How much has changed?
 
 === SPEAKING · DISCUSS | Over to you
 - Debate: "Gossip at work does more good than harm." Agree or disagree?
@@ -666,7 +666,7 @@ sub: A city where you don't need a car. A tram that comes every five minutes. Ta
 5. This is the tram. I take it every day. → This is the tram ___ I take every day. = which / that
 
 === SPEAKING · CITY PLANNERS | Your perfect district
-In groups, design a perfect district for 10,000 people. Present it with relative clauses: "There's a park where…", "We have trams that…", "Our mayor is someone who…".
+Design a perfect district for 10,000 people. Present it with relative clauses: "There's a park where…", "We have trams that…", "Our mayor is someone who…".
 
 === SPEAKING · DISCUSS | Over to you
 - Debate: "Cars should be banned from city centres." Agree or disagree?
@@ -774,7 +774,7 @@ sub: The lights are on, so someone must be in the office. It can't be Tom — he
 5. You've been travelling all day. You ___ be hungry! = must
 
 === SPEAKING · MYSTERY CARDS | What happened?
-Your teacher gives you a strange situation (a man in a suit is sitting in a tree; the office is empty at 11 a.m. on a Tuesday). In pairs, find as many explanations as possible with must, might and can't. The most creative explanation wins!
+Your teacher gives you a strange situation (a man in a suit is sitting in a tree; the office is empty at 11 a.m. on a Tuesday). You and your teacher take turns finding explanations with must, might and can't. The most creative explanation wins!
 
 === SPEAKING · DISCUSS | Over to you
 - Debate: "It's better to ask than to guess." Agree or disagree?
@@ -881,7 +881,7 @@ sub: I used to hate early mornings. Now I'm used to them. Talking about change �
 5. Are you used to ___ (speak) English at work? = speaking
 
 === SPEAKING · THEN AND NOW | Your life story
-Tell your partner about three things you used to do and don't do now, two things you're used to, and one thing you're still getting used to. Your partner asks follow-up questions.
+Tell your teacher about three things you used to do and don't do now, two things you're used to, and one thing you're still getting used to. Your teacher asks follow-up questions.
 
 === SPEAKING · DISCUSS | Over to you
 - Debate: "Everyone should live abroad for at least a year." Agree or disagree?
@@ -988,7 +988,7 @@ sub: I always avoid buying things with no reviews. But should I believe them? On
 5. I can't stand ___ (wait) for deliveries all day. = waiting
 
 === SPEAKING · REAL OR FAKE? | Review detectives
-Your teacher shows you six reviews of the same hotel. In pairs, decide which are real and which are fake, and explain why. Then write one honest review together.
+Your teacher shows you six reviews of the same hotel. Decide which are real and which are fake, and explain why. Then write one honest review.
 
 === SPEAKING · DISCUSS | Over to you
 - Debate: "Online reviews are more useful than advice from friends." Agree or disagree?
@@ -1097,7 +1097,7 @@ sub: The flat is too cold, the bills are so high, and it's such a waste. Talking
 5. There are ___ many lights on in this building! = too
 
 === SPEAKING · GREEN TEAM | Ten ideas for our office
-In groups, find ten changes that would save energy or reduce waste at your office or school. Use too, enough, so and such to explain the problems. Present your top three — and say which is the cheapest.
+Find ten changes that would save energy or reduce waste at your office or school. Use too, enough, so and such to explain the problems. Present your top three — and say which is the cheapest.
 
 === SPEAKING · DISCUSS | Over to you
 - Debate: "Individuals can't make a real difference — only governments and big companies can." Agree or disagree?
@@ -1207,7 +1207,7 @@ sub: By 2004, LEGO had made so many mistakes that it nearly went bankrupt. How d
 5. By the time we got to the cinema, the film ___ (start). = had started
 
 === SPEAKING · STORYTELLING | Rise, fall and comeback
-In pairs, choose a company, a sports team or a famous person who had problems and came back. Tell the story in order. Use the past perfect at least three times: "By then, they had…".
+Choose a company, a sports team or a famous person who had problems and came back. Tell the story in order. Use the past perfect at least three times: "By then, they had…".
 
 === SPEAKING · DISCUSS | Over to you
 - Debate: "A company should do one thing well, not many things." Agree or disagree?
@@ -1317,7 +1317,7 @@ sub: I'm meeting my manager on Friday. I'm going to ask for more responsibility.
 8. When I arrived, the meeting [had started/has started]. = had started
 
 === SPEAKING · LETTER TO THE FUTURE | One year from now
-Tell the group what you're going to do in the next year (plans), what's already in your calendar (arrangements) and what you think will happen (predictions). The group asks questions — and remembers!
+Tell your teacher what you're going to do in the next year (plans), what's already in your calendar (arrangements) and what you think will happen (predictions). Your teacher asks questions — and remembers!
 
 === SPEAKING · LOOK BACK | Your English then and now
 - Debate: "The best way to learn English is to use it at work every day." Agree or disagree?

@@ -131,10 +131,10 @@ sub: This time next year, I'll be working for myself. By 2030, I'll have paid of
 5. By the time she retires, she ___ (teach) for forty years. = 'll have taught / will have taught
 
 === SPEAKING · DECISION | Office or freelance?
-Your teacher describes three people thinking about going freelance (a parent of two young children, a 25-year-old programmer, a 50-year-old accountant). In groups, advise each one. Use the future continuous and future perfect to describe their life in two years.
+Your teacher describes three people thinking about going freelance (a parent of two young children, a 25-year-old programmer, a 50-year-old accountant). Advise each one. Use the future continuous and future perfect to describe their life in two years.
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Gig work is the future, and that's a good thing." Half agree, half disagree.
+- Debate: "Gig work is the future, and that's a good thing." Choose a side; your teacher takes the other side.
 - Argue the opposite: if you love freedom, defend the traditional 9-to-5 job (and vice versa).
 - Tell your own story: a side job or project you've done — or would like to do.
 
@@ -249,10 +249,10 @@ sub: If I hadn't missed that train, I would never have met her. Mistakes, regret
 5. I ___ (shouldn't / say) that — I'm sorry. = shouldn't have said
 
 === SPEAKING · SLIDING DOORS | One small change
-Choose a turning point in your life. Tell your partner what happened, then imagine the other version: "If I hadn't…, I would have…". Your partner reacts with phrases from the class.
+Choose a turning point in your life. Tell your teacher what happened, then imagine the other version: "If I hadn't…, I would have…". Your teacher reacts with phrases from the class.
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Everyone deserves a second chance at work." Half agree, half disagree.
+- Debate: "Everyone deserves a second chance at work." Choose a side; your teacher takes the other side.
 - Argue the opposite: if you believe in luck, argue that success is all hard work (and vice versa).
 - Tell your own story: a mistake that turned out to be a blessing in disguise.
 
@@ -371,10 +371,10 @@ sub: "Your report is bad" — or "You might want to look again at the figures"? 
 5. The deadline is unrealistic. → The deadline isn't ___ realistic. = very
 
 === SPEAKING · ROLE-PLAY | The feedback meeting
-Student A is a manager; student B is an employee whose work has some problems (late reports, long emails, missed details). A gives feedback: one strength, two areas for improvement, a plan. B receives it without getting defensive. Then swap — and try a more direct style.
+You are a manager; your teacher is an employee whose work has some problems (late reports, long emails, missed details). Give feedback: one strength, two areas for improvement, a plan. Your teacher may get defensive! Then swap — and your teacher tries a more direct style.
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Direct feedback is more respectful than diplomatic feedback." Half agree, half disagree.
+- Debate: "Direct feedback is more respectful than diplomatic feedback." Choose a side; your teacher takes the other side.
 - Argue the opposite: if you prefer directness, defend sugar-coating (and vice versa).
 - Tell your own story: feedback that changed the way you work.
 
@@ -490,10 +490,10 @@ sub: A T-shirt that costs less than a coffee. Who made it — and what has been 
 5. They had already sold the tickets. → The tickets ___ already been sold. = had
 
 === SPEAKING · THE JOURNEY | Follow your T-shirt
-In pairs, describe the journey of a cotton T-shirt from the field to your wardrobe — and then to the bin. Use at least six passive forms: The cotton is grown…, it is being shipped…, it will be thrown away…
+Describe the journey of a cotton T-shirt from the field to your wardrobe — and then to the bin. Use at least six passive forms: The cotton is grown…, it is being shipped…, it will be thrown away…
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Fast fashion should be taxed like cigarettes." Half agree, half disagree.
+- Debate: "Fast fashion should be taxed like cigarettes." Choose a side; your teacher takes the other side.
 - Argue the opposite: defend cheap clothes — who benefits from them?
 - Tell your own story: the oldest piece of clothing you still wear, and why you keep it.
 
@@ -610,10 +610,10 @@ sub: You're not allowed to use your phone. You're supposed to log in by nine. Yo
 5. Last year we ___ to work every Saturday. = had
 
 === SPEAKING · POLICY MAKERS | Write the rules
-In groups, write a fair monitoring policy for a company where everyone works from home. What are managers allowed to check? What are they not allowed to do? What are employees supposed to do? Present it and defend it.
+Write a fair monitoring policy for a company where everyone works from home. What are managers allowed to check? What are they not allowed to do? What are employees supposed to do? Present it to your teacher and defend it.
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Employers have the right to monitor everything done on company laptops." Half agree, half disagree.
+- Debate: "Employers have the right to monitor everything done on company laptops." Choose a side; your teacher takes the other side.
 - Argue the opposite: defend monitoring software, even if you hate the idea.
 - Tell your own story: a rule at work or school that you thought was unfair.
 
@@ -731,7 +731,7 @@ sub: The ship was found sailing with nobody on board. The crew must have left in
 Your teacher gives each group a short mystery with five clues (an empty office, a missing laptop, a strange email). Discuss what must have, might have and can't have happened. Present your solution — the most convincing team wins.
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Some mysteries are better left unsolved." Half agree, half disagree.
+- Debate: "Some mysteries are better left unsolved." Choose a side; your teacher takes the other side.
 - Argue the opposite: defend the most far-fetched theory you've heard.
 - Tell your own story: something strange that happened to you that you still can't explain.
 
@@ -845,10 +845,10 @@ sub: The less time we have, the more we focus? Companies around the world have t
 5. Long hours are ___ near as effective as people think. = nowhere
 
 === SPEAKING · THE PROPOSAL | Pitch it to the board
-In groups, design a four-day week for a real company (yours, or one your teacher gives you). How will it work? What's the trade-off? Present it to "the board" using at least four advanced comparatives. The board asks tough questions.
+Design a four-day week for a real company (yours, or one your teacher gives you). How will it work? What's the trade-off? Present it to "the board" (your teacher) using at least four advanced comparatives. The board asks tough questions.
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "The four-day week should be the law." Half agree, half disagree.
+- Debate: "The four-day week should be the law." Choose a side; your teacher takes the other side.
 - Argue the opposite: defend the traditional five-day week.
 - Tell your own story: the most and least productive week you've ever had.
 
@@ -963,10 +963,10 @@ sub: I wish there weren't so many tourists. If only I'd come here twenty years a
 5. I wish my neighbours ___ (not / play) loud music every night. = wouldn't play / would not play
 
 === SPEAKING · TOWN MEETING | Our city, our rules
-Role-play a town meeting in a popular tourist city: a hotel owner, a resident, a taxi driver, the mayor and a tourist. Each person says what they wish were different. Agree on three new rules.
+Role-play a town meeting in a popular tourist city. Choose two roles (a hotel owner, a resident, a taxi driver, a tourist); your teacher is the mayor. Say what each person wishes were different. Agree on three new rules.
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Popular cities should limit the number of tourists." Half agree, half disagree.
+- Debate: "Popular cities should limit the number of tourists." Choose a side; your teacher takes the other side.
 - Argue the opposite: defend cruise ships and day-trippers.
 - Tell your own story: a trip you wish you had done differently.
 
@@ -1084,7 +1084,7 @@ sub: Although they grew up in different worlds, they work at the same desks. Whe
 Your teacher reads ten common stereotypes about generations ("Young people can't write emails", "Older people hate change"). Agree or disagree using contrast linkers and examples from your own life: "Although some…, in my experience…".
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Generational differences at work are mostly a myth." Half agree, half disagree.
+- Debate: "Generational differences at work are mostly a myth." Choose a side; your teacher takes the other side.
 - Argue the opposite: describe the typical person of your generation and defend the stereotype.
 - Tell your own story: something you learned from a much older or much younger colleague.
 
@@ -1201,10 +1201,10 @@ sub: The founders promised to deliver by Christmas. Then they admitted there was
 5. "You copied my idea!" → She accused him ___ copying her idea. = of
 
 === SPEAKING · THE PITCH | Dragons' den
-In pairs, invent a product and pitch it to the class in 90 seconds: the problem, the solution, the prototype, the reward for backers. The class asks hard questions and decides whether to back it. Afterwards, report the meeting: "They promised to…", "We warned them not to…".
+Invent a product and pitch it to your teacher in 90 seconds: the problem, the solution, the prototype, the reward for backers. Your teacher asks hard questions and decides whether to back it. Afterwards, report the meeting: "They promised to…", "We warned them not to…".
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Crowdfunding is gambling, not investing." Half agree, half disagree.
+- Debate: "Crowdfunding is gambling, not investing." Choose a side; your teacher takes the other side.
 - Argue the opposite: defend a project that failed — what did backers still get?
 - Tell your own story: a promise someone made to you that they didn't keep (or did, against the odds).
 
@@ -1322,10 +1322,10 @@ sub: He'd been bottling it up for months. Then he burned out. Talking openly abo
 5. Let's talk it ___ before we decide. = through
 
 === SPEAKING · ADVICE | What would you say?
-Your teacher gives you three short situations: a colleague who works every weekend, a friend who never talks about problems, a manager who sends messages at midnight. In pairs, decide what to say to each person. Use at least five phrasal verbs.
+Your teacher gives you three short situations: a colleague who works every weekend, a friend who never talks about problems, a manager who sends messages at midnight. Decide what to say to each person. Use at least five phrasal verbs.
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Mental health is a private matter, not the employer's business." Half agree, half disagree.
+- Debate: "Mental health is a private matter, not the employer's business." Choose a side; your teacher takes the other side.
 - Argue the opposite: why might "wellbeing programmes" sometimes do more harm than good?
 - Tell your own story: something that helps you switch off after a hard day.
 
@@ -1442,10 +1442,10 @@ sub: If I hadn't learned English, I wouldn't be in this job now. If I were brave
 8. He admitted [making/to make] a mistake. = making
 
 === SPEAKING · TIMELINE | My career story
-Draw a timeline of your education and career with three turning points. Tell your partner the story, using at least three mixed conditionals: "If I hadn't…, I wouldn't be… now." Your partner asks follow-up questions.
+Draw a timeline of your education and career with three turning points. Tell your teacher the story, using at least three mixed conditionals: "If I hadn't…, I wouldn't be… now." Your teacher asks follow-up questions.
 
 === SPEAKING · LOOK BACK | Your English then and now
-- Debate: "It's never too late to change career." Half agree, half disagree.
+- Debate: "It's never too late to change career." Choose a side; your teacher takes the other side.
 - Tell your own story: a moment in this course when you felt your English had really improved.
 - What will you do to keep improving after B2? Make a realistic plan for the next six months.
 

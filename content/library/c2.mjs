@@ -139,7 +139,7 @@ sub: Slim or skinny? Thrifty or stingy? Utterly or very? At C2 the right word is
 Your teacher gives you a short, neutral description of a person or a product. Rewrite and present it twice: once as glowing praise, once as a harsh criticism — changing only the vocabulary, never the facts.
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Plain English is always better than elegant English." Half agree, half disagree.
+- Debate: "Plain English is always better than elegant English." Choose a side; your teacher takes the other side.
 - Argue the opposite: defend the word "very".
 - Tell your own story: a time one word changed the meaning of a whole message.
 
@@ -258,7 +258,7 @@ sub: "That's an interesting idea" may mean "That's a terrible idea." Understatem
 Your teacher reads out polite, indirect messages: an email from a client, feedback from a boss, a neighbour's note. Decode each one. Then reply — first directly, then with an understatement.
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Indirect communication is just a polite form of dishonesty." Half agree, half disagree.
+- Debate: "Indirect communication is just a polite form of dishonesty." Choose a side; your teacher takes the other side.
 - Argue the opposite: if you prefer directness, defend understatement (and vice versa).
 - Tell your own story: a time you completely missed what someone really meant.
 
@@ -375,7 +375,7 @@ sub: She was to become the youngest director in the company's history. He was on
 Tell the story of a decision — yours or invented — in 2 minutes. Use at least three future-in-the-past forms and one storytelling phrase. Build suspense!
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Our lives are shaped more by chance than by our decisions." Half agree, half disagree.
+- Debate: "Our lives are shaped more by chance than by our decisions." Choose a side; your teacher takes the other side.
 - Argue the opposite: if you believe in fate, defend pure chance (and vice versa).
 - Tell your own story: a near miss or a twist of fate in your life.
 
@@ -490,10 +490,10 @@ sub: Having been peer-reviewed, the study was widely reported. Then it was found
 5. Someone should have told us earlier. — We ___ told earlier. = should have been
 
 === SPEAKING · FACT-CHECKERS | True, false or unproven?
-Your teacher gives you five claims (health, history, money, science). In pairs, decide what evidence you'd need, what red flags you see, and give a verdict: true, false or unproven.
+Your teacher gives you five claims (health, history, money, science). Decide what evidence you'd need, what red flags you see, and give a verdict: true, false or unproven.
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Scientists should stay out of politics." Half agree, half disagree.
+- Debate: "Scientists should stay out of politics." Choose a side; your teacher takes the other side.
 - Argue the opposite: defend anecdotal evidence — when is personal experience worth more than statistics?
 - Tell your own story: a time you believed something that turned out to be false.
 
@@ -610,7 +610,7 @@ sub: Funny as it may seem, humour is serious business. Why jokes don't translate
 Tell a short, true anecdote about something embarrassing or absurd that happened to you. Use at least one fronted structure. Focus on timing: pause before the punchline!
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Some subjects should never be joked about." Half agree, half disagree.
+- Debate: "Some subjects should never be joked about." Choose a side; your teacher takes the other side.
 - Argue the opposite: defend puns as the highest form of wit.
 - Tell your own story: a joke that fell flat in a different culture.
 
@@ -732,10 +732,10 @@ sub: Were it not for our memories, we would not know who we are. Yet memory is f
 5. She wrote it down so that she wouldn't forget. — She wrote it down lest she ___. = forget / should forget
 
 === SPEAKING · WITNESS | What did you see?
-Your teacher shows a picture for 20 seconds, then hides it. Answer questions about it — some of them "leading". Compare answers: how many details did the group invent?
+Your teacher shows a picture for 20 seconds, then hides it. Answer questions about it — some of them "leading". Then look again: how many details did you invent?
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Eyewitness evidence alone should never be enough to convict someone." Half agree, half disagree.
+- Debate: "Eyewitness evidence alone should never be enough to convict someone." Choose a side; your teacher takes the other side.
 - Argue the opposite: defend a perfect memory as a curse, not a gift.
 - Tell your own story: a memory you and someone else remember completely differently.
 
@@ -848,10 +848,10 @@ sub: We will not hesitate, we will not waver, and we will not fail. How great sp
 5. "A pre-owned car" = a used car / a second-hand car
 
 === SPEAKING · THE SPEECH | Ninety seconds to persuade
-Write and deliver a 90-second speech on a cause you care about. Use the rule of three, one antithesis, one rhetorical question and an ending image or call to action. The group identifies the devices.
+Write and deliver a 90-second speech on a cause you care about. Use the rule of three, one antithesis, one rhetorical question and an ending image or call to action. Your teacher identifies the devices.
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Great speakers make dangerous leaders." Half agree, half disagree.
+- Debate: "Great speakers make dangerous leaders." Choose a side; your teacher takes the other side.
 - Argue the opposite: defend sitting on the fence — when is it wise not to take a side?
 - Tell your own story: a time a speech, a teacher or a manager really moved you to act.
 
@@ -970,7 +970,7 @@ sub: The project is bound to be delayed. In all likelihood, prices will rise. Th
 Your teacher asks five questions about the next 12 months (prices, sport, technology, your company…). Give each a probability (e.g. 70%) and justify it with likelihood expressions. Write them down — and check next year!
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Experts' predictions are mostly useless." Half agree, half disagree.
+- Debate: "Experts' predictions are mostly useless." Choose a side; your teacher takes the other side.
 - Argue the opposite: if you're cautious, defend bold, confident predictions.
 - Tell your own story: a prediction you made that turned out completely wrong.
 
@@ -1089,7 +1089,7 @@ sub: A banana taped to a wall, most of which was eaten, sold for a fortune. Tast
 Your teacher shows three artworks (classical, modern and very contemporary). Choose one and give a 90-second critique: describe it, interpret it, judge it. Use at least two advanced relative clauses and four art adjectives.
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Public money should not be spent on contemporary art." Half agree, half disagree.
+- Debate: "Public money should not be spent on contemporary art." Choose a side; your teacher takes the other side.
 - Argue the opposite: defend the banana!
 - Tell your own story: a work of art, music or film that changed how you see something.
 
@@ -1204,10 +1204,10 @@ sub: Progress has been made, albeit slowly. Be that as it may, time is running o
 5. Although they signed the deal, they ignored it. — Despite ___ the deal, they ignored it. = signing / having signed
 
 === SPEAKING · SUMMIT | Negotiate the future
-Each person represents a country, a company or an NGO. Agree on one concrete climate measure. Concede points, then counter them: Admittedly… Even so… Be that as it may…
+You represent a country; your teacher represents a company (then an NGO). Agree on one concrete climate measure. Concede points, then counter them: Admittedly… Even so… Be that as it may…
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Individual actions are a drop in the ocean — only governments can solve climate change." Half agree, half disagree.
+- Debate: "Individual actions are a drop in the ocean — only governments can solve climate change." Choose a side; your teacher takes the other side.
 - Argue the opposite: defend flying for holidays.
 - Tell your own story: a change you made (or refused to make) for environmental reasons.
 
@@ -1320,10 +1320,10 @@ sub: Remember to stop and think — or stop to remember what you're thinking? Wh
 5. Sorry, I didn't mean ___ you. (interrupt) = to interrupt
 
 === SPEAKING · PHILOSOPHERS' CAFÉ | What is the good life?
-In groups, each person defends one philosophy: hedonism, stoicism, eudaimonia or minimalism. Use at least two verbs from the grammar table. Then vote: which philosophy would you actually live by?
+You and your teacher each defend one philosophy: hedonism, stoicism, eudaimonia or minimalism. Use at least two verbs from the grammar table. Then decide: which philosophy would you actually live by?
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Meaning matters more than happiness." Half agree, half disagree.
+- Debate: "Meaning matters more than happiness." Choose a side; your teacher takes the other side.
 - Argue the opposite: defend the rat race — what does ambition give us?
 - Tell your own story: a moment you stopped to appreciate something and remember it years later.
 
@@ -1443,10 +1443,10 @@ sub: Talent gets you started. Practice keeps you going. Feedback makes you great
 8. I'll never forget [meeting/to meet] you. = meeting
 
 === SPEAKING · EDITORS | Cut it in half
-Your teacher gives you a wordy paragraph (a real-style email or report). In pairs, cut it to half the length without losing any meaning. Compare versions: whose is clearest?
+Your teacher gives you a wordy paragraph (a real-style email or report). Cut it to half the length without losing any meaning. Compare your version with your teacher's: whose is clearest?
 
 === SPEAKING · LOOK BACK | Your path to mastery
-- Debate: "Talent matters more than practice." Half agree, half disagree.
+- Debate: "Talent matters more than practice." Choose a side; your teacher takes the other side.
 - Tell your own story: a skill you mastered — what did it really take?
 - What will deliberate practice of English look like for you after this course? Make a plan for the next year.
 

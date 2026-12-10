@@ -1,0 +1,114 @@
+/* Psotek Classroom: Reading — story cards and the story page.
+   The look: cream cards on terracotta, a heavy serif title, a short rust description, an engraved drawing,
+   a black square arrow inside corner brackets. */
+@font-face{font-family:"Playfair Display";src:url("/fonts/playfair-display-latin-900-normal.woff2") format("woff2");font-weight:800 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url("/fonts/playfair-display-latin-700-normal.woff2") format("woff2");font-weight:600 700;font-style:normal;font-display:swap}
+.rd{--terra:#E8845F;--cream:#FBF0C9;--cream2:#F6E6AE;--ink:#1B1714;--rust:#B4471C;--sepia:#5B4434;--brown:#8A6F5A;
+  --serif:"Playfair Display","Bodoni 72","Didot","Bodoni MT",Georgia,"Times New Roman",serif;
+  background:var(--terra);color:var(--ink);border-radius:28px;padding:28px 18px 34px;margin:8px 0 24px;position:relative;overflow:hidden}
+.rd *{box-sizing:border-box}
+.rd-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 6px 20px;color:var(--cream)}
+.rd-head h1{font-family:var(--serif);font-weight:900;font-size:clamp(2rem,6vw,3.2rem);line-height:.95;margin:0;color:var(--cream);letter-spacing:-.01em}
+.rd-head p{margin:6px 0 0;max-width:34em;color:#FFF3DA;font-size:.98rem}
+.rd-count{font-family:var(--serif);font-weight:900;font-size:1.1rem;color:var(--cream);white-space:nowrap}
+
+/* the shelf of cards */
+.rd-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px 20px;padding:18px 4px 4px}
+.rd-card{position:relative;background:var(--cream);border-radius:30px;min-height:450px;padding:168px 24px 24px;display:flex;flex-direction:column;
+  box-shadow:0 22px 40px -22px rgba(80,30,10,.55);text-decoration:none;color:inherit;isolation:isolate;transition:transform .25s ease, box-shadow .25s ease}
+.rd-card:hover,.rd-card:focus-visible{transform:translateY(-4px);box-shadow:0 30px 46px -22px rgba(80,30,10,.6)}
+.rd-card:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.rd-art{position:absolute;pointer-events:none;color:var(--sepia)}
+.rd-card .rd-art{top:-26px;right:-18px;width:62%;max-width:190px;aspect-ratio:1;z-index:1}
+.rd-art svg{width:100%;height:100%;display:block;overflow:visible}
+.rd-badge{position:absolute;left:22px;top:24px;width:44px;height:44px;display:grid;place-items:center;color:var(--rust)}
+.rd-badge svg{width:24px;height:24px}
+.rd-n{position:absolute;left:24px;top:80px;display:flex;align-items:center;gap:8px;font-size:.72rem;font-weight:800;letter-spacing:.18em;color:var(--brown)}
+.rd-card h2{font-family:var(--serif);font-weight:900;font-size:clamp(1.9rem,3.2vw,2.35rem);line-height:1.02;margin:0 0 14px;letter-spacing:-.005em;color:var(--ink);position:relative;z-index:2;overflow-wrap:anywhere}
+.rd-card .rd-desc{color:var(--rust);font-size:.98rem;line-height:1.45;margin:0 0 18px;position:relative;z-index:2}
+.rd-card .rd-foot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;position:relative;z-index:2}
+.rd-state{font-size:.7rem;font-weight:800;letter-spacing:.02em;color:var(--brown);display:inline-flex;gap:6px}
+.rd-state span{background:rgba(91,68,52,.08);border-radius:999px;padding:3px 9px}
+.rd-state .ok{background:#E3EBC8;color:#3E5A1E}
+.rd-state .new{background:var(--ink);color:var(--cream)}
+.rd-beans{position:absolute;left:-14px;bottom:-12px;width:42%;max-width:140px;opacity:.5;color:var(--sepia);z-index:0}
+
+/* corner brackets around a thing: [  ] */
+.rd-br{position:relative;display:inline-grid;place-items:center;padding:9px}
+.rd-badge.rd-br{position:absolute}
+.rd-br::before,.rd-br::after{content:"";position:absolute;inset:0;border:1.6px solid var(--ink);opacity:.75;border-radius:16px;
+  -webkit-mask:linear-gradient(#000 0 0) top left/14px 14px no-repeat,linear-gradient(#000 0 0) top right/14px 14px no-repeat,linear-gradient(#000 0 0) bottom left/14px 14px no-repeat,linear-gradient(#000 0 0) bottom right/14px 14px no-repeat;
+          mask:linear-gradient(#000 0 0) top left/14px 14px no-repeat,linear-gradient(#000 0 0) top right/14px 14px no-repeat,linear-gradient(#000 0 0) bottom left/14px 14px no-repeat,linear-gradient(#000 0 0) bottom right/14px 14px no-repeat}
+.rd-br::after{display:none}
+.rd-go{width:58px;height:58px;border-radius:16px;background:var(--ink);color:var(--cream);display:grid;place-items:center;transition:transform .2s ease}
+.rd-go svg{width:20px;height:20px}
+.rd-card:hover .rd-go{transform:translateX(3px)}
+
+/* the story page */
+.rd-story{background:var(--cream);border-radius:34px;max-width:760px;margin:0 auto;position:relative;overflow:hidden;box-shadow:0 30px 60px -30px rgba(80,30,10,.6)}
+.rd-top{position:relative;height:250px;background:var(--cream2);overflow:hidden}
+.rd-top .rd-art{left:50%;top:18px;width:230px;height:230px;transform:translateX(-50%);color:var(--sepia)}
+.rd-top .rd-paper{position:absolute;inset:0;opacity:.35;color:var(--sepia)}
+.rd-x{position:absolute;right:18px;top:16px;z-index:3}
+.rd-x a{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);text-decoration:none;font-size:1.15rem;font-weight:700;border-radius:12px}
+.rd-x a:focus-visible{outline:2px solid var(--ink)}
+.rd-body{padding:26px clamp(20px,5vw,46px) 40px}
+.rd-titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.rd-body h1{font-family:var(--serif);font-weight:900;font-size:clamp(2rem,5vw,2.9rem);line-height:1.02;margin:0;color:var(--ink)}
+.rd-meta{font-size:.82rem;color:var(--brown);margin:6px 0 0}
+.rd-lvl{font-family:var(--serif);font-weight:900;font-size:1.6rem;color:var(--ink);white-space:nowrap}
+.rd-lvl small{font-family:system-ui,sans-serif;font-size:.7rem;font-weight:700;color:var(--brown);display:block;text-align:right;letter-spacing:.08em}
+.rd-words{display:flex;flex-wrap:wrap;gap:14px 10px;margin:22px 0 6px;padding:0;list-style:none}
+.rd-words li{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:74px;text-align:center;font-size:.8rem;color:var(--brown)}
+.rd-words li i{width:46px;height:46px;display:grid;place-items:center;color:var(--rust);border:1.5px dashed rgba(180,71,28,.45);border-radius:50%;font-style:normal;font-family:var(--serif);font-weight:900;font-size:1.15rem}
+.rd-body h2{font-family:var(--serif);font-weight:900;font-size:1.25rem;margin:26px 0 8px;color:var(--ink)}
+.rd-text p{font-size:1.08rem;line-height:1.75;margin:0 0 1em;color:#2A231E}
+.rd-text p:first-child::first-letter{font-family:var(--serif);font-weight:900;float:left;font-size:3.4em;line-height:.85;padding:.06em .08em 0 0;color:var(--rust)}
+.rd-say{margin:4px 0 0}
+
+/* the dark retell bar with the notch, like the "Buy now" bar */
+.rd-dock{background:var(--ink);color:var(--cream);position:relative;padding:36px clamp(20px,5vw,46px) 30px;margin-top:6px}
+.rd-dock::before{content:"";position:absolute;left:50%;top:-1px;width:64px;height:24px;transform:translateX(-50%);background:var(--cream);border-radius:0 0 22px 22px}
+.rd-dock .chev{position:absolute;left:50%;top:3px;transform:translateX(-50%);color:var(--ink);width:16px;height:16px;display:block}
+.rd-dock .chev svg{width:16px;height:16px;display:block}
+.rd-dock h2{font-family:var(--serif);font-weight:900;color:var(--cream);font-size:1.45rem;margin:0 0 4px;text-align:center}
+.rd-dock>p{text-align:center;margin:0 auto 16px;max-width:34em;color:#E9DDB8;font-size:.95rem}
+.rd-dock .rec{background:rgba(251,240,201,.07);border-radius:18px;padding:14px;max-width:480px;margin:0 auto}
+.rd-dock .rec button.go{background:var(--cream);color:var(--ink)}
+.rd-dock .rec .small,.rd-dock .rec p{color:#E9DDB8}
+.rd-dock audio{width:100%;margin-bottom:8px}
+.rd-dock .rd-send{display:block;margin:14px auto 0;background:var(--terra);color:var(--ink);border:0;border-radius:14px;font-weight:800;padding:12px 26px;font-size:1rem;cursor:pointer}
+.rd-dock .rd-send:disabled{opacity:.5;cursor:default}
+.rd-dock .err{color:#FFB4A0;text-align:center}
+.rd-dock .okmsg{color:#CFE6A8;text-align:center;font-weight:700}
+.rd-past{list-style:none;margin:22px auto 0;padding:0;max-width:560px}
+.rd-past li{border-top:1px solid rgba(251,240,201,.16);padding:14px 0}
+.rd-past .when{font-size:.8rem;color:#CBBF9C;margin-bottom:6px}
+.rd-past .fb{background:var(--cream);color:var(--ink);border-radius:14px;padding:12px 14px;margin-top:8px}
+.rd-past .fb b{font-family:var(--serif);font-weight:900}
+.rd-past .fb p{margin:6px 0 0;white-space:pre-wrap;line-height:1.5}
+.rd-past .wait{color:#E9DDB8;font-size:.88rem}
+
+/* teacher: story editor and the listening page */
+.rd-artpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;margin:6px 0 12px}
+.rd-artpick label{display:grid;place-items:center;background:#FBF0C9;border:2px solid transparent;border-radius:14px;padding:6px;cursor:pointer;color:#5B4434;margin:0}
+.rd-artpick label svg{width:56px;height:56px}
+.rd-artpick input{position:absolute;opacity:0;pointer-events:none}
+.rd-artpick input:checked+svg{outline:none}
+.rd-artpick label:has(input:checked){border-color:#1B1714;background:#F6E6AE}
+.rd-artpick label:has(input:focus-visible){outline:2px solid #1E5BE6}
+.rd-mini{display:flex;align-items:center;gap:12px}
+.rd-mini .art{width:48px;height:48px;flex:none;background:#FBF0C9;border-radius:12px;padding:4px;color:#5B4434}
+.rd-mini .art svg{width:100%;height:100%}
+.rd-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.rd-tabs a{padding:6px 12px;border-radius:999px;background:#F1EEE7;color:inherit;text-decoration:none;font-weight:700;font-size:.9rem}
+.rd-tabs a[aria-current="page"]{background:#1B1714;color:#FBF0C9}
+.rd-storytext{background:#FBF0C9;border-radius:14px;padding:14px 16px;max-height:340px;overflow:auto;line-height:1.6}
+.rd-storytext p{margin:0 0 .8em}
+@media (max-width:520px){
+  .rd{border-radius:22px;padding:22px 12px 28px;margin-left:-6px;margin-right:-6px}
+  .rd-shelf{grid-template-columns:1fr;gap:22px}
+  .rd-card{min-height:420px;padding-top:min(52vw,200px)}
+  .rd-top{height:210px}.rd-top .rd-art{width:190px;height:190px}
+}
+@media (prefers-reduced-motion:reduce){.rd-card,.rd-go{transition:none}}

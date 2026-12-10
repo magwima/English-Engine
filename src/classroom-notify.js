@@ -11,8 +11,8 @@ const SITE = "https://psotnyjez.com/classroom";
 import { lessonReminders } from "./classroom-calendar.js";
 export const TYPES = {
   student: { assigned: "New homework", marked: "Homework marked", answer: "Answer to your question", reminder: "Homework due tomorrow",
-    schedule: "Lesson booked, moved or cancelled", lesson: "Lesson tomorrow", review: "Monthly review from your teacher" },
-  teacher: { submitted: "Homework handed in", question: "New question from a student", lessons: "Tomorrow's lessons", moveRequest: "A student asks to move a lesson" },
+    schedule: "Lesson booked, moved or cancelled", lesson: "Lesson tomorrow", review: "Monthly review from your teacher", retellChecked: "Corrections on a story you retold" },
+  teacher: { submitted: "Homework handed in", question: "New question from a student", lessons: "Tomorrow's lessons", moveRequest: "A student asks to move a lesson", retold: "A student retold a story" },
 };
 /* Where phones may send push messages: the browsers' own push services only. */
 const PUSH_HOSTS = [/^fcm\.googleapis\.com$/, /^updates\.push\.services\.mozilla\.com$/, /^[a-z0-9.-]+\.push\.services\.mozilla\.com$/,
@@ -126,6 +126,8 @@ function message(role, type, d) {
     lesson: ["Lesson tomorrow", `${d.count > 1 ? d.count + " lessons tomorrow, the first" : "Your English lesson is tomorrow"} at ${d.time} (Polish time)${d.mode === "in_person" ? ", in person" : ", online"}.`, "/classroom#calendar"],
     moveRequest: [`${d.student || "A student"} asks to move a lesson`, `${d.student || "A student"} asks to move the lesson on ${fmt(d.day)} at ${d.time}. Open the calendar to answer.`, d.lessonId ? `/classroom#lesson/${d.lessonId}` : "/classroom#calendar"],
     review: ["Your monthly review is ready", `Your teacher wrote your review for ${monthName(d.month)}. Open the Classroom to read it.`, "/classroom#reviews"],
+    retold: [`${d.student || "A student"} retold a story`, `${d.student || "A student"} recorded a retelling of ${d.title ? `"${d.title}"` : "a story"}. Listen and send corrections.`, d.retellId ? `/classroom#listen/${d.retellId}` : "/classroom#reading"],
+    retellChecked: ["Corrections on your retelling", `Your teacher listened to your retelling of ${d.title ? `"${d.title}"` : "a story"}. Open the Classroom to see the corrections.`, d.storyId ? `/classroom#story/${d.storyId}` : "/classroom#reading"],
     lessons: [`Tomorrow: ${d.list?.length || 0} lesson${d.list?.length === 1 ? "" : "s"}`, (d.list || []).join(", ") + ".", "/classroom#calendar"],
   }[type];
   const url = SITE.replace(/\/classroom$/, "") + m[2];

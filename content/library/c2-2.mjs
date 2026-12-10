@@ -129,13 +129,13 @@ sub: It could be argued that… There is compelling evidence that… How to argu
 5. I accept that the costs are high. — ___, the costs are high. = Granted / Admittedly
 
 === SPEAKING · STEELMAN IT | Before you argue
-Work in pairs. Choose a topic. Each person must summarise the other's view until they say "Yes, that's exactly it."
+Choose a topic with your teacher. Each of you must summarise the other's view until they say "Yes, that's exactly it."
 - "Social media has done more harm than good."
 - "Inheritance should be heavily taxed."
 - "Tourism to fragile places should be limited by lottery."
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Debate competitions teach people to win, not to think." Half agree, half disagree.
+- Debate: "Debate competitions teach people to win, not to think." Choose a side; your teacher takes the other side.
 - Argue the opposite of your real view — and steelman it properly.
 - Tell your own story: an argument you lost, and were glad to lose.
 
@@ -253,18 +253,18 @@ sub: By and large, translation works. Now and then, it fails spectacularly. Untr
 5. I'm extremely tired of these mistakes. — I'm sick and ___ of these mistakes. = tired
 
 === SPEAKING · TRANSLATE IT | Lost or found?
-Work in pairs. Take turns explaining a word or idiom from your language in English.
+Explain a word or idiom from your language in English. Your teacher asks questions until they really get it.
 - Give a literal translation first. Then explain what it really means.
 - Discuss its connotations: positive, negative, funny, old-fashioned?
 - Can you find an English idiom that comes close?
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Machine translation will make human translators unnecessary." Half agree, half disagree.
+- Debate: "Machine translation will make human translators unnecessary." Choose a side; your teacher takes the other side.
 - Argue the opposite: if you prefer subtitles, defend dubbing — and vice versa.
 - Tell your own story: a translation mistake that was funny, embarrassing or costly.
 
 === WRAP-UP | 60 seconds
-In 60 seconds: teach the group one word from your language. Use at least three binomials.`,
+In 60 seconds: teach your teacher one word from your language. Use at least three binomials.`,
   shortTask: { instructions: "Complete each sentence with the missing word of a binomial or an expression from the class.",
     questions: ["Let's weigh up the pros and ___ before we decide.", "I've told him again and ___, but he never listens.", "After the hike, I was full of aches and ___.", "She was left high and ___ when her partner quit.", "\"Eventual\" and the Polish \"ewentualny\" are false ___.", "A literal ___ of the idiom would make no sense.", "\"Cheap\" has a negative ___.", "\"Kindergarten\" is a ___ from German."],
     answers: ["cons", "again", "pains", "dry", "friends", "translation", "connotation", "loanword"] },
@@ -375,13 +375,13 @@ sub: What surprised me was how lonely the city felt. Whoever you are, wherever y
 5. We need more time, not more money. — What we need ___ more time, not more money. = is
 
 === SPEAKING · DESIGN IT | A less lonely city
-Work in groups. You have a small budget to reduce loneliness in your city.
+You have a small budget to reduce loneliness in your city. Your teacher is the mayor.
 - Choose one group of people to help first. Why them?
 - Propose one project. What exactly would happen, and where?
 - Present it: "What we propose is… Whoever… Wherever…"
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Loneliness is a personal problem, not the government's business." Half agree, half disagree.
+- Debate: "Loneliness is a personal problem, not the government's business." Choose a side; your teacher takes the other side.
 - Argue the opposite: if you love big cities, defend small villages — and vice versa.
 - Tell your own story: a place that gave you a sense of belonging.
 
@@ -497,13 +497,13 @@ sub: Had the bank checked the algorithm, the error would have been caught. Shoul
 5. Without human review, the damage would be worse. — Were it ___ for human review, the damage would be worse. = not
 
 === SPEAKING · DECIDE | Human or machine?
-In groups, decide whether each decision should be automated, assisted or human-only. Justify with inverted conditionals.
+Decide whether each decision should be automated, assisted or human-only. Justify with inverted conditionals.
 - Who gets a mortgage.
 - Which CVs reach a recruiter.
 - Which patients are seen first in an emergency room.
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Every automated decision about a person should have a human in the loop." Half agree, half disagree.
+- Debate: "Every automated decision about a person should have a human in the loop." Choose a side; your teacher takes the other side.
 - Argue the opposite: if you distrust algorithms, argue they are fairer than humans — and vice versa.
 - Tell your own story: a time a computer system made a decision about you. Was it fair?
 
@@ -626,7 +626,7 @@ Your teacher gives you a set of facts. Write two headlines with opposite framing
 - Compare: which words create the bias?
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Governments should fund local journalism." Half agree, half disagree.
+- Debate: "Governments should fund local journalism." Choose a side; your teacher takes the other side.
 - Argue the opposite: if you get news from social media, defend newspapers — and vice versa.
 - Tell your own story: a news story that changed your opinion — or misled you.
 
@@ -749,7 +749,7 @@ Choose a historical event (or a turning point in your own life). Tell it like a 
 - Finish with a counterfactual: Had… not happened, …
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "History is shaped by chance more than by great individuals." Half agree, half disagree.
+- Debate: "History is shaped by chance more than by great individuals." Choose a side; your teacher takes the other side.
 - Argue the opposite of what you really believe about the role of individuals.
 - Tell your own story: a twist of fate that changed your life.
 
@@ -868,13 +868,13 @@ sub: "Please be advised that your application has been unsuccessful." Or: "Sorry
 5. Please remove all unnecessary words. — Please get rid ___ all unnecessary words. = of
 
 === SPEAKING · EDIT IT | Translate the fog
-Work in pairs. Rewrite each sentence in plain English, then in very formal English.
+Rewrite each sentence in plain English, then in very formal English. Compare with your teacher's version.
 - "Due to unforeseen circumstances, the service will be temporarily unavailable."
 - "We're reaching out to circle back on the deliverables."
 - "Your request cannot be actioned at this present moment in time."
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Legal documents should be written so that a 12-year-old can understand them." Half agree, half disagree.
+- Debate: "Legal documents should be written so that a 12-year-old can understand them." Choose a side; your teacher takes the other side.
 - Argue the opposite: if you love plain English, defend formal language — and vice versa.
 - Tell your own story: the worst piece of jargon you've encountered at work.
 
@@ -998,7 +998,7 @@ Describe a dish that means something to you. Use at least four dependent preposi
 - Is it "authentic"? Where does it really come from?
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Chefs should not cook cuisines from cultures that are not their own." Half agree, half disagree.
+- Debate: "Chefs should not cook cuisines from cultures that are not their own." Choose a side; your teacher takes the other side.
 - Argue the opposite: if you love fusion food, defend tradition — and vice versa.
 - Tell your own story: a Proustian moment you've had.
 
@@ -1120,7 +1120,7 @@ Your teacher reads three headlines. For each one, decide what you'd need to know
 - "Scientists discover one food that halves the risk of dementia."
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "The media should not report on single studies." Half agree, half disagree.
+- Debate: "The media should not report on single studies." Choose a side; your teacher takes the other side.
 - Argue the opposite of your real view on trusting experts.
 - Tell your own story: a "scientific fact" you believed that turned out to be wrong.
 
@@ -1235,7 +1235,7 @@ sub: Left alone with our thoughts, most of us reach for a phone. Once bored, the
 5. When ___ about his routine, the writer said he naps every afternoon. (ask) = asked
 
 === SPEAKING · DEBATE | Busy or balanced?
-- Debate: "Being busy is a sign of success." Half agree, half disagree.
+- Debate: "Being busy is a sign of success." Choose a side; your teacher takes the other side.
 - Argue the opposite of your real view on four-day working weeks.
 - Should schools teach children how to be bored?
 
@@ -1352,7 +1352,7 @@ sub: We spend time, attack arguments and digest ideas. Metaphor is not decoratio
 5. After five years, I feel I'm at a ___ in my career. = crossroads
 
 === SPEAKING · REFRAME | Change the picture
-In groups, take one issue (immigration, climate change, illness, education) and describe it with two different metaphors, e.g. a war vs a journey. How does each metaphor change the solutions people would choose?
+Take one issue (immigration, climate change, illness, education) and describe it with two different metaphors, e.g. a war vs a journey. How does each metaphor change the solutions people would choose?
 
 === SPEAKING · DEBATE AND STORIES | Over to you
 - Debate: "Politicians should be banned from using war metaphors." Agree or disagree?
@@ -1471,7 +1471,7 @@ sub: Endings stay with us. How a story, a speech or a course finishes shapes how
 5. He decided to retire after the title, going out on a ___. = high
 
 === SPEAKING · YOUR SPEECH | Last words
-Prepare a 90-second closing speech for this course. Use at least one inversion, one inverted conditional, one nominal relative clause and one consistent metaphor. Deliver it to the class. The class chooses the most memorable last line.
+Prepare a 90-second closing speech for this course. Use at least one inversion, one inverted conditional, one nominal relative clause and one consistent metaphor. Deliver it to your teacher. Which line is the most memorable?
 
 === SPEAKING · LOOK BACK, LOOK AHEAD | Over to you
 - Which class or topic in this course will you remember, and why?
