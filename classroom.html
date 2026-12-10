@@ -889,7 +889,9 @@ async function questionThread(sid){
 /* ---------- notifications (stage 7): what each person gets, by email and on this phone ---------- */
 const b64key=s=>{ const b=atob(s.replace(/-/g,"+").replace(/_/g,"/")+"===".slice((s.length+3)%4)); return Uint8Array.from(b,c=>c.charCodeAt(0)); };
 const pushable=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
-const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)&&!window.MSStream;
+// iPadOS 13+ says "Macintosh" like a Mac, but a Mac has no touch screen
+const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const isMacSafari=()=>!isIOS()&&/Macintosh/.test(navigator.userAgent)&&/Safari/.test(navigator.userAgent)&&!/Chrome|Chromium|Edg|Firefox|OPR/.test(navigator.userAgent);
 const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 async function currentSub(){ if(!pushable()) return null; const r=await navigator.serviceWorker.getRegistration("/classroom"); return r?await r.pushManager.getSubscription():null; }
 async function notifyPage(teacher){
@@ -898,7 +900,7 @@ async function notifyPage(teacher){
   let sub=null; try{ sub=await currentSub(); }catch(e){}
   const s=d.settings, types=Object.entries(d.types);
   const phone=!d.canPush?'<p class="small">Phone notifications aren\'t switched on for the Classroom yet.</p>'
-    :!pushable()?(isIOS()&&!standalone()?'<p>On iPhone: tap <b>Share</b> → <b>Add to Home Screen</b>, open <b>Classroom</b> from your home screen, then come back here.</p>':'<p class="small">This browser can\'t show notifications. Try Chrome, Edge, Firefox or Safari.</p>')
+    :!pushable()?(isIOS()&&!standalone()?`<p>On ${/iPad/.test(navigator.userAgent)||navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent)?"iPad":"iPhone"}, notifications only work when the Classroom is on your home screen.</p><p>${installSteps()}</p>`:'<p class="small">This browser can\'t show notifications. Try Chrome, Edge, Firefox or Safari.</p>')
     :sub?'<p>✅ On for this device.</p><div class="row"><button type="button" class="ghost" id="ptest">Send me a test</button><button type="button" class="ghost" id="poff">Turn off on this device</button></div>'
     :`<p class="small">Get a notification on this ${/Mobi/.test(navigator.userAgent)?"phone":"device"}${d.devices?` (on for ${d.devices} other device${d.devices>1?"s":""})`:""}.</p><div class="row"><button type="button" id="pon">Turn on</button></div>`;
   $("#nt").innerHTML=`<div class="card"><h2 style="margin-top:0">On this device</h2>${phone}<p class="small" id="pmsg" aria-live="polite"></p></div>
@@ -1048,14 +1050,29 @@ let installEv=null;
 window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); installEv=e; const h=$("#a2hs"); if(h) showInstallHint(); });
 window.addEventListener("appinstalled",()=>{ installEv=null; const h=$("#a2hs"); if(h) h.remove(); });
 function installDismissed(){ try{ const t=+localStorage.getItem("psotek-a2hs")||0; return Date.now()-t<30*864e5; }catch(e){ return false; } }
+/* Apple has no "Install" button for websites (Safari never fires beforeinstallprompt), so on Apple devices we show the steps.
+   iPhone/iPad: Safari (and, since iOS 16.4, Chrome, Edge and Firefox) can Add to Home Screen from the Share menu; on iOS 26 the
+   Share button can be inside the ••• menu. A home-screen app keeps its own sign-in, so the student signs in once more there.
+   Mac: Safari 17+ has File → Add to Dock. */
+const SHARE_ICO='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Share" role="img" style="vertical-align:-3px"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v9h14v-9h-1"/></svg>';
+function installSteps(){
+  const ua=navigator.userAgent;
+  if(isIOS()){
+    const other=/CriOS|EdgiOS|FxiOS/.test(ua);
+    return (other?`Tap ${SHARE_ICO} <b>Share</b> (next to the address bar, or in the menu)`
+        :`Tap ${SHARE_ICO} <b>Share</b> (on newer iPhones and iPads it's inside the <b>•••</b> menu next to the address bar)`)
+      +`, then <b>Add to Home Screen</b>${other?"":" (keep <b>Open as Web App</b> on)"} and tap <b>Add</b>. Open <b>Classroom</b> from your home screen and sign in once more.`
+      +(other?" If you can't see <b>Add to Home Screen</b>, open this page in <b>Safari</b>.":"");
+  }
+  if(isMacSafari()) return "In Safari, choose <b>File</b> → <b>Add to Dock</b>, then click <b>Add</b>. The Classroom opens like an app from your Dock.";
+  return "";
+}
 function showInstallHint(){
   const box=$("#a2hs"); if(!box||standalone()||installDismissed()) return;
-  const ios=isIOS(), safari=ios&&/Safari/.test(navigator.userAgent)&&!/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
-  if(!installEv&&!ios) return;
-  const share='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Share" role="img" style="vertical-align:-3px"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v9h14v-9h-1"/></svg>';
-  box.innerHTML=`<div class="a2hs"><img src="/classroom-icon-192.png" alt="" width="52" height="52"><div class="grow"><b>Put the Classroom on your home screen</b>
-      <p class="small">${installEv?"It opens like an app, and you can get lesson and homework reminders.":safari?`Tap ${share} <b>Share</b>, then <b>Add to Home Screen</b>. Open it from there to get lesson and homework reminders on your iPhone.`
-        :"Open this page in <b>Safari</b>, tap <b>Share</b>, then <b>Add to Home Screen</b>. Then you can get reminders on your iPhone."}</p>
+  const steps=installSteps();
+  if(!installEv&&!steps) return;
+  box.innerHTML=`<div class="a2hs"><img src="/classroom-icon-192.png" alt="" width="52" height="52"><div class="grow"><b>${isMacSafari()?"Put the Classroom in your Dock":"Put the Classroom on your home screen"}</b>
+      <p class="small">${installEv?"It opens like an app, and you can get lesson and homework reminders.":steps+(isIOS()?" Then you can get lesson and homework reminders.":"")}</p>
       ${installEv?'<button type="button" id="a2go" class="sm">Install</button>':""}</div>
     <button type="button" class="link a2x" id="a2x" aria-label="Not now">✕</button></div>`;
   $("#a2x").onclick=()=>{ try{ localStorage.setItem("psotek-a2hs",Date.now()); }catch(e){} box.innerHTML=""; };
