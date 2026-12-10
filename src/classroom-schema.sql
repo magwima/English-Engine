@@ -318,3 +318,6 @@ CREATE TABLE IF NOT EXISTS cl_past_files (
   created INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS cl_past_files_item ON cl_past_files(item_id);
+
+-- Which ready-made Reading stories (content/stories/*.mjs) the site has already added, so each is added only once.
+CREATE TABLE IF NOT EXISTS cl_seeded (id TEXT PRIMARY KEY, at INTEGER NOT NULL);
