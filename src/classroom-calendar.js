@@ -141,20 +141,22 @@ export async function calendarRoute(x) {
   if (who.role === "student") {
     const sid = who.student.id;
     if (p === "/my/calendar" && m === "GET") {
-      const { from, to } = range(url, Bad);
-      const [lessons, hw, taught] = await env.DB.batch([
+      const { from, to } = range(url, Bad, 370);   // up to a year, for the year view
+      const [lessons, hw, taught, reg] = await env.DB.batch([
         env.DB.prepare(`SELECT l.*, ${REQ_COLS} FROM cl_lessons l ${REQ_JOIN} WHERE l.student_id = ? AND l.day BETWEEN ? AND ? ORDER BY l.day, l.time`).bind(sid, from, to),
         env.DB.prepare(`SELECT h.id, h.kind, h.due_on, h.status, c.title FROM cl_homework h LEFT JOIN cl_classes c ON c.id = h.class_id
           WHERE h.student_id = ? AND h.due_on BETWEEN ? AND ? ORDER BY h.due_on`).bind(sid, from, to),
         env.DB.prepare(`SELECT t.id, t.taught_on, c.title FROM cl_taught t JOIN cl_classes c ON c.id = t.class_id
-          WHERE t.student_id = ? AND t.taught_on BETWEEN ? AND ? ORDER BY t.taught_on`).bind(sid, from, to)]);
+          WHERE t.student_id = ? AND t.taught_on BETWEEN ? AND ? ORDER BY t.taught_on`).bind(sid, from, to),
+        env.DB.prepare(`SELECT day FROM cl_register WHERE student_id = ? AND presence IN ('present','late') AND day BETWEEN ? AND ? ORDER BY day`).bind(sid, from, to)]);
       const nw = warsawNow();
       const next = await env.DB.prepare(`SELECT l.*, ${REQ_COLS} FROM cl_lessons l ${REQ_JOIN} WHERE l.student_id = ? AND l.status = 'scheduled' AND (l.day > ? OR (l.day = ? AND l.time >= ?))
         ORDER BY l.day, l.time LIMIT 1`).bind(sid, nw.day, nw.day, nw.time).first();
       return json({ today: nw.day, from, to, next: next ? lessonOut(next) : null,
         lessons: lessons.results.map(l => lessonOut(l)),
         homework: hw.results.map(h => ({ id: h.id, kind: h.kind, due: h.due_on, status: h.status, title: h.title })),
-        taught: taught.results.map(t => ({ id: t.id, day: t.taught_on, title: t.title })) });
+        taught: taught.results.map(t => ({ id: t.id, day: t.taught_on, title: t.title })),
+        attended: reg.results.map(r => r.day) });
     }
     if (p === "/my/calendar.ics" && m === "GET") {   // every lesson from a month ago to six months ahead
       const t = warsawNow().day;
@@ -215,19 +217,22 @@ export async function calendarRoute(x) {
   if (who.role !== "teacher") return null;
 
   if (p === "/calendar" && m === "GET") {
-    const { from, to } = range(url, Bad, 62);
-    const [lessons, taught, hw] = await env.DB.batch([
+    const { from, to } = range(url, Bad, 370);   // up to a year, for the year view
+    const [lessons, taught, hw, reg] = await env.DB.batch([
       env.DB.prepare(`SELECT l.*, s.name, s.level, s.status student_status, ${REQ_COLS} FROM cl_lessons l JOIN cl_students s ON s.id = l.student_id ${REQ_JOIN}
         WHERE l.day BETWEEN ? AND ? AND s.status != 'archived' ORDER BY l.day, l.time`).bind(from, to),
       env.DB.prepare(`SELECT t.student_id, t.taught_on, c.title FROM cl_taught t JOIN cl_classes c ON c.id = t.class_id WHERE t.taught_on BETWEEN ? AND ?`).bind(from, to),
-      env.DB.prepare(`SELECT h.due_on, COUNT(*) n FROM cl_homework h JOIN cl_students s ON s.id = h.student_id WHERE h.due_on BETWEEN ? AND ? AND s.status != 'archived' GROUP BY h.due_on`).bind(from, to)]);
+      env.DB.prepare(`SELECT h.due_on, COUNT(*) n FROM cl_homework h JOIN cl_students s ON s.id = h.student_id WHERE h.due_on BETWEEN ? AND ? AND s.status != 'archived' GROUP BY h.due_on`).bind(from, to),
+      env.DB.prepare(`SELECT r.day, r.student_id, s.name, s.level FROM cl_register r JOIN cl_students s ON s.id = r.student_id
+        WHERE r.presence IN ('present','late') AND r.day BETWEEN ? AND ? AND s.status != 'archived' ORDER BY r.day`).bind(from, to)]);
     const open = (await env.DB.prepare(`SELECT q.id, q.message, q.want_day, q.want_time, q.created, l.id lesson_id, l.day, l.time, s.name FROM cl_lesson_requests q
       JOIN cl_lessons l ON l.id = q.lesson_id JOIN cl_students s ON s.id = q.student_id WHERE q.status = 'open' AND s.status != 'archived' ORDER BY l.day, l.time LIMIT 50`).all()).results;
     return json({ today: warsawNow().day, from, to,
       requests: open.map(q => ({ id: q.id, lessonId: q.lesson_id, student: q.name, day: q.day, time: q.time, message: q.message || "", wantDay: q.want_day, wantTime: q.want_time, created: q.created })),
       lessons: lessons.results.map(l => lessonOut(l, { studentId: l.student_id, student: l.name, level: l.level, studentStatus: l.student_status })),
       taught: taught.results.map(t => ({ studentId: t.student_id, day: t.taught_on, title: t.title })),
-      homeworkDue: Object.fromEntries(hw.results.map(h => [h.due_on, h.n])) });
+      homeworkDue: Object.fromEntries(hw.results.map(h => [h.due_on, h.n])),
+      attended: reg.results.map(r => ({ day: r.day, studentId: r.student_id, student: r.name, level: r.level })) });
   }
 
   let mm = p.match(new RegExp(`^/students/(${ID})/lessons$`));

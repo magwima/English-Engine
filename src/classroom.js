@@ -24,6 +24,7 @@ import { exportRoute } from "./classroom-export.js";
 import { registerRoute } from "./classroom-register.js";
 import { myCourse } from "./classroom-syllabus.js";
 import { readingRoute, removeOldRetellings } from "./classroom-reading.js";
+import { pastRoute } from "./classroom-past.js";
 import { parseSlides, classSlides, withoutAnswers, findExercise, exerciseProgress } from "./classroom-slides.js";
 
 const TEACHER_DAYS = 30, STUDENT_DAYS = 60;
@@ -248,6 +249,9 @@ async function route(req, env, url, ctx) {
   /* --- reading: stories, retellings and the teacher's corrections (before workRoute, which answers every other /files/ path) --- */
   const rd = await readingRoute(x);
   if (rd) return rd;
+  /* --- previous classes and homework: older work the teacher uploads for one student (also before workRoute, for /files/p/) --- */
+  const pa = await pastRoute(x);
+  if (pa) return pa;
   const work = await workRoute(x);
   if (work) return work;
   /* --- questions to the teacher (stage 6): classroom-questions.js checks the role itself --- */

@@ -145,14 +145,16 @@ b.ok{color:var(--ok)} b.no{color:var(--err)} .anskey{font-size:.85rem;color:var(
 <link rel="stylesheet" href="/classroom-theme.css?v=3">
 <link rel="stylesheet" href="/classroom-deck.css?v=3">
 <script src="/classroom-deck.js?v=3"></script>
-<link rel="stylesheet" href="/classroom-cal.css?v=4">
-<script src="/classroom-cal.js?v=3"></script>
+<link rel="stylesheet" href="/classroom-cal.css?v=5">
+<script src="/classroom-cal.js?v=4"></script>
 <link rel="stylesheet" href="/classroom-syl.css?v=1">
 <script src="/classroom-syl.js?v=1"></script>
 <link rel="stylesheet" href="/classroom-reading.css?v=1">
 <script src="/classroom-reading.js?v=1"></script>
 <link rel="stylesheet" href="/classroom-register.css?v=1">
 <script src="/classroom-register.js?v=1"></script>
+<link rel="stylesheet" href="/classroom-past.css?v=1">
+<script src="/classroom-past.js?v=1"></script>
 </head>
 <body>
 <div class="wrap">
@@ -343,8 +345,9 @@ function studentHome(d){
         <div class="row"><button type="submit" id="qsend">Send</button><a href="#questions">My questions</a></div><p class="small" id="qmsg" aria-live="polite"></p></form>
     </div>
     <div id="rvt"></div>
-    <h2 class="sect">Inbox</h2><div id="inbox"><p class="small">Loading…</p></div>`,"sside");
-  myInbox(); profilePanel(); progressPanels(); myReviewTeaser(); studentSide().then(studentNextLesson); showInstallHint();
+    <h2 class="sect">Inbox</h2><div id="inbox"><p class="small">Loading…</p></div>
+    <div id="past"></div>`,"sside");
+  myInbox(); myPastSection(); profilePanel(); progressPanels(); myReviewTeaser(); studentSide().then(studentNextLesson); showInstallHint();
   $("#ask").onsubmit=async e=>{ e.preventDefault(); const t=$("#qbody").value.trim(); if(!t){ $("#qmsg").textContent="Write your question first."; return; }
     $("#qsend").disabled=true;
     try{ await api("/my/questions",{method:"POST",body:JSON.stringify({body:t})}); $("#qbody").value=""; $("#qmsg").innerHTML='Sent. Your teacher\'s answer will appear in your inbox. <a href="#questions">See your questions</a>'; }
@@ -421,6 +424,8 @@ function route(){
   { const c=h.match(/^register(?:\/(\d{4}-\d{2}-\d{2}))?$/); if(c) return registerDay(c[1]); }
   { const c=h.match(/^register\/m(?:\/(\d{4}-\d{2}))?$/); if(c) return registerMonth(c[1]); }
   { const c=h.match(/^review\/([\w-]+)\/(\d{4}-\d{2})$/); if(c) return reviewPage(c[1],c[2]); }
+  { const c=h.match(/^calendar\/m(?:\/(\d{4}-\d{2}))?$/); if(c) return teacherCalMonth(c[1]||calToday().slice(0,7)); }
+  { const c=h.match(/^calendar\/y(?:\/(\d{4}))?$/); if(c) return teacherCalYear(c[1]||calToday().slice(0,4)); }
   { const c=h.match(/^calendar(?:\/(\d{4}-\d{2}-\d{2}))?$/); if(c) return teacherCalendar(c[1]); }
   { const c=h.match(/^lesson\/new(?:\/([\w-]+))?$/); if(c) return lessonForm(null,c[1]); }
   { const c=h.match(/^lesson\/([\w-]+)$/); if(c) return lessonForm(c[1]); }
@@ -479,8 +484,9 @@ function studentPage(s,newKey){
     <div class="card" id="slessons"><p class="small">Loading lessons…</p></div>
     ${s.status!=="archived"?'<div class="card" id="course"><p class="small">Loading course…</p></div>':""}
     <div class="card" id="shw"><p class="small">Loading homework…</p></div>
-    <div class="card" id="srd"><p class="small">Loading reading…</p></div>`;
-  coursePanel(s); studentHwPanel(s); studentReadingPanel(s); teacherProfile(s); studentLessonsPanel(s); studentRegisterPanel(s);
+    <div class="card" id="srd"><p class="small">Loading reading…</p></div>
+    <div class="card" id="spast"><p class="small">Loading previous classes…</p></div>`;
+  studentPastPanel(s); coursePanel(s); studentHwPanel(s); studentReadingPanel(s); teacherProfile(s); studentLessonsPanel(s); studentRegisterPanel(s);
   const msg=t=>{ $("#msg").textContent=t; };
   const setStatus=async st=>{ try{ const d=await api("/students/"+s.id,{method:"PATCH",body:JSON.stringify({status:st})}); upd(d.student); studentPage(d.student); }catch(e){ msg(e.message); } };
   $("#edit").onclick=()=>location.hash="student/"+s.id+"/edit";

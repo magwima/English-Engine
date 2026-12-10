@@ -1,0 +1,31 @@
+/* Psotek Classroom: "Previous classes" and "Previous homework" tiles, in the pastel course-card style. */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:6px 0 12px}
+.ptile{display:flex;flex-direction:column;gap:8px;padding:16px 16px 14px;border-radius:22px;color:var(--ink);min-width:0}
+.ptile.t-rose{background:var(--rose)}.ptile.t-peach{background:var(--peach)}.ptile.t-lilac{background:var(--lilac)}.ptile.t-mint{background:var(--mint)}.ptile.t-sky{background:var(--sky)}
+.ptop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pact{display:flex;gap:2px}
+.pact .link{font-size:.82rem;padding:2px 6px;min-height:0;color:var(--ink)}
+.ptitle{font:800 1.08rem/1.25 var(--display);letter-spacing:-.01em;margin:2px 0 0}
+.pnote{margin:0;font-size:.9rem;white-space:pre-wrap;opacity:.9}
+.pfiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:4px}
+.pf{position:relative;display:block;min-width:0}
+.pft,.padd{display:flex;flex-direction:column;align-items:center;gap:4px;background:rgba(255,255,255,.7);border-radius:14px;padding:8px 6px;text-decoration:none;color:var(--ink);min-height:96px;box-sizing:border-box;text-align:center;overflow:hidden}
+.pft:hover{background:#fff}
+.pft img{width:100%;height:56px;object-fit:cover;border-radius:9px}
+.pfi{display:flex;align-items:center;justify-content:center;width:44px;height:52px;border-radius:8px;background:var(--ink);color:var(--onp);font:800 .72rem/1 system-ui,sans-serif;letter-spacing:.04em;flex:none}
+.pfn{font-size:.72rem;font-weight:600;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pfs{font-size:.64rem;opacity:.7}
+.pfx{all:unset;cursor:pointer;position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--onp);font-size:.9rem;line-height:22px;text-align:center}
+.pfx:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.padd{cursor:pointer;background:transparent;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.25);justify-content:center}
+.padd input{position:absolute;width:1px;height:1px;opacity:0}
+.padd .pfi{background:transparent;color:var(--ink);font-size:1.4rem;height:36px}
+.padd:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+.pmsg{margin:0}
+.pf-form{margin:10px 0}
+.pf-form textarea,.pf-form input:not([type=file]){width:100%;box-sizing:border-box}
+@media (prefers-color-scheme:dark){
+  .pft,.padd{background:rgba(255,255,255,.1)}
+  .pft:hover{background:rgba(255,255,255,.16)}
+  .padd{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
+}

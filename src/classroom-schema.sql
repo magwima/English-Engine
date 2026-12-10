@@ -292,3 +292,27 @@ CREATE TABLE IF NOT EXISTS cl_retells (
 );
 CREATE INDEX IF NOT EXISTS cl_retells_student ON cl_retells(student_id, story_id);
 CREATE INDEX IF NOT EXISTS cl_retells_waiting ON cl_retells(fb_at);
+
+-- "Previous classes" and "Previous homework": older work the teacher uploads for one student, shown as tiles on their page.
+CREATE TABLE IF NOT EXISTS cl_past (
+  id TEXT PRIMARY KEY,
+  student_id TEXT NOT NULL REFERENCES cl_students(id),
+  kind TEXT NOT NULL CHECK (kind IN ('class','homework')),
+  title TEXT NOT NULL,
+  day TEXT,                         -- YYYY-MM-DD, if known
+  note TEXT,
+  created INTEGER NOT NULL,
+  updated INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS cl_past_student ON cl_past(student_id, kind);
+-- The files on a tile; the file itself is in the private R2 bucket (FILES) at file_key.
+CREATE TABLE IF NOT EXISTS cl_past_files (
+  id TEXT PRIMARY KEY,
+  item_id TEXT NOT NULL REFERENCES cl_past(id),
+  name TEXT NOT NULL,
+  type TEXT NOT NULL,
+  size INTEGER NOT NULL,
+  file_key TEXT NOT NULL,
+  created INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS cl_past_files_item ON cl_past_files(item_id);

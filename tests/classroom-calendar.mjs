@@ -109,7 +109,8 @@ ok(r.d.lessons.length===3&&r.d.lessons.every(l=>l.status==="cancelled"),"cancel 
 // --- the teacher's week ---
 r=await call(`/calendar?from=${wday(0)}&to=${wday(13)}`,{ck:tck});
 ok(r.s===200&&r.d.lessons.some(l=>l.student==="Ola")&&r.d.lessons.some(l=>l.student==="Radu"),"the teacher sees every student's lessons");
-ok((await call(`/calendar?from=${wday(0)}&to=${wday(100)}`,{ck:tck})).s===400,"teacher view: at most 62 days");
+ok((await call(`/calendar?from=${wday(0)}&to=${wday(400)}`,{ck:tck})).s===400,"teacher view: at most a year (370 days)");
+ok((await call(`/calendar?from=${wday(0)}&to=${wday(360)}`,{ck:tck})).s===200,"teacher view: a whole year is fine");
 r=await call("/students/"+A.id+"/lessons",{ck:tck});
 ok(r.s===200&&r.d.lessons.length>=2,"a student's lessons on their page");
 

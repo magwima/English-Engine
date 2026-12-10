@@ -120,12 +120,14 @@ const calShiftMonth=(ym,n)=>{ const x=new Date(ym+"-01T00:00:00Z"); x.setUTCMont
 let calData=null;   // {ym, d (from the API), by}
 async function studentCalendar(h){
   studentNav(true); document.body.classList.add("is-cal");
+  { const m=h.match(/^calendar\/m(?:\/(\d{4}-\d{2}))?$/); if(m) return studentCalMonth(m[1]||calMonthOf(calToday())); }
+  { const y=h.match(/^calendar\/y(?:\/(\d{4}))?$/); if(y) return studentCalYear(y[1]||calToday().slice(0,4)); }
   const t=calToday();
   let day=t; const md=h.match(/^calendar\/(\d{4}-\d{2}-\d{2})$/), mm=h.match(/^calendar\/(\d{4}-\d{2})$/), mw=h.match(/^calendar\/week\/(\d{4}-\d{2}-\d{2})$/);
   if(md) day=md[1]; else if(mw) day=mw[1]; else if(mm) day=mm[1]===calMonthOf(t)?t:mm[1]+"-01";
   const ym=calMonthOf(day);
   if(!calData||calData.ym!==ym||!$("#dcal")){
-    app.innerHTML=`<section class="dcal" id="dcal" aria-label="My calendar">
+    app.innerHTML=`<section class="dcal" id="dcal" aria-label="My calendar">${dcViews("day",ym)}
       <div class="dc-month"><a href="#calendar/${calShiftMonth(ym,-1)}-01" aria-label="Previous month">‹</a><span>${esc(calMonthName(ym))}</span><a href="#calendar/${calShiftMonth(ym,1)}-01" aria-label="Next month">›</a></div>
       <div class="dc-strip" id="dcs" role="tablist" aria-label="Days"></div>
       <div class="dc-stage" id="dcst"><span class="dc-line" aria-hidden="true"></span><div class="dc-sun" id="dcsun" aria-live="polite"></div></div>
@@ -181,7 +183,7 @@ window.addEventListener("hashchange",()=>{ if(!location.hash.startsWith("#calend
 /* ---------- teacher: every student's lessons, week by week ---------- */
 async function teacherCalendar(week){
   const t=calToday(), from=calMonday(week||t), to=calAdd(from,6);
-  app.innerHTML=nav("Calendar")+`<h1 class="bighead">Calendar</h1>
+  app.innerHTML=nav("Calendar")+`<h1 class="bighead">Calendar</h1>${tcViews("week",from)}
     <div class="calbar"><a class="btn ghostbtn sm" href="#calendar/${calAdd(from,-7)}" aria-label="Previous week">‹</a>
       <h2 class="calt">${esc(calFmt(from,{day:"numeric",month:"short"}))} – ${esc(calFmt(to,{day:"numeric",month:"short",year:"numeric"}))}</h2>
       <a class="btn ghostbtn sm" href="#calendar/${calAdd(from,7)}" aria-label="Next week">›</a>${from!==calMonday(t)?`<a class="small" href="#calendar">This week</a>`:""}
@@ -306,4 +308,97 @@ async function studentLessonsPanel(s){
     ${up.length?`<ul class="list">${up.slice(0,6).map(li).join("")}</ul>${up.length>6?`<p class="small">and ${up.length-6} more in the <a href="#calendar">calendar</a></p>`:""}`:'<p class="small">No lessons booked.</p>'}
     ${past.length?`<details><summary class="small">Recent lessons</summary><ul class="list">${past.map(li).join("")}</ul></details>`:""}
     ${s.status!=="archived"?`<div class="row"><a class="btn" href="#lesson/new/${esc(s.id)}">+ Book a lesson</a></div>`:""}`;
+}
+
+/* ---------- month and year views (student: same quiet style as the day view; teacher: same cards as the week) ---------- */
+const CAL_WD=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const calDays=ym=>{ const first=ym+"-01", last=calAdd(calShiftMonth(ym,1)+"-01",-1), lead=(new Date(first+"T00:00:00Z").getUTCDay()+6)%7, out=[];
+  for(let i=0;i<lead;i++) out.push(null); for(let x=first;x<=last;x=calAdd(x,1)) out.push(x); return {first,last,cells:out}; };
+const calMonthsOf=y=>Array.from({length:12},(_,i)=>y+"-"+String(i+1).padStart(2,"0"));
+/* the Day / Month / Year switch */
+function dcViews(cur,ym){
+  const y=(ym||calToday()).slice(0,4), v=[["day","Day","#calendar"+(ym&&ym!==calMonthOf(calToday())?"/"+ym+"-01":"")],["month","Month","#calendar/m/"+(ym||calMonthOf(calToday()))],["year","Year","#calendar/y/"+y]];
+  return `<nav class="dc-views" aria-label="Calendar view">${v.map(([k,l,href])=>`<a href="${href}"${k===cur?' aria-current="page"':""}>${l}</a>`).join("")}</nav>`;
+}
+function tcViews(cur,day){
+  const d=day||calToday(), v=[["week","Week","#calendar/"+calMonday(d)],["month","Month","#calendar/m/"+calMonthOf(d)],["year","Year","#calendar/y/"+d.slice(0,4)]];
+  return `<div class="tabs calviews" role="group" aria-label="Calendar view">${v.map(([k,l,href])=>`<a class="btn ${k===cur?"":"ghostbtn"} sm" href="${href}"${k===cur?' aria-current="page"':""}>${l}</a>`).join("")}</div>`;
+}
+/* student: one month */
+async function studentCalMonth(ym){
+  const t=calToday(), {first,last,cells}=calDays(ym);
+  app.innerHTML=`<section class="dcal" aria-label="My calendar, ${esc(calMonthName(ym))}">${dcViews("month",ym)}
+      <div class="dc-month"><a href="#calendar/m/${calShiftMonth(ym,-1)}" aria-label="Previous month">‹</a><span>${esc(calMonthName(ym))}</span><a href="#calendar/m/${calShiftMonth(ym,1)}" aria-label="Next month">›</a></div>
+      <div class="dc-grid" id="dcg"><p class="small">Loading…</p></div>
+      <p class="dc-key"><span><i class="k1"></i>Lesson</span><span><i class="k2"></i>Class you came to</span><span><i class="k3"></i>Homework due</span></p></section>
+    <section class="dc-details" id="dcd" aria-live="polite"></section>`;
+  let d; try{ d=await api(`/my/calendar?from=${first}&to=${last}`); }catch(e){ $("#dcg").innerHTML=`<p class="err">${esc(e.message)}</p>`; return; }
+  if(!$("#dcg")) return;
+  const les={}, att=new Set([...(d.attended||[]),...d.taught.map(x=>x.day)]), hw=new Set(d.homework.map(x=>x.due));
+  d.lessons.forEach(l=>{ (les[l.day]=les[l.day]||[]).push(l); });
+  $("#dcg").innerHTML=CAL_WD.map(w=>`<span class="dc-wd">${w.slice(0,1)}</span>`).join("")+cells.map(x=>{ if(!x) return "<span></span>";
+    const live=(les[x]||[]).filter(l=>l.status==="scheduled"), cls=[x===t?"today":"",live.length?"has":"",att.has(x)?"att":"",hw.has(x)?"hw":""].filter(Boolean).join(" ");
+    return `<a class="dc-c ${cls}" href="#calendar/${x}" aria-label="${esc(calLong(x))}${live.length?", lesson at "+esc(live[0].time):att.has(x)?", class":""}"><b>${+x.slice(8)}</b>${live.length?`<small>${esc(live[0].time)}</small>`:""}</a>`; }).join("");
+  const n=d.lessons.filter(l=>l.status==="scheduled").length, a=att.size;
+  $("#dcd").innerHTML=`<h2>${esc(calMonthName(ym))}</h2><p class="dc-sum">${n?`${n} lesson${n>1?"s":""} booked`:"No lessons booked"}${a?` · ${a} class${a>1?"es":""} you came to`:""}</p>`;
+}
+/* student: the whole year, twelve small months */
+async function studentCalYear(y){
+  const t=calToday();
+  app.innerHTML=`<section class="dcal" aria-label="My calendar, ${esc(y)}">${dcViews("year",y+"-01")}
+      <div class="dc-month"><a href="#calendar/y/${+y-1}" aria-label="Previous year">‹</a><span>${esc(y)}</span><a href="#calendar/y/${+y+1}" aria-label="Next year">›</a></div>
+      <div class="dc-year" id="dcy"><p class="small">Loading…</p></div>
+      <p class="dc-key"><span><i class="k1"></i>Lesson</span><span><i class="k2"></i>Class you came to</span></p></section>
+    <section class="dc-details" id="dcd" aria-live="polite"></section>`;
+  let d; try{ d=await api(`/my/calendar?from=${y}-01-01&to=${y}-12-31`); }catch(e){ $("#dcy").innerHTML=`<p class="err">${esc(e.message)}</p>`; return; }
+  if(!$("#dcy")) return;
+  const les=new Set(d.lessons.filter(l=>l.status==="scheduled").map(l=>l.day)), att=new Set([...(d.attended||[]),...d.taught.map(x=>x.day)]);
+  $("#dcy").innerHTML=calMonthsOf(y).map(ym=>{ const {cells}=calDays(ym), n=cells.filter(x=>x&&(att.has(x)||les.has(x))).length;
+    return `<a class="dc-ym" href="#calendar/m/${ym}"><span class="dc-ymn">${esc(calFmt(ym+"-01",{month:"long"}))}${n?` <small>${n}</small>`:""}</span><span class="dc-mini">${cells.map(x=>x?`<i class="${[x===t?"today":"",les.has(x)?"has":"",att.has(x)?"att":""].filter(Boolean).join(" ")}">${+x.slice(8)}</i>`:"<i></i>").join("")}</span></a>`; }).join("");
+  const a=att.size, n=les.size;
+  $("#dcd").innerHTML=`<h2>${esc(y)}</h2><p class="dc-sum">${a?`${a} class${a>1?"es":""} you came to`:"No classes recorded yet"}${n?` · ${n} lesson${n>1?"s":""} booked`:""}</p>`;
+}
+/* teacher: one month, every student */
+async function teacherCalMonth(ym){
+  const t=calToday(), {first,last,cells}=calDays(ym);
+  app.innerHTML=nav("Calendar")+`<h1 class="bighead">Calendar</h1>${tcViews("month",ym+"-01")}
+    <div class="calbar"><a class="btn ghostbtn sm" href="#calendar/m/${calShiftMonth(ym,-1)}" aria-label="Previous month">‹</a>
+      <h2 class="calt">${esc(calMonthName(ym))}</h2>
+      <a class="btn ghostbtn sm" href="#calendar/m/${calShiftMonth(ym,1)}" aria-label="Next month">›</a>${ym!==calMonthOf(t)?`<a class="small" href="#calendar/m">This month</a>`:""}
+      <span class="grow"></span><a class="btn" href="#lesson/new">+ Book a lesson</a></div>
+    <p class="small" id="wsum">Loading…</p><div id="mg"></div><p class="small">Polish time (Europe/Warsaw). Tap a lesson to move or cancel it, or a day number to open its week.</p>`;
+  let d; try{ d=await api(`/calendar?from=${first}&to=${last}`); }catch(e){ $("#mg").innerHTML=`<p class="err">${esc(e.message)}</p>`; return; }
+  if(!$("#mg")) return;
+  const live=d.lessons.filter(l=>l.status==="scheduled"), mins=live.reduce((n,l)=>n+l.minutes,0);
+  const lessonDay=new Set(d.lessons.map(l=>l.studentId+"|"+l.day)), extra=(d.attended||[]).filter(a=>!lessonDay.has(a.studentId+"|"+a.day));
+  const came=new Set((d.attended||[]).map(a=>a.studentId+"|"+a.day));
+  $("#wsum").textContent=(live.length?`${live.length} lesson${live.length>1?"s":""} · ${Math.round(mins/6)/10} hours`:"No lessons booked")+((d.attended||[]).length?` · ${(d.attended||[]).length} marked present in the register`:"");
+  $("#mg").innerHTML=`<div class="tmonth">${CAL_WD.map(w=>`<span class="tmw">${w}</span>`).join("")}${cells.map(x=>{ if(!x) return '<span class="tmc out"></span>';
+    const ls=d.lessons.filter(l=>l.day===x), ex=extra.filter(a=>a.day===x), hw=d.homeworkDue[x]||0;
+    return `<section class="tmc${x===d.today?" today":""}"><a class="tmn" href="#calendar/${calMonday(x)}" aria-label="Week of ${esc(calLong(x))}">${+x.slice(8)}</a>
+      ${ls.map(l=>`<a class="tl tm t-${tint(LEVELS_I(l.level))}${l.status==="cancelled"?" off":""}" href="#lesson/${esc(l.id)}" title="${esc(l.time+" · "+l.student+(came.has(l.studentId+"|"+l.day)?" · present":""))}"><b>${esc(l.time)}</b><span class="tln">${esc(l.student)}</span>${came.has(l.studentId+"|"+l.day)?'<span class="tmok" aria-label="present">✓</span>':""}</a>`).join("")}
+      ${ex.map(a=>`<a class="tl tm att t-${tint(LEVELS_I(a.level))}" href="#student/${esc(a.studentId)}" title="${esc(a.student)} · present"><span class="tln">✓ ${esc(a.student)}</span></a>`).join("")}
+      ${hw?`<span class="small hwd">📝 ${hw}</span>`:""}</section>`; }).join("")}</div>`;
+}
+/* teacher: the year at a glance; tap a month to open it */
+async function teacherCalYear(y){
+  const t=calToday();
+  app.innerHTML=nav("Calendar")+`<h1 class="bighead">Calendar</h1>${tcViews("year",y+"-01-01")}
+    <div class="calbar"><a class="btn ghostbtn sm" href="#calendar/y/${+y-1}" aria-label="Previous year">‹</a>
+      <h2 class="calt">${esc(y)}</h2>
+      <a class="btn ghostbtn sm" href="#calendar/y/${+y+1}" aria-label="Next year">›</a>${y!==t.slice(0,4)?`<a class="small" href="#calendar/y">This year</a>`:""}
+      <span class="grow"></span><a class="btn" href="#lesson/new">+ Book a lesson</a></div>
+    <p class="small" id="wsum">Loading…</p><div id="yg"></div>`;
+  let d; try{ d=await api(`/calendar?from=${y}-01-01&to=${y}-12-31`); }catch(e){ $("#yg").innerHTML=`<p class="err">${esc(e.message)}</p>`; return; }
+  if(!$("#yg")) return;
+  const per={}; const add=(day,k)=>{ (per[day]=per[day]||{l:0,a:0})[k]++; };
+  d.lessons.filter(l=>l.status==="scheduled").forEach(l=>add(l.day,"l"));
+  const seen=new Set(); (d.attended||[]).forEach(a=>{ add(a.day,"a"); seen.add(a.studentId+"|"+a.day); });
+  const live=d.lessons.filter(l=>l.status==="scheduled").length;
+  $("#wsum").textContent=`${live} lesson${live===1?"":"s"} booked · ${seen.size} marked present in the register`;
+  $("#yg").innerHTML=`<div class="tyear">${calMonthsOf(y).map((ym,i)=>{ const {cells}=calDays(ym);
+    const n=cells.filter(Boolean).reduce((k,x)=>k+((per[x]||{}).l||0),0), a=cells.filter(Boolean).reduce((k,x)=>k+((per[x]||{}).a||0),0);
+    return `<a class="tym t-${tint(i)}" href="#calendar/m/${ym}"><span class="tymh"><b>${esc(calFmt(ym+"-01",{month:"long"}))}</b><span class="small">${n?n+" lessons":""}${n&&a?" · ":""}${a?a+" present":""}</span></span>
+      <span class="tymg">${CAL_WD.map(w=>`<i class="w">${w[0]}</i>`).join("")}${cells.map(x=>{ if(!x) return "<i></i>"; const p=per[x]||{};
+        return `<i class="${[x===t?"today":"",p.l?"has":"",p.a?"att":""].filter(Boolean).join(" ")}" title="${esc(calShort(x))}${p.l?" · "+p.l+" lesson"+(p.l>1?"s":""):""}${p.a?" · "+p.a+" present":""}">${+x.slice(8)}</i>`; }).join("")}</span></a>`; }).join("")}</div>`;
 }
