@@ -132,6 +132,16 @@ Your teacher is a difficult customer. You are a travel agent, and you must sell 
 === SPEAKING · STORY | Two truths and a lie
 Tell your teacher three short holiday stories: two are true, one is invented. Use at least one addition word and one contrast word in each story. Your teacher asks questions — and guesses the lie. Then swap: your teacher tells you three stories and you guess.
 
+=== SPEAKING · YOUR QUESTIONS | Ask your teacher!
+| **1. Choose a word:** Did…? · Do…? · Have you ever…? · either… or… · neither… nor… · even though · although · despite · and · also · as well as | **2. …and a topic:** a getaway · all-inclusive · a tourist trap · off the beaten track · book in advance · jet lag · the high season · overcrowded · breathtaking · switch off
+? Choose a word on the left and a topic on the right. Write your question, then ask your teacher!
+1. Question 1 — with Did…? = Example: Did you have jet lag after your last long flight?
+2. Question 2 — with either… or… = Example: Would you rather go on a getaway to either Rome or Paris?
+3. Question 3 — with neither… nor… = Example: Do you like neither all-inclusive hotels nor camping?
+4. Question 4 — with even though = Example: Do you travel in the high season even though it's more expensive?
+5. Question 5 — with and / also / as well as = Example: As well as sightseeing, what do you like doing on holiday?
+6. Question 6 — your choice! = Any question with a word from the left and a topic from the right.
+
 === SPEAKING · DISCUSS | Over to you
 - You work in HR: should companies give their staff unlimited holiday? Give one argument for and one against.
 - Is it OK to check work emails on holiday? Why do some people find it hard to switch off?
