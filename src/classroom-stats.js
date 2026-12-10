@@ -40,10 +40,16 @@ export async function statsRoute(x) {
     const reg = (await env.DB.prepare("SELECT day FROM cl_register WHERE student_id = ? AND presence IN ('present','late')").bind(sid).all()).results;
     const before = (await env.DB.prepare("SELECT classes_before n FROM cl_students WHERE id = ?").bind(sid).first())?.n || 0;
     const classDays = [...new Set([...taught.map(t => t.taught_on), ...reg.map(r => r.day)])];
+    // older work the teacher uploaded: each homework document counts as homework handed in; the words on previous tiles count as learned
+    const earlierHw = (await env.DB.prepare("SELECT COUNT(*) n FROM cl_past_files f JOIN cl_past p ON p.id = f.item_id WHERE p.student_id = ? AND p.kind = 'homework'").bind(sid).first())?.n || 0;
+    for (const r of (await env.DB.prepare("SELECT words FROM cl_past WHERE student_id = ? AND words IS NOT NULL ORDER BY COALESCE(day, '0000') DESC, created DESC").bind(sid).all()).results) {
+      let list = []; try { list = JSON.parse(r.words) || []; } catch {}
+      for (const w of list) if (w && !words.some(x => x.toLowerCase() === String(w).toLowerCase())) words.push(String(w));
+    }
     return json({ stats: {
       classes: classDays.length + before,
       wordsLearned: words.length, recentWords: words.slice(0, 10),
-      homework: { given: hw.length, handedIn: handed.length, onTime, averageScore: scored.length ? Math.round(scored.reduce((n, h) => n + h.score, 0) / scored.length) : null },
+      homework: { given: hw.length + earlierHw, handedIn: handed.length + earlierHw, earlier: earlierHw, onTime, averageScore: scored.length ? Math.round(scored.reduce((n, h) => n + h.score, 0) / scored.length) : null },
       weeks: buckets(starts, classDays, handed.map(h => dayOf(h.first_in)))
     } });
   }

@@ -301,9 +301,11 @@ CREATE TABLE IF NOT EXISTS cl_past (
   title TEXT NOT NULL,
   day TEXT,                         -- YYYY-MM-DD, if known
   note TEXT,
+  words TEXT,                       -- JSON list of words and phrases from it; they count as words learned
   created INTEGER NOT NULL,
   updated INTEGER NOT NULL
 );
+-- Added 10 Dec 2026 on existing databases with: ALTER TABLE cl_past ADD COLUMN words TEXT;
 CREATE INDEX IF NOT EXISTS cl_past_student ON cl_past(student_id, kind);
 -- The files on a tile; the file itself is in the private R2 bucket (FILES) at file_key.
 CREATE TABLE IF NOT EXISTS cl_past_files (

@@ -153,8 +153,8 @@ b.ok{color:var(--ok)} b.no{color:var(--err)} .anskey{font-size:.85rem;color:var(
 <script src="/classroom-reading.js?v=1"></script>
 <link rel="stylesheet" href="/classroom-register.css?v=1">
 <script src="/classroom-register.js?v=1"></script>
-<link rel="stylesheet" href="/classroom-past.css?v=3">
-<script src="/classroom-past.js?v=2"></script>
+<link rel="stylesheet" href="/classroom-past.css?v=4">
+<script src="/classroom-past.js?v=3"></script>
 </head>
 <body>
 <div class="wrap">
@@ -389,18 +389,18 @@ async function progressPanels(){
   if(!$("#pc")) return;
   const c=g.classes, h=g.homework;
   const cp=c.inCourse?Math.round(100*c.courseDone/c.inCourse):0;
-  $("#pcs").textContent=c.inCourse?`${c.courseDone} of ${c.inCourse} classes in your course`:c.taught?`${c.taught} ${c.taught===1?"class":"classes"} so far`:"Your lessons so far";
+  $("#pcs").textContent=c.inCourse&&c.courseDone?`${c.courseDone} of ${c.inCourse} classes in your course`:(c.attended??c.taught)?`${c.attended??c.taught} ${(c.attended??c.taught)===1?"class":"classes"} so far`:"Your lessons so far";
   if(c.inCourse) ring($("#pcr"),cp);
-  $("#pcb").innerHTML=`<div class="minis"><div class="mini"><b>${c.taught}</b><span>classes had</span></div>${c.inCourse?`<div class="mini"><b>${Math.max(0,c.inCourse-c.courseDone)}</b><span>still to go</span></div>`:""}</div>
+  $("#pcb").innerHTML=`<div class="minis"><div class="mini"><b>${c.attended??c.taught}</b><span>classes had</span></div>${c.inCourse?`<div class="mini"><b>${Math.max(0,c.inCourse-c.courseDone)}</b><span>still to go</span></div>`:""}</div>
     ${c.inCourse?bar(cp,"Course progress",cp+"%"):""}
     ${syl&&(syl.topics.length||(syl.classes||[]).length)?'<p style="margin:0 0 6px"><a href="#syllabus">See your syllabus →</a></p>':""}
     <h4>Your classes</h4><div id="myc"><p class="small">Loading…</p></div>`;
-  const done=h.handedIn+h.marked, hp=h.given?Math.round(100*done/h.given):0;
-  $("#phs").textContent=h.given?`${done} of ${h.given} handed in`+(h.averageScore!==null?` · average ${h.averageScore}%`:""):"Nothing yet";
-  if(h.given) ring($("#phr"),hp);
+  const early=h.earlier||0, given=h.given+early, done=h.handedIn+h.marked+early, hp=given?Math.round(100*done/given):0;
+  $("#phs").textContent=given?`${done} of ${given} handed in`+(h.averageScore!==null?` · average ${h.averageScore}%`:""):"Nothing yet";
+  if(given) ring($("#phr"),hp);
   if(h.todo){ $("#phn").textContent=h.todo+" to do"; $("#phn").hidden=false; }
-  $("#phb").innerHTML=`<div class="minis"><div class="mini"><b>${h.todo}</b><span>to do</span></div><div class="mini"><b>${h.handedIn}</b><span>waiting for marking</span></div><div class="mini"><b>${h.marked}</b><span>marked</span></div><div class="mini"><b>${h.averageScore!==null?h.averageScore+"%":"–"}</b><span>average score</span></div></div>
-    ${h.given?bar(hp,"Handed in",hp+"%"):""}
+  $("#phb").innerHTML=`<div class="minis"><div class="mini"><b>${h.todo}</b><span>to do</span></div><div class="mini"><b>${h.handedIn}</b><span>waiting for marking</span></div><div class="mini"><b>${h.marked}</b><span>marked</span></div>${early?`<div class="mini"><b>${early}</b><span>done before</span></div>`:""}<div class="mini"><b>${h.averageScore!==null?h.averageScore+"%":"–"}</b><span>average score</span></div></div>
+    ${given?bar(hp,"Handed in",hp+"%"):""}
     <h4>Your homework</h4><div id="myhw"><p class="small">Loading…</p></div>`;
   myHomeworkList();
   api("/my/classes").then(r=>{ if(!$("#myc")) return; $("#myc").innerHTML=r.classes.length?`<div class="cgrid sm">${r.classes.map((c,i)=>courseCard(c,i,"#c/"+esc(c.id),{num:r.classes.length-i,tag:shortDay(c.date),meta:esc(c.topic||"")})).join("")}</div>`

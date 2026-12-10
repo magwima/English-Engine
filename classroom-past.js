@@ -17,6 +17,7 @@ function pastTile(it,i,edit){
     <div class="ptop"><span class="ctag">${it.day?esc(shortDay(it.day)+" "+it.day.slice(0,4)):(it.kind==="class"?"Class":"Homework")}</span>
       ${edit?`<span class="pact"><button type="button" class="link" data-pedit="${esc(it.id)}">Edit</button><button type="button" class="link" data-pdel="${esc(it.id)}">Delete</button></span>`:""}</div>
     <h3 class="ptl">${esc(it.title)}</h3>${it.note?`<p class="pnote">${esc(it.note)}</p>`:""}
+    ${(it.words||[]).length?`<details class="pwords"><summary>${it.words.length} word${it.words.length===1?"":"s"} and phrase${it.words.length===1?"":"s"}</summary><ul>${it.words.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></details>`:""}
     <div class="pfiles">${it.files.map(f=>pastFile(f,edit)).join("")||(edit?"":'<span class="small">No files yet.</span>')}
       ${edit?`<label class="pf padd"><input type="file" multiple data-pup="${esc(it.id)}"><span class="pfi">＋</span><span class="pfn">Add files</span></label>`:""}</div>
     ${edit?`<p class="small pmsg" aria-live="polite"></p>`:""}</article>`;
@@ -30,7 +31,8 @@ async function myPastSection(){
   if(!$("#past")) return;
   const files=its=>its.reduce((n,x)=>n+x.files.length,0);
   box.innerHTML=`<div class="parts past-parts">${PAST_KINDS.map(([k,title],i)=>{ const its=items.filter(x=>x.kind===k), n=its.length, f=files(its);
-    const sub=n?`${n} ${k==="class"?(n===1?"class":"classes"):"piece"+(n===1?"":"s")}${f?` · ${f} file${f===1?"":"s"}`:""}`:(k==="class"?"Your earlier lessons":"Your earlier homework");
+    const wn=its.reduce((x,i)=>x+(i.words||[]).length,0);
+    const sub=n?`${n} ${k==="class"?(n===1?"class":"classes"):"piece"+(n===1?"":"s")}${f?` · ${f} file${f===1?"":"s"}`:""}${wn?` · ${wn} word${wn===1?"":"s"}`:""}`:(k==="class"?"Your earlier lessons":"Your earlier homework");
     return `<details class="part pp${i+3}" id="pp-${k}"><summary><span class="pno"><small>Part.</small>${String(i+3).padStart(2,"0")}</span>
       <span class="ptitle"><b>${title}</b><span>${esc(sub)}</span></span><span class="chev" aria-hidden="true">⌄</span></summary>
       <div class="pbody"><div class="inner">${n?`<div class="pgrid">${its.map((x,j)=>pastTile(x,j,false)).join("")}</div>`
@@ -43,7 +45,7 @@ async function studentPastPanel(s){
   if(!$("#spast")) return;
   const draw=()=>{
     box.innerHTML=`<h2 style="margin-top:0">Previous classes and homework</h2>
-      <p class="small" style="margin-top:0">Older work you did with ${esc(s.name)}. Each tile can hold files (PDF, Word, PowerPoint, Excel, photos, recordings; up to 20 MB each). ${esc(s.name)} sees these tiles at the bottom of their page.</p>
+      <p class="small" style="margin-top:0">Older work you did with ${esc(s.name)}. Each tile can hold files (PDF, Word, PowerPoint, Excel, photos, recordings; up to 30 MB each, 30 per tile). ${esc(s.name)} sees these tiles at the bottom of their page.</p>
       ${PAST_KINDS.map(([k,title,hint])=>{ const its=items.filter(x=>x.kind===k);
         return `<h3>${title} <span class="small">(${its.length})</span></h3>${its.length?`<div class="pgrid">${its.map((x,i)=>pastTile(x,i,true)).join("")}</div>`:`<p class="small">${hint}</p>`}
           <div class="row"><button type="button" class="ghost sm" data-padd="${k}">+ Add ${k==="class"?"a previous class":"previous homework"}</button></div><div class="pform" data-pform="${k}"></div>`; }).join("")}`;
@@ -66,17 +68,18 @@ async function studentPastPanel(s){
       <label for="pt">Title</label><input id="pt" maxlength="200" required value="${esc(it?it.title:"")}" placeholder="${kind==="class"?"e.g. Past simple and travel stories":"e.g. Essay: my last holiday"}">
       <label for="pd">Date <span class="small">(optional)</span></label><input type="date" id="pd" value="${esc(it&&it.day||"")}" style="max-width:220px">
       <label for="pn">Note <span class="small">(optional; ${esc(s.name)} sees it)</span></label><textarea id="pn" rows="2" maxlength="2000">${esc(it?it.note:"")}</textarea>
+      <label for="pw">Words and phrases <span class="small">(optional; one per line. They count as words ${esc(s.name)} has learned.)</span></label><textarea id="pw" rows="4" placeholder="e.g.&#10;to backfire&#10;a deliberate choice&#10;to see it through">${esc(it&&it.words?it.words.join("\n"):"")}</textarea>
       ${it?"":`<label for="pfl">Files <span class="small">(optional; you can add more later)</span></label><input type="file" id="pfl" multiple>`}
       <div class="row"><button type="submit" id="psv">${it?"Save":"Add"}</button><button type="button" class="ghost" id="pcx">Cancel</button></div><p class="err" id="perr" role="alert" hidden></p></form>`;
     $("#pt").focus();
     $("#pcx").onclick=()=>{ el.innerHTML=""; };
     el.querySelector("form").onsubmit=async e=>{ e.preventDefault(); const err=t=>{ $("#perr").textContent=t; $("#perr").hidden=!t; }; err("");
-      const b={kind,title:$("#pt").value,day:$("#pd").value||null,note:$("#pn").value};
+      const b={kind,title:$("#pt").value,day:$("#pd").value||null,note:$("#pn").value,words:$("#pw").value};
       if(!b.title.trim()) return err("Write a title.");
       $("#psv").disabled=true;
       let made=null;
       try{
-        if(it){ await api("/past/"+it.id,{method:"PATCH",body:JSON.stringify(b)}); Object.assign(it,{title:b.title.trim(),day:b.day,note:b.note.trim()}); }
+        if(it){ await api("/past/"+it.id,{method:"PATCH",body:JSON.stringify(b)}); Object.assign(it,{title:b.title.trim(),day:b.day,note:b.note.trim(),words:b.words.split(/\r?\n|;/).map(w=>w.trim().replace(/\s+/g," ")).filter((w,i,a)=>w&&a.findIndex(x=>x.toLowerCase()===w.toLowerCase())===i)}); }
         else{ const fl=[...$("#pfl").files]; made=(await api("/students/"+s.id+"/past",{method:"POST",body:JSON.stringify(b)})).item; items.unshift(made);
           if(fl.length){ $("#psv").textContent="Uploading…"; made.files=await upload(made.id,fl); } }
         items.sort((a,c)=>(c.day||"0000").localeCompare(a.day||"0000")); draw();
