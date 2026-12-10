@@ -45,8 +45,10 @@ CREATE TABLE IF NOT EXISTS cl_students (
   syllabus_seen INTEGER,            -- when the student pressed "Got it" on the syllabus (stage 2)
   created INTEGER NOT NULL,
   updated INTEGER NOT NULL,
-  last_seen INTEGER                 -- last sign-in; used for the 6-month inactivity rule
+  last_seen INTEGER,                -- last sign-in; used for the 6-month inactivity rule
+  classes_before INTEGER NOT NULL DEFAULT 0  -- classes held before they were recorded here; added to "classes attended"
 );
+-- Added 10 Dec 2026 on existing databases with: ALTER TABLE cl_students ADD COLUMN classes_before INTEGER NOT NULL DEFAULT 0;
 CREATE INDEX IF NOT EXISTS cl_students_status ON cl_students(status);
 
 -- The student's own profile, written by the student: a short bio, their goals and a photo.
