@@ -35,11 +35,16 @@ export async function statsRoute(x) {
       FROM cl_homework h WHERE h.student_id = ?`).bind(sid).all()).results;
     const handed = hw.filter(h => h.first_in), scored = hw.filter(h => h.score !== null && h.score !== undefined);
     const onTime = handed.filter(h => !h.due_on || dayOf(h.first_in) <= h.due_on).length;
+    // Classes attended = days with a class marked taught or the student marked present/late in the register (a day counts once),
+    // plus classes_before: classes held before they were recorded here, set by the teacher.
+    const reg = (await env.DB.prepare("SELECT day FROM cl_register WHERE student_id = ? AND presence IN ('present','late')").bind(sid).all()).results;
+    const before = (await env.DB.prepare("SELECT classes_before n FROM cl_students WHERE id = ?").bind(sid).first())?.n || 0;
+    const classDays = [...new Set([...taught.map(t => t.taught_on), ...reg.map(r => r.day)])];
     return json({ stats: {
-      classes: taught.length,
+      classes: classDays.length + before,
       wordsLearned: words.length, recentWords: words.slice(0, 10),
       homework: { given: hw.length, handedIn: handed.length, onTime, averageScore: scored.length ? Math.round(scored.reduce((n, h) => n + h.score, 0) / scored.length) : null },
-      weeks: buckets(starts, taught.map(t => t.taught_on), handed.map(h => dayOf(h.first_in)))
+      weeks: buckets(starts, classDays, handed.map(h => dayOf(h.first_in)))
     } });
   }
 
