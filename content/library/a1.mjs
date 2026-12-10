@@ -146,7 +146,7 @@ sub: Names, countries and jobs — and the most important verb in English: be.
 | Sorry, can you say that again? | when you don't understand
 | How do you spell it? | for names and words
 
-=== SPEAKING · ABOUT YOU | Meet your classmates
+=== SPEAKING · ABOUT YOU | Nice to meet you
 - What's your name? How do you spell it?
 - Where are you from? Where do you live now?
 - What do you do?
@@ -404,7 +404,7 @@ options: a b c d e f
 - How do you go to work?
 - What time do you start and finish work?
 - What do you do in the evening?
-- Find one thing you and your partner both do every day.
+- Find one thing you and your teacher both do every day.
 
 === WRAP-UP | Your perfect Sunday in 60 seconds
 Talk about your perfect Sunday from morning to night. Use times.
@@ -518,7 +518,7 @@ words: bread · cheese · eggs · an apple · rice · chicken · fish · vegetab
 | Can I pay by card? | at the end
 
 === SPEAKING · ROLE-PLAY | In a café
-- Work in pairs. One person is the waiter. One person is the customer.
+- You are the customer. Your teacher is the waiter.
 - Customer: order food and a drink. Ask one question about the menu.
 - Waiter: ask "Anything else?" and say the price.
 - Then change roles.
@@ -652,7 +652,7 @@ options: a b c d
 - What's your street like — quiet or busy?
 
 === SPEAKING · GAME | Find the difference
-Your teacher describes a room. Draw it! Then describe your kitchen to your partner. Your partner draws it.
+Your teacher describes a room. Draw it! Then describe your kitchen to your teacher. Your teacher draws it.
 
 === WRAP-UP | Your town in 60 seconds
 Say what there is in your town. Use there is, there are and three places.
@@ -772,8 +772,8 @@ words: a shirt · a T-shirt · a dress · a skirt · a jacket · a coat · a jum
 | Can I have a bag, please? | for your shopping
 
 === SPEAKING · ROLE-PLAY | Buying clothes
-- Student A: you are a shop assistant. Your prices are on the board.
-- Student B: buy a jacket and a pair of shoes. Ask the price and try them on. One thing is too big!
+- Your teacher is a shop assistant. The prices are on the board.
+- You: buy a jacket and a pair of shoes. Ask the price and try them on. One thing is too big!
 - Then change roles.
 
 === SPEAKING · ABOUT YOU | Shopping and you
@@ -887,13 +887,13 @@ sub: What do you like doing at the weekend? Hobbies, sports and how often you do
 5. Marek ___ goes to the cinema. (40%) = sometimes
 6. ___ Tomasz play tennis? — Yes, he does. = Does
 
-=== SPEAKING · SURVEY | Find someone who…
+=== SPEAKING · SURVEY | Find out if your teacher…
 - …loves cooking. (Do you love cooking?)
 - …never goes running.
 - …plays an instrument.
 - …goes to the cinema every month.
 - …hates shopping.
-- Tell the class: Anna loves cooking. Piotr never goes running.
+- Then answer the same questions about you. Tell your teacher about a friend: Anna loves cooking. Piotr never goes running.
 
 === SPEAKING · ABOUT YOU | Your free time
 - What do you usually do on Saturday?
@@ -1024,8 +1024,8 @@ options: a b c d e f
 6. My colleague ___ six languages! = speaks / can speak
 
 === SPEAKING · ROLE-PLAY | A job interview
-- Student A: you are the manager. Ask five questions: Where do you work? What do you do? Can you…?
-- Student B: answer about your real job — or a dream job!
+- Your teacher is the manager and asks five questions: Where do you work? What do you do? Can you…?
+- You: answer about your real job — or a dream job!
 - Then change roles.
 
 === SPEAKING · ABOUT YOU | Your work
@@ -1140,7 +1140,7 @@ options: a b c
 6. The museum is ___ the corner, next to the café. = on
 
 === SPEAKING · MAP GAME | Where is it?
-Look at a map of your town on your phone. Your partner chooses a place. Give directions from this building. Your partner says where they are.
+Look at a map of your town on your phone. Your teacher chooses a place. Give directions from this building. Your teacher says where they are.
 
 === SPEAKING · ABOUT YOU | Transport and you
 - How do you get to work? How long does it take?
@@ -1259,9 +1259,9 @@ sub: It's raining, it's cold, I'm wearing my big coat. What's happening now?
 6. Lisa ___ a book. (read) = is reading
 
 === SPEAKING · DESCRIBE | What are they wearing?
-- Look at the people in the class or on your screen. What's he wearing? What's she wearing?
+- Look at your teacher, or at people in a photo. What's he wearing? What's she wearing?
 - Your teacher shows a photo of a street. What's the weather like? What are people doing?
-- Guess the person: describe what someone is wearing. The class guesses who it is.
+- Guess the person: your teacher shows a photo of a group of people. Describe what someone is wearing. Your teacher guesses who it is.
 
 === SPEAKING · ABOUT YOU | Weather and you
 - What's the weather like in your country in winter? And in summer?
@@ -1390,7 +1390,7 @@ options: a b c d e f
 - Was it a good weekend? Why?
 
 === SPEAKING · GAME | Two true, one false
-Say three sentences about last week: two are true and one is false. Your partner asks questions with Did you…? and guesses the false one.
+Say three sentences about last week: two are true and one is false. Your teacher asks questions with Did you…? and guesses the false one. Then swap.
 
 === WRAP-UP | Your weekend in 60 seconds
 Tell the story of your last weekend: Friday, Saturday and Sunday. Use was / were and five past verbs.`,

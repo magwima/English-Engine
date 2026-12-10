@@ -116,7 +116,7 @@ sub: I've lived here for ten years. We've had this sofa since 2015. Talk about y
 5. I've known my best friend ___ 2010. = since
 
 === SPEAKING · INTERVIEW | How long have you…?
-Ask your partner: How long have you lived in your home? had your phone? known your best friend? worked or studied where you are now? Write the answers and report: "Anna has had her phone for two years."
+Ask your teacher: How long have you lived in your home? had your phone? known your best friend? worked or studied where you are now? Write the answers and report: "Anna has had her phone for two years."
 
 === SPEAKING · ABOUT YOU | Your home
 - Describe your home: rooms, balcony, neighbours.
@@ -225,7 +225,7 @@ sub: She runs fast. He swims well. I work too hard! Talk about sport and staying
 5. hard → ___ = hard
 
 === SPEAKING · SURVEY | How fit are we?
-Ask three people: How often do you do exercise? What sport do you play or do? How well do you sleep? Do you eat quickly or slowly? Who is the fittest?
+Ask your teacher: How often do you do exercise? What sport do you play or do? How well do you sleep? Do you eat quickly or slowly? Then answer yourself. Who is fitter?
 
 === SPEAKING · ABOUT YOU | Healthy life
 - Which sport can you do well?
@@ -331,7 +331,7 @@ sub: Those bags look heavy — I'll help you! Shall I open the window? I promise
 5. Can I give you a ___? = hand
 
 === SPEAKING · ROLE-PLAY | Can I help?
-Your teacher gives you situations: a tourist is lost; a colleague has too much work; a friend is moving house; an old man has heavy bags. Offer help with I'll… and Shall I…? Your partner accepts or refuses politely.
+Your teacher gives you situations: a tourist is lost; a colleague has too much work; a friend is moving house; an old man has heavy bags. Offer help with I'll… and Shall I…? Your teacher accepts or refuses politely.
 
 === SPEAKING · ABOUT YOU | Helping and promises
 - Who helps you most in your life?
@@ -339,7 +339,7 @@ Your teacher gives you situations: a tourist is lost; a colleague has too much w
 - Debate: "You should always help strangers." Agree or disagree?
 
 === WRAP-UP | 60 seconds
-Make three offers and two promises to people in the class.`,
+Make three offers and two promises to your teacher.`,
   shortTask: { instructions: "Write one word.",
     questions: ["The phone's ringing! I ___ answer it.", "___ I open the window? It's very hot.", "I promise I ___ forget your birthday. (will not)", "It's raining. I'll ___ you my umbrella.", "That box looks heavy. Can I give you a ___?", "Your train arrives at 8? I'll pick you ___.", "Thank you! That's very ___ of you.", "___ we go for a coffee after class?"],
     answers: ["'ll / will", "Shall", "won't", "lend", "hand", "up", "kind", "Shall"] },
@@ -439,7 +439,7 @@ sub: I've looked everywhere, but I can't find it anywhere! Did anybody see anyth
 5. I can't find my phone ___. = anywhere
 
 === SPEAKING · ROLE-PLAY | Lost property
-Student A lost something (a bag, a laptop, a jacket…) at the station. Student B works at the lost property office and asks questions: What is it? What colour? Where did you leave it? Is there anything inside? Then change.
+You lost something (a bag, a laptop, a jacket…) at the station. Your teacher works at the lost property office and asks questions: What is it? What colour? Where did you leave it? Is there anything inside? Then change.
 
 === SPEAKING · ABOUT YOU | Lost and found
 - Tell us about something you lost. Did you find it?
@@ -544,7 +544,7 @@ sub: A new bridge has opened! It opened on Monday. Have you heard the news? Talk
 5. Mruczek ___ lost on holiday in June. (get) = got
 
 === SPEAKING · NEWSROOM | Your news
-In pairs, write three short news stories (good, bad, surprising) about your town, your company or your class. Start with the present perfect and add details in the past simple. Read them like a TV presenter. The class reacts!
+Write three short news stories (good, bad, surprising) about your town, your company or your family. Start with the present perfect and add details in the past simple. Read them like a TV presenter. Your teacher reacts!
 
 === SPEAKING · ABOUT YOU | Your news
 - What's new in your life? (I've started…, I've bought…)
@@ -552,7 +552,7 @@ In pairs, write three short news stories (good, bad, surprising) about your town
 - Have you ever been in the news?
 
 === WRAP-UP | 60 seconds
-Tell the class three pieces of news from your life this month, with details.`,
+Tell your teacher three pieces of news from your life this month, with details.`,
   shortTask: { instructions: "Write the verb in the present perfect or past simple, or a word from the class.",
     questions: ["I ___ a new job! I start on Monday. (find — news)", "We ___ to Spain last summer. (go)", "___ you ever been to London?", "She ___ her phone two days ago. (lose)", "There was an ___ on the motorway this morning.", "My sister has won! — Wow, ___!", "I only have time to read the ___.", "Prices have ___ again. Everything is more expensive."],
     answers: ["'ve found / have found", "went", "Have", "lost", "accident", "congratulations", "headlines", "increased"] },
@@ -653,7 +653,7 @@ sub: Could I leave early today? Do you mind if I open the window? Is it OK if I 
 5. I'm ___ not. Food isn't allowed here. = afraid
 
 === SPEAKING · ROLE-PLAY | Can I…?
-Your teacher gives you cards with places (an office, a museum, a plane, a friend's home) and things you want to do. Ask for permission. Your partner says yes or no politely — and gives a reason.
+Your teacher gives you cards with places (an office, a museum, a plane, a friend's home) and things you want to do. Ask for permission. Your teacher says yes or no politely — and gives a reason. Then swap.
 
 === SPEAKING · ABOUT YOU | Rules
 - What do you need to ask permission for at work?
@@ -763,13 +763,13 @@ sub: I'm flying to Rome on Friday. We're meeting the client at 10. Talk about tr
 5. ___ Kasia working on Saturday? — No, she isn't. = Is
 
 === SPEAKING · DIARY | Find a time
-Your teacher gives you a busy diary for next week. Find a time to meet your partner for coffee: "What are you doing on Tuesday afternoon?" — "I'm seeing the dentist."
+You and your teacher each have a busy diary for next week. Find a time to meet for coffee: "What are you doing on Tuesday afternoon?" — "I'm seeing the dentist."
 
 === SPEAKING · ROLE-PLAY | Check-in
-Student A is a passenger; student B works at check-in. B asks: Where are you flying to? Can I see your passport? Window or aisle? Any luggage? Then change.
+You are a passenger; your teacher works at check-in and asks: Where are you flying to? Can I see your passport? Window or aisle? Any luggage? Then change.
 
 === WRAP-UP | 60 seconds
-Tell the class your plans for next week: five arrangements with days and times.`,
+Tell your teacher your plans for next week: five arrangements with days and times.`,
   shortTask: { instructions: "Write the verb in the present continuous, or a word from the class.",
     questions: ["I ___ to Paris next Friday. (fly)", "We ___ my parents on Sunday. (visit)", "What ___ you doing tomorrow evening?", "She ___ to the party. She's ill. (not / come)", "Please show your boarding ___ at the gate.", "The flight leaves from ___ 22.", "Our flight is ___ — we have to wait three hours.", "Put your laptop in the tray at ___."],
     answers: ["'m flying / am flying", "'re visiting / are visiting", "are", "isn't coming / is not coming", "pass", "gate", "delayed", "security"] },
@@ -866,7 +866,7 @@ sub: I'm going to change my job. — Really? I think you'll be happier! Plans an
 5. We've booked the tickets. We're ___ fly to Spain in July. = going to
 
 === SPEAKING · ADVICE | Help me decide!
-Your teacher gives you three people with big decisions (study abroad or stay at home? buy a flat or rent? change job or stay?). In groups, write the pros and cons, then give advice: "I think you'll… If you stay, you're going to…".
+Your teacher gives you three people with big decisions (study abroad or stay at home? buy a flat or rent? change job or stay?). Write the pros and cons with your teacher, then give advice: "I think you'll… If you stay, you're going to…".
 
 === SPEAKING · ABOUT YOU | Your plans
 - What are you going to do next year?
@@ -874,7 +874,7 @@ Your teacher gives you three people with big decisions (study abroad or stay at 
 - Debate: "It's better to try and fail than not to try." Agree or disagree?
 
 === WRAP-UP | 60 seconds
-Tell the class two plans for next year (going to) and two predictions about your future (will).`,
+Tell your teacher two plans for next year (going to) and two predictions about your future (will).`,
   shortTask: { instructions: "Write 'll or going to, or a word from the class.",
     questions: ["We've decided. We're ___ get married next year!", "It's cold. I ___ close the window.", "Look at that man! He's ___ fall!", "I think you ___ like this film. It's great.", "I can't make up my ___. Which one is better?", "I wanted tea, but I changed my ___. Coffee, please!", "Let's write the pros and ___.", "Starting a business is a big ___."],
     answers: ["going to", "'ll / will", "going to", "'ll / will", "mind", "mind", "cons", "risk"] },
@@ -973,7 +973,7 @@ sub: The first text message was sent in 1992. Post-it notes were invented by acc
 5. The telephone ___ by Bell. (invent) = was invented
 
 === SPEAKING · QUIZ | When was it invented?
-In teams, guess the year and the country: the bicycle, the light bulb, the internet, the smartphone, chocolate bars, jeans. Use the passive: "I think it was invented in…" Your teacher has the answers!
+Guess the year and the country: the bicycle, the light bulb, the internet, the smartphone, chocolate bars, jeans. Use the passive: "I think it was invented in…" Your teacher has the answers!
 
 === SPEAKING · ABOUT YOU | Things you use
 - Look around: what is made of plastic, wood or metal?
@@ -1082,7 +1082,7 @@ sub: We get on really well. We fell out last year, but now we've made up. Friend
 5. "I can always count ___ her." = on
 
 === SPEAKING · INTERVIEW | Your best friend
-Ask your partner: How did you meet your best friend? How often do you meet up? Do you ever fall out? What do you do when you hang out? Then tell the class about your partner's friend.
+Ask your teacher: How did you meet your best friend? How often do you meet up? Do you ever fall out? What do you do when you hang out? Then answer the same questions about your best friend.
 
 === SPEAKING · ABOUT YOU | Friendship
 - What makes a good friend? Choose your top three adjectives.
@@ -1187,7 +1187,7 @@ sub: I love pizza. — So do I! I can't swim. — Neither can I. Agree and disag
 5. I don't eat fish. — I don't eat it ___. = either
 
 === SPEAKING · FIND SOMEONE | We have a lot in common!
-Walk around and say sentences about you: "I love horror films." "I can't swim." "I went to the sea last summer." Find people who agree: "So do I!" Who has the most in common with you?
+Say sentences about you: "I love horror films." "I can't swim." "I went to the sea last summer." Your teacher answers: "So do I!" or "Really? I don't." Then swap. How much do you have in common?
 
 === SPEAKING · ABOUT YOU | Opinions
 - What do you and your family have in common?
@@ -1195,7 +1195,7 @@ Walk around and say sentences about you: "I love horror films." "I can't swim." 
 - Would you prefer a flatmate who is the same as you or different from you?
 
 === WRAP-UP | 60 seconds
-Tell the class five things you and your partner have in common, and one thing that is different.`,
+Tell your teacher five things you and they have in common, and one thing that is different.`,
   shortTask: { instructions: "Write one word.",
     questions: ["I love coffee. — So ___ I!", "I don't like Mondays. — Neither ___ I.", "I'm hungry. — So ___ I.", "I can't dance. — Neither ___ I.", "I went to London last year. — So ___ I!", "I don't like fish, and my wife doesn't like it ___.", "We ___ like hiking. (the two of us)", "I can't ___ spiders. They're horrible!"],
     answers: ["do", "do", "am", "can", "did", "either", "both", "stand"] },
@@ -1299,7 +1299,7 @@ sub: I've learned so much this year. I used to be shy; now I speak in meetings. 
 5. He's going ___ start B1 next year. = to
 
 === SPEAKING · LOOK BACK | Then and now
-Tell your partner: one thing you used to find difficult, one thing you've learned this year, and your favourite class. Your partner asks follow-up questions.
+Tell your teacher: one thing you used to find difficult, one thing you've learned this year, and your favourite class. Your teacher asks follow-up questions.
 
 === SPEAKING · LOOK FORWARD | Advice and plans
 - Give three tips to a new A2 student.

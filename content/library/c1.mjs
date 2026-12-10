@@ -140,7 +140,7 @@ Your teacher describes a situation. Speculate about what must, might or can't ha
 - You find a bunch of flowers and an unsigned card on your desk.
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Companies should ban unstructured job interviews." Half agree, half disagree.
+- Debate: "Companies should ban unstructured job interviews." Choose a side; your teacher takes the other side.
 - Argue the opposite: if you trust your gut, defend slow, data-driven decisions — and vice versa.
 - Tell your own story: a first impression you got completely wrong. What must you have missed?
 
@@ -256,10 +256,10 @@ sub: What really convinces people isn't the data. It's the story. How to persuad
 5. They moved the launch to May. — What they ___ the launch to May. = did was move / did was to move
 
 === SPEAKING · PITCH | Sixty-second pitch
-Choose something to "sell" to the group: an idea for your company, a city to visit, a book, a habit. Use at least two cleft sentences and two persuasion techniques. The group votes: who won them over?
+Choose something to "sell" to your teacher: an idea for your company, a city to visit, a book, a habit. Use at least two cleft sentences and two persuasion techniques. Did you win your teacher over?
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Persuasion techniques in advertising are a form of manipulation." Half agree, half disagree.
+- Debate: "Persuasion techniques in advertising are a form of manipulation." Choose a side; your teacher takes the other side.
 - Argue the opposite: defend the hard sell.
 - Tell your own story: a time you talked someone into (or out of) something. What exactly convinced them?
 
@@ -378,10 +378,10 @@ sub: If I hadn't taken that job, I wouldn't be here now. Talking about choices, 
 5. We should have updated the system long ago. — It's high time we ___ the system. = updated
 
 === SPEAKING · SLIDING DOORS | What if…?
-Think of a turning point in your life. Tell the group what happened — then describe the "other you": If I hadn't…, I would be… now. The group asks follow-up questions.
+Think of a turning point in your life. Tell your teacher what happened — then describe the "other you": If I hadn't…, I would be… now. Your teacher asks follow-up questions.
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "It's better to regret something you did than something you didn't do." Half agree, half disagree.
+- Debate: "It's better to regret something you did than something you didn't do." Choose a side; your teacher takes the other side.
 - Argue the opposite: defend the safe, cautious choice.
 - Tell your own story: something that seemed like a disaster but turned out to be a blessing in disguise.
 
@@ -499,7 +499,7 @@ sub: The company is rumoured to be in talks. The CEO is believed to have resigne
 Your teacher gives you three "unconfirmed" stories. Report each one as a careful journalist would: use impersonal passives and distancing words, and say what you still need to check.
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Social media platforms should be legally responsible for false information." Half agree, half disagree.
+- Debate: "Social media platforms should be legally responsible for false information." Choose a side; your teacher takes the other side.
 - Argue the opposite: defend gossip at work — what is it good for?
 - Tell your own story: a rumour you heard at work or school. Was it true? How did it spread?
 
@@ -612,10 +612,10 @@ sub: By 2035, AI will have changed most jobs. What will you be doing? Careers, s
 5. Don't worry, I ___ past the shop anyway, so I can get some milk. (drive) = will be driving / 'll be driving
 
 === SPEAKING · FUTURE YOU | Ten years from now
-Describe a typical working day for you in ten years' time. What will you be doing at 10 a.m.? What will you have achieved by then? The group asks questions.
+Describe a typical working day for you in ten years' time. What will you be doing at 10 a.m.? What will you have achieved by then? Your teacher asks questions.
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Within twenty years, most people will work a four-day week." Half agree, half disagree.
+- Debate: "Within twenty years, most people will work a four-day week." Choose a side; your teacher takes the other side.
 - Argue the opposite: if you're optimistic about AI, argue that it will destroy more jobs than it creates (and vice versa).
 - Tell your own story: a skill you had to learn quickly because your job changed.
 
@@ -734,7 +734,7 @@ sub: Never before had the team faced such a crisis. Not only did she stay calm �
 Your company has just lost its biggest client. Give a 60-second speech to the team. Use at least two inversions and three expressions from the class. The group gives feedback: did you sound like a leader?
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Leaders should always tell their staff the full truth in a crisis." Half agree, half disagree.
+- Debate: "Leaders should always tell their staff the full truth in a crisis." Choose a side; your teacher takes the other side.
 - Argue the opposite: defend micromanagement — when is it the right style?
 - Tell your own story: a time you or someone you know rose to the occasion.
 
@@ -849,12 +849,12 @@ sub: "That's too expensive" becomes "We were hoping for something a little more 
 5. We can't accept this. — I'm ___ we can't accept this. = afraid
 
 === SPEAKING · ROLE-PLAY | Strike a deal
-- Student A: you are a supplier of office furniture. Your bottom line: no more than 10% discount, payment within 30 days.
-- Student B: you are a buyer for a growing company. You want 15% off, payment in 60 days, and fast delivery.
-- Find out each other's interests, make conditional offers and try to reach a win-win deal. Stay diplomatic!
+- Your teacher is a supplier of office furniture, with a secret bottom line.
+- You are a buyer for a growing company. You want 15% off, payment in 60 days, and fast delivery.
+- Find out what your teacher really needs, make conditional offers and try to reach a win-win deal. Stay diplomatic! Then swap roles.
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Being diplomatic in negotiations just wastes time — say what you mean." Half agree, half disagree.
+- Debate: "Being diplomatic in negotiations just wastes time — say what you mean." Choose a side; your teacher takes the other side.
 - Argue the opposite: defend hard, positional bargaining.
 - Tell your own story: your best (or worst) negotiation — for a salary, a flat, a car or a contract.
 
@@ -968,10 +968,10 @@ sub: Built for cars, our cities are being redesigned for people. Having seen the
 5. People who live in the suburbs often spend hours commuting. — People ___ in the suburbs often spend hours commuting. = living
 
 === SPEAKING · CITY PLANNERS | Redesign a district
-In groups, choose a district you know. Present a plan to make it better: transport, housing, green spaces. Use at least three participle clauses. The others are residents: they ask difficult questions.
+Choose a district you know. Present a plan to make it better: transport, housing, green spaces. Use at least three participle clauses. Your teacher is a resident and asks difficult questions.
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "City centres should be completely car-free." Half agree, half disagree.
+- Debate: "City centres should be completely car-free." Choose a side; your teacher takes the other side.
 - Argue the opposite: defend urban sprawl and big suburban houses.
 - Tell your own story: how has your neighbourhood changed in the last ten years?
 
@@ -1085,10 +1085,10 @@ sub: Experts warn that our attention is being sold. Platforms deny manipulating 
 5. "We won't pay the fine." — The platform refused ___ the fine. = to pay
 
 === SPEAKING · PRESS CONFERENCE | Report back
-Half the group are tech CEOs, half are journalists. The journalists ask tough questions; the CEOs answer. Afterwards, each journalist reports what was said using at least four reporting verbs.
+Your teacher is a tech CEO; you are a journalist. Ask tough questions. Afterwards, report what was said using at least four reporting verbs. Then swap: you are the CEO.
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Social media should be banned for children under 16." Half agree, half disagree.
+- Debate: "Social media should be banned for children under 16." Choose a side; your teacher takes the other side.
 - Argue the opposite: defend the algorithm — what good does it do?
 - Tell your own story: a time you were hooked on an app, a game or a series. How did you stop?
 
@@ -1205,10 +1205,10 @@ sub: Provided that the market grows, we'll double our revenue. Supposing it does
 5. Save some money. If you don't, you'll have no safety net. — Save some money; ___ you'll have no safety net. = otherwise
 
 === SPEAKING · DRAGONS' DEN | Pitch or invest?
-Half the group pitch a business idea (2 minutes); the others are investors. Investors ask "Supposing…?" and "What if…?" questions and set conditions: "We'll invest, provided that…". Who gets the money?
+Pitch a business idea (2 minutes); your teacher is an investor. The investor asks "Supposing…?" and "What if…?" questions and set conditions: "We'll invest, provided that…". Do you get the money? Then swap: you are the investor.
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Young people should take big risks — they have less to lose." Half agree, half disagree.
+- Debate: "Young people should take big risks — they have less to lose." Choose a side; your teacher takes the other side.
 - Argue the opposite: if you're cautious, defend going all in (and vice versa).
 - Tell your own story: a risk you took that paid off — or didn't.
 
@@ -1321,10 +1321,10 @@ sub: You should have reported it. He needn't have lied. What would you have done
 5. In his place, I'd have refused to sign. — In his place, I ___ to sign. = would have refused
 
 === SPEAKING · ETHICS PANEL | What would you have done?
-In groups, take one dilemma each. Decide: what should the person have done? What would you have done? Then present your verdict to the class, using modal perfects.
+Take the dilemmas one by one. Decide: what should the person have done? What would you have done? Give your verdict, using modal perfects — then hear your teacher's.
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Whistle-blowers are heroes, not traitors." Half agree, half disagree.
+- Debate: "Whistle-blowers are heroes, not traitors." Choose a side; your teacher takes the other side.
 - Argue the opposite: defend Daniel's decision to sign.
 - Tell your own story: a time you had to choose between loyalty and honesty.
 
@@ -1442,10 +1442,10 @@ sub: Do you feel like a different person in English? How language shapes identit
 8. You [needn't have brought/didn't need bring] food — we had plenty. = needn't have brought
 
 === SPEAKING · REGISTER SWITCH | Same message, two styles
-Your teacher gives you a situation (a delay, a complaint, a change of plan). Say it twice: once to a friend, once in a formal report or announcement. The group judges which version works better and why.
+Your teacher gives you a situation (a delay, a complaint, a change of plan). Say it twice: once to a friend, once in a formal report or announcement. Your teacher judges which version works better and why.
 
 === SPEAKING · LOOK BACK | Your English then and now
-- Debate: "Everyone in the world should learn English as a lingua franca." Half agree, half disagree.
+- Debate: "Everyone in the world should learn English as a lingua franca." Choose a side; your teacher takes the other side.
 - Tell your own story: a moment in this course when you felt truly fluent.
 - What will you do to keep improving after C1? Make a plan for the next six months.
 

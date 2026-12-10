@@ -81,7 +81,7 @@ Maria still drinks coffee in the evening sometimes. "But now it's because I want
     ],
   },
   speaking: [
-    "Debate: 'A little pressure helps people do better work. Last-minute is fine.' Half the group agrees, half disagrees. Give two reasons each.",
+    "Debate: 'A little pressure helps people do better work. Last-minute is fine.' Choose a side; your teacher takes the other side. Give two reasons each.",
     "Argue the opposite: if you usually start early, defend doing things at the last minute. If you are a last-minute person, defend starting early.",
     "Tell your own story: the most stressful deadline of your life. What happened? How did it end? What did you learn?",
     "Role-play: your manager asks why the monthly report is late again. Explain, apologise and suggest a plan for next month.",
@@ -93,7 +93,7 @@ Maria still drinks coffee in the evening sometimes. "But now it's because I want
     ["to buy (some) time", "to get more time before something must happen", "Can we buy some time and send it on Monday?"],
     ["to be on top of (something)", "to have control of it", "Don't worry, I'm on top of the budget."],
   ],
-  wrapup: "In 60 seconds: tell the group one thing you are putting off at the moment, and the first two-minute step you will take today.",
+  wrapup: "In 60 seconds: tell your teacher one thing you are putting off at the moment, and the first two-minute step you will take today.",
   shortTask: {
     instructions: "Complete each sentence with a word or phrase from the class: procrastinate, deadline, put off, distraction, prioritise, overwhelmed, get round to, break down, last-minute, snowed under.",
     questions: [
@@ -179,7 +179,7 @@ So what would your "streak" be? Ten minutes of reading? A walk after lunch? No p
     "Debate: 'Apps and streaks make us learn faster.' vs 'Apps make us addicted, not educated.'",
     "Argue the opposite: defend the idea that bad habits are sometimes good for us (for example, coffee, staying up late, chocolate at work).",
     "Tell your own story: a habit you started or stopped. How long did it take? What helped? What made it hard?",
-    "Pair task: design a 30-day challenge for your partner. Ask questions about their life first, then explain your plan.",
+    "Design a 30-day challenge for your teacher. Ask questions about their life first, then explain your plan. Then your teacher designs one for you.",
   ],
   phrases: [
     ["Old habits die hard.", "it is difficult to change what you always do", "I still print my emails – old habits die hard."],
@@ -272,7 +272,7 @@ Tomorrow at 8 a.m. there is an important meeting. Who would you rather have in t
     "Debate: 'Companies should ban emails and messages between 8 p.m. and 7 a.m.'",
     "Argue the opposite: defend the idea that successful people need less sleep.",
     "Tell your own story: your worst night of sleep before an important day. What happened the next day?",
-    "Advice circle: each person describes a sleep problem (real or invented). The others give advice using 'You should…', 'Why don't you…', 'If I were you, I'd…'.",
+    "Advice swap: you and your teacher each describe a sleep problem (real or invented). The other gives advice using 'You should…', 'Why don't you…', 'If I were you, I'd…'.",
   ],
   phrases: [
     ["to sleep like a log", "to sleep very well", "After the hike I slept like a log."],
@@ -281,7 +281,7 @@ Tomorrow at 8 a.m. there is an important meeting. Who would you rather have in t
     ["early bird / night owl", "a person who likes mornings / evenings", "I'm a night owl, so 8 a.m. meetings are hard."],
     ["running on empty", "very tired, with no energy left", "By Friday I'm running on empty."],
   ],
-  wrapup: "In 60 seconds: give the group your three best tips for sleeping well, using 'You should…' and 'Try to…'.",
+  wrapup: "In 60 seconds: give your teacher your three best tips for sleeping well, using 'You should…' and 'Try to…'.",
   shortTask: {
     instructions: "Complete the sentences with: nap, oversleep, jet lag, alert, insomnia, recharge, sleep-deprived, memory, sleep on it, night owl.",
     questions: [
@@ -365,7 +365,7 @@ After a year, Elena still has an accent and still makes mistakes with articles. 
     "Debate: 'In 20 years, translation apps will make learning languages unnecessary.'",
     "Argue the opposite: defend the idea that grammar is the most important part of learning a language.",
     "Tell your own story: an embarrassing or funny language mistake you made (in any language).",
-    "Interview: ask your partner five questions about their English learning history, then present their 'language profile' to the group.",
+    "Interview: your teacher asks you five questions about your English learning history. Then present your own 'language profile': what works for you, and what doesn't.",
   ],
   phrases: [
     ["Practice makes perfect.", "you get better by doing something many times", "I hate phone calls in English, but practice makes perfect."],
@@ -374,7 +374,7 @@ After a year, Elena still has an accent and still makes mistakes with articles. 
     ["Can you walk me through it?", "please explain it step by step", "Can you walk me through the new process?"],
     ["Sorry, could you say that again?", "polite way to ask someone to repeat", "Sorry, could you say that again? The line is bad."],
   ],
-  wrapup: "In 60 seconds: tell the group your personal English plan for the next month: what, when, and how much.",
+  wrapup: "In 60 seconds: tell your teacher your personal English plan for the next month: what, when, and how much.",
   shortTask: {
     instructions: "Complete the sentences with: fluent, native speaker, accent, pick up, progress, mistakes, confident, get by, brush up on, immerse yourself.",
     questions: [
@@ -469,7 +469,7 @@ Kasia and Radu both delivered the proposal on Wednesday. Only one of them enjoye
     ["to take a step back", "to stop and think about a situation calmly", "Let's take a step back and look at the big picture."],
     ["It's not the end of the world.", "the situation is not as bad as it seems", "We missed the deadline, but it's not the end of the world."],
   ],
-  wrapup: "In 60 seconds: tell the group your personal 'stress first aid kit' – three things you will do next time you feel stressed.",
+  wrapup: "In 60 seconds: tell your teacher your personal 'stress first aid kit' – three things you will do next time you feel stressed.",
   shortTask: {
     instructions: "Complete the sentences with: pressure, cope with, burnout, anxious, calm down, workload, support, challenge, switch off, under pressure.",
     questions: [
@@ -553,7 +553,7 @@ Perhaps the real question is not "home or office?" but "what kind of work am I d
     "Debate: 'Companies should let employees choose where they work – every day.'",
     "Argue the opposite: if you love working from home, defend five days a week in the office. If you love the office, defend full remote work.",
     "Tell your own story: your best or worst office (or home office) ever. What was it like?",
-    "Negotiation role-play: Student A is a manager who wants the team back four days a week. Student B is an employee who wants two. Find a compromise.",
+    "Negotiation role-play: your teacher is a manager who wants the team back four days a week. You are an employee who wants two. Find a compromise.",
   ],
   phrases: [
     ["to work from home (WFH)", "to do your job at home", "I usually WFH on Fridays."],
@@ -646,7 +646,7 @@ Your future self can't send you an email. But you can do something for them this
     "Debate: 'Pension saving should be compulsory for everyone, with no opt-out.'",
     "Argue the opposite: defend the idea that young people should spend their money on experiences, not save it.",
     "Tell your own story: the best or worst money decision you ever made.",
-    "Pair task: you have 1,000 euro. Your partner wants to spend it; you want to save it. Agree on a plan.",
+    "Role-play: you and your teacher have 1,000 euro. Your teacher wants to spend it; you want to save it. Agree on a plan.",
   ],
   phrases: [
     ["to save for a rainy day", "to save money for difficult times", "I keep three months' salary for a rainy day."],
@@ -739,7 +739,7 @@ This is good news for managers, because psychological safety is not about money 
     "Debate: 'A good manager is a friend to the team.' vs 'A good manager is a boss, not a friend.'",
     "Argue the opposite: defend the idea that a little fear and competition make teams work harder.",
     "Tell your own story: the best team you have ever been part of (work, sport, school, a project). What made it great?",
-    "Practise feedback: give your partner positive, specific praise about something real (their English, an idea, a story). Then swap.",
+    "Practise feedback: give your teacher positive, specific praise about something real (a lesson, an idea, a story). Then your teacher gives you some.",
   ],
   phrases: [
     ["on cloud nine", "extremely happy", "When I got the promotion I was on cloud nine."],
@@ -832,7 +832,7 @@ The goal is not to go back to 1995. It is to decide when the phone works for us 
     "Debate: 'Phones should be banned in all business meetings.'",
     "Argue the opposite: defend the idea that online friendships are as real as face-to-face friendships.",
     "Tell your own story: a time your phone saved the day – or a time it caused a problem.",
-    "Survey: ask three people in the group about their phone habits (screen time, first app in the morning, last app at night). Report the results.",
+    "Survey: ask your teacher about their phone habits (screen time, first app in the morning, last app at night), then answer the same questions. Who is more addicted?",
   ],
   phrases: [
     ["to be glued to (your phone)", "to look at something all the time", "My son is glued to his phone."],
@@ -923,7 +923,7 @@ The company, later called Airbnb, grew into one of the biggest travel companies 
     "Debate: 'It's better to be employed by a big company than to start your own business.'",
     "Argue the opposite: defend a business idea that sounds terrible (for example, a café with no coffee, or an app that does nothing).",
     "Tell your own story: a time you started something new (a business, a project, a club, a side job). How did it go?",
-    "Pitch: in pairs, invent a start-up for Poland or Romania. Present it in 60 seconds: the problem, the idea, the customer and why now is the right time. The group are investors – they ask questions and decide.",
+    "Pitch: invent a start-up for Poland or Romania. Present it in 60 seconds: the problem, the idea, the customer and why now is the right time. Your teacher is an investor – they ask questions and decide.",
   ],
   phrases: [
     ["to get something off the ground", "to make a project start successfully", "It took two years to get the business off the ground."],
@@ -932,7 +932,7 @@ The company, later called Airbnb, grew into one of the biggest travel companies 
     ["Rome wasn't built in a day.", "big things take time", "Be patient – Rome wasn't built in a day."],
     ["to be ahead of your time", "to have ideas too early for others to accept", "His invention was ahead of its time."],
   ],
-  wrapup: "In 60 seconds: tell the group the best business idea you heard today and why you would (or wouldn't) invest in it.",
+  wrapup: "In 60 seconds: tell your teacher about the best business idea you know and why you would (or wouldn't) invest in it.",
   shortTask: {
     instructions: "Complete the sentences with: start-up, founders, investors, funding, launch, customers, fail, timing, business model, turned down.",
     questions: [
@@ -1109,7 +1109,7 @@ So companies try other small changes too: standing desks, "stand-up" meetings th
     "Debate: 'Companies should pay employees to exercise – for example, a bonus for 8,000 steps a day.'",
     "Argue the opposite: defend the idea that sitting meetings are better than walking meetings.",
     "Tell your own story: a time you started (or stopped) a sport or exercise. What happened?",
-    "Plan together: your company has 20,000 złoty / 20,000 lei to make the office healthier. Agree on how to spend it and present your plan.",
+    "Plan it with your teacher: your company has 20,000 złoty / 20,000 lei to make the office healthier. Agree on how to spend it and present your plan.",
   ],
   phrases: [
     ["to stretch your legs", "to go for a short walk after sitting", "Let's stretch our legs before the next session."],

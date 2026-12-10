@@ -225,7 +225,7 @@ sub: I always drink coffee. I never eat breakfast. I sometimes go to the gym. Ta
 5. Paweł ___ goes to bed at 2 a.m. (40%) = sometimes
 
 === SPEAKING · SURVEY | How often do you…?
-Ask three people: How often do you… cook? do exercise? eat sweets? read a book? go to the cinema? Write their answers. Who is the healthiest?
+Ask your teacher: How often do you… cook? do exercise? eat sweets? read a book? go to the cinema? Write the answers. Then answer the same questions. Who is healthier?
 
 === SPEAKING · ABOUT YOU | Your habits
 - What do you always do in the morning?
@@ -336,7 +336,7 @@ sub: I've got a headache. My back hurts. Take this twice a day. Talk about how y
 5. My feet ___. (hurt) = hurt
 
 === SPEAKING · ROLE-PLAY | At the pharmacy
-Student A has a problem (a headache, a cold, a bad back…). Student B is the pharmacist. B asks: "What's the matter?" and gives three instructions. Then change.
+You have a problem (a headache, a cold, a bad back…). Your teacher is the pharmacist, asks: "What's the matter?" and gives three instructions. Then change: you are the pharmacist.
 
 === SPEAKING · ABOUT YOU | Health
 - What do you do when you've got a cold?
@@ -448,7 +448,7 @@ sub: Can I have a room for two nights? Could you call a taxi, please? Polite que
 5. I'm sorry, I'm ___ not. = afraid
 
 === SPEAKING · ROLE-PLAY | At reception
-Student A is the receptionist. Student B is a guest. B checks in and asks for three things (a towel, the Wi-Fi password, a taxi, a late check-out…). A answers politely. Then change.
+You are a guest. Your teacher is the receptionist. Check in and ask for three things (a towel, the Wi-Fi password, a taxi, a late check-out…). Then change: you are the receptionist and answer politely.
 
 === SPEAKING · ABOUT YOU | Hotels
 - What's important for you in a hotel?
@@ -555,7 +555,7 @@ sub: A very old house. A really fast car. A small, quiet café. Describe things 
 5. That's ___ easy question. = an
 
 === SPEAKING · GUESS | What is it?
-Describe something in the room (or on your phone) with three adjectives and a colour. Don't say what it is! Your partner guesses: "It's small, black and expensive…" — "Is it your phone?"
+Describe something in the room (or on your phone) with three adjectives and a colour. Don't say what it is! Your teacher guesses: "It's small, black and expensive…" — "Is it your phone?"
 
 === SPEAKING · ABOUT YOU | Places and things
 - Describe your home: is it big or small, old or new?
@@ -671,7 +671,7 @@ sub: Can I speak to Anna? Can you call me back? How do you spell that? Phone cal
 5. I don't understand this word. Can you spell ___? = it
 
 === SPEAKING · ROLE-PLAY | Phone call
-Sit back to back. Student A calls a company and asks for a person. Student B says the person isn't there and takes a message (name, spelling, phone number). Then check: is the message correct?
+Don't look at each other (or turn off the camera). Your teacher calls a company and asks for a person. You say the person isn't there and take a message (name, spelling, phone number). Then check: is the message correct? Then change.
 
 === SPEAKING · ABOUT YOU | Phones
 - Who do you call most often?
@@ -781,7 +781,7 @@ sub: Would you like to come to my party? Let's go out on Friday! Invitations, pa
 5. Thanks for the ___. See you on Saturday! = invitation
 
 === SPEAKING · ROLE-PLAY | Plans for the weekend
-Walk around the class. Invite three people to do something this weekend. Say yes to one invitation and no (politely) to two. Who has the best plan?
+Invite your teacher to do three things this weekend. Your teacher invites you too: say yes to one invitation and no (politely) to two. Whose plan is the best?
 
 === SPEAKING · ABOUT YOU | Celebrations
 - How do people in your country celebrate a birthday?
@@ -789,7 +789,7 @@ Walk around the class. Invite three people to do something this weekend. Say yes
 - What's a good present for a friend?
 
 === WRAP-UP | 60 seconds
-Invite the class to your perfect party: when, where, what you do there. Use Would you like to…? and Let's…`,
+Invite your teacher to your perfect party: when, where, what you do there. Use Would you like to…? and Let's…`,
   shortTask: { instructions: "Write one word.",
     questions: ["Would you like ___ come to my party?", "___ go to the beach on Sunday!", "What about ___ a film tonight? (watch)", "Why don't we ___ your brother? (invite)", "Yes, I'd ___ to!", "You've got a new baby? ___!", "Thank you for the ___ to your wedding.", "We had forty ___ at the party."],
     answers: ["to", "Let's", "watching", "invite", "love", "Congratulations", "invitation", "guests"] },
@@ -1001,7 +1001,7 @@ sub: Have we got any eggs? How much milk do we need? Cooking, shopping lists and
 5. Are there ___ apples? = any
 
 === SPEAKING · ROLE-PLAY | Shopping list
-You want to cook dinner for four people. In pairs, decide the dish. Check the fridge (your teacher gives you a picture) and write a shopping list: "Have we got any…? How much… do we need?"
+You and your teacher want to cook dinner for four people. Decide the dish together. Check the fridge (your teacher gives you a picture) and write a shopping list: "Have we got any…? How much… do we need?"
 
 === SPEAKING · ABOUT YOU | Cooking
 - What can you cook?
@@ -1135,7 +1135,7 @@ sub: Where are you from? What do you do? Why are you learning English? Ask the r
 1) use question words: who, what, where, when, why, how, which
 2) ask How old…? How long…? How much…? What time…?
 3) put words in the right order in questions
-4) interview a classmate
+4) interview your teacher
 
 === WARM-UP | Let's start
 - What's a good first question for a new person?
@@ -1218,11 +1218,11 @@ sub: Where are you from? What do you do? Why are you learning English? Ask the r
 4. ___ long does it take? — About fifteen minutes. = How
 5. ___ does he do in his free time? — He plays the guitar. = What
 
-=== SPEAKING · INTERVIEW | Meet a classmate
-Write eight questions with eight different question words. Interview your partner. Then introduce your partner to the class: "This is Marta. She's from…"
+=== SPEAKING · INTERVIEW | Interview your teacher
+Write eight questions with eight different question words. Interview your teacher. Then tell your teacher about a friend or a colleague: "This is Marta. She's from…"
 
 === SPEAKING · GAME | Twenty questions
-Think of a famous person. The class asks yes / no questions (Is it a man? Is he from Europe? Does he sing?) and question-word questions. Can they guess in twenty questions?
+Think of a famous person. Your teacher asks yes / no questions (Is it a man? Is he from Europe? Does he sing?) and question-word questions. Can your teacher guess in twenty questions? Then swap.
 
 === WRAP-UP | 60 seconds
 Ask your teacher five questions with five different question words.`,
@@ -1328,7 +1328,7 @@ sub: I was a beginner. Now I can talk about my life, my work and my plans. Look 
 5. In September she's going ___ start A2. = to
 
 === SPEAKING · LOOK BACK | Then and now
-Tell your partner: one thing you couldn't do in September and can do now; one class you liked; one mistake you often make. Your partner asks questions.
+Tell your teacher: one thing you couldn't do in September and can do now; one class you liked; one mistake you often make. Your teacher asks questions.
 
 === SPEAKING · LOOK FORWARD | Your plan
 - What are you going to do to practise English this summer?

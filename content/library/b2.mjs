@@ -86,7 +86,7 @@ But the case raises a question every company faces: do customers buy what you ma
     "Debate: 'The only social responsibility of a business is to make a profit for its owners.'",
     "Argue the opposite: if you admire Patagonia, argue that its Black Friday ad was cynical marketing. If you are sceptical, defend it as genuine.",
     "Tell your own story: a time when you felt truly inspired by a manager, teacher or coach. What exactly did they do?",
-    "Workshop: in pairs, write a one-sentence 'why' for a real company you know (an employer, a bank, a mobile operator). Present it; the group says whether it sounds authentic or like greenwashing.",
+    "Workshop: write a one-sentence 'why' for a real company you know (an employer, a bank, a mobile operator). Present it; your teacher says whether it sounds authentic or like greenwashing.",
   ],
   phrases: [
     ["to put your money where your mouth is", "to support your words with action or money", "If they care about the climate, they should put their money where their mouth is."],
@@ -188,7 +188,7 @@ None of this means money is unimportant. People need to be paid fairly, so that 
     "Debate: 'Bonuses should be abolished for all non-sales roles.'",
     "Argue the opposite: defend strict targets and close supervision as the best way to get results.",
     "Tell your own story: the job, project or hobby where you felt most motivated. Which of autonomy, mastery and purpose was present?",
-    "Role-play: you are an HR manager redesigning the bonus scheme for a 50-person telecom sales team. Partner B is a sceptical sales director. Negotiate a new system.",
+    "Role-play: you are an HR manager redesigning the bonus scheme for a 50-person telecom sales team. Your teacher is a sceptical sales director. Negotiate a new system.",
   ],
   phrases: [
     ["to go the extra mile", "to make more effort than expected", "She always goes the extra mile for her clients."],
@@ -288,7 +288,7 @@ So the real lesson for marketers may not be "offer less" but "help people choose
     "Debate: 'Companies should reduce their product range by half.'",
     "Argue the opposite: defend endless choice as a symbol of freedom and prosperity.",
     "Tell your own story: a decision you regretted because you had too many options – or one where you chose quickly and were happy.",
-    "Consultancy task: a Polish/Romanian mobile operator has 27 different tariffs and customers are confused. In groups, redesign the offer and present it.",
+    "Consultancy task: a Polish/Romanian mobile operator has 27 different tariffs and customers are confused. Redesign the offer and present it to your teacher, the CEO.",
   ],
   phrases: [
     ["to be spoilt for choice", "to have too many good options", "In Kraków you're spoilt for choice for restaurants."],
@@ -388,7 +388,7 @@ Many companies now design "activity-based" offices: open areas for collaboration
     "Debate: 'Open-plan offices should be banned.'",
     "Argue the opposite: if you are an introvert, argue that extroverts make better leaders. If you are an extrovert, argue that introverts do.",
     "Tell your own story: a time you were misjudged because you were too quiet – or too loud.",
-    "Redesign task: your company is moving to a new floor with 80 desks. In groups, design the space and meeting rules so that both introverts and extroverts can do their best work.",
+    "Redesign task: your company is moving to a new floor with 80 desks. Design the space and meeting rules so that both introverts and extroverts can do their best work.",
   ],
   phrases: [
     ["to come out of your shell", "to become more confident and sociable", "She really came out of her shell after joining the sales team."],
@@ -494,7 +494,7 @@ For most of us, the stage is a Teams call or a meeting room, and the audience is
     "Debate: 'Slides (PowerPoint) make presentations worse, not better.'",
     "Argue the opposite: defend reading from a script as the safest way to present in a foreign language.",
     "Tell your own story: your best or worst presentation ever. What happened before, during and after?",
-    "Mini-presentation: prepare a 90-second presentation of a product or service from your company using the rule of three and one pause for effect. The group gives feedback on voice, structure and takeaway.",
+    "Mini-presentation: prepare a 90-second presentation of a product or service from your company using the rule of three and one pause for effect. Your teacher gives feedback on voice, structure and takeaway.",
   ],
   phrases: [
     ["to get your point across", "to make people understand your idea", "Use an example to get your point across."],
@@ -504,7 +504,7 @@ For most of us, the stage is a Teams call or a meeting room, and the audience is
     ["Let me put it another way.", "I'll explain differently", "Let me put it another way: we lose money on every sale."],
     ["to wing it", "to do something without preparation", "Never wing it in front of the board."],
   ],
-  wrapup: "In 60 seconds: give the group your one personal takeaway from today's class – using a pause for effect.",
+  wrapup: "In 60 seconds: give your teacher your one personal takeaway from today's class – using a pause for effect.",
   shortTask: {
     instructions: "Complete the sentences: engage, tone of voice, pace, pitch, project, filler words, rhetorical, captivate, concise, rehearse, takeaway, pause for effect.",
     questions: [
@@ -594,7 +594,7 @@ For professionals in marketing, finance and telecom, the questions are very prac
     "Debate: 'Personalised advertising should be banned; only contextual ads (based on the page, not the person) should be allowed.'",
     "Argue the opposite: defend the advertising business model as the reason the internet is free for billions of people.",
     "Tell your own story: a time you felt technology knew too much about you – or helped you because it knew you well.",
-    "Ethics committee: your telecom or bank wants to use customers' location data to send personalised offers. In groups, decide what is acceptable, what consent is needed, and present your rules.",
+    "Ethics committee: your telecom or bank wants to use customers' location data to send personalised offers. Decide what is acceptable, what consent is needed, and present your rules. Your teacher plays the marketing director who wants more data.",
   ],
   phrases: [
     ["If you're not paying for the product, you are the product.", "free services make money from your data or attention", "Remember: if you're not paying for the product, you are the product."],
@@ -694,7 +694,7 @@ That is why many experts say the solution is not only legal but cultural. Manage
     "Debate: 'Poland/Romania should introduce a right-to-disconnect law with fines, like Portugal.'",
     "Argue the opposite: defend the always-on culture as a competitive advantage for ambitious professionals and companies.",
     "Tell your own story: a time work invaded your private life (a holiday, a wedding, a weekend). What happened, and what would you do differently?",
-    "Negotiation: Student A (manager) needs the team to answer urgent client messages after hours. Student B (team representative) wants evenings protected. Agree on a written team policy.",
+    "Negotiation: your teacher (manager) needs the team to answer urgent client messages after hours. You (team representative) want evenings protected. Agree on a written team policy.",
   ],
   phrases: [
     ["to burn the candle at both ends", "to work too hard, late at night and early in the morning", "You can't burn the candle at both ends forever."],
@@ -794,7 +794,7 @@ When Marta was asked about Polish culture at a team dinner, she decided to tell 
     "Debate: 'Cultural awareness training is useful.' vs 'Cultural training creates new stereotypes.'",
     "Argue the opposite: defend the idea that stereotypes are useful shortcuts in international business.",
     "Tell your own story: a cultural misunderstanding you experienced at work or on holiday. How was it resolved?",
-    "Rewrite the story: in pairs, write three 'single story' sentences about your country, then tell the group a richer, more complete story in two minutes.",
+    "Rewrite the story: write three 'single story' sentences about your country, then tell your teacher a richer, more complete story in two minutes.",
   ],
   phrases: [
     ["a grain of truth", "a small amount of truth", "There's a grain of truth in every stereotype."],
@@ -804,7 +804,7 @@ When Marta was asked about Polish culture at a team dinner, she decided to tell 
     ["to see eye to eye", "to agree", "We don't always see eye to eye, but we respect each other."],
     ["to put yourself in someone else's shoes", "to imagine their situation", "Try to put yourself in the client's shoes."],
   ],
-  wrapup: "In 60 seconds: tell the group one thing about your country, city or family that would surprise a foreigner.",
+  wrapup: "In 60 seconds: tell your teacher one thing about your country, city or family that would surprise a foreigner.",
   shortTask: {
     instructions: "Complete the sentences: stereotype, prejudice, generalise, perception, narrative, nuance, cross-cultural, misinterpreted, direct, break the ice, unconscious bias, challenge.",
     questions: [
@@ -894,7 +894,7 @@ The line between a helpful nudge and manipulation is not always clear. One test:
     "Debate: 'Organ donation should be opt-out in every EU country.'",
     "Argue the opposite: defend pricing tricks such as decoys and 9.99 prices as normal, harmless marketing.",
     "Tell your own story: a purchase you later realised was influenced by a clever trick (a sale, a bundle, a 'last item').",
-    "Design task: in pairs, use choice architecture to help employees at your company eat healthier, save more or take their holidays. Present three nudges – and explain why they are ethical.",
+    "Design task: use choice architecture to help employees at your company eat healthier, save more or take their holidays. Present three nudges – and explain why they are ethical.",
   ],
   phrases: [
     ["too good to be true", "so good that it is probably a trick", "Free flights for a year? Sounds too good to be true."],
@@ -1094,7 +1094,7 @@ With hindsight, it is easy to laugh at Blockbuster. But its leaders were not stu
     "Debate: 'Big companies should always try to destroy their own products before competitors do.'",
     "Argue the opposite: defend Blockbuster's decision in 2000 not to buy Netflix.",
     "Tell your own story: a time you failed at something and what you learned. Would you do it again?",
-    "Pre-mortem: imagine it's 2035 and your company has failed. In groups, explain what went wrong. Then decide what to change today to prevent it.",
+    "Pre-mortem: imagine it's 2035 and your company has failed. Explain what went wrong. Then decide what to change today to prevent it.",
   ],
   phrases: [
     ["to miss the boat", "to lose an opportunity by being too slow", "We missed the boat on mobile payments."],
@@ -1194,7 +1194,7 @@ Distributed trust has weaknesses. Reviews can be faked. Ratings can be unfair or
     "Debate: 'Ratings and reviews of people (drivers, hosts, workers) do more harm than good.'",
     "Argue the opposite: if you love the sharing economy, argue that it is unsafe and unfair. If you dislike it, argue that it is the future.",
     "Tell your own story: a time you trusted a stranger – and it went well, or badly.",
-    "Final project pitch: in pairs, design a sharing-economy service for Poland or Romania (sharing tools, parking spaces, office space, skills…). Explain how you will build trust between strangers. The group votes for the best idea.",
+    "Final project pitch: design a sharing-economy service for Poland or Romania (sharing tools, parking spaces, office space, skills…). Explain how you will build trust between strangers. Your teacher is an investor: would they back it?",
   ],
   phrases: [
     ["to give someone the benefit of the doubt", "to believe someone even without proof", "His profile was new, but I gave him the benefit of the doubt."],

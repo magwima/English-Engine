@@ -146,7 +146,7 @@ options: a b c d e f
 4. Who does Adam look like? = He looks a bit like Kasia's brother.
 
 === SPEAKING · GUESS WHO | Describe a famous person
-Think of a famous person. Describe what he or she looks like and what he or she is like. Don't say the name! Your partner asks questions and guesses.
+Think of a famous person. Describe what he or she looks like and what he or she is like. Don't say the name! Your teacher asks questions and guesses. Then swap.
 
 === SPEAKING · ABOUT YOU | People in your life
 - Describe your best friend. What does he or she look like? What is he or she like?
@@ -261,7 +261,7 @@ sub: Born, grew up, moved, became… How to tell the story of a life.
 6. What ___ he do now? — He teaches children. = does
 
 === SPEAKING · INTERVIEW | Your life story
-Interview your partner. Ask past simple questions and take notes. Then tell the class three interesting things.
+Interview your teacher. Ask past simple questions and take notes. Then tell your teacher three interesting things you learned — and answer the same questions about you.
 - Where were you born? Where did you grow up?
 - What did you study? When did you get your first job?
 - When did you move to this city? Why?
@@ -379,7 +379,7 @@ sub: I was walking to work when… How to tell a good story in English.
 6. While I ___ for the next train, I did the meeting online. (wait) = was waiting
 
 === SPEAKING · STORY CHAIN | Continue the story
-Your teacher starts a story: "I was walking home late last night when…". Each person adds one sentence. Use a story word every time!
+Your teacher starts a story: "I was walking home late last night when…". You and your teacher take turns: add one sentence each time. Use a story word every time!
 
 === SPEAKING · ABOUT YOU | Your stories
 - Tell your own story: a day when something went wrong. What were you doing when it happened?
@@ -504,7 +504,7 @@ options: a b c
 6. The Nova is ___ phone of the three. (light) = the lightest
 
 === SPEAKING · DEBATE | City or countryside?
-Debate: "Life in a big city is better than life in a small town." Half the group agrees, half disagrees. Use comparatives: cheaper, safer, more exciting…
+Debate: "Life in a big city is better than life in a small town." Choose a side; your teacher takes the other side. Use comparatives: cheaper, safer, more exciting…
 
 === SPEAKING · ABOUT YOU | Compare
 - Compare your city with another city you know.
@@ -628,12 +628,12 @@ options: a b c d e f
 6. Get ___ soon! = better
 
 === SPEAKING · ROLE-PLAY | Doctor and patient
-- Student A: you are the patient. Choose a problem: a bad back, a cold, a toothache, you can't sleep…
-- Student B: you are the doctor. Ask questions and give advice with should and shouldn't.
+- You are the patient. Choose a problem: a bad back, a cold, a toothache, you can't sleep…
+- Your teacher is the doctor and asks questions and gives advice with should and shouldn't.
 - Then change roles.
 
 === SPEAKING · ADVICE CIRCLE | What should I do?
-Each person says a small problem: "I'm always tired." "I eat too much chocolate." "I sit at my computer all day." The others give advice: You should… Why don't you…? If I were you, I'd…
+Your teacher says a small problem: "I'm always tired." "I eat too much chocolate." "I sit at my computer all day." Give advice: You should… Why don't you…? If I were you, I'd…
 
 === WRAP-UP | Healthy advice in 60 seconds
 Give five pieces of advice for a healthy life. Use should and shouldn't.`,
@@ -745,7 +745,7 @@ options: a b
 6. Have you ever ___ a horse? = ridden
 
 === SPEAKING · FIND SOMEONE WHO | Have you ever…?
-Ask everyone. When someone says "Yes, I have!", ask two more questions in the past simple: When? Where? Was it good?
+Ask your teacher, then answer yourself. When the answer is "Yes, I have!", ask two more questions in the past simple: When? Where? Was it good?
 - …has been to three or more countries
 - …has eaten something very strange
 - …has met a famous person
@@ -862,8 +862,8 @@ sub: Your parcel has just arrived — but it's the wrong size. Orders, returns a
 6. I still have the ___ and the box. = receipt
 
 === SPEAKING · ROLE-PLAY | On the phone to customer service
-- Student A: you are the customer. Choose a problem: wrong colour, broken item, the parcel hasn't arrived. Be polite but firm!
-- Student B: you work for the shop. Ask for the order number. Offer a solution: exchange, refund or a discount.
+- You are the customer. Choose a problem: wrong colour, broken item, the parcel hasn't arrived. Be polite but firm!
+- Your teacher works for the shop, asks for the order number and offers a solution: exchange, refund or a discount.
 - Then change roles.
 
 === SPEAKING · ABOUT YOU | Shopping and you
@@ -982,7 +982,7 @@ options: a b c d e f
 6. ___, serve them with sour cream. = Finally
 
 === SPEAKING · YOUR RECIPE | Teach us a dish
-Explain how to make a dish from your country. Use first, then, next, finally — and How much / How many. The group asks questions.
+Explain how to make a dish from your country. Use first, then, next, finally — and How much / How many. Your teacher asks questions.
 
 === SPEAKING · ABOUT YOU | Food and you
 - How much coffee do you drink a day?
@@ -1107,7 +1107,7 @@ options: a b
 - Argue the opposite: say why your least favourite rule is a good rule.
 
 === SPEAKING · GAME | Guess the job
-Say three rules for a job, but don't say the job: "I have to wear a uniform. I mustn't be late. I can't wear jewellery." The group guesses.
+Say three rules for a job, but don't say the job: "I have to wear a uniform. I mustn't be late. I can't wear jewellery." Your teacher guesses. Then swap.
 
 === WRAP-UP | Your rules in 60 seconds
 Make three rules for the perfect office or the perfect home: one with must, one with mustn't and one with don't have to.`,
@@ -1219,7 +1219,7 @@ sub: Will robots do our jobs? Will we live on Mars? Talking about the future.
 6. Some people ___ live on the Moon. (maybe) = might
 
 === SPEAKING · DEBATE | Robots at work
-Debate: "In 2050, robots will be better teachers than people." Half the group agrees, half disagrees. Then argue the opposite of what you really think!
+Debate: "In 2050, robots will be better teachers than people." Choose a side; your teacher takes the other side. Then argue the opposite of what you really think!
 
 === SPEAKING · ABOUT YOU | Your future
 - What technology can't you live without?
@@ -1440,7 +1440,7 @@ sub: I used to have long hair. We didn't use to have the internet. Life then and
 - Tell your own story: what did you use to do as a teenager that you don't do now?
 - What didn't you use to like that you like now?
 - How has your city changed in the last ten years?
-- Debate: "Life was better 50 years ago." Half the group agrees, half disagrees.
+- Debate: "Life was better 50 years ago." Choose a side; your teacher takes the other side.
 
 === SPEAKING · LOOK BACK | Your English then and now
 - What couldn't you say in English before this course? What can you say now?

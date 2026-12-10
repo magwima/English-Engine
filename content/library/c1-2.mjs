@@ -133,13 +133,13 @@ sub: Admittedly, the meeting was short. That said, nobody actually agreed to any
 5. Coincidentally, I know the CEO personally. — ___, I know the CEO personally. = As it happens / As a matter of fact
 
 === SPEAKING · ROLE-PLAY | Bridge the gap
-Work in pairs. One of you is a very direct manager; the other comes from a very indirect culture.
-- The manager asks for honest feedback on a new plan. The other person has serious doubts.
+Your teacher is a very direct manager; you come from a very indirect culture.
+- The manager asks for honest feedback on a new plan. You have serious doubts.
 - Repeat the conversation, but this time the manager uses open questions and softeners.
 - Discuss: what changed? Use admittedly, that said and on balance.
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Culture maps do more harm than good." Half agree, half disagree.
+- Debate: "Culture maps do more harm than good." Choose a side; your teacher takes the other side.
 - Argue the opposite: if you prefer directness, defend indirect communication — and vice versa.
 - Tell your own story: a time something got lost in translation at work.
 
@@ -262,7 +262,7 @@ Your teacher reads out three messages. Decide: scam or real? Explain your reason
 - A friend's account messages you: "Is this you in this video?? [link]"
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Platforms, not users, should be legally responsible for fake content." Half agree, half disagree.
+- Debate: "Platforms, not users, should be legally responsible for fake content." Choose a side; your teacher takes the other side.
 - Argue the opposite: if you trust online reviews, argue that they are useless — and vice versa.
 - Tell your own story: a time you or someone you know nearly fell for something.
 
@@ -384,7 +384,7 @@ Talk about how your habits have changed in the last ten years.
 - Something you are still getting used to.
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Companies should design offices to change employees' habits." Half agree, half disagree.
+- Debate: "Companies should design offices to change employees' habits." Choose a side; your teacher takes the other side.
 - Argue the opposite: if you believe in willpower, argue that systems matter more — and vice versa.
 - Tell your own story: a habit you kicked (or tried to kick). What worked?
 
@@ -508,7 +508,7 @@ Look at these invented survey results and present them using quantifiers.
 - Which result would you most like to change, and how?
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "All companies should publish everyone's salary." Half agree, half disagree.
+- Debate: "All companies should publish everyone's salary." Choose a side; your teacher takes the other side.
 - Argue the opposite: if you're a saver, defend spending — and vice versa.
 - Tell your own story: the best or worst financial decision you've ever made.
 
@@ -624,13 +624,13 @@ sub: Owing to a technical fault, the launch has been postponed, thereby giving u
 5. The late delivery was caused by bad weather. — The late delivery was ___ bad weather. = due to
 
 === SPEAKING · ROLE-PLAY | Break the news
-Work in pairs. Deliver the bad news using the three rules and at least two cause-and-effect linkers.
+Deliver the bad news to your teacher using the three rules and at least two cause-and-effect linkers.
 - To a client: their project will be three weeks late.
 - To your team: the bonus is cancelled this year.
 - To customers: the app was down for six hours.
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Companies should never use humour in an apology." Half agree, half disagree.
+- Debate: "Companies should never use humour in an apology." Choose a side; your teacher takes the other side.
 - Argue the opposite: if you like direct news, defend gentle, sugar-coated messages — and vice versa.
 - Tell your own story: the hardest piece of news you've ever had to give or receive at work.
 
@@ -752,7 +752,7 @@ Tell the story of a project (real or imagined) using the five tenses from today.
 - What did you learn — and was it a blessing in disguise?
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Celebrating failure is just a Silicon Valley fashion." Half agree, half disagree.
+- Debate: "Celebrating failure is just a Silicon Valley fashion." Choose a side; your teacher takes the other side.
 - Argue the opposite: if you're cautious, defend "fail fast" — and vice versa.
 - Tell your own story: something you learnt the hard way.
 
@@ -875,7 +875,7 @@ sub: Unlearn, relearn, upskill. Why the most employable people are the ones who 
 - Do you have a fixed or a growth mindset about English? Be honest.
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Employers, not employees, should pay for reskilling." Half agree, half disagree.
+- Debate: "Employers, not employees, should pay for reskilling." Choose a side; your teacher takes the other side.
 - Argue the opposite: if you love studying, argue that experience beats courses — and vice versa.
 - Tell your own story: something you learnt late in life (or plan to).
 
@@ -998,7 +998,7 @@ Your teacher shows three product claims. Decide: real, vague or misleading? Use 
 - "Fly carbon neutral! Add €3 to offset your journey."
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Individual choices make no real difference — only governments and companies matter." Half agree, half disagree.
+- Debate: "Individual choices make no real difference — only governments and companies matter." Choose a side; your teacher takes the other side.
 - Argue the opposite: if you're an eco-enthusiast, argue against — and vice versa.
 - Tell your own story: a product you bought because it looked "green". Was it?
 
@@ -1116,13 +1116,13 @@ sub: It's no use having an office if nobody comes in. There's no point commuting
 5. Some people will certainly complain. — There's ___ to be some complaints. = bound
 
 === SPEAKING · ROLE-PLAY | The new policy
-Work in groups. The CEO wants everyone in the office five days a week.
-- Group A: argue for the mandate. Group B: argue for a hybrid model.
+The CEO wants everyone in the office five days a week.
+- Your teacher argues for the mandate. You argue for a hybrid model.
 - Use It's essential that…, There's no point…, It's worth…, There's no doubt that…
 - Find a compromise both sides can accept.
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Fully remote work is bad for young people's careers." Half agree, half disagree.
+- Debate: "Fully remote work is bad for young people's careers." Choose a side; your teacher takes the other side.
 - Argue the opposite: if you love working from home, defend the office — and vice versa.
 - Tell your own story: your best and worst day working from home.
 
@@ -1246,7 +1246,7 @@ Your teacher shows three invented adverts. Analyse each one with the three quest
 - "Doctor-approved gummies boost your immune system, energy and mood."
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Influencers should be banned from giving health advice." Half agree, half disagree.
+- Debate: "Influencers should be banned from giving health advice." Choose a side; your teacher takes the other side.
 - Argue the opposite: if you're sceptical, defend trying new trends — and vice versa.
 - Tell your own story: a health trend you tried. Was it a fad or worth it?
 
@@ -1362,14 +1362,14 @@ sub: Lovely venue, isn't it? Do you mind if I ask what brought you here? Small t
 4. It's been a long day. — It's been a long day, ___ it? = hasn't
 5. You don't work for Siemens. (I think) — You don't work for Siemens, ___ you? = do
 
-=== SPEAKING · MINGLE | Practise networking
-Stand up and mingle. You have two minutes with each person.
+=== SPEAKING · ROLE-PLAY | Practise networking
+Your teacher plays three different people at a conference. You have two minutes with each one.
 - Break the ice with a question tag about the room or the day.
 - Ask two indirect questions and one open follow-up question.
-- Leave the conversation politely and move to the next person.
+- Leave the conversation politely and "move on" to the next person.
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "Small talk is a waste of time at work." Half agree, half disagree.
+- Debate: "Small talk is a waste of time at work." Choose a side; your teacher takes the other side.
 - Argue the opposite: if you love networking, argue that it's overrated — and vice versa.
 - Tell your own story: someone you met by chance who became important in your life or career.
 
@@ -1491,7 +1491,7 @@ sub: It's time we talked about what's next. I'd rather you told me the truth. Re
 - It's time you… Finish the sentence for yourself — what should you start doing now?
 
 === SPEAKING · DEBATE AND STORIES | Over to you
-- Debate: "After C1, you don't need lessons — just use the language." Half agree, half disagree.
+- Debate: "After C1, you don't need lessons — just use the language." Choose a side; your teacher takes the other side.
 - Argue the opposite of what you really think about grammar study.
 - Tell your own story: the moment you first felt "I can really do this in English".
 
