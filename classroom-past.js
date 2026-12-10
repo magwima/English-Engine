@@ -16,20 +16,25 @@ function pastTile(it,i,edit){
   return `<article class="ptile t-${tint(i)}" data-pid="${esc(it.id)}">
     <div class="ptop"><span class="ctag">${it.day?esc(shortDay(it.day)+" "+it.day.slice(0,4)):(it.kind==="class"?"Class":"Homework")}</span>
       ${edit?`<span class="pact"><button type="button" class="link" data-pedit="${esc(it.id)}">Edit</button><button type="button" class="link" data-pdel="${esc(it.id)}">Delete</button></span>`:""}</div>
-    <h3 class="ptitle">${esc(it.title)}</h3>${it.note?`<p class="pnote">${esc(it.note)}</p>`:""}
+    <h3 class="ptl">${esc(it.title)}</h3>${it.note?`<p class="pnote">${esc(it.note)}</p>`:""}
     <div class="pfiles">${it.files.map(f=>pastFile(f,edit)).join("")||(edit?"":'<span class="small">No files yet.</span>')}
       ${edit?`<label class="pf padd"><input type="file" multiple data-pup="${esc(it.id)}"><span class="pfi">＋</span><span class="pfn">Add files</span></label>`:""}</div>
     ${edit?`<p class="small pmsg" aria-live="polite"></p>`:""}</article>`;
 }
 /* a photo that can't be shown gets the photo icon instead of an empty box */
 document.addEventListener("error",e=>{ const im=e.target; if(im&&im.matches&&im.matches("img[data-pimg]")){ const i=document.createElement("span"); i.className="pfi"; i.textContent="🖼"; im.replaceWith(i); } },true);
-/* student: the two sections, under everything else on their page */
+/* student: the two sections at the bottom of their page, folded like "Classes" and "Homework" (Part. 03 and 04) */
 async function myPastSection(){
   const box=$("#past"); if(!box) return;
   let items; try{ items=(await api("/my/past")).items; }catch(e){ box.innerHTML=""; return; }
   if(!$("#past")) return;
-  box.innerHTML=PAST_KINDS.map(([k,title])=>{ const its=items.filter(x=>x.kind===k);
-    return `<h2 class="sect">${title}</h2>${its.length?`<div class="pgrid">${its.map((x,i)=>pastTile(x,i,false)).join("")}</div>`:`<p class="small">${k==="class"?"Your teacher can add your earlier classes here.":"Your teacher can add your earlier homework here."}</p>`}`; }).join("");
+  const files=its=>its.reduce((n,x)=>n+x.files.length,0);
+  box.innerHTML=`<div class="parts past-parts">${PAST_KINDS.map(([k,title],i)=>{ const its=items.filter(x=>x.kind===k), n=its.length, f=files(its);
+    const sub=n?`${n} ${k==="class"?(n===1?"class":"classes"):"piece"+(n===1?"":"s")}${f?` · ${f} file${f===1?"":"s"}`:""}`:(k==="class"?"Your earlier lessons":"Your earlier homework");
+    return `<details class="part pp${i+3}" id="pp-${k}"><summary><span class="pno"><small>Part.</small>${String(i+3).padStart(2,"0")}</span>
+      <span class="ptitle"><b>${title}</b><span>${esc(sub)}</span></span><span class="chev" aria-hidden="true">⌄</span></summary>
+      <div class="pbody"><div class="inner">${n?`<div class="pgrid">${its.map((x,j)=>pastTile(x,j,false)).join("")}</div>`
+        :`<p class="small" style="margin:0">${k==="class"?"Your teacher will add your earlier classes here, with the materials from each one.":"Your teacher will add your earlier homework here, with the files."}</p>`}</div></div></details>`; }).join("")}</div>`;
 }
 /* teacher: the same tiles on the student's page, with adding, editing and files */
 async function studentPastPanel(s){
