@@ -219,10 +219,16 @@ async function teacherWork(x) {
     return json({ homework: { id: h.id, kind: h.kind, due: h.due_on, status: h.status, student: h.student, studentId: h.student_id, title, task,
       submissions: subs.map(s => { const o = subOut(s); return { ...o, check: checkAnswers(task, o.answers) }; }), feedback: fb.map(fbOut) } });
   }
-  if (!mm[2] && m === "DELETE") {   // take back homework given by mistake: only while nothing was handed in
-    const n = await env.DB.prepare("SELECT COUNT(*) n FROM cl_submissions WHERE homework_id = ?").bind(h.id).first();
-    if (n.n) throw new Bad("the student has already handed this in, so it can't be taken back");
-    await env.DB.prepare("DELETE FROM cl_homework WHERE id = ?").bind(h.id).run();
+  if (!mm[2] && m === "DELETE") {   // take back homework. Once something was handed in, only with ?all=1: that also deletes the answers, files and feedback
+    const subs = (await env.DB.prepare("SELECT file_key, audio_key FROM cl_submissions WHERE homework_id = ?").bind(h.id).all()).results;
+    if (subs.length && x.url.searchParams.get("all") !== "1") throw new Bad("the student has already handed this in: removing it also deletes the answers and your feedback", 409);
+    const fbs = (await env.DB.prepare("SELECT audio_key FROM cl_feedback WHERE homework_id = ? AND audio_key IS NOT NULL").bind(h.id).all()).results;
+    const keys = [...subs.flatMap(s => [s.file_key, ...(s.audio_key ? [0, 1, 2, 3, 4].map(i => s.audio_key + "audio" + i) : [])]), ...fbs.map(f => f.audio_key)].filter(Boolean);
+    if (keys.length && env.FILES) await env.FILES.delete(keys);
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM cl_feedback WHERE homework_id = ?").bind(h.id),
+      env.DB.prepare("DELETE FROM cl_submissions WHERE homework_id = ?").bind(h.id),
+      env.DB.prepare("DELETE FROM cl_homework WHERE id = ?").bind(h.id)]);
     return json({ ok: true });
   }
   if (mm[2] && m === "POST") {

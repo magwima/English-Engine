@@ -20,7 +20,9 @@ const { slides, errors: se } = parseSlides(c.slidesText);
 se.forEach(e => fail("slides: " + e));
 if (slides.length < 10) fail(`only ${slides.length} slides`);
 if (!slides[0]?.dark) fail("the first slide should be dark");
-for (const k of ["TODAY", "WARM-UP", "NEW WORDS", "GRAMMAR", "READING", "SPEAKING", "WRAP-UP"]) if (!slides.some(s => new RegExp(k, "i").test(s.kicker))) fail(`needs a ${k} slide`);
+// the parts every class has (the teacher's own names count too: KEY VOCABULARY, READ, SPEAK…)
+for (const [k, re] of [["TODAY", /TODAY/], ["WARM-UP", /WARM-UP/], ["NEW WORDS", /NEW WORDS|VOCABULARY/], ["READING or WATCH", /READ|WATCH/], ["SPEAKING", /SPEAK|TALK|STORY/], ["WRAP-UP", /WRAP-UP/]])
+  if (!slides.some(s => re.test(s.kicker))) fail(`needs a ${k} slide`);
 slides.forEach(s => s.blocks.forEach(b => { if (b.t === "table" && new Set(b.rows.map(r => r.length)).size > 1) fail(`slide "${s.title}": table rows have different numbers of cells`); }));
 const exs = slides.flatMap(s => s.blocks.filter(b => b.t === "ex"));
 if (exs.length < 4) fail(`needs at least 4 exercises, has ${exs.length}`);
@@ -31,7 +33,7 @@ exs.forEach(ex => { if (ex.items.length < 4) fail(`exercise "${ex.instructions}"
 if (/\b(in pairs|in groups|in teams|your partner|classmates?|student [ab]\b|the group|the class)\b/i.test(c.slidesText)) fail("pair or group work found: these are one-to-one lessons");
 const st = c.shortTask, lt = c.longTask, sp = c.speakingTask;
 if (!(st?.questions?.length >= 6) || !st.questions.every(x => (x.match(/___/g) || []).length === 1) || st.answers?.length !== st.questions.length) fail("short homework: 6+ questions, one ___ each, one answer each");
-st.answers.forEach((a, k) => { if (!st.instructions.toLowerCase().includes(a.toLowerCase())) fail(`short homework ${k + 1}: "${a}" isn't in the word list`); });
+if (st.wordBank !== false) st.answers.forEach((a, k) => { if (!st.instructions.toLowerCase().includes(a.toLowerCase())) fail(`short homework ${k + 1}: "${a}" isn't in the word list`); });   // wordBank: false = the answers aren't one list of words
 if (!lt?.writing || !lt.minWords) fail("long homework needs a writing task and a word count");
 if (!(sp?.questions?.length >= 2 && sp.questions.length <= 3)) fail("speaking homework needs 2–3 questions");
 

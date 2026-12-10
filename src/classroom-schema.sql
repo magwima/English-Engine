@@ -256,3 +256,37 @@ CREATE TABLE IF NOT EXISTS cl_reviews (
   updated INTEGER NOT NULL,
   PRIMARY KEY (student_id, month)
 );
+
+-- Reading: short stories. student_id NULL = a story for everyone at that level; otherwise only for that student.
+CREATE TABLE IF NOT EXISTS cl_stories (
+  id TEXT PRIMARY KEY,
+  level TEXT REFERENCES cl_levels(code),
+  student_id TEXT REFERENCES cl_students(id),
+  sort INTEGER NOT NULL DEFAULT 0,
+  title TEXT NOT NULL,
+  description TEXT,                 -- one or two lines on the card
+  body TEXT NOT NULL,               -- the story: paragraphs separated by a blank line
+  words TEXT,                       -- JSON list: words to use when retelling
+  art TEXT,                         -- which drawing the card shows (see ART in classroom-reading.js)
+  archived INTEGER NOT NULL DEFAULT 0,
+  created INTEGER NOT NULL,
+  updated INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS cl_stories_level ON cl_stories(level, archived);
+CREATE INDEX IF NOT EXISTS cl_stories_student ON cl_stories(student_id, archived);
+
+-- A student's spoken retelling of a story (the recording lives in R2) and the teacher's corrections.
+CREATE TABLE IF NOT EXISTS cl_retells (
+  id TEXT PRIMARY KEY,
+  story_id TEXT NOT NULL REFERENCES cl_stories(id),
+  student_id TEXT NOT NULL REFERENCES cl_students(id),
+  audio_key TEXT,                   -- R2 key of the recording (NULL once old recordings are removed)
+  audio_type TEXT,
+  audio_size INTEGER,
+  created INTEGER NOT NULL,
+  fb_comment TEXT,                  -- the teacher's corrections
+  fb_audio_key TEXT,                -- R2 key of the teacher's voice note
+  fb_at INTEGER                     -- when the corrections were sent (NULL = waiting to be listened to)
+);
+CREATE INDEX IF NOT EXISTS cl_retells_student ON cl_retells(student_id, story_id);
+CREATE INDEX IF NOT EXISTS cl_retells_waiting ON cl_retells(fb_at);
