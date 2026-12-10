@@ -5,7 +5,7 @@
 .ptop{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .pact{display:flex;gap:2px}
 .pact .link{font-size:.82rem;padding:2px 6px;min-height:0;color:var(--ink)}
-.ptitle{font:800 1.08rem/1.25 var(--display);letter-spacing:-.01em;margin:2px 0 0}
+.ptl{font:800 1.08rem/1.25 var(--display);letter-spacing:-.01em;margin:2px 0 0}
 .pnote{margin:0;font-size:.9rem;white-space:pre-wrap;opacity:.9}
 .pfiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:4px}
 .pf{position:relative;display:block;min-width:0}
@@ -28,4 +28,24 @@
   .pft,.padd{background:rgba(255,255,255,.1)}
   .pft:hover{background:rgba(255,255,255,.16)}
   .padd{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
+}
+
+/* the student's two fold-out parts (Part. 03 / 04), under the inbox */
+.past-parts{margin-top:26px}
+.part.pp3{background:var(--mint)}
+.part.pp4{background:var(--peach)}
+.part .pgrid{margin:0;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.part .ptile{background:var(--bg);box-shadow:none;border:1px solid var(--line)}
+.part .ptile .ctag{background:var(--surface)}
+.part .pft{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.part .pft:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+@media (max-width:600px){ .part .pgrid{grid-template-columns:1fr} }
+@media (max-width:600px){
+  .part .ptile{padding:14px}
+  .part .pfiles{grid-template-columns:1fr;gap:6px}
+  .part .pft{flex-direction:row;min-height:0;padding:8px 12px;gap:12px;text-align:left;align-items:center}
+  .part .pft img{width:40px;height:40px;flex:none;border-radius:8px}
+  .part .pfi{width:34px;height:40px;font-size:.62rem}
+  .part .pfn{flex:1;font-size:.88rem}
+  .part .pfs{font-size:.74rem;flex:none}
 }

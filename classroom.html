@@ -142,7 +142,7 @@ b.ok{color:var(--ok)} b.no{color:var(--err)} .anskey{font-size:.85rem;color:var(
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .chips span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:600;font-size:.92rem}
 </style>
-<link rel="stylesheet" href="/classroom-theme.css?v=4">
+<link rel="stylesheet" href="/classroom-theme.css?v=5">
 <link rel="stylesheet" href="/classroom-deck.css?v=3">
 <script src="/classroom-deck.js?v=3"></script>
 <link rel="stylesheet" href="/classroom-cal.css?v=5">
@@ -153,8 +153,8 @@ b.ok{color:var(--ok)} b.no{color:var(--err)} .anskey{font-size:.85rem;color:var(
 <script src="/classroom-reading.js?v=1"></script>
 <link rel="stylesheet" href="/classroom-register.css?v=1">
 <script src="/classroom-register.js?v=1"></script>
-<link rel="stylesheet" href="/classroom-past.css?v=1">
-<script src="/classroom-past.js?v=1"></script>
+<link rel="stylesheet" href="/classroom-past.css?v=3">
+<script src="/classroom-past.js?v=2"></script>
 </head>
 <body>
 <div class="wrap">
@@ -464,6 +464,11 @@ function studentList(){
   $("#add").onclick=()=>location.hash="new";
 }
 
+/* the sections on a student's page fold away, so the page stays short; each one remembers if you left it open */
+const foldOpen=k=>{ try{ return localStorage.getItem("psotek-fold-"+k)==="1"; }catch(e){ return false; } };
+const fold=(k,title,sub,id,what)=>`<details class="fold" data-fold="${k}"${foldOpen(k)?" open":""}><summary><span class="ftitle"><b>${esc(title)}</b><span>${esc(sub)}</span></span><span class="chev" aria-hidden="true">⌄</span></summary>
+  <div class="card" id="${id}"><p class="small">Loading ${esc(what)}…</p></div></details>`;
+function foldWire(){ document.querySelectorAll("details.fold").forEach(d=>d.addEventListener("toggle",()=>{ try{ localStorage.setItem("psotek-fold-"+d.dataset.fold,d.open?"1":"0"); }catch(e){} })); }
 function studentPage(s,newKey){
   const row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:"";
   app.innerHTML=`<p><a href="#">← Students</a></p>
@@ -480,13 +485,15 @@ function studentPage(s,newKey){
         ${s.status==="paused"?'<button type="button" class="ghost" id="resume">Resume</button>':""}
         ${s.status!=="archived"?'<button type="button" class="ghost" id="key">New personal key</button><button type="button" class="danger" id="arch">Archive</button>':'<button type="button" class="ghost" id="back">Bring back</button>'}</div>
       <p class="small" id="msg" aria-live="polite"></p></div>
-    ${s.status!=="archived"?'<div class="card" id="sreg"><p class="small">Loading register…</p></div>':""}
-    <div class="card" id="slessons"><p class="small">Loading lessons…</p></div>
-    ${s.status!=="archived"?'<div class="card" id="course"><p class="small">Loading course…</p></div>':""}
-    <div class="card" id="shw"><p class="small">Loading homework…</p></div>
-    <div class="card" id="srd"><p class="small">Loading reading…</p></div>
-    <div class="card" id="spast"><p class="small">Loading previous classes…</p></div>`;
-  studentPastPanel(s); coursePanel(s); studentHwPanel(s); studentReadingPanel(s); teacherProfile(s); studentLessonsPanel(s); studentRegisterPanel(s);
+    <div class="folds">
+    ${s.status!=="archived"?fold("reg","Register",calMonthName(calToday().slice(0,7))+" · present, late, absent","sreg","register"):""}
+    ${fold("lessons","Lessons","Booked and recent lessons","slessons","lessons")}
+    ${s.status!=="archived"?fold("course","Course","Classes in order, taught and still to go","course","course"):""}
+    ${fold("hw","Homework","Given, handed in and marked","shw","homework")}
+    ${fold("rd","Reading","Stories and retellings","srd","reading")}
+    ${fold("past","Previous classes and homework","Older work, with files","spast","previous classes")}
+    </div>`;
+  foldWire(); studentPastPanel(s); coursePanel(s); studentHwPanel(s); studentReadingPanel(s); teacherProfile(s); studentLessonsPanel(s); studentRegisterPanel(s);
   const msg=t=>{ $("#msg").textContent=t; };
   const setStatus=async st=>{ try{ const d=await api("/students/"+s.id,{method:"PATCH",body:JSON.stringify({status:st})}); upd(d.student); studentPage(d.student); }catch(e){ msg(e.message); } };
   $("#edit").onclick=()=>location.hash="student/"+s.id+"/edit";

@@ -289,3 +289,20 @@ html,body{overflow-x:clip}
 }
 @media (min-width:1100px){.dash{grid-template-rows:auto 1fr}}
 .cfoot{overflow-wrap:anywhere}
+
+/* teacher: the sections of a student's page fold away (Register, Lessons, Course, Homework, Reading, Previous work) */
+.folds{display:grid;gap:10px;margin-top:14px}
+.fold{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow);overflow:hidden}
+.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 18px;min-height:60px;box-sizing:border-box}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary:hover{background:var(--soft)}
+.fold>summary:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.ftitle{flex:1;min-width:0}
+.ftitle b{display:block;font:800 1.08rem/1.2 var(--display);letter-spacing:-.01em}
+.ftitle span{display:block;font-size:.84rem;color:var(--muted);margin-top:2px}
+.fold .chev{display:grid;background:var(--soft)}
+.fold[open] .chev{transform:rotate(180deg)}
+.fold[open]>summary{border-bottom:1px solid var(--line)}
+.fold>.card{border:0;box-shadow:none;border-radius:0;margin:0}
+.fold>.card>h2:first-child,.fold>.card>.row:first-child>h2:first-child{display:none}
+.fold>.card>.row:first-child:has(>h2:first-child){justify-content:flex-end!important}
