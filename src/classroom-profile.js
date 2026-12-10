@@ -76,11 +76,14 @@ export async function profileRoute(x) {
           (SELECT COUNT(*) FROM cl_homework WHERE student_id = ?1 AND status = 'todo') hwTodo,
           (SELECT COUNT(*) FROM cl_homework WHERE student_id = ?1 AND status = 'submitted') hwIn,
           (SELECT COUNT(*) FROM cl_homework WHERE student_id = ?1 AND status = 'marked') hwMarked,
+          (SELECT COUNT(*) FROM cl_past_files f JOIN cl_past p ON p.id = f.item_id WHERE p.student_id = ?1 AND p.kind = 'homework') hwEarlier,
+          (SELECT COUNT(*) FROM (SELECT taught_on d FROM cl_taught WHERE student_id = ?1 UNION SELECT day FROM cl_register WHERE student_id = ?1 AND presence IN ('present','late')))
+            + (SELECT classes_before FROM cl_students WHERE id = ?1) attended,
           (SELECT ROUND(AVG(score)) FROM (SELECT (SELECT f.score FROM cl_feedback f WHERE f.homework_id = h.id AND f.score IS NOT NULL ORDER BY f.created DESC LIMIT 1) score
              FROM cl_homework h WHERE h.student_id = ?1) WHERE score IS NOT NULL) avgScore`).bind(sid).first();
       return json({ progress: {
-        classes: { taught: c?.taught || 0, inCourse: c?.course || 0, courseDone: c?.courseDone || 0 },
-        homework: { given: c?.hwGiven || 0, todo: c?.hwTodo || 0, handedIn: c?.hwIn || 0, marked: c?.hwMarked || 0, averageScore: c?.avgScore ?? null } } });
+        classes: { taught: c?.taught || 0, attended: c?.attended || 0, inCourse: c?.course || 0, courseDone: c?.courseDone || 0 },
+        homework: { given: c?.hwGiven || 0, todo: c?.hwTodo || 0, handedIn: c?.hwIn || 0, marked: c?.hwMarked || 0, earlier: c?.hwEarlier || 0, averageScore: c?.avgScore ?? null } } });
     }
     return null;
   }

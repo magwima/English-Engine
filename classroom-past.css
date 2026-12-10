@@ -49,3 +49,14 @@
   .part .pfn{flex:1;font-size:.88rem}
   .part .pfs{font-size:.74rem;flex:none}
 }
+
+/* the words and phrases from a previous class or homework */
+.pwords{background:rgba(255,255,255,.6);border-radius:12px;padding:0 12px}
+.part .pwords{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.pwords>summary{cursor:pointer;padding:9px 0;font-size:.84rem;font-weight:700;list-style:none}
+.pwords>summary::-webkit-details-marker{display:none}
+.pwords>summary::after{content:" ⌄";opacity:.6}
+.pwords[open]>summary::after{content:" ⌃"}
+.pwords ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 10px;padding:0}
+.pwords li{background:var(--bg);border-radius:999px;padding:4px 10px;font-size:.8rem;font-weight:600}
+@media (prefers-color-scheme:dark){ .pwords{background:rgba(255,255,255,.08)} }

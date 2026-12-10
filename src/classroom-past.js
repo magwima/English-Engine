@@ -8,7 +8,7 @@
    Files are kept in the private R2 bucket (binding FILES) under past/<studentId>/<itemId>/<fileId>. No AI is called. */
 
 const MB = 1024 * 1024;
-const FILE_MAX = 20 * MB, FILES_PER_ITEM = 20;
+const FILE_MAX = 30 * MB, FILES_PER_ITEM = 30;
 const ID = "[A-Za-z0-9_-]{8,40}";
 const KINDS = ["class", "homework"];
 /* what may be uploaded (old lesson materials and homework): documents, slides, photos, recordings */
@@ -32,7 +32,8 @@ async function itemsOf(env, sid) {
     env.DB.prepare("SELECT f.* FROM cl_past_files f JOIN cl_past p ON p.id = f.item_id WHERE p.student_id = ? ORDER BY f.created").bind(sid)]);
   const by = {};
   for (const f of files.results) (by[f.item_id] = by[f.item_id] || []).push(fileOut(f));
-  return items.results.map(i => ({ id: i.id, kind: i.kind, title: i.title, day: i.day || null, note: i.note || "", files: by[i.id] || [] }));
+  const words = w => { try { return JSON.parse(w || "[]") || []; } catch { return []; } };
+  return items.results.map(i => ({ id: i.id, kind: i.kind, title: i.title, day: i.day || null, note: i.note || "", words: words(i.words), files: by[i.id] || [] }));
 }
 function fields(b, Bad, text, partial) {
   const out = {};
@@ -40,6 +41,14 @@ function fields(b, Bad, text, partial) {
   if (!partial || "title" in b) { out.title = text(b.title, 200, "title"); if (!out.title) throw new Bad("write a title"); }
   if (!partial || "day" in b) { const d = b.day ? String(b.day) : null; if (d && !validDate(d)) throw new Bad("date: YYYY-MM-DD"); out.day = d; }
   if (!partial || "note" in b) out.note = text(b.note, 2000, "note") || null;
+  if (!partial || "words" in b) {   // words and phrases from this class or homework: one per line, or a list; they count as words learned
+    const raw = Array.isArray(b.words) ? b.words : String(b.words || "").split(/\r?\n|;/);
+    const seen = new Set(), list = [];
+    for (const w of raw.map(w => String(w ?? "").trim().replace(/\s+/g, " ")).filter(Boolean)) if (!seen.has(w.toLowerCase())) { seen.add(w.toLowerCase()); list.push(w); }
+    if (list.length > 300) throw new Bad("words: at most 300 on one tile");
+    if (list.some(w => w.length > 120)) throw new Bad("words: each word or phrase up to 120 characters");
+    out.words = list.length ? JSON.stringify(list) : null;
+  }
   return out;
 }
 
@@ -76,9 +85,9 @@ export async function pastRoute(x) {
     if (m === "GET") return json({ items: await itemsOf(env, st.id) });
     if (m === "POST") {
       const f = fields(await body(), Bad, text, false), id = randomId(12), t = now();
-      await env.DB.prepare("INSERT INTO cl_past (id, student_id, kind, title, day, note, created, updated) VALUES (?,?,?,?,?,?,?,?)")
-        .bind(id, st.id, f.kind, f.title, f.day, f.note, t, t).run();
-      return json({ item: { id, ...f, note: f.note || "", files: [] } }, 201);
+      await env.DB.prepare("INSERT INTO cl_past (id, student_id, kind, title, day, note, words, created, updated) VALUES (?,?,?,?,?,?,?,?,?)")
+        .bind(id, st.id, f.kind, f.title, f.day, f.note, f.words, t, t).run();
+      return json({ item: { id, ...f, note: f.note || "", words: f.words ? JSON.parse(f.words) : [], files: [] } }, 201);
     }
     return json({ error: "not found" }, 404);
   }
@@ -109,7 +118,7 @@ export async function pastRoute(x) {
         const name = safeName(f.name), ext = name.split(".").pop().toLowerCase();
         const type = KNOWN.has(String(f.type).split(";")[0]) ? String(f.type).split(";")[0] : TYPES[ext];
         if (!type) throw new Bad(`${name}: this kind of file can't be uploaded (use PDF, Word, PowerPoint, Excel, a photo or a recording)`);
-        if (f.size > FILE_MAX) throw new Bad(`${name} is too big (max 20 MB)`);
+        if (f.size > FILE_MAX) throw new Bad(`${name} is too big (max 30 MB)`);
         const id = randomId(12);
         return { id, f, name, type, size: f.size, key: `past/${it.student_id}/${it.id}/${id}` };
       });

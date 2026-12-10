@@ -39,4 +39,18 @@ ok(r.s===200&&r.d.attended.some(x=>x.day==="2026-11-05"&&x.studentId===A.id),"te
 ok((await call("/calendar?from=2026-01-01&to=2027-06-01",{ck:t})).s===400,"over a year refused");
 ok((await call(`/past/${it.id}`,{method:"DELETE",ck:t})).s===200,"delete item");
 ok((await call("/my/past",{ck:a})).d.items.length===1,"item gone for student");
+// words on a tile count as words learned; files on a homework tile count as homework handed in
+r=await call(`/students/${A.id}/past`,{method:"POST",ck:t,body:{kind:"homework",title:"Old essays",words:"to backfire\na deliberate choice\nTo backfire\n"}});
+ok(r.s===201&&r.d.item.words.length===2,"words saved, duplicates dropped");
+const hw2=new FormData(); hw2.append("file",new Blob(["%PDF-1.4"],{type:"application/pdf"}),"essay1.pdf"); hw2.append("file",new Blob(["%PDF-1.4"],{type:"application/pdf"}),"essay2.pdf");
+await call(`/past/${r.d.item.id}/files`,{method:"POST",ck:t,form:hw2});
+let st=(await call("/my/stats",{ck:a})).d.stats;
+ok(st.wordsLearned===2&&st.homework.handedIn===2&&st.homework.given===2&&st.homework.earlier===2,"stats: 2 words learned, 2 homework documents handed in");
+let pg=(await call("/my/progress",{ck:a})).d.progress;
+ok(pg.homework.earlier===2&&pg.classes.attended===1,"progress: earlier homework and classes attended");
+ok((await call(`/past/${r.d.item.id}`,{method:"PATCH",ck:t,body:{words:"one\ntwo\nthree"}})).s===200&&(await call("/my/stats",{ck:a})).d.stats.wordsLearned===3,"edit words");
+const many=new FormData(); for(let i=0;i<28;i++) many.append("file",new Blob(["x"],{type:"text/plain"}),"n"+i+".txt");
+ok((await call(`/past/${r.d.item.id}/files`,{method:"POST",ck:t,form:many})).s===201,"30 files on one tile allowed");
+const one=new FormData(); one.append("file",new Blob(["x"],{type:"text/plain"}),"x.txt");
+ok((await call(`/past/${r.d.item.id}/files`,{method:"POST",ck:t,form:one})).s===400,"31st file refused");
 console.log(fails?fails+" FAILED":"ALL PASS"); console.log("IDS",A.id);
