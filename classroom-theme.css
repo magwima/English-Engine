@@ -102,14 +102,21 @@ body.is-signin .wrap{max-width:1180px;padding-bottom:calc(32px + env(safe-area-i
 }
 
 /* ---------- student: navigation (bottom bar on phones, side rail on wide screens) ---------- */
-.snav{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:2px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;box-shadow:0 12px 30px -10px rgba(60,40,20,.35)}
-.snav a{white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px;padding:7px 10px 5px;border-radius:999px;text-decoration:none;color:var(--muted);font-size:.68rem;font-weight:650}
-.snav a svg{width:22px;height:22px}
+/* Phones: a bar docked to the bottom edge, as wide as the screen; every button gets an equal share, so it always fits
+   (also with six buttons) and stays put while the browser bar hides and shows. */
+html,body{overflow-x:clip}
+.snav{position:fixed;z-index:20;left:0;right:0;bottom:0;transform:translateZ(0);display:flex;gap:2px;
+  padding:6px max(8px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+  background:var(--surface);border-top:1px solid var(--line);border-radius:22px 22px 0 0;box-shadow:0 -10px 30px -16px rgba(60,40,20,.35)}
+.snav a{flex:1 1 0;min-width:0;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 5px;border-radius:16px;text-decoration:none;color:var(--muted);font-size:.66rem;font-weight:650}
+.snav a span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.snav a svg{width:22px;height:22px;flex:none}
 .snav a[aria-current="page"]{background:var(--ink);color:var(--onp)}
+@media (max-width:380px){ .snav{gap:0} .snav a{font-size:.6rem;letter-spacing:-.01em} .snav a svg{width:20px;height:20px} }
 @media (min-width:980px){
   body.is-student .wrap{padding-left:120px;max-width:980px}
-  .snav{left:20px;top:20px;bottom:20px;transform:none;flex-direction:column;justify-content:center;border-radius:var(--r-lg);padding:10px 8px;background:var(--beige)}
-  .snav a{min-width:0;width:60px;padding:10px 0 8px;border-radius:18px}
+  .snav{left:20px;right:auto;top:20px;bottom:20px;transform:none;flex-direction:column;justify-content:center;border:1px solid var(--line);border-radius:var(--r-lg);padding:10px 8px;background:var(--beige);box-shadow:0 12px 30px -10px rgba(60,40,20,.35)}
+  .snav a{flex:none;min-width:0;width:60px;padding:10px 0 8px;border-radius:18px}
 }
 
 /* ---------- student: profile (editorial, like a magazine spread) ---------- */
