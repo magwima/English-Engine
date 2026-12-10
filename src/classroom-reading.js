@@ -4,6 +4,7 @@
    - A student only ever reaches the stories meant for them, and only their own recordings (looked up from the session).
    - Recordings live in R2 (binding FILES), like speaking homework: retell/<student>/<retell id> and retellfb/<student>/<retell id>. */
 
+import { seedStories } from "./classroom-stories-seed.js";
 export const ART = ["branch", "train", "envelope", "suitcase", "cup", "key", "shoe", "umbrella", "mountain", "postcard", "plane", "book"];
 const ID = "([A-Za-z0-9_-]{8,40})";
 const AUDIO_MAX = 8 * 1024 * 1024;
@@ -25,6 +26,7 @@ const retellOut = r => ({ id: r.id, storyId: r.story_id, created: r.created, has
 /* Returns a Response when the path belongs to Reading, otherwise null. */
 export async function readingRoute(x) {
   const { p, who } = x;
+  if (p === "/my/stories" || p === "/stories") { try { await seedStories(x.env); } catch (e) { console.log("story seed: " + e.message); } }
   if (p.startsWith("/files/r/") || p.startsWith("/files/rf/")) return serveRetell(x);
   if (who.role === "student" && (p === "/my/stories" || p.startsWith("/my/stories/"))) return student(x);
   if (who.role === "teacher" && (p === "/stories" || p.startsWith("/stories/") || p === "/retells" || p.startsWith("/retells/") || /^\/students\/[A-Za-z0-9_-]{8,40}\/stories$/.test(p))) return teacher(x);
