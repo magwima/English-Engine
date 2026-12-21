@@ -25,6 +25,7 @@ import { registerRoute } from "./classroom-register.js";
 import { myCourse } from "./classroom-syllabus.js";
 import { readingRoute, removeOldRetellings } from "./classroom-reading.js";
 import { pastRoute } from "./classroom-past.js";
+import { practiceRoute } from "./classroom-practice.js";
 import { parseSlides, classSlides, withoutAnswers, findExercise, exerciseProgress } from "./classroom-slides.js";
 
 const TEACHER_DAYS = 30, STUDENT_DAYS = 60;
@@ -141,8 +142,9 @@ async function route(req, env, url, ctx) {
       const c = await env.DB.prepare(`SELECT (SELECT COUNT(DISTINCT student_id) FROM cl_messages WHERE from_teacher = 0 AND read_at IS NULL) q,
         (SELECT COUNT(*) FROM cl_homework WHERE status = 'submitted') h,
         (SELECT COUNT(*) FROM cl_retells WHERE fb_at IS NULL) l,
+        (SELECT COUNT(*) FROM cl_practice_tries WHERE total IS NULL AND fb_at IS NULL) pr,
         (SELECT COUNT(*) FROM cl_lesson_requests q JOIN cl_students s ON s.id = q.student_id WHERE q.status = 'open' AND s.status != 'archived') r`).first();
-      return json({ role: "teacher", questions: c?.q || 0, toMark: c?.h || 0, toListen: c?.l || 0, moves: c?.r || 0 });
+      return json({ role: "teacher", questions: c?.q || 0, toMark: c?.h || 0, toListen: c?.l || 0, toPractice: c?.pr || 0, moves: c?.r || 0 });
     }
     const lv = who.student.level ? await env.DB.prepare("SELECT code, name FROM cl_levels WHERE code = ?").bind(who.student.level).first() : null;
     return json({ role: "student", student: forStudent(who.student), level: lv });
@@ -252,6 +254,9 @@ async function route(req, env, url, ctx) {
   /* --- previous classes and homework: older work the teacher uploads for one student (also before workRoute, for /files/p/) --- */
   const pa = await pastRoute(x);
   if (pa) return pa;
+  /* --- practice: personal grammar, writing and speaking exercises for each student (also before workRoute, for /files/pt/) --- */
+  const prc = await practiceRoute(x);
+  if (prc) return prc;
   const work = await workRoute(x);
   if (work) return work;
   /* --- questions to the teacher (stage 6): classroom-questions.js checks the role itself --- */

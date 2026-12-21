@@ -10,7 +10,7 @@ const ID = "([A-Za-z0-9_-]{8,40})";
 const AUDIO_MAX = 8 * 1024 * 1024;
 const AUDIO_TYPES = ["audio/webm", "audio/ogg", "audio/mp4", "audio/mpeg", "audio/aac", "audio/x-m4a", "audio/wav"];
 const audioType = f => { const t = String(f.type || "").split(";")[0].trim().toLowerCase(); return t === "video/webm" ? "audio/webm" : t === "video/mp4" ? "audio/mp4" : t; };
-function takeAudio(f, Bad, what) {
+export function takeAudio(f, Bad, what) {
   if (!f || typeof f !== "object" || !f.size) return null;
   const type = audioType(f);
   if (!AUDIO_TYPES.includes(type)) throw new Bad(`${what}: this kind of recording can't be used`);

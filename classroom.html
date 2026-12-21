@@ -154,6 +154,8 @@ b.ok{color:var(--ok)} b.no{color:var(--err)} .anskey{font-size:.85rem;color:var(
 <link rel="stylesheet" href="/classroom-register.css?v=1">
 <script src="/classroom-register.js?v=1"></script>
 <link rel="stylesheet" href="/classroom-past.css?v=4">
+<link rel="stylesheet" href="/classroom-practice.css?v=1">
+<script src="/classroom-practice.js?v=1"></script>
 <script src="/classroom-past.js?v=3"></script>
 </head>
 <body>
@@ -231,6 +233,8 @@ async function studentRoute(){
   if(h==="notify") return notifyPage(false);
   if(h==="calendar"||h.startsWith("calendar/")) return studentCalendar(h);
   if(h==="reading") return readingPage();
+  if(h==="practice") return practicePage();
+  { const mp=h.match(/^practice\/([\w-]+)$/); if(mp) return practiceItem(mp[1]); }
   { const ms=h.match(/^story\/([\w-]+)$/); if(ms) return storyPage(ms[1]); }
   const mc=h.match(/^c\/([\w-]+)$/); if(mc) return studentClass(mc[1]);
   const mh=h.match(/^hw\/([\w-]+)$/); if(mh) return myHomework(mh[1]);
@@ -295,6 +299,7 @@ const ICO={
   questions:'<path d="M5 5h14v10H10l-4 4v-4H5z"/><path d="M9.5 9h5M9.5 12h3"/>',
   notify:'<path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5z"/><path d="M10 20.5h4"/>',
   reading:'<path d="M12 6.5C10 5 7 4.6 4 5.2v13c3-.6 6-.2 8 1.3 2-1.5 5-1.9 8-1.3v-13c-3-.6-6-.2-8 1.3z"/><path d="M12 6.5v13"/>',
+  practice:'<path d="M14.5 5.5l4 4L9 19H5v-4z"/><path d="M12.5 7.5l4 4"/>',
   calendar:'<rect x="4.5" y="5.5" width="15" height="14" rx="2"/><path d="M4.5 10h15M8.5 3.5v4M15.5 3.5v4"/><path d="M8 13.5h2M11 13.5h2M14 13.5h2M8 16.5h2M11 16.5h2"/>'
 };
 const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
@@ -302,8 +307,8 @@ function studentNav(on){
   let n=$("#snav");
   if(!on){ if(n) n.remove(); return; }
   if(!n){ n=document.createElement("nav"); n.id="snav"; n.className="snav"; n.setAttribute("aria-label","My classroom"); document.body.appendChild(n); }
-  const h=location.hash.slice(1), cur=h==="syllabus"||h==="questions"||h==="notify"?h:h.startsWith("calendar")?"calendar":h==="reading"||h.startsWith("story/")?"reading":(h===""?"home":"");
-  n.innerHTML=[["home","","Home"],["calendar","calendar","Calendar"],["syllabus","syllabus","Syllabus"],["reading","reading","Reading"],["questions","questions","Questions"],["notify","notify","Alerts"]]
+  const h=location.hash.slice(1), cur=h==="syllabus"||h==="questions"||h==="notify"?h:h.startsWith("calendar")?"calendar":h==="reading"||h.startsWith("story/")?"reading":h.startsWith("practice")?"practice":(h===""?"home":"");
+  n.innerHTML=[["home","","Home"],["calendar","calendar","Calendar"],["syllabus","syllabus","Syllabus"],["reading","reading","Reading"],["practice","practice","Practice"],["questions","questions","Questions"],["notify","notify","Alerts"]]
     .filter(([k])=>k!=="syllabus"||(syl&&(syl.topics.length||(syl.classes||[]).length)))
     .map(([k,href,t])=>`<a href="#${href}" ${cur===k?'aria-current="page"':""}>${icon(k)}<span>${t}</span></a>`).join("");
 }
@@ -440,6 +445,8 @@ function route(){
   if(h==="marking") return queuePage();
   m=h.match(/^reading(?:\/(\w\d))?$/); if(m) return teacherReading(m[1]);
   m=h.match(/^listen\/([\w-]+)$/); if(m) return listenPage(m[1]);
+  if(h==="practice") return practiceQueue();
+  m=h.match(/^ptry\/([\w-]+)$/); if(m) return practiceTry(m[1]);
   m=h.match(/^storyedit\/new\/(\w\d)$/); if(m) return storyEdit(null,m[1],null);
   m=h.match(/^storyedit\/new\/s\/([\w-]+)$/); if(m) return storyEdit(null,null,m[1]);
   m=h.match(/^storyedit\/([\w-]+)$/); if(m) return storyEdit(m[1]);
@@ -491,9 +498,10 @@ function studentPage(s,newKey){
     ${s.status!=="archived"?fold("course","Course","Classes in order, taught and still to go","course","course"):""}
     ${fold("hw","Homework","Given, handed in and marked","shw","homework")}
     ${fold("rd","Reading","Stories and retellings","srd","reading")}
+    ${fold("practice","Practice","Personal grammar, writing and speaking — scores and what they sent","sprac","practice")}
     ${fold("past","Previous classes and homework","Older work, with files","spast","previous classes")}
     </div>`;
-  foldWire(); studentPastPanel(s); coursePanel(s); studentHwPanel(s); studentReadingPanel(s); teacherProfile(s); studentLessonsPanel(s); studentRegisterPanel(s);
+  foldWire(); studentPastPanel(s); studentPracticePanel(s); coursePanel(s); studentHwPanel(s); studentReadingPanel(s); teacherProfile(s); studentLessonsPanel(s); studentRegisterPanel(s);
   const msg=t=>{ $("#msg").textContent=t; };
   const setStatus=async st=>{ try{ const d=await api("/students/"+s.id,{method:"PATCH",body:JSON.stringify({status:st})}); upd(d.student); studentPage(d.student); }catch(e){ msg(e.message); } };
   $("#edit").onclick=()=>location.hash="student/"+s.id+"/edit";
@@ -546,7 +554,7 @@ function studentForm(s){
 /* ---------- teacher: navigation ---------- */
 function nav(cur){
   const b=k=>`<span class="badge" data-b="${k}" ${me&&me[k]?"":"hidden"}>${me&&me[k]||""}</span>`;
-  return `<nav class="tnav" aria-label="Sections">${[["","Students"],["calendar","Calendar",b("moves")],["register","Register"],["marking","Marking",b("toMark")],["reading","Reading",b("toListen")],["questions","Questions",b("questions")],["library","Library"],["syllabus","Syllabus"],["data","Data"],["notify","🔔"]].map(([h,t,x])=>`<a href="#${h}" ${cur===t?'aria-current="page"':""}${t==="🔔"?' aria-label="Notifications" title="Notifications"':""}>${t}${x||""}</a>`).join("")}</nav>`;
+  return `<nav class="tnav" aria-label="Sections">${[["","Students"],["calendar","Calendar",b("moves")],["register","Register"],["marking","Marking",b("toMark")],["reading","Reading",b("toListen")],["practice","Practice",b("toPractice")],["questions","Questions",b("questions")],["library","Library"],["syllabus","Syllabus"],["data","Data"],["notify","🔔"]].map(([h,t,x])=>`<a href="#${h}" ${cur===t?'aria-current="page"':""}${t==="🔔"?' aria-label="Notifications" title="Notifications"':""}>${t}${x||""}</a>`).join("")}</nav>`;
 }
 const lines=v=>String(v||"").split("\n").map(x=>x.trim()).filter(Boolean);
 const cells=(v,keys)=>lines(v).map(l=>{ const p=l.split("|").map(x=>x.trim()); const o={}; keys.forEach((k,i)=>o[k]=i===keys.length-1?p.slice(i).join(" | "):(p[i]||"")); return o; });
