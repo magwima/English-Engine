@@ -321,3 +321,32 @@ CREATE INDEX IF NOT EXISTS cl_past_files_item ON cl_past_files(item_id);
 
 -- Which ready-made Reading stories (content/stories/*.mjs) the site has already added, so each is added only once.
 CREATE TABLE IF NOT EXISTS cl_seeded (id TEXT PRIMARY KEY, at INTEGER NOT NULL);
+
+-- Practice: personal exercises for one student (grammar quizzes checked automatically; writing and speaking checked by the teacher).
+CREATE TABLE IF NOT EXISTS cl_practice (
+  id TEXT PRIMARY KEY,
+  student_id TEXT NOT NULL REFERENCES cl_students(id),
+  kind TEXT NOT NULL CHECK (kind IN ('grammar','writing','speaking')),
+  sort INTEGER NOT NULL DEFAULT 0,
+  title TEXT NOT NULL,
+  intro TEXT,
+  content TEXT NOT NULL DEFAULT '{}',   -- grammar: {items:[{q, options?, answer, why}]}; writing/speaking: {prompt, points, phrases, min, max, seconds}
+  archived INTEGER NOT NULL DEFAULT 0,
+  created INTEGER NOT NULL,
+  updated INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS cl_practice_student ON cl_practice(student_id, kind);
+-- Each go at an exercise: grammar answers with a score, a piece of writing, or a recording (in R2 at audio_key), and the teacher's corrections.
+CREATE TABLE IF NOT EXISTS cl_practice_tries (
+  id TEXT PRIMARY KEY,
+  practice_id TEXT NOT NULL REFERENCES cl_practice(id),
+  student_id TEXT NOT NULL REFERENCES cl_students(id),
+  text TEXT,
+  score INTEGER,
+  total INTEGER,
+  audio_key TEXT, audio_type TEXT, audio_size INTEGER,
+  created INTEGER NOT NULL,
+  fb_comment TEXT, fb_audio_key TEXT, fb_audio_type TEXT, fb_at INTEGER
+);
+CREATE INDEX IF NOT EXISTS cl_practice_tries_p ON cl_practice_tries(practice_id);
+CREATE INDEX IF NOT EXISTS cl_practice_tries_s ON cl_practice_tries(student_id, fb_at);

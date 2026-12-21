@@ -11,8 +11,8 @@ const SITE = "https://psotnyjez.com/classroom";
 import { lessonReminders } from "./classroom-calendar.js";
 export const TYPES = {
   student: { assigned: "New homework", marked: "Homework marked", answer: "Answer to your question", reminder: "Homework due tomorrow",
-    schedule: "Lesson booked, moved or cancelled", lesson: "Lesson tomorrow", review: "Monthly review from your teacher", retellChecked: "Corrections on a story you retold" },
-  teacher: { submitted: "Homework handed in", question: "New question from a student", lessons: "Tomorrow's lessons", moveRequest: "A student asks to move a lesson", retold: "A student retold a story" },
+    schedule: "Lesson booked, moved or cancelled", lesson: "Lesson tomorrow", review: "Monthly review from your teacher", retellChecked: "Corrections on a story you retold", practiceChecked: "Corrections on your practice" },
+  teacher: { submitted: "Homework handed in", question: "New question from a student", lessons: "Tomorrow's lessons", moveRequest: "A student asks to move a lesson", retold: "A student retold a story", practised: "A student sent writing or speaking practice" },
 };
 /* Where phones may send push messages: the browsers' own push services only. */
 const PUSH_HOSTS = [/^fcm\.googleapis\.com$/, /^updates\.push\.services\.mozilla\.com$/, /^[a-z0-9.-]+\.push\.services\.mozilla\.com$/,
@@ -128,6 +128,8 @@ function message(role, type, d) {
     review: ["Your monthly review is ready", `Your teacher wrote your review for ${monthName(d.month)}. Open the Classroom to read it.`, "/classroom#reviews"],
     retold: [`${d.student || "A student"} retold a story`, `${d.student || "A student"} recorded a retelling of ${d.title ? `"${d.title}"` : "a story"}. Listen and send corrections.`, d.retellId ? `/classroom#listen/${d.retellId}` : "/classroom#reading"],
     retellChecked: ["Corrections on your retelling", `Your teacher listened to your retelling of ${d.title ? `"${d.title}"` : "a story"}. Open the Classroom to see the corrections.`, d.storyId ? `/classroom#story/${d.storyId}` : "/classroom#reading"],
+    practised: [`${d.student || "A student"} sent ${d.kind === "speaking" ? "speaking" : "writing"} practice`, `${d.student || "A student"} sent ${d.kind === "speaking" ? "a recording" : "a piece of writing"} for ${d.title ? `"${d.title}"` : "a practice task"}. Open it to send corrections.`, d.tryId ? `/classroom#ptry/${d.tryId}` : "/classroom#practice"],
+    practiceChecked: ["Corrections on your practice", `Your teacher sent corrections on ${d.title ? `"${d.title}"` : "your practice"}. Open the Classroom to see them.`, d.practiceId ? `/classroom#practice/${d.practiceId}` : "/classroom#practice"],
     lessons: [`Tomorrow: ${d.list?.length || 0} lesson${d.list?.length === 1 ? "" : "s"}`, (d.list || []).join(", ") + ".", "/classroom#calendar"],
   }[type];
   const url = SITE.replace(/\/classroom$/, "") + m[2];
